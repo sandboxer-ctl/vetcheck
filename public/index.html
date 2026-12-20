@@ -990,28 +990,7 @@ body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!importan
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
 </style>
 
-<style id="cageside-auth-styles">
-body.auth-locked{overflow:hidden!important}
-body.auth-locked> :not(#cagesideLogin):not(style):not(script){display:none!important}
-#cagesideLogin{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#e5f3ff 0%,#b6daf3 52%,#8fc2e8 100%);font-family:Arial,Helvetica,sans-serif}
-#cagesideLogin[hidden]{display:none!important}
-#cagesideLogin .auth-card{width:min(100%,390px);padding:30px 25px 24px;border:1px solid rgba(75,125,160,.18);border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 18px 55px rgba(45,91,125,.16)}
-#cagesideLogin .auth-brand{margin:0;color:#173b58;font-family:"Cooper Black",Georgia,serif;font-size:34px;letter-spacing:-1.5px;line-height:1}
-#cagesideLogin .auth-subtitle{margin:7px 0 27px;color:#52748d;font-size:12px}
-#cagesideLogin h1{margin:0 0 6px;color:#263b4b;font-size:21px}
-#cagesideLogin .auth-copy{margin:0 0 20px;color:#7a8b98;font-size:12px}
-#cagesideLogin label{display:block;margin:13px 0 6px;color:#536a7c;font-size:12px;font-weight:700}
-#cagesideLogin input,#cagesideLogin select{width:100%;height:48px;padding:0 13px;border:1px solid #d7e3ec;border-radius:10px;background:#fff;color:#253746;font:16px Arial,sans-serif}
-#cagesideLogin .auth-country-row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px}#cagesideLogin #cagesideCountryCode{display:block!important;width:100%;min-width:0;padding:0 8px;font-size:14px}#cagesideLogin #cagesidePhone{min-width:0}
-#cagesideLogin .auth-default-code{display:flex;align-items:center;gap:8px;margin:10px 0 2px;color:#6d8190;font-size:11px}
-#cagesideLogin .auth-default-code input{width:17px;height:17px;margin:0;accent-color:#6ba9d4}
-#cagesideLogin .auth-submit{width:100%;height:48px;margin-top:20px;border:0;border-radius:10px;background:#5b9dcc;color:#fff;font-size:14px;font-weight:750}
-#cagesideLogin .auth-message{min-height:18px;margin:12px 0 0;color:#9b5151;font-size:12px;line-height:1.4}
-#cagesideLogin .auth-foot{margin:17px 0 0;color:#9aa7b1;text-align:center;font-size:10px}
-.cageside-session-control{display:flex;align-items:center;gap:8px;margin-left:6px;color:#254e6a;font:11px Arial,sans-serif}
-.cageside-session-control button{padding:7px 10px;border:1px solid rgba(43,91,126,.2);border-radius:9px;background:rgba(255,255,255,.8);color:#214d70;font:600 11px Arial,sans-serif}
-@media(max-width:480px){#cagesideLogin{padding:18px}#cagesideLogin .auth-card{padding:26px 21px 21px;border-radius:19px}}
-</style>
+
 
 
 <style id="cageside-treatments-styles">
@@ -1046,30 +1025,9 @@ body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treat
 @media(max-width:390px){.treatment-fields{gap:8px}.treatment-field input,.treatment-field select{font-size:13px}}
 </style>
 </head>
-<body class="auth-locked">
+<body>
 
-<section id="cagesideLogin" aria-label="Staff sign in">
- <div class="auth-card">
-  <div class="auth-brand">cageside.</div>
-  <div class="auth-subtitle">veterinary patient care</div>
-  <h1>Welcome back</h1>
-  <p class="auth-copy">Sign in to your clinical workspace.</p>
-  <form id="cagesideLoginForm">
-   <label for="cagesidePhone">Phone number</label>
-   <div class="auth-country-row">
-    <select id="cagesideCountryCode" aria-label="Country calling code">
-     <option value="+1">+1 US / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+33">+33 France</option><option value="+49">+49 Germany</option><option value="+81">+81 Japan</option><option value="+91">+91 India</option><option value="+52">+52 Mexico</option><option value="+55">+55 Brazil</option><option value="+27">+27 South Africa</option>
-    </select>
-    <input id="cagesidePhone" type="tel" inputmode="tel" autocomplete="username" placeholder="502 345 3015" required>
-   </div>
-   <label for="cagesidePassword">Password</label>
-   <input id="cagesidePassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-   <button class="auth-submit" id="cagesideSignIn" type="submit">Sign in</button>
-   <p class="auth-message" id="cagesideAuthMessage" role="status" aria-live="polite"></p>
-  </form>
-  <p class="auth-foot">Staff access only · Contact your administrator for account setup.</p>
- </div>
-</section>
+
 
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
  <div class="cageside-logo setup-logo" aria-label="cageside. veterinary patient care"><span class="brand-name">cageside.</span><span class="brand-subtitle">veterinary patient care</span></div>
@@ -1650,9 +1608,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 #patientSetup .setup-accordion-mark{width:8px;height:8px;border-right:2px solid #6d879a;border-bottom:2px solid #6d879a;transform:rotate(45deg);transition:transform .15s;flex:none}#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark{transform:rotate(225deg)}#patientSetup .setup-accordion-body{padding:0 16px 16px}
 #patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #e5edf3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#536b7d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
 </style>
-<script src="https://unpkg.com/@supabase/supabase-js@2.105.0/dist/umd/supabase.js"></script>
 
-<script id="cageside-treatments-script">
 (function(){
  const page=document.getElementById('treatmentsPage');if(!page)return;
  const templates={
@@ -1680,56 +1636,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
  }));
 })();
 </script>
-<script id="cageside-auth">
-(function(){
- const root=document.getElementById('cagesideLogin');
- const form=document.getElementById('cagesideLoginForm');
- if(!root||!form)return;
- const phone=document.getElementById('cagesidePhone');
- const password=document.getElementById('cagesidePassword');
- const country=document.getElementById('cagesideCountryCode');
- const message=document.getElementById('cagesideAuthMessage');
- const submit=document.getElementById('cagesideSignIn');
- const projectUrl='https://rvmshjxytyvceqkvixuk.supabase.co';
- const publishableKey='sb_publishable_RxFOiBnm8e0WqexN9qN-Wg_XkyrP75n';
- document.body.classList.add('auth-locked');
- function setMessage(text,isError=true){message.textContent=text;message.style.color=isError?'#9b5151':'#548064';}
- function showApp(session){
-  if(!session){document.body.classList.add('auth-locked');root.hidden=false;return;}
-  root.hidden=true;document.body.classList.remove('auth-locked');
-  const tools=document.querySelector('.cageside-toolbar .cageside-tools');
-  if(tools&&!document.getElementById('cagesideSessionControl')){
-   const wrap=document.createElement('div');wrap.id='cagesideSessionControl';wrap.className='cageside-session-control';
-   const label=document.createElement('span');label.textContent='Signed in';
-   const out=document.createElement('button');out.type='button';out.textContent='Sign out';
-   out.addEventListener('click',async()=>{await client.auth.signOut();});
-   wrap.append(label,out);tools.append(wrap);
-  }
- }
- if(!window.supabase||!window.supabase.createClient){
-  setMessage('Secure sign-in could not load. Refresh this page or contact your administrator.');
-  return;
- }
- const client=window.supabase.createClient(projectUrl,publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- client.auth.getSession().then(({data,error})=>{
-  if(error){setMessage('Unable to check your session. Please refresh.');return;}
-  showApp(data.session);
- });
- client.auth.onAuthStateChange((_event,session)=>showApp(session));
- form.addEventListener('submit',async event=>{
-  event.preventDefault();setMessage('');submit.disabled=true;submit.textContent='Signing in…';
-  const digits=phone.value.replace(/[^0-9]/g,'');
-  const callingCode=country.value;
-  const national=digits.replace(/^0+/,'');
-  if(national.length<6){setMessage('Enter a valid phone number, including its area code.');submit.disabled=false;submit.textContent='Sign in';return;}
-  const fullPhone=callingCode+national;
-  const {error}=await client.auth.signInWithPassword({phone:fullPhone,password:password.value});
-  submit.disabled=false;submit.textContent='Sign in';
-  if(error){setMessage('Sign-in failed. Check your phone number and password, or contact your administrator.');return;}
-  password.value='';setMessage('Signed in.',false);
- });
-})();
-</script>
+
 
 </body></html>
 <style>
