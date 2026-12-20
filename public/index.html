@@ -1674,12 +1674,12 @@ document.addEventListener('click',e=>{
 
 
 <script>
-/* Independent collapsible admission sections with clear plus/minus controls. */
+/* Compact, nested dropdown layout for iPhone admission setup. */
 (function(){
  const form=document.getElementById('patientSetupForm');if(!form)return;
- function mark(){const m=document.createElement('span');m.className='setup-accordion-mark';m.setAttribute('aria-hidden','true');return m;}
- function wrapCard(card){
-  const head=card.querySelector(':scope > .setup-card-head');if(!head)return;
+ function mark(cls='setup-accordion-mark'){const m=document.createElement('span');m.className=cls;m.setAttribute('aria-hidden','true');return m;}
+ function wrapCard(card,open=false){
+  const head=card.querySelector(':scope > .setup-card-head');if(!head)return null;
   const title=head.querySelector('h2'),sub=head.querySelector('p');
   const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';
   const copy=document.createElement('span');copy.className='setup-accordion-copy';
@@ -1688,25 +1688,55 @@ document.addEventListener('click',e=>{
   summary.append(copy,mark());
   const body=document.createElement('div');body.className='setup-accordion-body';
   [...card.children].forEach(n=>{if(n!==head)body.append(n)});
-  const details=document.createElement('details');details.className=card.className;details.open=true;
-  details.append(summary,body);card.replaceWith(details);
+  const details=document.createElement('details');details.className=card.className;details.open=open;
+  details.append(summary,body);card.replaceWith(details);return details;
  }
- [...form.querySelectorAll(':scope > .setup-card:not(.setup-treatments-card)')].forEach(wrapCard);
+ function wrapGroup(node,title,cls){
+  if(!node||node.tagName==='DETAILS')return node;
+  const summary=document.createElement('summary');summary.className='setup-nested-summary';
+  const label=document.createElement('strong');label.textContent=title;summary.append(label,mark('setup-nested-mark'));
+  const body=document.createElement('div');body.className='setup-nested-body';
+  [...node.children].forEach(child=>{if(child!==node.querySelector(':scope > .diagnostic-group-title')&&child!==node.querySelector(':scope > .setup-field-label'))body.append(child)});
+  const details=document.createElement('details');details.className=cls;details.open=false;
+  details.append(summary,body);node.replaceWith(details);return details;
+ }
+ const patient=form.querySelector(':scope > .setup-card:not(.setup-admission-card):not(.setup-treatments-card)');
+ [...form.querySelectorAll(':scope > .setup-card:not(.setup-treatments-card)')].forEach(card=>wrapCard(card,card===patient));
  const treatments=form.querySelector(':scope > .setup-treatments-card');
  if(treatments){
+  const diagnostics=treatments.querySelector(':scope > .treatment-subsection');
+  if(diagnostics){
+   const vitals=diagnostics.querySelector(':scope > .diagnostic-vitals');
+   if(vitals)wrapGroup(vitals,'VITALS','diagnostic-vitals-accordion');
+   [...diagnostics.querySelectorAll(':scope > .diagnostic-group')].forEach(group=>{
+    const heading=group.querySelector(':scope > .diagnostic-group-title');
+    wrapGroup(group,heading?.textContent?.trim()||'DIAGNOSTICS','diagnostic-group-accordion');
+   });
+  }
   treatments.querySelectorAll(':scope > .treatment-subsection').forEach(section=>{
-   const head=section.querySelector(':scope > .treatment-subhead');if(!head)return;
+   const head=section.querySelector(':scope > .treatment-subhead');if(!head||section.tagName==='DETAILS')return;
    const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
    const summary=document.createElement('summary');summary.className='treatment-subhead setup-subsection-head';
    const copy=document.createElement('strong');copy.textContent=title;summary.append(copy,mark());
    const body=document.createElement('div');body.className='setup-subsection-body';
    [...section.children].forEach(n=>{if(n!==head)body.append(n)});
-   const details=document.createElement('details');details.className='treatment-subsection setup-subsection-accordion';details.open=true;
+   const details=document.createElement('details');details.className='treatment-subsection setup-subsection-accordion';details.open=false;
    details.append(summary,body);section.replaceWith(details);
   });
+  wrapCard(treatments,false);
  }
+ // Make the initially present IVF and CRI orders independently collapsible.
+ form.querySelectorAll('.fluid-order-block').forEach(block=>{
+  const head=block.querySelector(':scope > .fluid-order-title');if(!head||block.tagName==='DETAILS')return;
+  const summary=document.createElement('summary');summary.className='fluid-order-summary';
+  const title=document.createElement('strong');title.textContent=head.textContent.trim();summary.append(title,mark('setup-nested-mark'));
+  const body=document.createElement('div');body.className='fluid-order-body';
+  [...block.children].forEach(n=>{if(n!==head)body.append(n)});
+  const details=document.createElement('details');details.className=block.className;details.open=false;
+  details.append(summary,body);block.replaceWith(details);
+ });
 })();
-</script>
+
 
 
 <style>
@@ -2955,4 +2985,58 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 #patientSetup .time-entry input[type="time"]{width:100%;flex:none}
 #patientSetup .bloodwork-order .time-entry{display:block!important}
 #patientSetup .bloodwork-order .time-entry input[type="time"]{width:100%;min-height:42px}
+</style>
+
+<style id="iphone-dropdown-layout">
+#patientSetup details.setup-card,
+#patientSetup details.setup-subsection-accordion,
+#patientSetup details.diagnostic-vitals-accordion,
+#patientSetup details.diagnostic-group-accordion,
+#patientSetup details.fluid-order-block{
+ display:block!important;min-width:0;overflow:hidden;
+}
+#patientSetup details.setup-card{padding:0!important}
+#patientSetup .setup-accordion-head,
+#patientSetup .setup-subsection-head,
+#patientSetup .setup-nested-summary,
+#patientSetup .fluid-order-summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;min-height:48px!important;padding:12px 14px!important;
+ margin:0!important;cursor:pointer!important;list-style:none!important;
+ -webkit-tap-highlight-color:transparent!important;user-select:none!important;
+}
+#patientSetup summary::-webkit-details-marker{display:none!important}
+#patientSetup .setup-accordion-mark,
+#patientSetup .setup-nested-mark{
+ flex:0 0 22px!important;width:22px!important;height:22px!important;
+ display:grid!important;place-items:center!important;border:0!important;
+ border-radius:50%!important;background:#f0f6fa!important;color:#5685a2!important;
+ transform:none!important;
+}
+#patientSetup .setup-accordion-mark:before,
+#patientSetup .setup-nested-mark:before{content:"+";font:400 17px/1 Arial,sans-serif!important}
+#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark:before,
+#patientSetup details[open]>.setup-subsection-head .setup-accordion-mark:before,
+#patientSetup details[open]>.setup-nested-summary .setup-nested-mark:before,
+#patientSetup details[open]>.fluid-order-summary .setup-nested-mark:before{content:"−"}
+#patientSetup .setup-subsection-head{min-height:46px!important}
+#patientSetup .setup-subsection-head strong,
+#patientSetup .setup-nested-summary strong,
+#patientSetup .fluid-order-summary strong{font:700 11px Arial,sans-serif!important;letter-spacing:.06em;color:#526b7e}
+#patientSetup .setup-nested-body,
+#patientSetup .fluid-order-body{padding:12px!important}
+#patientSetup details.diagnostic-vitals-accordion,
+#patientSetup details.diagnostic-group-accordion{border:1px solid #e4ebf1;border-radius:10px;background:#fff;margin:8px 0!important}
+#patientSetup details.fluid-order-block{padding:0!important;margin:0 0 9px!important}
+#patientSetup .fluid-order-summary{background:#fbfdff}
+#patientSetup .setup-subsection-body{padding:0 12px 12px!important}
+#patientSetup details[open]>.setup-subsection-head,
+#patientSetup details[open]>.setup-nested-summary,
+#patientSetup details[open]>.fluid-order-summary{border-bottom:1px solid #edf1f4}
+@media(max-width:560px){
+ #patientSetup .setup-accordion-head{min-height:48px!important;padding:11px 13px!important}
+ #patientSetup .setup-accordion-body{padding:0 12px 12px!important}
+ #patientSetup .setup-subsection-body{padding:0 9px 9px!important}
+ #patientSetup .setup-nested-body,#patientSetup .fluid-order-body{padding:9px!important}
+}
 </style>
