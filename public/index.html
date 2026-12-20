@@ -865,6 +865,21 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
 }
 </style>
 
+
+<style>
+/* Clear, horizontal workspace navigation: brand row, then a single-line scrollable menu. */
+#homePage .home-top{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:5px 16px 8px!important;margin:0!important;border-bottom:0!important}
+#homePage .home-brand{display:block!important;font-family:"Cooper Black","Cooper Black Std",Georgia,serif!important;font-size:29px!important;font-weight:900!important;letter-spacing:-1.5px!important;line-height:1!important;color:#263746!important}
+#homePage .home-brand span{color:#8fc6e8!important}
+#homePage .home-top-actions{display:flex!important;align-items:center!important;gap:8px!important}
+#homePage .home-action-icon{width:38px!important;height:38px!important;border-radius:50%!important;background:#eaf5fc!important;color:#315f7c!important;font-size:23px!important}
+#homePage .home-category-nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;flex-wrap:nowrap!important;padding:7px 12px 10px!important;margin:0!important;border-top:1px solid #edf1f4!important;border-bottom:1px solid #e5ebf0!important;background:#fff!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+#homePage .home-category-nav button{display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:37px!important;padding:8px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#536473!important;font:600 13px Arial,Helvetica,sans-serif!important;line-height:1!important}
+#homePage .home-category-nav button.active{background:#e8f4fc!important;color:#28658d!important;font-weight:700!important}
+#homePage .home-category-nav .nav-symbol{display:none!important}
+#homePage .home-heading{margin-top:20px!important}
+@media(max-width:420px){#homePage .home-top{padding-left:13px!important;padding-right:13px!important}#homePage .home-brand{font-size:27px!important}#homePage .home-category-nav{padding-left:9px!important;padding-right:9px!important}#homePage .home-category-nav button{padding:8px 12px!important;font-size:12px!important}}
+</style>
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
@@ -1337,7 +1352,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 </style>
 <section id="homePage" aria-label="Patient census">
  <div class="home-inner">
-  <header class="home-top"><div class="home-menu-wrap"><button type="button" class="home-menu-trigger" id="homeMenuTrigger" aria-expanded="false" aria-controls="homeMenu">Home <span aria-hidden="true">⌄</span></button><div class="home-menu" id="homeMenu" hidden><button type="button" data-home-action="census">Patient census</button><button type="button" data-home-action="admit">Admit new patient</button><button type="button" data-home-action="sheet">ICU sheet</button></div></div><div class="home-top-actions"><button type="button" class="home-action-icon" id="homeQuickAdd" aria-label="Add patient">＋</button><button type="button" class="home-action-icon" aria-label="Account">○</button><button type="button" class="home-action-icon" aria-label="Notifications">♧</button></div></header><nav class="home-category-nav" aria-label="Main navigation"><button type="button" class="active" data-workspace="patients"><span class="nav-symbol">◉</span>Patients</button><button type="button" data-workspace="sheets"><span class="nav-symbol">▤</span>ICU Sheets</button><button type="button" data-workspace="treatments"><span class="nav-symbol">✚</span>Treatments</button><button type="button" data-workspace="diagnostics"><span class="nav-symbol">⌕</span>Diagnostics</button><button type="button" data-workspace="handoffs"><span class="nav-symbol">⇄</span>Handoffs</button></nav>
+  <header class="home-top"><div class="home-brand" aria-label="cageside.">cageside<span>.</span></div><div class="home-top-actions"><button type="button" class="home-action-icon" id="homeQuickAdd" aria-label="Add patient">＋</button></div></header><nav class="home-category-nav" aria-label="Main navigation"><button type="button" class="active" data-workspace="patients">Patients</button><button type="button" data-workspace="sheets">ICU Sheets</button><button type="button" data-workspace="treatments">Treatments</button><button type="button" data-workspace="diagnostics">Diagnostics</button><button type="button" data-workspace="handoffs">Handoffs</button></nav>
   <h1 class="home-heading">ICU census</h1><p class="home-subtitle">All admitted patients, organized at a glance.</p>
   <div class="home-tools"><div class="home-sort" role="group" aria-label="Sort patients by"><button type="button" class="active" data-home-sort="first">First name</button><button type="button" data-home-sort="last">Last name</button></div><span class="home-count" id="homeCount">0 patients</span></div>
   <input class="home-search" id="homeSearch" type="search" placeholder="Find a patient…" aria-label="Search patients">
