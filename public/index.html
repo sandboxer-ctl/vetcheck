@@ -1363,9 +1363,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
   form.reset();
   document.getElementById('setupMedications')?.replaceChildren();
   document.getElementById('setupTreatments')?.replaceChildren();
-  const patientDetails=form.querySelector('details.setup-card');
-  if(patientDetails)patientDetails.open=true;
-  form.querySelectorAll('details.setup-card').forEach((d,i)=>{if(i>0)d.open=false});
+  form.querySelectorAll('details.setup-card').forEach(d=>{d.open=false});
   document.getElementById('customAdmissionWrap').hidden=true;
   ['customFluidWrap','customAdditiveWrap','customAdditiveUnitWrap','customFluidTimeWrap'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
   document.querySelectorAll('[data-primary-role]').forEach(b=>b.classList.toggle('active',b.dataset.primaryRole==='LVT'));
