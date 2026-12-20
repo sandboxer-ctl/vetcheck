@@ -710,6 +710,116 @@ body.setup-mode #patientSetup #setupStatus{font-size:12px!important;color:#a66a3
 }
 </style>
 
+
+<style>
+/* Simplified ICU ordering-style admission screen. */
+body.setup-mode{background:#f7f9fb!important;color:#1f2a35!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+body.setup-mode .cageside-toolbar.setup-toolbar{
+ position:sticky!important;top:0!important;z-index:500!important;height:64px!important;min-height:64px!important;
+ padding:8px 20px!important;background:#fff!important;border:0!important;border-bottom:1px solid #edf1f5!important;
+ box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important
+}
+body.setup-mode .setup-logo{font-family:"Cooper Black",Georgia,serif!important;font-size:28px!important;font-weight:400!important;letter-spacing:-1.2px!important;color:#18232d!important}
+body.setup-mode .setup-logo .dot{color:#75b8e5!important}
+body.setup-mode .cageside-tools{display:flex!important;gap:8px!important}
+body.setup-mode .cageside-icon{width:40px!important;height:40px!important;border-radius:50%!important;background:#f3f6f8!important;border:0!important;color:#263746!important}
+body.setup-mode .shell{max-width:100%!important;margin:0 auto!important;padding:0 0 50px!important}
+body.setup-mode .shell>.top,body.setup-mode .shell>.app-nav{display:none!important}
+body.setup-mode #setupCategoryNav{
+ position:sticky;top:64px;z-index:400;display:flex;gap:9px;overflow-x:auto;white-space:nowrap;
+ padding:11px max(16px,calc((100vw - 820px)/2));background:rgba(255,255,255,.97);
+ border-bottom:1px solid #edf1f5;scrollbar-width:none;-webkit-overflow-scrolling:touch
+}
+body.setup-mode #setupCategoryNav::-webkit-scrollbar{display:none}
+body.setup-mode #setupCategoryNav button{
+ flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:37px;padding:7px 13px;
+ border:1px solid #e7edf2;border-radius:999px;background:#fff;color:#536575;
+ font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
+}
+body.setup-mode #setupCategoryNav button:before{content:"";width:7px;height:7px;border-radius:50%;background:#9bc9e8}
+body.setup-mode #setupCategoryNav button.active{background:#eaf5fc;border-color:#cfe5f4;color:#285b7c}
+body.setup-mode #patientSetup{max-width:780px!important;margin:25px auto 0!important;padding:0 18px calc(40px + env(safe-area-inset-bottom))!important}
+body.setup-mode .setup-intro{margin:0 0 18px!important;padding:0 2px!important}
+body.setup-mode .setup-title{font-family:Arial,sans-serif!important;font-size:25px!important;line-height:1.2!important;letter-spacing:-.55px!important;font-weight:750!important;color:#17232e!important;margin:0 0 5px!important}
+body.setup-mode .setup-subtitle{font-size:13px!important;color:#788692!important;line-height:1.4!important;margin:0!important}
+body.setup-mode #patientSetupForm{display:grid!important;gap:10px!important}
+body.setup-mode #patientSetup .setup-card{
+ margin:0!important;padding:16px!important;border:1px solid #e8edf1!important;border-radius:13px!important;
+ background:#fff!important;box-shadow:none!important
+}
+body.setup-mode #patientSetup .setup-card-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 12px!important}
+body.setup-mode #patientSetup .setup-card-head h2{font:700 15px/1.25 Arial,sans-serif!important;color:#263847!important;margin:0!important;letter-spacing:-.1px!important}
+body.setup-mode #patientSetup .setup-card-head p{font-size:11px!important;line-height:1.35!important;color:#8996a1!important;margin:3px 0 0!important}
+body.setup-mode #patientSetup .setup-field{display:grid!important;gap:5px!important;min-width:0!important;color:#657584!important;font-size:11px!important;font-weight:650!important;line-height:1.25!important}
+body.setup-mode #patientSetup .setup-field input,
+body.setup-mode #patientSetup .setup-field select,
+body.setup-mode #patientSetup .setup-field textarea,
+body.setup-mode #patientSetup .setup-q input,
+body.setup-mode #patientSetup .setup-q select{
+ min-width:0!important;width:100%!important;min-height:42px!important;padding:9px 11px!important;
+ border:1px solid #e0e7ed!important;border-radius:8px!important;background:#fff!important;
+ color:#253746!important;font:14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+ box-shadow:none!important
+}
+body.setup-mode #patientSetup .setup-field input:focus,
+body.setup-mode #patientSetup .setup-field select:focus,
+body.setup-mode #patientSetup .setup-q input:focus,
+body.setup-mode #patientSetup .setup-q select:focus{outline:none!important;border-color:#8fc2e5!important;box-shadow:0 0 0 2px #edf7fd!important}
+body.setup-mode #patientSetup .setup-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px 10px!important}
+body.setup-mode #patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.setup-mode #patientSetup .signalment-weight{grid-column:1!important;grid-row:1!important}
+body.setup-mode #patientSetup .signalment-age{grid-column:2!important;grid-row:1!important}
+body.setup-mode #patientSetup .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
+body.setup-mode #patientSetup .signalment-name{grid-column:1!important;grid-row:3!important}
+body.setup-mode #patientSetup .signalment-family{grid-column:2!important;grid-row:3!important}
+body.setup-mode #patientSetup .setup-team{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px 10px!important}
+body.setup-mode #patientSetup .setup-primary-line{display:flex!important;align-items:center!important;gap:8px!important;font-size:11px!important;color:#607181!important}
+body.setup-mode #patientSetup .setup-role-toggle{display:inline-flex!important;gap:2px!important;padding:2px!important;border:1px solid #dfe9f0!important;border-radius:999px!important;background:#f7fafc!important}
+body.setup-mode #patientSetup .setup-role-toggle button{height:26px!important;min-height:26px!important;padding:4px 10px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#71818f!important;font-size:10px!important}
+body.setup-mode #patientSetup .setup-role-toggle button.active{background:#dceefa!important;color:#285b7c!important}
+body.setup-mode #patientSetup .setup-segment{display:flex!important;gap:2px!important;padding:2px!important;border:1px solid #e1e9ef!important;border-radius:8px!important;background:#f7fafc!important}
+body.setup-mode #patientSetup .setup-segment button{min-height:34px!important;padding:5px 10px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#71818f!important;font-size:11px!important}
+body.setup-mode #patientSetup .setup-segment button.active{background:#dceefa!important;color:#285b7c!important}
+body.setup-mode #patientSetup .setup-choice-row,body.setup-mode #patientSetup .setup-checks{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+body.setup-mode #patientSetup .setup-choice-row label,body.setup-mode #patientSetup .setup-checks label{display:flex!important;align-items:center!important;gap:6px!important;padding:7px 9px!important;border:1px solid #e5ebf0!important;border-radius:8px!important;background:#fff!important;color:#5d6f7e!important;font-size:11px!important}
+body.setup-mode #patientSetup .setup-choice-row input,body.setup-mode #patientSetup .setup-checks input{accent-color:#76b5df!important}
+body.setup-mode #patientSetup .setup-treatment{margin:0 0 8px!important;padding:11px!important;border:1px solid #e7edf2!important;border-radius:10px!important;background:#fbfdff!important}
+body.setup-mode #patientSetup .setup-treatment-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body.setup-mode #patientSetup .setup-treatment-grid .setup-field:first-child,body.setup-mode #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1!important}
+body.setup-mode #patientSetup .setup-treatment-grid .setup-remove{grid-column:1 / -1!important;justify-self:end!important;border:0!important;background:transparent!important;color:#9c6a6a!important;font-size:11px!important}
+body.setup-mode #patientSetup .setup-q{display:flex!important;align-items:center!important;gap:7px!important}
+body.setup-mode #patientSetup .setup-q input[type=number]{width:65px!important;flex:0 0 65px!important}
+body.setup-mode #patientSetup .setup-q select{flex:1!important}
+body.setup-mode #patientSetup .setup-add{min-height:34px!important;padding:7px 10px!important;border:1px solid #d6e9f6!important;border-radius:8px!important;background:#eff7fc!important;color:#3c759a!important;font-size:11px!important;font-weight:700!important}
+body.setup-mode #patientSetup .setup-footnote{margin:9px 0 0!important;font-size:10px!important;line-height:1.4!important;color:#8a98a4!important}
+body.setup-mode #patientSetup .setup-fluid-card{background:#f5faff!important;border-color:#dcecf7!important}
+body.setup-mode #patientSetup .setup-actions{display:flex!important;flex-direction:column!important;gap:8px!important;margin:4px 0 0!important}
+body.setup-mode #patientSetup .setup-primary{width:100%!important;min-height:47px!important;border:0!important;border-radius:9px!important;background:#5b9dcc!important;color:#fff!important;font-size:14px!important;font-weight:750!important}
+body.setup-mode .cageside-bottom-actions{display:none!important}
+@media(max-width:600px){
+ body.setup-mode .cageside-toolbar.setup-toolbar{height:56px!important;min-height:56px!important;padding:7px 14px!important}
+ body.setup-mode .setup-logo{font-size:25px!important}
+ body.setup-mode .cageside-icon{width:36px!important;height:36px!important}
+ body.setup-mode #setupCategoryNav{top:56px;padding:9px 12px;gap:7px}
+ body.setup-mode #setupCategoryNav button{min-height:34px;padding:6px 11px;font-size:11px}
+ body.setup-mode #patientSetup{margin:18px auto 0!important;padding:0 12px calc(32px + env(safe-area-inset-bottom))!important}
+ body.setup-mode .setup-title{font-size:23px!important}
+ body.setup-mode #patientSetup .setup-card{padding:13px!important;border-radius:11px!important}
+ body.setup-mode #patientSetup .setup-grid{gap:10px 8px!important}
+ body.setup-mode #patientSetup .setup-field input,
+ body.setup-mode #patientSetup .setup-field select,
+ body.setup-mode #patientSetup .setup-field textarea,
+ body.setup-mode #patientSetup .setup-q input,
+ body.setup-mode #patientSetup .setup-q select{font-size:16px!important;min-height:43px!important;padding:8px 9px!important}
+ body.setup-mode #patientSetup .setup-team{gap:10px 8px!important}
+ body.setup-mode #patientSetup .setup-card-head h2{font-size:14px!important}
+ body.setup-mode #patientSetup .setup-treatment{padding:9px!important}
+}
+@media(max-width:360px){
+ body.setup-mode #patientSetup .signalment-age .age-part input{width:47px!important;min-width:47px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
@@ -1100,7 +1210,46 @@ document.addEventListener('click',e=>{
  ageYears.addEventListener('input',validateAge);ageMonths.addEventListener('input',validateAge);validateAge();
  form.addEventListener('submit',e=>{e.preventDefault();validateAge();if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const form=document.getElementById('patientSetupForm');
+ if(!form)return;
+ const cards=[...form.querySelectorAll(':scope > .setup-card')];
+ const config=[
+  {label:'Patient',index:0},
+  {label:'Care team',index:2},
+  {label:'Fluids',index:3},
+  {label:'Diagnostics',index:4},
+  {label:'Medications',index:5},
+  {label:'Other',index:6}
+ ];
+ cards.forEach((card,i)=>card.id='setup-card-'+i);
+ const nav=document.createElement('nav');
+ nav.id='setupCategoryNav';nav.setAttribute('aria-label','Admission sections');
+ config.forEach((item,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=item.label;
+  b.addEventListener('click',()=>{
+   nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+   b.classList.add('active');
+   cards[item.index]?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  if(i===0)b.classList.add('active');
+  nav.appendChild(b);
+ });
+ document.querySelector('.cageside-toolbar')?.after(nav);
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!visible)return;
+  const idx=Number(visible.target.id.replace('setup-card-',''));
+  const match=config.find(x=>x.index===idx);
+  if(match){const i=config.indexOf(match);nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}
+ },{rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});
+ cards.forEach(card=>observer.observe(card));
+})();
+</script>
+
+</body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
 .setup-signalment-grid .signalment-age .setup-inline{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap}
