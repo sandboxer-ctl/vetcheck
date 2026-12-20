@@ -1811,6 +1811,37 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{grid-column:
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-column:7 / span 6!important;grid-row:5!important}
 </style>
 
+
+<style id="cageside-patient-grid-final">
+/* Final patient intake grid: wide family/breed fields; equal ID fields. */
+#patientSetup .setup-signalment-grid{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-template-areas:none!important;
+  column-gap:8px!important;
+  row-gap:10px!important;
+  align-items:end!important;
+}
+#patientSetup .setup-signalment-grid > .setup-field{
+  min-width:0!important;
+  width:auto!important;
+}
+#patientSetup .setup-signalment-grid > .setup-field input,
+#patientSetup .setup-signalment-grid > .setup-field select{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#patientSetup .setup-signalment-grid > .signalment-weight{grid-column:1 / span 6!important;grid-row:1!important}
+#patientSetup .setup-signalment-grid > .signalment-age{grid-column:7 / span 6!important;grid-row:1!important}
+#patientSetup .setup-signalment-grid > .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
+#patientSetup .setup-signalment-grid > .signalment-name{grid-column:1 / span 5!important;grid-row:3!important}
+#patientSetup .setup-signalment-grid > .signalment-family{grid-column:6 / span 7!important;grid-row:3!important}
+#patientSetup .setup-signalment-grid > .signalment-species{grid-column:1 / span 5!important;grid-row:4!important}
+#patientSetup .setup-signalment-grid > .signalment-breed{grid-column:6 / span 7!important;grid-row:4!important}
+#patientSetup .setup-signalment-grid > .signalment-id{grid-column:1 / span 6!important;grid-row:5!important}
+#patientSetup .setup-signalment-grid > .signalment-client-id{grid-column:7 / span 6!important;grid-row:5!important}
+</style>
 </body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
