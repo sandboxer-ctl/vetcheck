@@ -2879,6 +2879,28 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vitals-grid .vital-measure .setup-field{margin:0}
 @media(max-width:390px){#patientSetup .vital-frequency .setup-q select{width:64px;min-width:64px}}
 </style>
+
+<style id="inline-frequency-right-layout">
+/* Keep each vital measurement on the left and its schedule on the right. */
+#patientSetup .vitals-weight-row{display:block!important}
+#patientSetup .vital-measure{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(116px,42%)!important;align-items:end!important;gap:10px!important;width:100%;max-width:none!important;padding:7px 0;border-bottom:1px solid #edf1f4}
+#patientSetup .vital-measure>.setup-field{min-width:0;margin:0!important}
+#patientSetup .vital-frequency{min-width:0;display:flex!important;flex-direction:column!important;gap:3px!important}
+#patientSetup .vital-frequency>span{font-size:9px!important}
+#patientSetup .vital-frequency .setup-q{gap:4px!important}
+#patientSetup .vital-frequency .setup-q input{min-width:0;width:40px!important;flex:1 1 40px!important}
+#patientSetup .vital-frequency .setup-q select{width:58px!important;min-width:58px!important;flex:0 0 58px!important}
+#patientSetup .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#patientSetup .vital-weight-measure{max-width:none!important}
+#patientSetup .setup-treatment-grid .setup-timing{grid-column:auto!important;align-self:end}
+#patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#patientSetup .setup-treatment-grid .setup-timing{grid-column:2!important;grid-row:auto!important}
+#patientSetup .setup-treatment-grid .setup-field:has(input[data-key="startTime"]){grid-column:1!important}
+@media(max-width:390px){
+ #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(108px,44%)!important;gap:7px!important}
+ #patientSetup .vital-frequency .setup-q select{width:54px!important;min-width:54px!important;flex-basis:54px!important}
+}
+</style>
 </body>
 </html>
 
