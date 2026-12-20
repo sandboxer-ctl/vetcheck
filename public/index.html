@@ -1375,7 +1375,85 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
  box-shadow:none!important
 }
 #patientSetup .vital-frequency .vital-start-time{margin-top:3px!important}
-</style></head>
+</style><style id="vitals-roomier-layout-and-larger-clock">
+/* More breathing room: each vital reads as its own clear row. */
+#patientSetup .vital-measure{
+ padding:16px 2px!important;
+ gap:11px!important;
+}
+#patientSetup .vital-title-line{gap:9px!important}
+#patientSetup .vital-name{
+ font-size:14px!important;
+ line-height:1.4!important;
+}
+#patientSetup .vital-title-line>.vital-start-time{
+ gap:6px!important;
+ font-size:11px!important;
+ line-height:1.35!important;
+}
+#patientSetup .vital-frequency{
+ gap:7px!important;
+ margin-top:0!important;
+}
+#patientSetup .vital-frequency .setup-q{gap:8px!important}
+#patientSetup .vital-frequency .setup-q>span{
+ font-size:13px!important;
+}
+#patientSetup .vital-frequency .setup-q input,
+#patientSetup .vital-frequency .setup-q select{
+ min-height:38px!important;
+ height:38px!important;
+ font-size:14px!important;
+ border-radius:10px!important;
+}
+#patientSetup .vital-title-line .vital-time-control,
+#patientSetup .vitals-bulk-start .vital-time-control{
+ min-height:42px!important;
+ padding:4px!important;
+ gap:4px!important;
+ border-radius:11px!important;
+}
+#patientSetup .vital-title-line .vital-time-text{
+ width:78px!important;
+ min-width:78px!important;
+ max-width:78px!important;
+ height:34px!important;
+ min-height:34px!important;
+ font-size:16px!important;
+ letter-spacing:.02em!important;
+}
+#patientSetup .vital-title-line .ampm-switch{
+ flex:0 0 68px!important;
+ width:68px!important;
+ min-width:68px!important;
+ height:32px!important;
+}
+#patientSetup .vital-title-line .ampm-option{
+ font-size:11px!important;
+}
+#patientSetup .vitals-bulk-start .vital-time-text{
+ height:36px!important;
+ min-height:36px!important;
+ font-size:16px!important;
+}
+#patientSetup .vitals-bulk-start .ampm-switch{
+ flex-basis:84px!important;
+ width:84px!important;
+ min-width:84px!important;
+ height:34px!important;
+}
+#patientSetup .vitals-bulk-start .ampm-option{font-size:12px!important}
+@media(max-width:390px){
+ #patientSetup .vital-title-line{gap:8px!important}
+ #patientSetup .vital-title-line .vital-time-text{
+  width:72px!important;min-width:72px!important;max-width:72px!important;
+ }
+ #patientSetup .vital-title-line .ampm-switch{
+  flex-basis:64px!important;width:64px!important;min-width:64px!important;
+ }
+}
+</style>
+</head>
 <body>
 
 
