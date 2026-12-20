@@ -380,6 +380,11 @@ body.setup-mode #patientSetup .setup-team .setup-primary-line>span:first-child{m
 
 /* Age starts empty; zero is a muted placeholder, not a saved value */
 .signalment-age input::placeholder{color:#b8bec6!important;opacity:1!important}
+
+/* Compact vitals entry and weight trend */
+.vitals-entry{display:grid;gap:12px}.vitals-weight-row{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(150px,1.2fr);gap:12px;align-items:stretch}.vitals-unit-input{display:flex;gap:6px;align-items:center}.vitals-unit-input>input{min-width:0;flex:1;width:100%}.vitals-toggle{display:flex;flex-shrink:0;border:1px solid #dce2e9;border-radius:8px;overflow:hidden;background:#fff}.vitals-toggle button{border:0;border-radius:0;padding:8px 9px;font-size:11px;color:#536b7c;background:#fff}.vitals-toggle button.active{background:#e5f3fc;color:#315f7d;font-weight:750}.weight-trend{min-width:0;border:1px solid #e2eaf1;border-radius:10px;background:#f8fbfe;padding:7px 9px;display:flex;flex-direction:column;justify-content:space-between}.weight-trend-head{display:flex;justify-content:space-between;gap:6px;align-items:center}.weight-trend-head span{font-size:9px;letter-spacing:.06em;font-weight:800;color:#687d8e}.weight-trend-head small{font-size:9px;color:#8795a1;white-space:nowrap}#weightTrendGraph{width:100%;height:32px;overflow:visible}.weight-trend-axis{stroke:#dce5ec;stroke-width:1}.weight-trend-line{fill:none;stroke:#69a9d5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.weight-trend-dot{fill:#69a9d5;stroke:#fff;stroke-width:1.5}.vitals-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.vitals-weight-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.vitals-toggle button{padding:8px 7px}.vitals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 
 <style>
@@ -1229,12 +1234,17 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
     <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
      <div class="setup-field-label">VITALS</div>
-     <div class="setup-grid">
-      <label class="setup-field">Temperature (°C)<input name="vitalTemperature" type="number" step="0.1" inputmode="decimal" placeholder="°C"></label>
-      <label class="setup-field">Pulse (bpm)<input name="vitalPulse" type="number" min="0" step="1" inputmode="numeric" placeholder="bpm"></label>
-      <label class="setup-field">Respiration (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label>
-      <label class="setup-field">Weight (kg)<input name="vitalWeight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="kg"></label>
-      <label class="setup-field">Blood pressure (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label>
+     <div class="vitals-entry">
+      <div class="vitals-weight-row">
+       <label class="setup-field vitals-weight-field">Weight <div class="vitals-unit-input"><input name="vitalWeight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="kg" data-vital-weight-unit="kg"><span class="vitals-toggle"><button type="button" class="active" data-vital-weight="kg">kg</button><button type="button" data-vital-weight="lb">lb</button></span></div></label>
+       <div class="weight-trend" aria-label="Weight trend"><div class="weight-trend-head"><span>WEIGHT TREND</span><small id="weightTrendLabel">No history yet</small></div><svg id="weightTrendGraph" viewBox="0 0 140 42" role="img" aria-label="Weight change graph"><path d="M2 35 H138" class="weight-trend-axis"/></svg></div>
+      </div>
+      <div class="setup-grid vitals-grid">
+       <label class="setup-field">T <div class="vitals-unit-input"><input name="vitalTemperature" type="number" step="0.1" inputmode="decimal" placeholder="°F" data-vital-temp-unit="F"><span class="vitals-toggle"><button type="button" class="active" data-vital-temp="F">°F</button><button type="button" data-vital-temp="C">°C</button></span></div></label>
+       <label class="setup-field">P (bpm)<input name="vitalPulse" type="number" min="0" step="1" inputmode="numeric" placeholder="bpm"></label>
+       <label class="setup-field">R (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label>
+       <label class="setup-field">BP (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label>
+      </div>
      </div>
     </div>
     <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
@@ -2724,6 +2734,24 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   document.addEventListener('input',function(e){
     if(e.target.matches('input[list="quarterHourTimes"]'))e.target.setCustomValidity('');
   });
+})();
+</script>
+
+
+<script>
+/* Vitals unit toggles and per-patient weight history sparkline. */
+(function(){
+ const form=document.getElementById('patientSetupForm');if(!form)return;
+ const weight=form.elements.namedItem('vitalWeight'),temp=form.elements.namedItem('vitalTemperature');
+ const trend=document.getElementById('weightTrendGraph'),trendLabel=document.getElementById('weightTrendLabel');
+ const key=()=>{const id=form.elements.namedItem('record')?.value?.trim();const name=form.elements.namedItem('name')?.value?.trim();return 'cageside-weight-history:'+((id||name||'current-patient').toLowerCase());};
+ const history=()=>{try{return JSON.parse(localStorage.getItem(key())||'[]')}catch(e){return []}};
+ const draw=()=>{if(!trend)return;const values=history().map(x=>Number(x.kg)).filter(x=>Number.isFinite(x)&&x>0).slice(-12);trend.querySelectorAll('.weight-trend-line,.weight-trend-dot').forEach(n=>n.remove());if(!values.length){trendLabel.textContent='No history yet';return;}trendLabel.textContent=values.length+' record'+(values.length===1?'':'s');const min=Math.min(...values),max=Math.max(...values),span=max-min||1;const pts=values.map((v,i)=>[4+(i*(132/Math.max(1,values.length-1))),34-((v-min)/span)*25]);const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' '));path.setAttribute('class','weight-trend-line');trend.append(path);const last=pts[pts.length-1],dot=document.createElementNS('http://www.w3.org/2000/svg','circle');dot.setAttribute('cx',last[0]);dot.setAttribute('cy',last[1]);dot.setAttribute('r','3.5');dot.setAttribute('class','weight-trend-dot');trend.append(dot);};
+ function toggle(group,field,from,to,factor,precision){const value=Number(field.value);if(field.value.trim()!==''&&Number.isFinite(value))field.value=(value*factor).toFixed(precision).replace(/\\.?0+$/,'');field.dataset[group==='weight'?'vitalWeightUnit':'vitalTempUnit']=to;field.placeholder=group==='weight'?to:(to==='F'?'°F':'°C');document.querySelectorAll('[data-vital-'+group+']').forEach(b=>b.classList.toggle('active',b.dataset['vital'+(group==='weight'?'Weight':'Temp')]===to));}
+ document.querySelectorAll('[data-vital-weight]').forEach(b=>b.addEventListener('click',()=>{const from=weight.dataset.vitalWeightUnit||'kg',to=b.dataset.vitalWeight;if(from===to)return;toggle('weight',weight,from,to,from==='kg'?2.20462262:1/2.20462262,2);}));
+ document.querySelectorAll('[data-vital-temp]').forEach(b=>b.addEventListener('click',()=>{const from=temp.dataset.vitalTempUnit||'F',to=b.dataset.vitalTemp;if(from===to)return;const n=Number(temp.value);if(temp.value.trim()!==''&&Number.isFinite(n))temp.value=(to==='C'?(n-32)*5/9:(n*9/5)+32).toFixed(1);temp.dataset.vitalTempUnit=to;temp.placeholder=to==='F'?'°F':'°C';document.querySelectorAll('[data-vital-temp]').forEach(x=>x.classList.toggle('active',x.dataset.vitalTemp===to));}));
+ weight?.addEventListener('change',()=>{const n=Number(weight.value);if(!Number.isFinite(n)||n<=0)return;const kg=(weight.dataset.vitalWeightUnit||'kg')==='kg'?n:n/2.20462262;const arr=history();const last=arr[arr.length-1];if(last&&Math.abs(last.kg-kg)<0.0001)return;arr.push({kg:Number(kg.toFixed(3)),at:new Date().toISOString()});try{localStorage.setItem(key(),JSON.stringify(arr.slice(-30)));}catch(e){}draw();});
+ form.elements.namedItem('record')?.addEventListener('change',draw);form.elements.namedItem('name')?.addEventListener('change',draw);draw();
 })();
 </script>
 
