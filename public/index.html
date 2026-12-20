@@ -1108,6 +1108,45 @@ body.setup-mode #patientSetup .setup-team input{
 }
 </style>
 
+
+<style id="cageside-care-team-baseline-fix">
+/* Match the Primary and Other Members label/input baselines exactly. */
+body.setup-mode #patientSetup .setup-team>.setup-field{
+ display:grid!important;
+ grid-template-rows:27px 46px!important;
+ align-content:start!important;
+ align-items:stretch!important;
+ gap:7px!important;
+ min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-team>.setup-field>.setup-primary-line{
+ grid-row:1!important;
+ height:27px!important;
+ min-height:27px!important;
+ margin:0!important;
+ align-self:stretch!important;
+}
+body.setup-mode #patientSetup .setup-team>.setup-field>input{
+ grid-row:2!important;
+ width:100%!important;
+ height:46px!important;
+ min-height:46px!important;
+ margin:0!important;
+ align-self:stretch!important;
+}
+body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-line))>input{
+ grid-row:2!important;
+}
+body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-line)){
+ line-height:27px!important;
+}
+@media(max-width:560px){
+ body.setup-mode #patientSetup .setup-team>.setup-field{
+  grid-template-rows:27px 46px!important;
+ }
+}
+</style>
+
 </head>
 <body>
 
@@ -1149,7 +1188,7 @@ body.setup-mode #patientSetup .setup-team input{
    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Currently in Charge"></label>
    <div class="setup-field"><div class="setup-primary-line"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span></div><input name="primaryLVT" placeholder="Current Caregiver"></div>
-   <label class="setup-field">Other Members<input name="additionalMembers" placeholder="Specialists or previous DVM"></label>
+   <label class="setup-field">Other Members<input name="additionalMembers" placeholder="Specialist(s), Prev. DVM(s)"></label>
   </div></div></section>
   <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
    <div class="setup-grid">
