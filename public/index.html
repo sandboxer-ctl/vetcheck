@@ -1484,6 +1484,52 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 #patientSetup .fluid-add-order:active{background:#303744!important}
 #patientSetup #ivfOrderList,#patientSetup #criOrderList{margin-top:0!important}
 </style>
+
+<style id="fluid-order-subsections-sizing">
+#patientSetup .fluid-kind-section{
+ display:block!important;
+ margin:0!important;
+ padding:12px 0 16px!important;
+ border-top:1px solid #e6ebef!important;
+}
+#patientSetup .fluid-kind-section:first-of-type{border-top:0!important}
+#patientSetup .fluid-kind-heading{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:16px!important;
+ min-height:54px!important;
+ margin:0 0 12px!important;
+ padding:0 2px!important;
+}
+#patientSetup .fluid-kind-heading>strong{
+ color:#111827!important;
+ font:800 15px/1.2 Arial,sans-serif!important;
+ letter-spacing:.04em!important;
+}
+#patientSetup .fluid-kind-heading .fluid-add-order{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:0 0 48px!important;
+ width:48px!important;
+ min-width:48px!important;
+ height:46px!important;
+ min-height:46px!important;
+ margin:0!important;
+ padding:0!important;
+ border:1px solid #111827!important;
+ border-radius:12px!important;
+ background:#111827!important;
+ color:#fff!important;
+ font:500 28px/1 Arial,sans-serif!important;
+ box-shadow:none!important;
+}
+#patientSetup .fluid-kind-section .fluid-order-list{margin:0!important}
+#patientSetup .fluid-kind-section .fluid-order-block{margin:0 0 8px!important}
+#patientSetup .fluid-kind-section .fluid-order-block:last-child{margin-bottom:0!important}
+#patientSetup .fluid-order-seed{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1574,7 +1620,9 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
-    <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order fluid-order-seed">
+    <div class="fluid-kind-section">
+     <div class="fluid-kind-heading"><strong>IVF</strong><button type="button" class="setup-add fluid-add-order" id="addIVFOrder" aria-label="Add IVF order">+</button></div>
+     <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order fluid-order-seed">
      <div class="fluid-order-title">IVF</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="ivfType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
@@ -1589,8 +1637,10 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">+ IVF</button>
-    <div class="fluid-order-list" id="criOrderList" style="margin-top:14px"><div class="fluid-order-block cri-order fluid-order-seed">
+    </div>
+    <div class="fluid-kind-section">
+     <div class="fluid-kind-heading"><strong>CRI</strong><button type="button" class="setup-add fluid-add-order" id="addCRIOrder" aria-label="Add CRI order">+</button></div>
+     <div class="fluid-order-list" id="criOrderList"><div class="fluid-order-block cri-order fluid-order-seed">
      <div class="fluid-order-title">CRI</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
@@ -1600,7 +1650,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">+ CRI</button>
+    </div>
    </div>
 
    <div class="treatment-subsection">
