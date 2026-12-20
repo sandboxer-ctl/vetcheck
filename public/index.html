@@ -869,11 +869,11 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
 <section id="patientSetup" aria-labelledby="setupHeading">
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Admit New Patient</h1></div>
  <form id="patientSetupForm">
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>Choose admission type</h2></div></div>
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
    <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected disabled>Choose one</option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient Info</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
     <label class="setup-field signalment-age">Age * <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
@@ -887,8 +887,7 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
     <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
     <label class="setup-field signalment-client-id">Client ID<input name="clientId" placeholder="Optional"></label>
    </div>
-  </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2></div></div><div class="setup-team">
+   <div class="setup-team-wrap"><div class="setup-team-heading">CARE TEAM</div><div class="setup-team">>
    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Currently in Charge"></label>
    <div class="setup-field"><div class="setup-primary-line"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span></div><input name="primaryLVT" placeholder="Current Caregiver"></div>
@@ -906,17 +905,18 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
     <label class="setup-field" id="customAdditiveUnitWrap" hidden>Custom dose unit<input name="fluidAdditiveCustomUnit" placeholder="Enter unit"></label>
     <label class="setup-field">Start time<select name="fluidStartTime" aria-label="Fluid start time"><option value="">Select time</option><option value="custom">Custom time…</option></select></label>
     <label class="setup-field" id="customFluidTimeWrap" hidden>Custom time<input name="fluidStartTimeCustom" type="time" step="60"></label>
-    <label class="setup-field setup-span-3">Notes / calculation<textarea name="fluidNotes" rows="2" placeholder="e.g. 90 mL/kg/24 hr"></textarea></label>
-   </div>
+    <label class="setup-field setup-span-3">Notes / calculation<textarea name="fluidNotes" rows="2" placeholder="e.g. 90 mL/kg/24 hr"></textarea></label></div></div>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Diagnostics</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
+
+  <section class="setup-card"><div class="setup-card-head"><div><h2>DIAGNOSTICS</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
    <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Due timing</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Medications</h2><p>Select a medication, then enter the patient-specific order.</p></div><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>MEDICATIONS</h2><p>Select a medication, then enter the patient-specific order.</p></div><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
    <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. No dose, concentration, route, or frequency is pre-filled. Verify each order against the current formulary and veterinarian’s order.</p>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Other treatment orders</h2><p>Non-medication treatments and nursing tasks.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
+  <section class="setup-card setup-nurse-card"><div class="setup-card-head"><div><h2>NURSE NOTES</h2><p>Admission observations and initial nursing notes.</p></div></div><label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="4" placeholder="Enter observations, interventions, patient response…"></textarea></label></section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>DVM TO DO</h2><p>Tasks and orders assigned to the DVM.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
    <div id="setupTreatments"></div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
@@ -1284,48 +1284,8 @@ document.addEventListener('click',e=>{
 
 
 <script>
-/* Collapsible admission sections: Patient open first, all order groups tucked away. */
-(function(){
- const form=document.getElementById('patientSetupForm');
- if(!form || form.dataset.collapsibleReady)return;
- form.dataset.collapsibleReady='1';
- const cards=[...form.querySelectorAll(':scope > .setup-card')];
- if(cards.length<7)return;
- const patient=cards[0],signalment=cards[1];
- const patientHead=document.createElement('summary');
- patientHead.className='setup-card-head setup-accordion-head';
- patientHead.innerHTML='<span class="setup-accordion-title">Patient</span><span class="setup-accordion-mark" aria-hidden="true"></span>';
- const patientBody=document.createElement('div');
- patientBody.className='setup-accordion-body';
- [...patient.children].forEach(n=>{if(!n.classList.contains('setup-card-head'))patientBody.appendChild(n)});
- [...signalment.children].forEach(n=>{if(!n.classList.contains('setup-card-head'))patientBody.appendChild(n)});
- patient.replaceChildren(patientHead,patientBody);
- patient.tagName.toLowerCase()==='section' && patient.replaceWith(Object.assign(document.createElement('details'),{className:patient.className,open:true}));
- const patientDetails=form.querySelector('details.setup-card');
- patientDetails.append(patientHead,patientBody);
- signalment.remove();
- const remaining=[...form.querySelectorAll(':scope > .setup-card')];
- remaining.forEach(card=>{
-  const head=card.querySelector(':scope > .setup-card-head');
-  if(!head)return;
-  const summary=document.createElement('summary');
-  summary.className='setup-card-head setup-accordion-head';
-  const heading=head.querySelector('h2');
-  const sub=head.querySelector('p');
-  const label=document.createElement('span');
-  label.className='setup-accordion-copy';
-  label.innerHTML=(heading?'<strong>'+heading.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');
-  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
-  summary.append(label);const action=head.querySelector('button');if(action)summary.appendChild(action);summary.append(mark);
-  const body=document.createElement('div');body.className='setup-accordion-body';
-  [...card.children].forEach(n=>{if(n!==head)body.appendChild(n)});
-  const details=document.createElement('details');details.className=card.className;details.append(summary,body);card.replaceWith(details);
- });
- form.querySelectorAll('.setup-accordion-head button').forEach(button=>{
-  button.addEventListener('click',e=>e.stopPropagation());
- });
-})();
-</script>
+/* Admission accordion: STATUS stays visible; all other groups open on tap. */
+(function(){const form=document.getElementById('patientSetupForm');if(!form||form.dataset.collapsibleReady)return;form.dataset.collapsibleReady='1';const cards=[...form.querySelectorAll(':scope > .setup-card')];const status=cards.find(c=>c.classList.contains('setup-admission-card')),patient=cards.find(c=>c.querySelector('.setup-signalment-grid')),ivf=cards.find(c=>c.classList.contains('setup-fluid-card')),meds=cards.find(c=>c.querySelector('#setupMedications')),diagnostics=cards.find(c=>c.querySelector('.setup-diagnostics')),nurse=cards.find(c=>c.classList.contains('setup-nurse-card')),todo=cards.find(c=>c.querySelector('#setupTreatments')),actions=form.querySelector('.setup-actions');[status,patient,ivf,meds,diagnostics,nurse,todo].filter(Boolean).forEach(c=>form.insertBefore(c,actions));[patient,ivf,meds,diagnostics,nurse,todo].filter(Boolean).forEach(card=>{const head=card.querySelector(':scope > .setup-card-head');if(!head)return;const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';const title=head.querySelector('h2'),sub=head.querySelector('p'),copy=document.createElement('span');copy.className='setup-accordion-copy';copy.innerHTML=(title?'<strong>'+title.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');summary.append(copy);const add=head.querySelector('button');if(add)summary.append(add);summary.append(mark);const body=document.createElement('div');body.className='setup-accordion-body';[...card.children].forEach(n=>{if(n!==head)body.append(n)});const details=document.createElement('details');details.className=card.className;details.append(summary,body);card.replaceWith(details)});form.querySelectorAll('.setup-accordion-head button').forEach(b=>b.addEventListener('click',e=>e.stopPropagation()))})();
 
 
 <style>
@@ -1450,7 +1410,15 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 #patientSetup .setup-admission-card .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
 #patientSetup .setup-signalment-grid{margin-top:2px}
 </style>
-</body></html>
+<style>
+#patientSetup .setup-intro{margin:14px 0 12px}#patientSetup .setup-title{margin:0;font-size:19px;font-weight:700}
+#patientSetup .setup-admission-card{padding:14px 16px!important}#patientSetup .setup-admission-card .setup-card-head{margin:0 0 8px!important}#patientSetup .setup-admission-card h2{font-size:12px;letter-spacing:.08em}
+#patientSetup .setup-admission-select{margin:0!important;max-width:none!important}#patientSetup .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
+#patientSetup details.setup-card{padding:0!important;overflow:hidden!important}#patientSetup .setup-accordion-head{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:14px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}#patientSetup .setup-accordion-head::-webkit-details-marker{display:none}
+#patientSetup .setup-accordion-copy{display:flex;flex-direction:column;gap:3px}#patientSetup .setup-accordion-copy strong{font:700 12px Arial,sans-serif;letter-spacing:.06em;color:#30485b}#patientSetup .setup-accordion-copy small{font:400 11px Arial,sans-serif;color:#81909c}
+#patientSetup .setup-accordion-mark{width:8px;height:8px;border-right:2px solid #6d879a;border-bottom:2px solid #6d879a;transform:rotate(45deg);transition:transform .15s;flex:none}#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark{transform:rotate(225deg)}#patientSetup .setup-accordion-body{padding:0 16px 16px}
+#patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #e5edf3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#536b7d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
+</style></body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
 .setup-signalment-grid .signalment-age .setup-inline{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap}
