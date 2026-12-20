@@ -147,37 +147,47 @@ body{background:#fff}
 }
 @media print{.patient.cageside-patient{position:static!important;top:auto!important}}
 
-/* Final mobile-first light UI overrides */
-:root{color-scheme:light!important}
-html,body{background:#fff!important;color:#252a30!important;overflow-x:hidden!important}
-.cageside-toolbar,.patient.cageside-patient,.panel,.panel-head,.sticky-timebar,.sticky-time-scroll,.sheet-wrap,.cageside-bottom-actions{background:#fff!important;color:#252a30!important}
-#flowSheet,.sticky-timebar .sheet{width:100%!important;min-width:0!important;table-layout:fixed!important;background:#fff!important;color:#252a30!important}
-#flowSheet th,#flowSheet td,.sticky-timebar .sheet th{min-width:0!important;background:#fff!important;color:#252a30!important}
-#flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:112px!important;min-width:112px!important;max-width:112px!important;background:#f7f8fa!important;color:#252a30!important}
-#flowSheet th:not(:first-child),#flowSheet td:not(:first-child),.sticky-timebar .sheet th:not(:first-child){width:auto!important;min-width:0!important;padding-left:2px!important;padding-right:2px!important}
-#flowSheet td input:not([type=checkbox]){width:100%!important;min-width:0!important;background:#fff!important;color:#252a30!important;border:1px solid #e5e8ec!important;border-radius:5px!important}
-#flowSheet .rowgroup td{background:#f4f5f6!important;color:#59636e!important}
-#flowSheet .med-row td:first-child{background:#fff!important}
-.sheet .section-time-row{display:none!important}
+/* Accessible light theme, two-axis sheet scrolling, and persistent patient signalment */
+:root{color-scheme:light}
+html,body{width:100%;min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto;background:#fff;color:#252a30}
+body{overscroll-behavior-y:auto}
+.shell{width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
+.cageside-toolbar{position:sticky;top:0;z-index:150;background:#fff;color:#252a30}
+.patient.cageside-patient{position:sticky!important;top:46px!important;z-index:140!important;margin:0!important;background:#fff!important;color:#252a30!important;border-bottom:1px solid #dfe4e9!important;box-shadow:0 2px 5px rgba(25,35,45,.07)!important}
+.panel,.panel-head,.sticky-timebar,.sticky-time-scroll,.sheet-wrap,.cageside-bottom-actions{background:#fff;color:#252a30}
+.panel-head{position:sticky;top:108px;z-index:125;background:#fff}
+.sticky-timebar{position:sticky;top:151px;z-index:120;background:#fff}
+.sticky-time-scroll{width:100%;overflow-x:auto;overflow-y:hidden}
+.sticky-sectionbar{position:sticky;top:195px;z-index:118}
+#sheetBodyScroll.sheet-wrap{display:block;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#flowSheet,.sticky-timebar .sheet{width:max-content!important;min-width:760px!important;table-layout:fixed;background:#fff;color:#252a30}
+#flowSheet th,#flowSheet td,.sticky-timebar .sheet th{background:#fff;color:#252a30}
+#flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{position:sticky;left:0;z-index:4;width:132px;min-width:132px;max-width:132px;background:#f7f8fa;color:#252a30}
+#flowSheet th:not(:first-child),#flowSheet td:not(:first-child),.sticky-timebar .sheet th:not(:first-child){width:104px;min-width:104px}
+#flowSheet td input:not([type=checkbox]){width:100%;min-width:0;background:#fff!important;color:#252a30!important;border:1px solid #dfe4e9!important;border-radius:5px}
+#flowSheet .rowgroup td{background:#f1f4f7!important;color:#586575!important}
+#flowSheet .med-row td:first-child{background:#fff}
+.unit-toggle button,.time-toggle button{background:#f1f3f5!important;color:#59636e!important}
+.unit-toggle button.active,.time-toggle button.active{background:#2869c8!important;color:#fff!important;font-weight:800}
+.due-dose{background:#e5f1ff!important;border:1px solid #c5ddf8!important;color:#205d9a!important}
+.due-dose.completed{background:#e7e9ec!important;border-color:#d7dce1!important;color:#66717d!important}
+.choice-cell,.note-cell,.todo-cell{background:#f2f6fb!important;border:1px solid #dce5ef!important;color:#34465a!important}
+.choice-cell.has-value,.note-cell.has-value,.todo-cell.has-value{background:#e3efff!important;border-color:#c8dcf5!important;color:#245b94!important}
 @media(max-width:720px){
- .shell{padding:0!important}
- .cageside-toolbar{position:sticky!important;top:0!important;padding:6px 10px!important;background:#fff!important}
- .patient.cageside-patient{top:46px!important;padding:9px 11px!important;gap:8px!important}
- .patient-line{font-size:11px!important;gap:4px!important}
+ .cageside-toolbar{top:0;padding:6px 10px;min-height:46px}
+ .patient.cageside-patient{top:46px!important;padding:9px 11px!important;min-height:58px}
+ .patient-line{font-size:11px!important;gap:4px!important;flex-wrap:wrap}
  .patient-line strong{font-size:13px!important}
- .weight-edit{gap:6px!important}
- .panel-head{top:99px!important;padding:8px 10px!important;flex-wrap:nowrap!important}
- .panel-head h2{font-size:13px!important}
- .time-format-control{font-size:10px!important}
- .time-toggle button{padding:5px 6px!important}
- .sticky-timebar{top:145px!important}
- .sticky-sectionbar{top:189px!important}
- #flowSheet th,#flowSheet td,.sticky-timebar .sheet th{padding:7px 2px!important;font-size:10px!important}
- #flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:106px!important;min-width:106px!important;max-width:106px!important}
- #flowSheet td input:not([type=checkbox]){height:30px!important;min-height:30px!important;padding:2px!important;font-size:11px!important}
- .sheet-wrap,.sticky-time-scroll{overflow-x:hidden!important}
- .cageside-bottom-actions{position:sticky!important;bottom:0!important;z-index:100!important;padding:10px 4px!important}
+ .panel-head{top:104px;padding:8px 10px}
+ .sticky-timebar{top:145px}
+ .sticky-sectionbar{top:189px}
+ #sheetBodyScroll.sheet-wrap{overflow-x:auto!important;overflow-y:visible!important}
+ #flowSheet,.sticky-timebar .sheet{min-width:760px!important}
+ #flowSheet th,#flowSheet td,.sticky-timebar .sheet th{padding:7px 3px!important;font-size:10px!important}
+ #flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:112px;min-width:112px;max-width:112px}
+ #flowSheet td input:not([type=checkbox]){height:30px;min-height:30px;padding:2px;font-size:11px}
 }
+@media print{.patient.cageside-patient{position:static!important;top:auto!important}}
 </style>
 </head>
 <body>
