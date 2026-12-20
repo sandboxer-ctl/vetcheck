@@ -83,6 +83,27 @@ body{background:#fff}
 </main>
 <script>
 const $=s=>document.querySelector(s);const notes=[];let handoff='';const defaultSheetHTML=$('#flowSheet').outerHTML;const LAYOUT_KEY='cageside-icu-sheet-layout-v1';let customizing=false;function refreshSections(){const sel=$('#rowSection');const groups=[...$('#flowSheet tbody').querySelectorAll('.rowgroup td')].map((td,i)=>({i,name:td.textContent.trim()}));sel.innerHTML=groups.map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}function setCustomize(on){customizing=on;$('#customPanel').classList.toggle('open',on);document.querySelectorAll('.row-remove').forEach(x=>x.remove());if(on){$('#flowSheet tbody').querySelectorAll('tr:not(.rowgroup):not(.section-time-row)').forEach(row=>{const cell=row.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this row';b.addEventListener('click',()=>{if(confirm('Remove this row from the sheet?')){row.remove();refreshSections()}});cell.appendChild(b)}});$('#flowSheet tbody').querySelectorAll('tr.rowgroup').forEach(group=>{const cell=group.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this section and its rows';b.addEventListener('click',()=>{if(confirm('Remove this section and all rows in it?')){let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after}group.remove();refreshSections()}});cell.appendChild(b)}})}refreshSections()}function saveLayout(){const copy=$('#flowSheet').cloneNode(true);copy.querySelectorAll('.row-remove').forEach(x=>x.remove());localStorage.setItem(LAYOUT_KEY,JSON.stringify({table:copy.outerHTML}));$('#status').textContent='Sheet layout saved on this device.'}function loadLayout(){try{const saved=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(saved?.table){const wrap=document.createElement('div');wrap.innerHTML=saved.table;const restored=wrap.firstElementChild;if(restored?.id==='flowSheet')$('#flowSheet').replaceWith(restored)}}catch(e){console.warn('Could not load saved sheet layout',e)}}loadLayout();
+function removeSheetDashes(){
+ const dashPattern=/[‐‑‒–—―−-]/g;
+ const sheet=$('#flowSheet');
+ if(!sheet)return;
+ sheet.querySelectorAll('td').forEach(cell=>{
+  cell.childNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.textContent=node.textContent.replace(dashPattern,'')});
+  cell.querySelectorAll('input,textarea').forEach(field=>{
+   if(field.value)field.value=field.value.replace(dashPattern,'');
+   if(field.placeholder)field.placeholder=field.placeholder.replace(dashPattern,'');
+  });
+ });
+}
+removeSheetDashes();
+$('#flowSheet').addEventListener('input',event=>{
+ if(event.target.matches('input,textarea')&&/[‐‑‒–—―−-]/.test(event.target.value)){
+  const start=event.target.selectionStart;
+  const before=event.target.value.slice(0,start).replace(dashPattern,'').length;
+  event.target.value=event.target.value.replace(dashPattern,'');
+  if(typeof event.target.setSelectionRange==='function')event.target.setSelectionRange(before,before);
+ }
+});
 if(!$('#flowSheet tbody tr[data-vital="weight"]')){
  const vitals=[...$('#flowSheet tbody tr.rowgroup')].find(r=>/^vitals$/i.test(r.cells[0]?.textContent.trim()||''));
  if(vitals){const row=document.createElement('tr');row.dataset.vital='weight';row.innerHTML='<td>Weight <span class="label-sub">kg</span></td>'+Array.from({length:6},(_,i)=>`<td><input type="number" min="0.001" step="0.001" placeholder="" aria-label="Weight entry ${i+1}"></td>`).join('');vitals.after(row)}
