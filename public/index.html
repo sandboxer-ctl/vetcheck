@@ -236,6 +236,26 @@ body.setup-mode #patientSetup{display:block}
  .setup-treatment-grid .setup-remove{grid-column:span 2}
  .cageside-toolbar.setup-toolbar{padding:9px 12px;min-height:50px}
 }
+/* Revised admission workflow */
+#patientSetup{max-width:900px;margin:16px auto;padding:0 14px 34px}.setup-intro{margin:0 0 14px}.setup-title{font-size:24px;margin:0 0 4px}
+.setup-card{border:1px solid #e1e7e4;border-radius:11px;box-shadow:none;padding:14px;margin-bottom:10px}.setup-card-head{margin-bottom:10px}
+.setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.setup-choice-row,.setup-checks{display:flex;flex-wrap:wrap;gap:8px}
+.setup-choice-row label,.setup-checks label{display:flex;align-items:center;gap:6px;border:1px solid #dfe5e1;border-radius:8px;padding:8px 10px;font-size:12px;color:#46544d;background:#fff}
+.setup-choice-row input,.setup-checks input{accent-color:#6f9b83}
+.setup-inline{display:grid;grid-template-columns:1fr 1fr;gap:6px}.setup-inline select{min-width:0;width:100%;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;font:inherit;color:#27313b}
+.setup-weight-control{display:flex;gap:8px;align-items:center}.setup-weight-control>input{flex:1;min-width:0}
+.setup-segment{display:flex;border:1px solid #dce2e9;border-radius:8px;overflow:hidden;flex-shrink:0}.setup-segment button{border:0;border-radius:0;padding:9px 12px;font-size:12px;color:#65736b}
+.setup-segment button.active{background:#e8f0eb;color:#345d47;font-weight:750}.required-mark{color:#a34b4b;font-size:9px;text-transform:uppercase}
+.setup-timing{display:grid;gap:5px;align-content:start}.setup-field-label{font-size:11px;font-weight:700;color:#687482}
+.setup-q{display:flex;align-items:center;gap:6px;min-width:0}.setup-q>span{font-weight:800;color:#536b5d}
+.setup-q input,.setup-q select{min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:9px;background:#fff;color:#27313b;font:inherit}
+.setup-q input[type=number]{width:66px}.setup-q select{flex:1}.setup-q input[hidden],.setup-field[hidden]{display:none!important}
+.setup-custom-admission{margin-top:10px;max-width:360px}.setup-treatment-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr auto}
+.setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#fbfcfb;border-color:#e1e7e4}
+#patientIDDisplay{font-size:10px;color:#77808b}#patientAdmissionType{font-size:10px;color:#54745f;font-weight:700}
+@media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
+
 </style>
 </head>
 <body>
@@ -251,48 +271,53 @@ body.setup-mode #patientSetup{display:block}
 <nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 
 <section id="patientSetup" aria-labelledby="setupHeading">
- <div class="setup-intro"><div class="setup-kicker">New ICU admission · Page 1 of 2</div><h1 class="setup-title" id="setupHeading">Create patient & treatment sheet</h1><p class="setup-subtitle">Enter the patient, care team, and clinician-directed orders. This information will populate the ICU sheet.</p></div>
+ <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Patient admission</h1><p class="setup-subtitle">Enter patient details and clinician-directed orders to create the treatment sheet.</p></div>
  <form id="patientSetupForm">
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Required patient identity and current weight.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Admission type</h2></div></div>
+   <div class="setup-choice-row" role="group" aria-label="Admission type"><label><input type="radio" name="admissionType" value="Hospitalization" checked> Hospitalization</label><label><input type="radio" name="admissionType" value="Outpatient" > Outpatient</label><label><input type="radio" name="admissionType" value="Medical Boarding" > Medical Boarding</label><label><input type="radio" name="admissionType" value="Other" > Other</label></div>
+   <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Patient name and weight are required.</p></div></div>
    <div class="setup-grid">
-    <label class="setup-field">Patient name<input name="name" required placeholder="Patient name"></label>
-    <label class="setup-field">Species<select name="species" required><option value="">Select species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></label>
+    <label class="setup-field">Pet name<input name="name" required placeholder="Patient name"></label>
+    <label class="setup-field">Family last name<input name="familyName" placeholder="Family last name"></label>
+    <label class="setup-field">Species<select name="species"><option value="">Select species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></label>
     <label class="setup-field">Breed<input name="breed" placeholder="Breed"></label>
-    <label class="setup-field">Age<input name="age" placeholder="e.g. 8 years"></label>
-    <label class="setup-field">Sex / reproductive status<input name="sex" placeholder="e.g. MN, FS"></label>
-    <label class="setup-field">Weight<input name="weight" type="number" min="0.001" step="0.001" required placeholder="0.0"></label>
-    <label class="setup-field">Weight unit<select name="weightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
-    <label class="setup-field">Medical record number<input name="record" placeholder="Optional"></label>
-    <label class="setup-field">Admission / case flag<input name="flag" placeholder="Optional"></label>
+    <label class="setup-field">Age <span class="setup-inline"><select name="ageYears" aria-label="Age in years"><option value="">0–99 yr</option><option value="0">0 yr</option><option value="1">1 yr</option><option value="2">2 yr</option><option value="3">3 yr</option><option value="4">4 yr</option><option value="5">5 yr</option><option value="6">6 yr</option><option value="7">7 yr</option><option value="8">8 yr</option><option value="9">9 yr</option><option value="10">10 yr</option><option value="11">11 yr</option><option value="12">12 yr</option><option value="13">13 yr</option><option value="14">14 yr</option><option value="15">15 yr</option><option value="16">16 yr</option><option value="17">17 yr</option><option value="18">18 yr</option><option value="19">19 yr</option><option value="20">20 yr</option><option value="21">21 yr</option><option value="22">22 yr</option><option value="23">23 yr</option><option value="24">24 yr</option><option value="25">25 yr</option><option value="26">26 yr</option><option value="27">27 yr</option><option value="28">28 yr</option><option value="29">29 yr</option><option value="30">30 yr</option><option value="31">31 yr</option><option value="32">32 yr</option><option value="33">33 yr</option><option value="34">34 yr</option><option value="35">35 yr</option><option value="36">36 yr</option><option value="37">37 yr</option><option value="38">38 yr</option><option value="39">39 yr</option><option value="40">40 yr</option><option value="41">41 yr</option><option value="42">42 yr</option><option value="43">43 yr</option><option value="44">44 yr</option><option value="45">45 yr</option><option value="46">46 yr</option><option value="47">47 yr</option><option value="48">48 yr</option><option value="49">49 yr</option><option value="50">50 yr</option><option value="51">51 yr</option><option value="52">52 yr</option><option value="53">53 yr</option><option value="54">54 yr</option><option value="55">55 yr</option><option value="56">56 yr</option><option value="57">57 yr</option><option value="58">58 yr</option><option value="59">59 yr</option><option value="60">60 yr</option><option value="61">61 yr</option><option value="62">62 yr</option><option value="63">63 yr</option><option value="64">64 yr</option><option value="65">65 yr</option><option value="66">66 yr</option><option value="67">67 yr</option><option value="68">68 yr</option><option value="69">69 yr</option><option value="70">70 yr</option><option value="71">71 yr</option><option value="72">72 yr</option><option value="73">73 yr</option><option value="74">74 yr</option><option value="75">75 yr</option><option value="76">76 yr</option><option value="77">77 yr</option><option value="78">78 yr</option><option value="79">79 yr</option><option value="80">80 yr</option><option value="81">81 yr</option><option value="82">82 yr</option><option value="83">83 yr</option><option value="84">84 yr</option><option value="85">85 yr</option><option value="86">86 yr</option><option value="87">87 yr</option><option value="88">88 yr</option><option value="89">89 yr</option><option value="90">90 yr</option><option value="91">91 yr</option><option value="92">92 yr</option><option value="93">93 yr</option><option value="94">94 yr</option><option value="95">95 yr</option><option value="96">96 yr</option><option value="97">97 yr</option><option value="98">98 yr</option><option value="99">99 yr</option></select><select name="ageMonths" aria-label="Additional age in months"><option value="">0–11 mo</option><option value="0">0 mo</option><option value="1">1 mo</option><option value="2">2 mo</option><option value="3">3 mo</option><option value="4">4 mo</option><option value="5">5 mo</option><option value="6">6 mo</option><option value="7">7 mo</option><option value="8">8 mo</option><option value="9">9 mo</option><option value="10">10 mo</option><option value="11">11 mo</option></select></span></label>
+    <label class="setup-field">Sex<select name="sex"><option value="">Select sex</option><option value="MN">MN · Male neutered</option><option value="FS">FS · Female spayed</option><option value="MI">MI · Intact male</option><option value="FI">FI · Intact female</option></select></label>
+    <div class="setup-field"><span>Weight <span class="required-mark">required</span></span><div class="setup-weight-control"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Weight" data-unit="lb"></div></div>
+    <label class="setup-field">Patient ID<input name="record" placeholder="Optional · assigned later if needed"></label>
    </div>
+   <p class="setup-footnote">Existing-patient matching and merging by Pet ID will be added when the patient ID workflow is defined.</p>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2><p>Separate the admitting clinician from the team currently managing the patient.</p></div></div>
-   <div class="setup-team">
-    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Doctor who admitted the patient"><small class="setup-footnote">Fixed to the admission record. Does not change with shift handoffs.</small></label>
-    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="DVM currently in charge"><small class="setup-footnote">Update when responsibility moves to another DVM.</small></label>
-    <label class="setup-field">Primary LVT / Assistant<input name="primaryLVT" placeholder="Primary LVT or assistant"><small class="setup-footnote">Primary nursing team member paired with the assigned DVM.</small></label>
-    <label class="setup-field">Additional Members<input name="additionalMembers" placeholder="Medicine, other LVTs, assistants…"><small class="setup-footnote">Add other services or team members involved in the case. Separate names with commas.</small></label>
-   </div>
-  </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Treatment orders</h2><p>Enter each patient-specific order manually. No preset drug library.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add medication</button></div>
-   <div id="setupTreatments"></div>
-   <p class="setup-footnote">Enter the prescribed dose, concentration, route, and frequency exactly as ordered. Any calculated volume is a draft calculation and must be checked by the prescribing clinician before administration.</p>
-  </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Fluids & shift details</h2><p>Optional patient-specific fluid plan and handoff context.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2></div></div><div class="setup-team">
+   <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Doctor who admitted the patient"><small class="setup-footnote">Fixed for this hospitalization.</small></label>
+   <label class="setup-field">Assigned DVM<input name="dvm" placeholder="DVM currently in charge"></label>
+   <label class="setup-field">Primary LVT / Asst.<input name="primaryLVT" placeholder="Primary nursing team member"></label>
+   <label class="setup-field">Other Members<input name="additionalMembers" placeholder="Medicine, other techs, assistants…"></label>
+  </div></section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Choose None if there is no fluid order.</p></div></div>
    <div class="setup-grid">
-    <label class="setup-field">Fluid type<input name="fluidType" placeholder="e.g. LRS"></label>
-    <label class="setup-field">Fluid rate<input name="fluidRate" placeholder="e.g. 90 mL/hr"></label>
-    <label class="setup-field">Additives / instructions<input name="fluidAdditives" placeholder="Optional"></label>
-    <label class="setup-field">Shift date<input name="shiftDate" type="date"></label>
-    <label class="setup-field">Shift<select name="shift"><option value="">Select shift</option><option>Day</option><option>Night</option><option>Other</option></select></label>
-    <label class="setup-field">Handoff notes<input name="handoff" placeholder="Optional"></label>
+    <label class="setup-field">Type<select name="fluidType"><option value="None">None</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option value="Other">Other</option></select></label>
+    <label class="setup-field" id="customFluidWrap" hidden>Custom fluid<input name="customFluid" placeholder="Enter fluid type"></label>
+    <label class="setup-field">Rate<input name="fluidRate" placeholder="e.g. mL/hr"></label>
+    <div class="setup-field"><span>Additives</span><div class="setup-checks"><label><input type="checkbox" name="fluidAdditives" value="KCl">KCl</label><label><input type="checkbox" name="fluidAdditives" value="KPhos">KPhos</label><label><input type="checkbox" name="fluidAdditives" value="5% Dextrose">5% Dextrose</label><label><input type="checkbox" name="fluidAdditives" value="2.5% Dextrose">2.5% Dextrose</label><label><input type="checkbox" name="fluidAdditives" value="Other">Other</label><label><input type="checkbox" name="fluidAdditives" value="None">None</label></div></div>
+    <label class="setup-field" id="customAdditiveWrap" hidden>Custom additive<input name="customAdditive" placeholder="Enter additive"></label>
+    <div class="setup-timing"><span class="setup-field-label">Timing</span><div class="setup-q"><span>q</span><input name="fluidEvery" type="number" min="0" max="99" value="1" aria-label="Fluid interval number"><select name="fluidUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="fluidCustomUnit" placeholder="Custom unit" hidden></div></div>
    </div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Generate ICU Sheet →</button></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Diagnostics</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
+   <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
+   <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Due timing</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Treatment orders</h2><p>Enter each patient-specific medication or treatment manually.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
+   <div id="setupTreatments"></div><p class="setup-footnote">No drug library or dose assumptions are applied. Enter the prescribed dose, concentration, route, and timing as ordered.</p>
+  </section>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
 </section>
-\n<section class="patient patient-compact cageside-patient" aria-label="Patient identity">
- <div class="patient-line"><strong id="patientName">Max Smith</strong><span>•</span><span id="patientAge">8yr</span><span>•</span><span id="patientSex">MN</span><span>•</span><span id="patientBreed">Golden Retriever</span></div>
+<section class="patient patient-compact cageside-patient" aria-label="Patient identity">
+ <div class="patient-line"><strong id="patientName">Max Smith</strong><span id="patientIDDisplay"></span><span id="patientAdmissionType"></span><span>•</span><span id="patientAge">8yr</span><span>•</span><span id="patientSex">MN</span><span>•</span><span id="patientBreed">Golden Retriever</span></div>
  <span id="careTeamSummary"></span><div class="weight-edit"><span class="weight-value"><strong id="patientWeight">32.4</strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
 </section>
 
@@ -549,83 +574,53 @@ document.addEventListener('click',e=>{
 },true);
 
 
-/* Page 1 patient setup and handoff into the live ICU sheet. */
+/* Page 1 admission workflow and handoff into the live ICU sheet. */
 (function(){
- const form=document.getElementById('patientSetupForm');
- const list=document.getElementById('setupTreatments');
- if(!form||!list)return;
+ const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form||!list)return;
  document.body.classList.add('setup-mode');
- let orderCount=0;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const field=(row,key)=>row.querySelector('[data-key="'+key+'"]')?.value.trim()||'';
+ function val(n){return String(new FormData(form).get(n)||'').trim()}
+ function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
+ function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
  function addOrder(data={}){
-  orderCount++;
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid">'+
-   '<label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Medication name" value="'+esc(data.name)+'"></label>'+
-   '<label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label>'+
-   '<label class="setup-field">Dose<input data-key="dose" placeholder="e.g. 1" value="'+esc(data.dose)+'"></label>'+
-   '<label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label>'+
-   '<label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label>'+
-   '<label class="setup-field">Frequency / timing<input data-key="frequency" placeholder="e.g. q24hr" value="'+esc(data.frequency)+'"></label>'+
-   '<button type="button" class="setup-remove" aria-label="Remove medication">Remove</button></div>';
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());
-  list.appendChild(row);
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><div class="setup-timing"><span class="setup-field-label">Timing</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
+  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
- function value(name){return String(new FormData(form).get(name)||'').trim()}
+ form.querySelectorAll('[name=admissionType]').forEach(x=>x.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other'));
+ form.elements.fluidType.addEventListener('change',()=>document.getElementById('customFluidWrap').hidden=form.elements.fluidType.value!=='Other');
+ form.querySelectorAll('[name=fluidAdditives]').forEach(x=>x.addEventListener('change',()=>document.getElementById('customAdditiveWrap').hidden=!selected('fluidAdditives').includes('Other')));
+ [['fluidUnit','fluidCustomUnit'],['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
+ document.querySelectorAll('[data-setup-weight]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-setup-weight]').forEach(x=>x.classList.toggle('active',x===b));form.elements.weight.dataset.unit=b.dataset.setupWeight;}));
  function populatePatient(){
-  const name=value('name'),age=value('age'),sex=value('sex'),breed=value('breed'),species=value('species');
-  document.getElementById('patientName').textContent=name;
-  document.getElementById('patientAge').textContent=age;
-  document.getElementById('patientSex').textContent=sex;
-  document.getElementById('patientBreed').textContent=[species,breed].filter(Boolean).join(' · ');
-  const weight=Number(value('weight'))||0,unit=value('weightUnit')||'kg';
-  const kg=unit==='lb'?weight/2.2046226218:weight;
-  document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));
-  document.getElementById('weightUnit').textContent='kg';
-  document.querySelectorAll('#flowSheet tbody input').forEach(input=>{input.value='';});
-  const weightRow=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');
-  if(weightRow?.querySelector('input'))weightRow.querySelector('input').value=String(Number(kg.toFixed(3)));
+  const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
+  const age=[yrs!==''?yrs+'yr':'',mos!==''?mos+'mo':''].filter(Boolean).join(' ');
+  const weight=Number(val('weight')),unit=form.elements.weight.dataset.unit||'lb',kg=unit==='lb'?weight/2.2046226218:weight;
+  document.getElementById('patientName').textContent=[pet,family].filter(Boolean).join(' ');
+  document.getElementById('patientAge').textContent=age;document.getElementById('patientSex').textContent=val('sex');
+  document.getElementById('patientBreed').textContent=[val('species'),val('breed')].filter(Boolean).join(' · ');
+  document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));document.getElementById('weightUnit').textContent='kg';
+  document.getElementById('patientIDDisplay').textContent=val('record')?'ID '+val('record'):'';
+  document.getElementById('patientAdmissionType').textContent=val('admissionType')==='Other'?val('customAdmission'):val('admissionType');
+  document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
+  const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  const team=[value('admittingDVM')&&'Admitting DVM: '+value('admittingDVM'),value('dvm')&&'Assigned DVM: '+value('dvm'),value('primaryLVT')&&'Primary LVT/Assistant: '+value('primaryLVT'),value('additionalMembers')&&'Additional members: '+value('additionalMembers')].filter(Boolean);
-  document.getElementById('careTeamSummary').textContent=team.join('  ·  ');
+  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'Assigned DVM: '+val('dvm'),val('primaryLVT')&&'Primary LVT/Assistant: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
- function populateTreatments(){
-  const body=document.querySelector('#flowSheet tbody');
-  if(!body)return;
-  const groups=[...body.querySelectorAll('tr.rowgroup')];
-  const treatmentGroup=groups.find(r=>/^treatments$/i.test(r.cells[0]?.textContent.trim()));
-  if(!treatmentGroup)return;
-  let next=treatmentGroup.nextElementSibling;
-  while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after;}
-  const orders=[...list.querySelectorAll('.setup-treatment')];
-  orders.forEach(order=>{
-   const v=k=>order.querySelector('[data-key="'+k+'"]').value.trim();
-   const details=[v('dose')&&v('units')?v('dose')+' '+v('units'):'',v('route'),v('frequency'),v('concentration')].filter(Boolean).join(' · ');
-   const tr=document.createElement('tr');tr.className='med-row';
-   const first=document.createElement('td');first.innerHTML='<strong>'+esc(v('name'))+'</strong>'+(details?'<span class="label-sub">'+esc(details)+'</span>':'');
-   tr.appendChild(first);
-   const count=document.querySelectorAll('#timeHead th').length-1;
-   for(let i=0;i<count;i++){const td=document.createElement('td');if(i===0&&/q1\s*hr|hourly/i.test(v('frequency'))){const b=document.createElement('button');b.type='button';b.className='due-dose';b.textContent='Due';td.appendChild(b)}tr.appendChild(td)}
-   treatmentGroup.parentNode.insertBefore(tr,treatmentGroup.nextElementSibling);
-  });
-  const fluid=[value('fluidType'),value('fluidRate'),value('fluidAdditives')].filter(Boolean);
-  if(fluid.length){
-   const tr=document.createElement('tr');tr.className='med-row';
-   const first=document.createElement('td');first.innerHTML='<strong>'+esc(fluid[0]||'Fluids')+'</strong><span class="label-sub">'+esc(fluid.slice(1).join(' · '))+'</span>';tr.appendChild(first);
-   const count=document.querySelectorAll('#timeHead th').length-1;
-   for(let i=0;i<count;i++){const td=document.createElement('td');tr.appendChild(td)}
-   treatmentGroup.parentNode.insertBefore(tr,treatmentGroup.nextElementSibling);
-  }
+ function insertRows(){
+  const body=document.querySelector('#flowSheet tbody');if(!body)return;
+  const group=[...body.querySelectorAll('tr.rowgroup')].find(r=>/^treatments$/i.test(r.cells[0]?.textContent.trim()));if(!group)return;
+  let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
+  const cols=document.querySelectorAll('#timeHead th').length-1;
+  function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
+  [...list.querySelectorAll('.setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
+  const ft=val('fluidType'),fluid=ft==='Other'?val('customFluid'):ft,adds=selected('fluidAdditives').filter(x=>x!=='None').map(x=>x==='Other'?val('customAdditive'):x).filter(Boolean);
+  if(fluid&&fluid!=='None')addRow('Fluids · '+fluid,[val('fluidRate'),adds.length?'Additives: '+adds.join(', '):'',timing('fluid')].filter(Boolean).join(' · '));
+  selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,'Due '+timing('diagnostic')));
  }
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!form.reportValidity())return;
-  populatePatient();populateTreatments();
-  document.body.classList.remove('setup-mode');
-  document.getElementById('setupStatus').textContent='';
-  window.scrollTo({top:0,behavior:'instant'});
-  const toolbar=document.querySelector('.cageside-toolbar');if(toolbar)toolbar.classList.remove('setup-toolbar');
- });
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
 })();
 </script></body></html>
