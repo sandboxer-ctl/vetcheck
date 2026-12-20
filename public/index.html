@@ -1239,7 +1239,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
       <label class="setup-field">Start time<input name="ivfStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
-      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
+      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
     <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">＋ Add IVF</button>
@@ -1248,22 +1248,23 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
      <div class="setup-grid">
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
-      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
+      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label><label class="setup-field">Dose<input name="criDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Dose"></label><label class="setup-field">Dose units<input name="criDoseUnits" placeholder="e.g. mcg/kg/min"></label>
       <label class="setup-field">Start time<input name="criStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
     <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">＋ Add CRI</button>
    </div>
+
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>MEDICATIONS</strong><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
+    <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
+   </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
     <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
     <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></div>
     <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
-   </div>
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>MEDICATIONS</strong><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
-    <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
@@ -1613,8 +1614,8 @@ document.addEventListener('click',e=>{
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
   [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
   const local=(block,name)=>block.querySelector('[name="'+name+'"]')?.value?.trim()||'';
-  document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):''].filter(Boolean).join(' · '));});
-  document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
+  document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
+  document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
   selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
  }
  const ageYears=form.elements.namedItem('ageYears'),ageMonths=form.elements.namedItem('ageMonths');
