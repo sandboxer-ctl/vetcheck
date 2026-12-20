@@ -2803,7 +2803,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  scan(document);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);}))).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){const list=document.getElementById('bloodworkOrderList'),first=list.querySelector('[data-bloodwork-order]'),clone=first.cloneNode(true);clone.querySelector('select').value='';const input=clone.querySelector('input[list="quarterHourTimes"]');input.value='';input.dataset.clockEnhanced='';delete input.dataset.period;const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(input,old);old.remove();}list.append(clone);scan(clone);}});
- document.addEventListener('click',e=>{const b=e.target.closest('.bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[list="quarterHourTimes"]');if(input)input.value='';}});
+ document.addEventListener('click',e=>{const b=e.target.closest('#bloodworkOrderList .bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[list="quarterHourTimes"]');if(input)input.value='';}});
 })();
 </script>
 
@@ -2828,13 +2828,29 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .ampm-option:focus-visible{outline:2px solid #347fb4!important;outline-offset:2px!important}
 </style>
 <style id="imaging-order-style">
-#patientSetup .imaging-order-list{display:grid;gap:8px;margin:9px 0}
-#patientSetup .imaging-order .imaging-custom-wrap{grid-column:1 / -2}
-#patientSetup .imaging-order .imaging-custom-wrap[hidden]{display:none!important}
+/* One shared diagnostic-order layout for Bloodwork and Imaging. */
+#patientSetup .bloodwork-order-list{display:grid;gap:8px;margin:9px 0}
+#patientSetup .bloodwork-order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:8px;align-items:end;padding:10px;border:1px solid #e5ebf0;border-radius:10px;background:#fbfcfd}
+#patientSetup .bloodwork-order .setup-field{min-width:0}
+#patientSetup .bloodwork-order select,
+#patientSetup .bloodwork-order input:not([type=checkbox]){width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #dce4eb;border-radius:8px;background:#fff;color:#27313b;font:inherit;font-size:13px}
+#patientSetup .bloodwork-order select:has(option:checked[value=""]){color:#aab2bc}
+#patientSetup .bloodwork-order .time-entry{display:flex;align-items:stretch;gap:7px;min-width:0}
+#patientSetup .bloodwork-order .time-entry input{flex:1;min-width:0}
+#patientSetup .bloodwork-order .ampm-switch{display:inline-flex;flex:0 0 92px;align-self:stretch;min-width:92px;padding:3px;gap:2px;border:1px solid #cbd9e5;border-radius:10px;background:#eaf0f5}
+#patientSetup .bloodwork-order .ampm-option{flex:1;min-width:39px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:#718092;font-size:12px;font-weight:800}
+#patientSetup .bloodwork-order .ampm-option.active{background:#4f91c2;color:#fff;box-shadow:0 1px 4px rgba(39,91,130,.25)}
+#patientSetup .bloodwork-order .bloodwork-remove{width:34px;height:42px;padding:0;border:1px solid #e6e9ed;border-radius:8px;background:#fff;color:#9b6570;font-size:21px}
+#patientSetup .bloodwork-order .bloodwork-custom-wrap,
+#patientSetup .bloodwork-order .imaging-custom-wrap{grid-column:1 / -2}
+#patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden],
+#patientSetup .bloodwork-order .imaging-custom-wrap[hidden]{display:none!important}
+@media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-order .bloodwork-remove{width:30px}#patientSetup .bloodwork-order .ampm-switch{flex-basis:82px;min-width:82px}}
 </style>
 <script id="imaging-order-behavior">
 (function(){
  function sync(row){const sel=row.querySelector('select[name="imagingType"]'),wrap=row.querySelector('.imaging-custom-wrap'),input=row.querySelector('input[name="imagingCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
+ function resetTime(row){const time=row.querySelector('input[list="quarterHourTimes"]');if(!time)return;time.value='';time.dataset.clockEnhanced='';delete time.dataset.period;const old=row.querySelector('.time-entry');if(old){old.parentNode.insertBefore(time,old);old.remove();}}
  document.querySelectorAll('#imagingOrderList [data-imaging-order]').forEach(sync);
  document.addEventListener('change',e=>{if(e.target.matches('#imagingOrderList select[name="imagingType"]'))sync(e.target.closest('[data-imaging-order]'));});
  document.addEventListener('click',e=>{
@@ -2842,15 +2858,12 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
    const list=document.getElementById('imagingOrderList'),first=list.querySelector('[data-imaging-order]'),clone=first.cloneNode(true);
    clone.querySelector('select[name="imagingType"]').value='';
    const custom=clone.querySelector('input[name="imagingCustom"]');custom.value='';custom.required=false;
-   const time=clone.querySelector('input[list="quarterHourTimes"]');time.value='';time.dataset.clockEnhanced='';
-   delete time.dataset.period;
-   const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(time,old);old.remove();}
-   list.append(clone);sync(clone);
+   resetTime(clone);list.append(clone);sync(clone);
   }
-  const remove=e.target.closest('.imaging-remove');if(!remove)return;
+  const remove=e.target.closest('#imagingOrderList .imaging-remove');if(!remove)return;
   const rows=document.querySelectorAll('#imagingOrderList [data-imaging-order]');
   if(rows.length>1)remove.closest('[data-imaging-order]').remove();
-  else{const row=remove.closest('[data-imaging-order]');row.querySelector('select[name="imagingType"]').value='';row.querySelector('input[name="imagingCustom"]').value='';row.querySelector('input[list="quarterHourTimes"]').value='';sync(row);}
+  else{const row=remove.closest('[data-imaging-order]');row.querySelector('select[name="imagingType"]').value='';row.querySelector('input[name="imagingCustom"]').value='';resetTime(row);sync(row);}
  });
 })();
 </script>
