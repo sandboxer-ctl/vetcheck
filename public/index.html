@@ -821,6 +821,38 @@ body.setup-mode .cageside-bottom-actions{display:none!important}
 </style>
 
 <style>body:not(.setup-mode) #setupCategoryNav{display:none!important}</style>
+
+<style>
+body.setup-mode #setupCategoryNav{display:none!important}
+body.setup-mode #patientSetupForm{gap:9px!important}
+body.setup-mode #patientSetup details.setup-card{padding:0!important;overflow:hidden!important}
+body.setup-mode #patientSetup .setup-accordion-head{
+ list-style:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;min-height:54px!important;margin:0!important;padding:14px 16px!important;cursor:pointer!important;
+ user-select:none!important;-webkit-tap-highlight-color:transparent!important
+}
+body.setup-mode #patientSetup .setup-accordion-head::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .setup-accordion-title,
+body.setup-mode #patientSetup .setup-accordion-copy strong{
+ color:#263847!important;font:700 15px/1.25 Arial,sans-serif!important
+}
+body.setup-mode #patientSetup .setup-accordion-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+body.setup-mode #patientSetup .setup-accordion-copy small{font:400 11px/1.35 Arial,sans-serif!important;color:#8996a1!important}
+body.setup-mode #patientSetup .setup-accordion-mark{
+ flex:0 0 24px!important;width:24px!important;height:24px!important;display:grid!important;place-items:center!important;
+ border-radius:50%!important;background:#f1f7fb!important;color:#568bb1!important
+}
+body.setup-mode #patientSetup .setup-accordion-mark:before{content:"+";font:400 19px/1 Arial,sans-serif!important}
+body.setup-mode #patientSetup details[open]>.setup-accordion-head .setup-accordion-mark:before{content:"−"}
+body.setup-mode #patientSetup .setup-accordion-body{padding:0 16px 16px!important}
+body.setup-mode #patientSetup details[open]>.setup-accordion-head{border-bottom:1px solid #eef2f5!important;margin-bottom:14px!important}
+body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!important}
+@media(max-width:600px){
+ body.setup-mode #patientSetup .setup-accordion-head{min-height:51px!important;padding:13px!important}
+ body.setup-mode #patientSetup .setup-accordion-body{padding:0 13px 13px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
@@ -1247,6 +1279,51 @@ document.addEventListener('click',e=>{
   if(match){const i=config.indexOf(match);nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}
  },{rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});
  cards.forEach(card=>observer.observe(card));
+})();
+</script>
+
+
+<script>
+/* Collapsible admission sections: Patient open first, all order groups tucked away. */
+(function(){
+ const form=document.getElementById('patientSetupForm');
+ if(!form || form.dataset.collapsibleReady)return;
+ form.dataset.collapsibleReady='1';
+ const cards=[...form.querySelectorAll(':scope > .setup-card')];
+ if(cards.length<7)return;
+ const patient=cards[0],signalment=cards[1];
+ const patientHead=document.createElement('summary');
+ patientHead.className='setup-card-head setup-accordion-head';
+ patientHead.innerHTML='<span class="setup-accordion-title">Patient</span><span class="setup-accordion-mark" aria-hidden="true"></span>';
+ const patientBody=document.createElement('div');
+ patientBody.className='setup-accordion-body';
+ [...patient.children].forEach(n=>{if(!n.classList.contains('setup-card-head'))patientBody.appendChild(n)});
+ [...signalment.children].forEach(n=>{if(!n.classList.contains('setup-card-head'))patientBody.appendChild(n)});
+ patient.replaceChildren(patientHead,patientBody);
+ patient.tagName.toLowerCase()==='section' && patient.replaceWith(Object.assign(document.createElement('details'),{className:patient.className,open:true}));
+ const patientDetails=form.querySelector('details.setup-card');
+ patientDetails.append(patientHead,patientBody);
+ signalment.remove();
+ const remaining=[...form.querySelectorAll(':scope > .setup-card')];
+ remaining.forEach(card=>{
+  const head=card.querySelector(':scope > .setup-card-head');
+  if(!head)return;
+  const summary=document.createElement('summary');
+  summary.className='setup-card-head setup-accordion-head';
+  const heading=head.querySelector('h2');
+  const sub=head.querySelector('p');
+  const label=document.createElement('span');
+  label.className='setup-accordion-copy';
+  label.innerHTML=(heading?'<strong>'+heading.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');
+  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+  summary.append(label,mark);
+  const body=document.createElement('div');body.className='setup-accordion-body';
+  [...card.children].forEach(n=>{if(n!==head)body.appendChild(n)});
+  const details=document.createElement('details');details.className=card.className;details.append(summary,body);card.replaceWith(details);
+ });
+ form.querySelectorAll('.setup-accordion-head button').forEach(button=>{
+  button.addEventListener('click',e=>e.stopPropagation());
+ });
 })();
 </script>
 
