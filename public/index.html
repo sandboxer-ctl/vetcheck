@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="application-name" content="cageside."><meta name="apple-mobile-web-app-title" content="cageside.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-name" content="cageside."><meta name="apple-mobile-web-app-title" content="cageside.">
 <title>cageside. · ICU Sheet</title>
 <style>
 :root{--blue:#a9d5f2;--ink:#343a40;--muted:#77808b;--line:#dfe4e9;--bg:#f7f8fa;--white:#fff;--green:#4f8fc7;--amber:#a66a13;--red:#b64c4c}
@@ -893,5 +893,70 @@ document.addEventListener('click',e=>{
 @media(max-width:560px){
  #patientSetup .setup-signalment-grid .signalment-name{grid-column:1!important}
  #patientSetup .setup-signalment-grid .signalment-family{grid-column:2!important}
+}
+</style>
+
+<style>
+/* iPhone layout: larger touch targets, no page-level sideways drift, compact two-column admission fields. */
+@media(max-width:600px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+ .cageside-toolbar{padding:calc(7px + env(safe-area-inset-top)) 10px 7px;min-height:calc(52px + env(safe-area-inset-top));gap:8px}
+ .cageside-logo{font-size:21px;white-space:nowrap}
+ .cageside-tools{gap:6px;min-width:0}
+ .cageside-icon{width:40px;height:40px;flex:0 0 40px}
+ .shell{width:100%;max-width:100%;padding:9px 7px}
+ #patientSetup{width:100%;max-width:100%;margin:12px auto;padding:0 2px calc(24px + env(safe-area-inset-bottom))}
+ #patientSetup .setup-card{padding:12px 11px;margin-bottom:10px;border-radius:11px}
+ #patientSetup .setup-card-head{margin-bottom:11px}
+ #patientSetup .setup-card-head h2{font-size:15px}
+ #patientSetup .setup-card-head p{font-size:12px;line-height:1.35}
+ #patientSetup .setup-title{font-size:24px;line-height:1.15}
+ #patientSetup .setup-subtitle{font-size:13px;line-height:1.4}
+ #patientSetup .setup-signalment-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:9px!important;row-gap:12px!important}
+ #patientSetup .setup-signalment-grid>.setup-field{min-width:0;font-size:13px!important;line-height:1.25}
+ #patientSetup .setup-signalment-grid>.setup-field input,
+ #patientSetup .setup-signalment-grid>.setup-field select{width:100%;min-width:0;min-height:46px;padding:10px 9px;font-size:16px!important;border-radius:9px}
+ #patientSetup .signalment-weight{grid-column:1!important}
+ #patientSetup .signalment-age{grid-column:2!important}
+ #patientSetup .signalment-sex{grid-column:1 / -1!important}
+ #patientSetup .signalment-name{grid-column:1!important}
+ #patientSetup .signalment-family{grid-column:2!important}
+ #patientSetup .signalment-species{grid-column:1!important}
+ #patientSetup .signalment-breed{grid-column:2!important}
+ #patientSetup .signalment-id{grid-column:1!important}
+ #patientSetup .signalment-client-id{grid-column:2!important}
+ #patientSetup .setup-weight-control{display:flex;gap:5px;min-width:0}
+ #patientSetup .setup-weight-control>input{width:0;min-width:0;flex:1 1 auto}
+ #patientSetup .setup-segment button{min-width:39px;min-height:44px;padding:7px 8px;font-size:13px}
+ #patientSetup .signalment-age .setup-inline{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0;flex-wrap:nowrap}
+ #patientSetup .signalment-age .age-part{display:flex;align-items:center;gap:3px;min-width:0}
+ #patientSetup .signalment-age .age-part input{width:38px!important;min-width:0!important;max-width:38px;padding:7px 3px;text-align:center}
+ #patientSetup .signalment-age .age-unit{font-size:11px!important;white-space:nowrap}
+ #patientSetup .setup-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #patientSetup .setup-team>.setup-field{min-width:0;font-size:12px}
+ #patientSetup .setup-team input{min-width:0;width:100%;min-height:46px;font-size:16px}
+ #patientSetup .setup-primary-line{gap:6px;flex-wrap:wrap}
+ #patientSetup .setup-role-toggle button{min-height:36px;padding:5px 8px;font-size:11px}
+ #patientSetup .setup-grid:not(.setup-signalment-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #patientSetup .setup-grid:not(.setup-signalment-grid)>.setup-field{min-width:0}
+ #patientSetup .setup-grid:not(.setup-signalment-grid) input,
+ #patientSetup .setup-grid:not(.setup-signalment-grid) select,
+ #patientSetup .setup-grid:not(.setup-signalment-grid) textarea{min-width:0;min-height:46px;font-size:16px}
+ #patientSetup .setup-treatment{padding:10px}
+ #patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #patientSetup .setup-treatment-grid>label:first-child,
+ #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1}
+ #patientSetup .setup-treatment-grid input,
+ #patientSetup .setup-treatment-grid select{min-width:0;width:100%;min-height:44px;font-size:16px}
+ .sheet-wrap,#sheetBodyScroll{width:100%;max-width:100%;overflow-x:auto!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+ .sheet{min-width:720px;table-layout:fixed}
+ .sheet th,.sheet td{font-size:11px;padding:5px 3px}
+ .sheet td input{min-width:48px;min-height:38px;font-size:16px}
+ .sheet th:first-child,.sheet td:first-child{position:sticky;left:0;z-index:3;background:#f8fafc;min-width:104px;width:104px;max-width:104px}
+ .sheet thead th:first-child{z-index:5}
+ .cageside-bottom-actions{padding:12px 8px calc(12px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
+ .cageside-bottom-actions button{min-height:44px;padding:8px 6px;font-size:12px}
+ .panel,.patient,.metric{min-width:0;max-width:100%}
+ input,select,textarea,button{max-width:100%;touch-action:manipulation}
 }
 </style>
