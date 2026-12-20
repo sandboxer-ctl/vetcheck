@@ -1306,12 +1306,12 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
    </div>
 
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>MEDICATIONS</strong><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
-    <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
+    <div class="treatment-subhead"><strong>MEDICATIONS</strong></div>
+    <div id="setupMedications"></div><button type="button" class="setup-add setup-add-below" id="addSetupMedication"><span aria-hidden="true">＋</span> Add medication</button><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
    </div>
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DVM TO DO</strong><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
-    <div id="setupTreatments"></div>
+    <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
+    <div id="setupTreatments"></div><button type="button" class="setup-add setup-add-below" id="addSetupTreatment"><span aria-hidden="true">＋</span> Add order</button>
    </div>
 
    <div class="treatment-subsection">
@@ -2867,6 +2867,22 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  });
 })();
 </script>
+
+<style id="cageside-add-and-collapse-controls">
+/* Consistent add controls sit beneath the items they create. */
+#patientSetup .setup-add-below{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin:9px 0 4px;padding:8px 12px;border:1px dashed #b9cbd9!important;border-radius:9px!important;background:#f7fbfe!important;color:#477b9e!important;font-size:13px!important;font-weight:700!important}
+#patientSetup .setup-add-below span{font-size:19px;line-height:1;font-weight:400}
+#patientSetup .setup-add{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#patientSetup .treatment-subhead:has(.setup-add){align-items:center}
+/* The top-right collapse control is a clear minus when expanded, plus when collapsed. */
+#patientSetup .setup-accordion-mark{width:25px!important;height:25px!important;flex:0 0 25px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#f1f6fa!important;color:#66849a!important;transform:none!important;transition:background .15s,color .15s!important}
+#patientSetup .setup-accordion-mark:before{content:"+"!important;font:400 19px/1 Arial,sans-serif!important;border:0!important;transform:none!important}
+#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark:before,
+#patientSetup details[open]>.setup-subsection-head .setup-accordion-mark:before{content:"−"!important}
+#patientSetup details>.setup-accordion-head .setup-accordion-mark,
+#patientSetup details>.setup-subsection-head .setup-accordion-mark{margin-left:auto}
+#patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{position:relative}
+</style>
 </body>
 </html>
 
