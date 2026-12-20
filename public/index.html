@@ -292,6 +292,7 @@ body.setup-mode #patientSetup{display:block}
 .setup-signalment-grid .setup-field{gap:6px;font-size:12px;color:#526171}
 .setup-signalment-grid .setup-field input,.setup-signalment-grid .setup-field select{min-height:44px;padding:10px 11px;border-color:#d8e3eb;border-radius:9px;font-size:14px}
 .setup-signalment-grid .signalment-name,.setup-signalment-grid .signalment-family{grid-column:span 1}
+.setup-signalment-grid .signalment-id,.setup-signalment-grid .signalment-client-id{grid-column:span 1}
 .setup-signalment-grid .signalment-weight{grid-column:1 / -1}.setup-signalment-grid .signalment-age{grid-column:1}.setup-signalment-grid .signalment-sex{grid-column:2}
 .setup-signalment-grid .signalment-age .setup-inline{gap:8px}
 .setup-signalment-grid .signalment-age .age-part{gap:5px}
@@ -367,7 +368,8 @@ body.setup-mode #patientSetup{display:block}
     <label class="setup-field signalment-breed">Breed<select name="breed"><option value="">Select breed</option><option>Mix</option><option>Toy</option><option>Small</option><option>Medium</option><option>Large</option><option>Extra Large</option></select></label>
     
     
-    <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional · assigned later if needed"></label>
+    <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
+    <label class="setup-field signalment-client-id">Client ID<input name="clientId" placeholder="Optional"></label>
    </div>
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2></div></div><div class="setup-team">
@@ -402,7 +404,7 @@ body.setup-mode #patientSetup{display:block}
  </form>
 </section>
 <section class="patient patient-compact cageside-patient" aria-label="Patient identity">
- <div class="patient-line"><strong id="patientName"></strong><span id="patientIDDisplay"></span><span id="patientAdmissionType"></span><span>•</span><span id="patientAge"></span><span>•</span><span id="patientSex"></span><span>•</span><span id="patientBreed"></span></div>
+ <div class="patient-line"><strong id="patientName"></strong><span id="patientIDDisplay"></span><span id="clientIDDisplay"></span><span id="patientAdmissionType"></span><span>•</span><span id="patientAge"></span><span>•</span><span id="patientSex"></span><span>•</span><span id="patientBreed"></span></div>
  <span id="careTeamSummary"></span><div class="weight-edit"><span class="weight-value"><strong id="patientWeight"></strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
 </section>
 
@@ -684,7 +686,7 @@ document.addEventListener('click',e=>{
   document.getElementById('patientAge').textContent=age;document.getElementById('patientSex').textContent=val('sex');
   document.getElementById('patientBreed').textContent=[val('species'),val('breed')].filter(Boolean).join(' · ');
   document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));document.getElementById('weightUnit').textContent='kg';
-  document.getElementById('patientIDDisplay').textContent=val('record')?'ID '+val('record'):'';
+  document.getElementById('patientIDDisplay').textContent=val('record')?'ID '+val('record'):'';document.getElementById('clientIDDisplay').textContent=val('clientId')?'Client ID '+val('clientId'):'';
   document.getElementById('patientAdmissionType').textContent=val('admissionType')==='Other'?val('customAdmission'):val('admissionType');
   document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
   const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
