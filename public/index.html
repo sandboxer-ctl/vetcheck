@@ -1226,6 +1226,22 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>TREATMENTS</h2><p>Orders, schedules, fluids, diagnostics, and care notes.</p></div></div>
    <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
+    <div class="diagnostic-vitals" aria-label="Vitals">
+     <div class="setup-field-label">VITALS</div>
+     <div class="setup-grid">
+      <label class="setup-field">Temperature (°C)<input name="vitalTemperature" type="number" step="0.1" inputmode="decimal" placeholder="°C"></label>
+      <label class="setup-field">Pulse (bpm)<input name="vitalPulse" type="number" min="0" step="1" inputmode="numeric" placeholder="bpm"></label>
+      <label class="setup-field">Respiration (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label>
+      <label class="setup-field">Weight (kg)<input name="vitalWeight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="kg"></label>
+      <label class="setup-field">Blood pressure (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label>
+     </div>
+    </div>
+    <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
+    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></div>
+    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+   </div>
+   <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
     <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order">
      <div class="fluid-order-title">IVF</div>
@@ -1261,18 +1277,13 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
     <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
    </div>
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
-    <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
-    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></div>
-    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+    <div class="treatment-subhead"><strong>DVM TO DO</strong><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
+    <div id="setupTreatments"></div>
    </div>
+
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
     <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
-   </div>
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DVM TO DO</strong><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
-    <div id="setupTreatments"></div>
    </div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
