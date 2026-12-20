@@ -258,6 +258,11 @@ body.setup-mode #patientSetup{display:block}
 @media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
 .setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;color:#27313b;font:inherit}
+
+/* Final visual guardrails: white treatment cells and a light-blue brand mark. */
+#flowSheet td input:not([type=checkbox]){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:5px!important;box-shadow:none!important}
+#flowSheet td input:not([type=checkbox])::placeholder{color:transparent!important}
+.cageside-logo-mark{background:var(--blue)!important;color:#29485e!important}
 </style>
 </head>
 <body>
@@ -324,8 +329,8 @@ body.setup-mode #patientSetup{display:block}
  </form>
 </section>
 <section class="patient patient-compact cageside-patient" aria-label="Patient identity">
- <div class="patient-line"><strong id="patientName">Max Smith</strong><span id="patientIDDisplay"></span><span id="patientAdmissionType"></span><span>•</span><span id="patientAge">8yr</span><span>•</span><span id="patientSex">MN</span><span>•</span><span id="patientBreed">Golden Retriever</span></div>
- <span id="careTeamSummary"></span><div class="weight-edit"><span class="weight-value"><strong id="patientWeight">32.4</strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
+ <div class="patient-line"><strong id="patientName"></strong><span id="patientIDDisplay"></span><span id="patientAdmissionType"></span><span>•</span><span id="patientAge"></span><span>•</span><span id="patientSex"></span><span>•</span><span id="patientBreed"></span></div>
+ <span id="careTeamSummary"></span><div class="weight-edit"><span class="weight-value"><strong id="patientWeight"></strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
 </section>
 
 
@@ -339,8 +344,8 @@ body.setup-mode #patientSetup{display:block}
 <tr><td>Respiratory rate <span class="label-sub">/min</span></td><td><input value="28"></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr><td>Blood pressure <span class="label-sub">systolic · mmHg</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr class="rowgroup"><td colspan="7">Treatments</td></tr>
-<tr class="med-row"><td><strong>Maropitant</strong><span class="label-sub">1 mg/kg • IV • q24hr • 10 mg/mL</span><span class="label-sub dose-amount" id="maropitantAmount">Due: 3.24 mL (32.4 mg)</span></td><td></td><td><button class="due-dose" type="button" data-dose="3.24 mL" aria-label="Maropitant due amount 3.24 milliliters">3.24 mL</button></td><td></td><td></td><td></td><td></td></tr>
-<tr class="med-row infusion-row"><td><strong>LRS</strong><span class="label-sub">IVF • q1hr</span><span class="label-sub" id="ivfDoseRate">90 mL/hr • 66.7 mL/kg/24hr</span></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td></tr>
+
+
 <tr class="med-row infusion-row"><td><strong>Metoclopramide</strong><span class="label-sub">CRI • mL/hr</span><span class="label-sub">Dose per DVM order • mg/kg/24hr</span></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td></tr>
 <tr class="rowgroup"><td colspan="7">Fluid Balance</td></tr>
 <tr class="choice-row" data-choice="appetite"><td><strong>Appetite</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td></tr>
@@ -543,33 +548,7 @@ function buildHandoff(){
  document.querySelector('#cagesideSheetText')?.addEventListener('click',printSheet);
 })();
 
-/* Per-shift note and task cells; completed entries become neutral grey. */
-(function(){
- const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- document.querySelectorAll('.note-cell').forEach(btn=>btn.addEventListener('click',()=>{
-  const value=prompt('Nurse note');if(value===null||!value.trim())return;
-  btn.textContent=value.trim();btn.classList.add('has-value');btn.title=value.trim();
- }));
- document.querySelectorAll('.todo-cell').forEach(btn=>btn.addEventListener('click',()=>{
-  const value=prompt('DVM task (for example, neuro exam or auscult q4hr)');if(value===null||!value.trim())return;
-  btn.textContent=value.trim();btn.classList.add('has-value');btn.title=value.trim();
- }));
- const wt=document.querySelector('#patientWeight');
- function refreshDose(){
-  const kg=Number(wt?.textContent)||32.4;
-  const mg=kg*1;
-  const ml=mg/10;
-  const label=document.querySelector('#maropitantAmount');
-  const due=document.querySelector('.med-row:not(.infusion-row) .due-dose');
-  if(label)label.textContent='Due: '+ml.toFixed(2)+' mL ('+mg.toFixed(1)+' mg)';
-  if(due){due.dataset.dose=ml.toFixed(2)+' mL';due.textContent=due.classList.contains('completed')?due.dataset.dose:due.dataset.dose;due.setAttribute('aria-label','Maropitant due amount '+ml.toFixed(2)+' milliliters');}
-  const rate=document.querySelector('#ivfDoseRate');
-  if(rate)rate.textContent='90 mL/hr • '+((90*24)/kg).toFixed(1)+' mL/kg/24hr';
- }
- refreshDose();
- const observer=new MutationObserver(refreshDose);if(wt)observer.observe(wt,{childList:true,characterData:true,subtree:true});
-})();
-
+/* Per-shift note and task cells; no example patient data or calculated doses are preloaded. */
 /* CRI rate is entered explicitly; no default infusion rate is assumed. */
 document.addEventListener('click',e=>{
  const btn=e.target.closest('.cri-dose');if(!btn)return;
@@ -604,7 +583,7 @@ document.addEventListener('click',e=>{
  const startSelect=form.elements.fluidStartTime;
  for(let minutes=0;minutes<1440;minutes+=15){const h=String(Math.floor(minutes/60)).padStart(2,'0'),m=String(minutes%60).padStart(2,'0'),o=document.createElement('option');o.value=h+':'+m;o.textContent=h+':'+m;startSelect.insertBefore(o,startSelect.querySelector('option[value="custom"]'));}
  startSelect.addEventListener('change',()=>document.getElementById('customFluidTimeWrap').hidden=startSelect.value!=='custom');
- document.querySelectorAll('[data-primary-role]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-primary-role]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}));
+ const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={Canine:['Labrador Retriever','Golden Retriever','German Shepherd','French Bulldog','Bulldog','Poodle','Beagle','Dachshund','Rottweiler','German Shorthaired Pointer','Yorkshire Terrier','Australian Shepherd','Boxer','Cavalier King Charles Spaniel','Doberman Pinscher','Shih Tzu','Chihuahua','Pomeranian','Miniature Schnauzer','Great Dane','Cane Corso','Border Collie','Cocker Spaniel','Maltese','Siberian Husky'],Feline:['Domestic Shorthair','Domestic Longhair','Siamese','Maine Coon','Persian','Ragdoll','Bengal','British Shorthair','Russian Blue','Sphynx','Abyssinian','Birman','Scottish Fold','American Shorthair','Oriental Shorthair']};
  function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="">Select breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});['Mix','Toy','Small','Medium','Large','Extra Large'].forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
