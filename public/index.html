@@ -1238,18 +1238,14 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
      <div class="setup-field-label">VITALS</div>
      <div class="vitals-entry">
       <div class="vitals-weight-row">
-       <label class="setup-field vitals-weight-field">Weight <div class="vitals-unit-input"><input name="vitalWeight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="kg" data-vital-weight-unit="kg"><span class="vitals-toggle"><button type="button" class="active" data-vital-weight="kg">kg</button><button type="button" data-vital-weight="lb">lb</button></span></div></label>
+       <div class="vital-measure vital-weight-measure"><label class="setup-field vitals-weight-field">Weight <div class="vitals-unit-input"><input name="vitalWeight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="kg" data-vital-weight-unit="kg"><span class="vitals-toggle"><button type="button" class="active" data-vital-weight="kg">kg</button><button type="button" data-vital-weight="lb">lb</button></span></div></label><div class="vital-frequency"><span>How often</span><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—" aria-label="Weight frequency interval"><select name="vitalWeightUnit" aria-label="Weight frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></div></div>
        <div class="weight-trend" aria-label="Weight trend"><div class="weight-trend-head"><span>WEIGHT TREND</span><small id="weightTrendLabel">No history yet</small></div><svg id="weightTrendGraph" viewBox="0 0 140 42" role="img" aria-label="Weight change graph"><path d="M2 35 H138" class="weight-trend-axis"/></svg></div>
       </div>
       <div class="setup-grid vitals-grid">
-       <label class="setup-field">T <div class="vitals-unit-input"><input name="vitalTemperature" type="number" step="0.1" inputmode="decimal" placeholder="°F" data-vital-temp-unit="F"><span class="vitals-toggle"><button type="button" class="active" data-vital-temp="F">°F</button><button type="button" data-vital-temp="C">°C</button></span></div></label>
-       <label class="setup-field">P (bpm)<input name="vitalPulse" type="number" min="0" step="1" inputmode="numeric" placeholder="bpm"></label>
-       <label class="setup-field">R (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label>
-       <label class="setup-field">BP (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label>
-      </div>
-      <div class="vitals-frequency">
-       <div class="setup-field-label">HOW OFTEN</div>
-       <label class="setup-field">Vitals frequency<div class="setup-q"><span>q</span><input name="vitalsEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—"><select name="vitalsUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
+       <div class="vital-measure"><label class="setup-field">T <div class="vitals-unit-input"><input name="vitalTemperature" type="number" step="0.1" inputmode="decimal" placeholder="°F" data-vital-temp-unit="F"><span class="vitals-toggle"><button type="button" class="active" data-vital-temp="F">°F</button><button type="button" data-vital-temp="C">°C</button></span></div></label><div class="vital-frequency"><span>How often</span><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—" aria-label="Temperature frequency interval"><select name="vitalTemperatureUnit" aria-label="Temperature frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></div></div>
+       <div class="vital-measure"><label class="setup-field">P (bpm)<input name="vitalPulse" type="number" min="0" step="1" inputmode="numeric" placeholder="bpm"></label><div class="vital-frequency"><span>How often</span><div class="setup-q"><span>q</span><input name="vitalPulseEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—" aria-label="Pulse frequency interval"><select name="vitalPulseUnit" aria-label="Pulse frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></div></div>
+       <div class="vital-measure"><label class="setup-field">R (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label><div class="vital-frequency"><span>How often</span><div class="setup-q"><span>q</span><input name="vitalRespirationEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—" aria-label="Respiration frequency interval"><select name="vitalRespirationUnit" aria-label="Respiration frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></div></div>
+       <div class="vital-measure"><label class="setup-field">BP (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label><div class="vital-frequency"><span>How often</span><div class="setup-q"><span>q</span><input name="vitalBloodPressureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—" aria-label="BloodPressure frequency interval"><select name="vitalBloodPressureUnit" aria-label="BloodPressure frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></div></div>
       </div>
      </div>
     </div>
@@ -2895,6 +2891,20 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vitals-frequency .setup-q>span{color:#738596;font-weight:700}
 #patientSetup .vitals-frequency .setup-q input{flex:1;min-width:0}
 #patientSetup .vitals-frequency .setup-q select{width:88px;flex:0 0 88px}
+</style>
+
+<style id="individual-vitals-frequency-style">
+#patientSetup .vital-measure{min-width:0;display:flex;flex-direction:column;gap:7px}
+#patientSetup .vital-frequency{display:flex;flex-direction:column;gap:4px;min-width:0}
+#patientSetup .vital-frequency>span{font:600 10px Arial,sans-serif;color:#81909c}
+#patientSetup .vital-frequency .setup-q{display:flex;align-items:center;gap:5px;min-width:0}
+#patientSetup .vital-frequency .setup-q>span{color:#738596;font-size:12px;font-weight:700}
+#patientSetup .vital-frequency .setup-q input{width:100%;min-width:0;min-height:34px;padding:6px 8px;font-size:13px}
+#patientSetup .vital-frequency .setup-q select{width:70px;min-width:70px;min-height:34px;padding:5px 6px;font-size:12px}
+#patientSetup .vitals-weight-row{align-items:start}
+#patientSetup .vital-weight-measure{max-width:190px}
+#patientSetup .vitals-grid .vital-measure .setup-field{margin:0}
+@media(max-width:390px){#patientSetup .vital-frequency .setup-q select{width:64px;min-width:64px}}
 </style>
 </body>
 </html>
