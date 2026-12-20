@@ -1626,22 +1626,38 @@ document.addEventListener('click',e=>{
 
 
 
-<script>\n/* Keep Patient Info and Treatments as the two clean setup panels. */
+<script>
+/* Independent collapsible admission sections with clear plus/minus controls. */
 (function(){
  const form=document.getElementById('patientSetupForm');if(!form)return;
- const cards=[...form.querySelectorAll(':scope > .setup-card')];
- const patient=cards.find(c=>c.querySelector('.setup-signalment-grid'));
- const treatments=cards.find(c=>c.classList.contains('setup-treatments-card'));
- [patient,treatments].filter(Boolean).forEach(card=>{
+ function mark(){const m=document.createElement('span');m.className='setup-accordion-mark';m.setAttribute('aria-hidden','true');return m;}
+ function wrapCard(card){
   const head=card.querySelector(':scope > .setup-card-head');if(!head)return;
+  const title=head.querySelector('h2'),sub=head.querySelector('p');
   const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';
-  const title=head.querySelector('h2'),sub=head.querySelector('p'),copy=document.createElement('span');copy.className='setup-accordion-copy';
-  copy.innerHTML=(title?'<strong>'+title.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');
-  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
-  summary.append(copy,mark);const body=document.createElement('div');body.className='setup-accordion-body';
+  const copy=document.createElement('span');copy.className='setup-accordion-copy';
+  const strong=document.createElement('strong');strong.textContent=title?.textContent||'';copy.append(strong);
+  if(sub){const small=document.createElement('small');small.textContent=sub.textContent;copy.append(small);}
+  summary.append(copy,mark());
+  const body=document.createElement('div');body.className='setup-accordion-body';
   [...card.children].forEach(n=>{if(n!==head)body.append(n)});
-  const details=document.createElement('details');details.className=card.className;details.open=card===patient;details.append(summary,body);card.replaceWith(details);
- });
+  const details=document.createElement('details');details.className=card.className;details.open=true;
+  details.append(summary,body);card.replaceWith(details);
+ }
+ [...form.querySelectorAll(':scope > .setup-card:not(.setup-treatments-card)')].forEach(wrapCard);
+ const treatments=form.querySelector(':scope > .setup-treatments-card');
+ if(treatments){
+  treatments.querySelectorAll(':scope > .treatment-subsection').forEach(section=>{
+   const head=section.querySelector(':scope > .treatment-subhead');if(!head)return;
+   const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
+   const summary=document.createElement('summary');summary.className='treatment-subhead setup-subsection-head';
+   const copy=document.createElement('strong');copy.textContent=title;summary.append(copy,mark());
+   const body=document.createElement('div');body.className='setup-subsection-body';
+   [...section.children].forEach(n=>{if(n!==head)body.append(n)});
+   const details=document.createElement('details');details.className='treatment-subsection setup-subsection-accordion';details.open=true;
+   details.append(summary,body);section.replaceWith(details);
+  });
+ }
 })();
 </script>
 
@@ -2714,3 +2730,16 @@ body.setup-mode #patientSetup select option[value="None"]{
 body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([value="None"])){
   color:#27313b!important;
 }
+
+<style>
+#patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none}
+#patientSetup .setup-accordion-head::-webkit-details-marker,#patientSetup .setup-subsection-head::-webkit-details-marker{display:none}
+#patientSetup .setup-accordion-mark{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:#f1f6fa;color:#66849a}
+#patientSetup .setup-accordion-mark:before{content:"+";font:400 19px/1 Arial,sans-serif}
+#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark:before,#patientSetup details[open]>.setup-subsection-head .setup-accordion-mark:before{content:"−"}
+#patientSetup .setup-subsection-accordion{border:1px solid #e4eaf0;border-radius:10px;margin:0 0 9px;background:#fff;overflow:hidden}
+#patientSetup .setup-subsection-head{padding:12px 13px;margin:0!important;min-height:46px}
+#patientSetup .setup-subsection-head>strong{font:700 12px Arial,sans-serif;letter-spacing:.06em;color:#30485b}
+#patientSetup .setup-subsection-body{padding:12px;border-top:1px solid #edf1f4}
+#patientSetup .setup-treatments-card>.setup-card-head{margin-bottom:12px}
+</style>
