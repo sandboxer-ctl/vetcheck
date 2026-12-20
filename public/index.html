@@ -134,6 +134,18 @@ body{background:#fff}
 #flowSheet .rowgroup td{background:#f6f7f8!important}
 @media print{.cageside-bottom-actions{display:none!important}}
 
+/* Keep patient identity visible directly beneath the fixed brand toolbar. */
+.patient.cageside-patient{position:sticky!important;top:48px!important;z-index:110!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:#fff!important;box-shadow:0 2px 5px rgba(25,35,45,.07)!important}
+.panel-head{top:105px!important}
+.sticky-timebar{top:151px!important}
+.sticky-sectionbar{top:195px!important}
+@media(max-width:720px){
+ .patient.cageside-patient{top:46px!important;padding:9px 11px!important}
+ .panel-head{top:99px!important}
+ .sticky-timebar{top:145px!important}
+ .sticky-sectionbar{top:189px!important}
+}
+@media print{.patient.cageside-patient{position:static!important;top:auto!important}}
 </style>
 </style>
 </head>
