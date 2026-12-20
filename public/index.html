@@ -1251,14 +1251,21 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
     </div>
     <div class="diagnostic-group">
      <div class="diagnostic-group-title">BLOODWORK</div>
-     <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="Chemistry">Chemistry</label><label><input type="checkbox" name="diagnostics" value="Electrolytes">Electrolytes</label><label><input type="checkbox" name="diagnostics" value="Coagulation">Coagulation</label><label><input type="checkbox" name="diagnostics" value="Blood glucose">Blood glucose</label></div>
+     <div id="bloodworkOrderList" class="bloodwork-order-list">
+      <div class="bloodwork-order" data-bloodwork-order>
+       <label class="setup-field">Test<select name="bloodworkType"><option value="">Select bloodwork</option><option>PCV/TS</option><option>CBC</option><option>iSTAT</option><option>PCV/TS + iSTAT</option><option>Chemistry</option><option>Electrolytes</option><option>Coagulation</option><option>Blood glucose</option></select></label>
+       <label class="setup-field">Start time<input name="bloodworkStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></label>
+       <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
+      </div>
+     </div>
+     <button type="button" class="setup-add" id="addBloodworkOrder">＋ Add bloodwork</button>
     </div>
     <div class="diagnostic-group">
      <div class="diagnostic-group-title">IMAGING</div>
      <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="Radiographs (Rads)">Radiographs (Rads)</label><label><input type="checkbox" name="diagnostics" value="Ultrasound">Ultrasound</label></div>
     </div>
-    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></div>
-    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Imaging start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></div>
+    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">Imaging frequency</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
@@ -1546,8 +1553,9 @@ document.addEventListener('click',e=>{
  const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form||!list)return;
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const field=(row,key)=>row.querySelector('[data-key="'+key+'"]')?.value.trim()||'';
- function val(n){return String(new FormData(form).get(n)||'').trim()}
+ const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();return el.matches('[list="quarterHourTimes"]')&&v? v+' '+(el.dataset.period||'AM'):v};
+ const field=(row,key)=>{const el=row.querySelector('[data-key="'+key+'"]');return clockValue(el).trim()};
+ function val(n){const el=form.elements.namedItem(n);return clockValue(el)||''}
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
  function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
 
@@ -1643,10 +1651,11 @@ document.addEventListener('click',e=>{
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
   [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const local=(block,name)=>block.querySelector('[name="'+name+'"]')?.value?.trim()||'';
+  const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');return clockValue(el).trim()};
   document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
   document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
-  selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
+  document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]').forEach(block=>{const name=local(block,'bloodworkType');if(name)addRow('Bloodwork · '+name,[local(block,'bloodworkStartTime')?'Start: '+local(block,'bloodworkStartTime'):''].filter(Boolean).join(' · '));});
+  selected('diagnostics').forEach(x=>addRow('Imaging · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
  }
  const ageYears=form.elements.namedItem('ageYears'),ageMonths=form.elements.namedItem('ageMonths');
  const validateAge=()=>{const entered=ageYears.value.trim()!==''||ageMonths.value.trim()!=='';ageYears.setCustomValidity(entered?'':'Enter the patient age in years, months, or both.');};
@@ -2764,6 +2773,31 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 })();
 </script>
 
+<style id="bloodwork-clock-polish">
+#patientSetup .bloodwork-order-list{display:grid;gap:8px;margin:9px 0}
+#patientSetup .bloodwork-order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:8px;align-items:end;padding:10px;border:1px solid #e5ebf0;border-radius:10px;background:#fbfcfd}
+#patientSetup .bloodwork-order .setup-field{min-width:0}
+#patientSetup .bloodwork-remove{width:34px;height:42px;padding:0;border:1px solid #e6e9ed;border-radius:8px;background:#fff;color:#9b6570;font-size:21px}
+#patientSetup .time-entry{display:flex;align-items:stretch;gap:5px;min-width:0}
+#patientSetup .time-entry input{min-width:0;flex:1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#patientSetup .ampm-toggle{min-width:48px;padding:0 9px;border:1px solid #dce4eb;border-radius:8px;background:#f1f7fb;color:#47718d;font-size:12px;font-weight:750}
+#patientSetup .ampm-toggle:active{background:#dceef9}
+@media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-remove{width:30px}}
+</style>
+<script id="bloodwork-clock-behavior">
+(function(){
+ const list=document.getElementById('quarterHourTimes');
+ if(list){list.innerHTML='';for(let h=1;h<=12;h++)for(let m=0;m<60;m+=15){const o=document.createElement('option');o.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');list.append(o);}}
+ const timeInput=el=>el.matches('input[list="quarterHourTimes"]');
+ function parse(v){const m=String(v||'').trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);if(!m)return null;let h=+m[1],min=+m[2];if(h<1||h>12||min>59)return null;return {value:String(h).padStart(2,'0')+':'+String(Math.round(min/15)*15%60).padStart(2,'0'),period:m[3]||''};}
+ function enhance(el){if(el.dataset.clockEnhanced)return;el.dataset.clockEnhanced='1';el.dataset.period='AM';const wrap=document.createElement('span');wrap.className='time-entry';el.parentNode.insertBefore(wrap,el);wrap.append(el);const btn=document.createElement('button');btn.type='button';btn.className='ampm-toggle';btn.textContent='AM';btn.setAttribute('aria-label','Toggle AM or PM');wrap.append(btn);const parsed=parse(el.value);if(parsed){el.value=parsed.value;if(parsed.period)el.dataset.period=parsed.period;btn.textContent=el.dataset.period;}btn.addEventListener('click',()=>{el.dataset.period=el.dataset.period==='AM'?'PM':'AM';btn.textContent=el.dataset.period;el.dispatchEvent(new Event('change',{bubbles:true}));});el.addEventListener('blur',()=>{if(!el.value.trim())return;const p=parse(el.value);if(!p){el.setCustomValidity('Use a time such as 05:45.');el.reportValidity();return;}el.value=p.value;el.dataset.period=p.period||el.dataset.period;btn.textContent=el.dataset.period;el.setCustomValidity('');});el.addEventListener('input',()=>el.setCustomValidity(''));}
+ function scan(root){if(root.matches?.('input[list="quarterHourTimes"]'))enhance(root);root.querySelectorAll?.('input[list="quarterHourTimes"]').forEach(enhance);}
+ scan(document);
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);}))).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){const list=document.getElementById('bloodworkOrderList'),first=list.querySelector('[data-bloodwork-order]'),clone=first.cloneNode(true);clone.querySelector('select').value='';const input=clone.querySelector('input[list="quarterHourTimes"]');input.value='';input.dataset.clockEnhanced='';delete input.dataset.period;const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(input,old);old.remove();}list.append(clone);scan(clone);}});
+ document.addEventListener('click',e=>{const b=e.target.closest('.bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[list="quarterHourTimes"]');if(input)input.value='';}});
+})();
+</script>
 </body>
 </html>
 
