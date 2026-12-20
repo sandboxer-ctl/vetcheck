@@ -1342,7 +1342,7 @@ document.addEventListener('click',e=>{
   Exotic:['Bearded Dragon','Chameleon','Ferret','Gecko','Guinea Pig','Hamster','Hedgehog','Rabbit','Rat','Snake','Tortoise','Turtle','Other / Unknown'],
   Other:['Other / Unknown']
  };
- function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="">Select breed / type</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
+ function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="">Select</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
 
  refreshBreeds();
  speciesSelect.addEventListener('change',refreshBreeds);
