@@ -1170,6 +1170,14 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .fluid-order-block{position:relative}
 #patientSetup .fluid-remove-order{display:inline-flex;margin-top:10px}
 #patientSetup .fluid-order-list .fluid-order-block+.fluid-order-block{margin-top:10px}
+</style>\n<style id="fluid-default-muted">
+#patientSetup .fluid-order-block input,
+#patientSetup .fluid-order-block select{color:#a1aab5}
+#patientSetup .fluid-order-block input::placeholder{color:#a1aab5;opacity:1}
+#patientSetup .fluid-order-block input.fluid-entered,
+#patientSetup .fluid-order-block select.fluid-entered{color:#27313b}
+#patientSetup .fluid-order-block input[type="time"]{color:#a1aab5}
+#patientSetup .fluid-order-block input[type="time"].fluid-entered{color:#27313b}
 </style>\n</head>
 <body>
 
@@ -1532,6 +1540,11 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  function bindFluidBlock(block,type){
+  block.querySelectorAll('input,select').forEach(el=>{
+   const paint=()=>el.classList.toggle('fluid-entered',el.tagName==='SELECT'?el.dataset.touched==='1':el.value.trim()!=='');
+   el.addEventListener('change',()=>{if(el.tagName==='SELECT')el.dataset.touched='1';paint();});
+   el.addEventListener('input',paint);paint();
+  });
   const field=n=>block.querySelector('[name="'+n+'"]');
   const pairs=type==='ivf'?[['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap']]:[['criType','customCRIWrap']];
   pairs.forEach(([name,id])=>{const el=field(name),wrap=block.querySelector('#'+id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
