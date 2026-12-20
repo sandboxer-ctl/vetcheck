@@ -222,8 +222,20 @@ updateDueStates();setInterval(updateDueStates,60000);$( '#customizeToggle').addE
 $('#addTreatment').addEventListener('click',addTreatment);if($('#addCare'))$('#addCare').addEventListener('click',addTreatment);
 $('#saveNote').addEventListener('click',()=>{const text=$('#noteText').value.trim();if(!text){$('#status').textContent='Enter a note first.';return}const item={time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}),text};notes.unshift(item);$('#noteText').value='';renderNotes();$('#status').textContent='Note added to this demo session.'});
 function renderNotes(){$('#noteCount').textContent=`${notes.length} ${notes.length===1?'note':'notes'}`;$('#notes').innerHTML=notes.map(n=>`<div class="entry"><div><strong>${n.time}</strong><small>${n.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</small></div></div>`).join('')}
-function buildHandoff(){const rows=[...$('#flowSheet tbody').rows].filter(r=>!r.classList.contains('rowgroup')&&!r.classList.contains('section-time-row'));const pending=[];rows.forEach(r=>{const label=r.cells[0]?.innerText.replace(/\n/g,' · ');const vals=[...r.querySelectorAll('input')].map(x=>x.type==='checkbox'?(x.checked?'done':'not checked'):x.value).filter(Boolean);if(vals.some(v=>v==='not checked'||v===''))pending.push(`${label}: ${vals.join(', ')}`)});handoff=`cageside. · SHIFT HANDOFF\n${$('#patientName').textContent} · ${$('#patientSignalment').textContent} · ${$('#patientWeight').textContent} kg\n\nReview these sheet entries:\n${pending.join('\n')||'No blank or unchecked entries detected.'}\n\nRecent nursing notes:\n${notes.slice(0,4).map(n=>`${n.time} · ${n.text}`).join('\n')||'None entered'}\n\nGenerated ${new Date().toLocaleString()}. Verify against the patient record.`;$('#handoff').innerHTML=`<div class="entry"><div><strong>Handoff summary</strong><small>${handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}</small></div></div>`}
-$('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
+function buildHandoff(){
+ const rows=[...$('#flowSheet tbody').rows].filter(r=>!r.classList.contains('rowgroup')&&!r.classList.contains('section-time-row'));
+ const valueOf=row=>[...row.querySelectorAll('input,button')].map(x=>x.value||x.textContent.trim()).filter(v=>v&&v!=='Enter rate').join(', ');
+ const find=label=>rows.find(r=>r.cells[0]?.innerText.toLowerCase().includes(label.toLowerCase()));
+ const patient=[$('#patientName')?.textContent,$('#patientAge')?.textContent,$('#patientSex')?.textContent,$('#patientBreed')?.textContent].filter(Boolean).join(' · ');
+ const weight=$('#patientWeight')?.textContent+' '+($('#weightUnit')?.textContent||'kg');
+ const subjective=['Appetite','Vomiting','Regurgitation','Urination','Defecation'].map(label=>{const r=find(label);return r?label+': '+([...r.querySelectorAll('.choice-cell')].map(b=>b.textContent.trim()).filter(Boolean).join(', ')||'Not recorded'):''}).filter(Boolean);
+ const objective=['Temperature','Heart rate','Respiratory rate','Blood pressure','Weight','Diagnostics / results'].map(label=>{const r=find(label);return r?label+': '+(valueOf(r)||'Not recorded'):''}).filter(Boolean);
+ const tasks=[...document.querySelectorAll('.todo-cell')].map(b=>b.textContent.trim()).filter(Boolean);
+ const nurseNotes=[...document.querySelectorAll('.note-cell')].map(b=>b.textContent.trim()).filter(Boolean);
+ const orders=rows.filter(r=>r.classList.contains('med-row')).map(r=>r.cells[0]?.innerText.replace(/\n/g,' · ')).filter(Boolean);
+ handoff='cageside. · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent treatments and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
+ $('#handoff').innerHTML='<div class="entry"><div><strong>Shift SOAP draft</strong><small>'+handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')+'</small></div></div>';
+}$('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
 
 
 
@@ -383,5 +395,15 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
  refreshDose();
  const observer=new MutationObserver(refreshDose);if(wt)observer.observe(wt,{childList:true,characterData:true,subtree:true});
 })();
+
+/* CRI rate is entered explicitly; no default infusion rate is assumed. */
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.cri-dose');if(!btn)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(btn.classList.contains('completed')){btn.classList.remove('completed');btn.textContent=btn.dataset.dose||'Enter rate';return;}
+ const rate=prompt('Metoclopramide CRI rate (mL/hr)');if(rate===null||!rate.trim())return;
+ const n=Number(rate);if(!Number.isFinite(n)||n<=0){alert('Enter a rate greater than zero.');return;}
+ btn.dataset.dose=n+' mL/hr';btn.textContent=btn.dataset.dose;btn.classList.remove('completed');
+},true);
 
 </script></body></html>
