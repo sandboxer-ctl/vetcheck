@@ -583,6 +583,9 @@ document.addEventListener('click',e=>{
   const kg=unit==='lb'?weight/2.2046226218:weight;
   document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));
   document.getElementById('weightUnit').textContent='kg';
+  document.querySelectorAll('#flowSheet tbody input').forEach(input=>{input.value='';});
+  const weightRow=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');
+  if(weightRow?.querySelector('input'))weightRow.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
   const team=[value('attending')&&'Attending: '+value('attending'),value('dvm')&&'DVM: '+value('dvm'),value('tech')&&'Tech: '+value('tech'),value('techs')&&'Additional techs: '+value('techs')].filter(Boolean);
   document.getElementById('careTeamSummary').textContent=team.join('  ·  ');
