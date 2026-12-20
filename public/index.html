@@ -48,9 +48,39 @@ body{background:#fff}
  .sheet th,.sheet td{min-width:82px;padding:7px 5px}
  .sheet th:first-child,.sheet td:first-child{min-width:145px;width:145px}
 }
+
+<style id="cageside-ui-revision">
+/* Compact branded header and blank, selectable treatment cells */
+.cageside-toolbar{position:sticky;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border-bottom:1px solid #dfe4e9;min-height:48px}
+.cageside-logo{display:flex;align-items:center;gap:8px;color:#222;font-size:21px;font-weight:850;letter-spacing:-1px}
+.cageside-logo-mark{width:27px;height:27px;border-radius:8px;background:#17191d;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:0}
+.cageside-tools{display:flex;align-items:center;gap:8px}
+.cageside-icon{width:36px;height:36px;padding:0;border:1px solid #dfe4e9;border-radius:9px;background:#fff;color:#202328;display:grid;place-items:center}
+.cageside-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cageside-bottom-actions{display:flex;justify-content:center;gap:20px;padding:12px 8px 18px;background:#fff;border-top:1px solid #e5e8ec;color:#353a40;font-size:12px}
+.cageside-bottom-actions button{border:0;background:transparent;padding:4px 8px;font-size:12px;color:inherit}
+.sheet td input:not([type=checkbox]){height:27px;min-height:27px;background:#15171a;color:#fff;border:1px solid #15171a;border-radius:4px;cursor:pointer;padding:2px 5px}
+.sheet td input:not([type=checkbox]):focus{outline:2px solid #7da7ff;outline-offset:1px;background:#15171a}
+.sheet td input:not([type=checkbox])::placeholder{color:transparent}
+.sheet td input[type=checkbox]{cursor:pointer}
+.cageside-cell-menu{position:fixed;z-index:10000;min-width:164px;padding:5px;background:#fff;border:1px solid #d8dde3;border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:grid;gap:3px}
+.cageside-cell-menu button{width:100%;text-align:left;border:0;border-radius:6px;background:#fff;padding:9px 10px;font-size:13px}
+.cageside-cell-menu button:active,.cageside-cell-menu button:hover{background:#edf3ff}
+.cageside-cell-menu input{width:100%;border:1px solid #dfe4e9;border-radius:6px;padding:8px;font:inherit}
+.cageside-bottom-actions button{display:flex;align-items:center;gap:6px}
+@media(max-width:720px){.cageside-toolbar{min-height:46px;padding:6px 10px}.cageside-logo{font-size:19px}.cageside-icon{width:34px;height:34px}.cageside-bottom-actions{gap:8px;justify-content:space-around}}
+</style>
 </style>
 </head>
-<body><main class="shell">
+<body>
+<header class="cageside-toolbar" aria-label="cageside. toolbar">
+ <div class="cageside-logo"><span class="cageside-logo-mark" aria-hidden="true">+</span><span>cageside.</span></div>
+ <div class="cageside-tools">
+  <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
+  <button class="cageside-icon" id="cagesideSheetIcon" aria-label="Print sheet" title="Print sheet"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></button>
+ </div>
+</header><main class="shell">
 <header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
 <nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 <section class="patient patient-compact" aria-label="Patient identity"><div class="patient-name"><h1 id="patientName">Max</h1><div class="signal" id="patientSignalment">8yr · MN · Golden Retriever</div></div><div class="weight-edit">Current weight <span><strong id="patientWeight">32.4</strong> <b>kg</b></span></div></section>
@@ -81,6 +111,12 @@ body{background:#fff}
 <section class="panel"><div class="panel-head"><div><h2>Shift handoff</h2><div class="section-note">Outstanding items and recent notes</div></div><button id="makeHandoff">Generate</button></div><div class="entry-list" id="handoff"><div class="muted" style="font-size:12px">Generate a concise handoff from this sheet.</div></div><div class="note-actions no-print"><button id="copyHandoff">Copy handoff</button></div><div class="toast" id="status"></div></section></div>
 <div class="footer">Illustrative patient data · Prototype only · Not for clinical use · Verify all entries against the medical record</div>
 </main>
+<div class="cageside-bottom-actions" aria-label="Actions">
+ <button type="button" id="cagesideAddText">＋ Add treatment</button>
+ <button type="button" id="cagesideMicText">＋ Voice note</button>
+ <button type="button" id="cagesideSheetText">▤ Print sheet</button>
+</div>
+
 <script>
 const $=s=>document.querySelector(s);const notes=[];let handoff='';const defaultSheetHTML=$('#flowSheet').outerHTML;const LAYOUT_KEY='cageside-icu-sheet-layout-v1';let customizing=false;function refreshSections(){const sel=$('#rowSection');const groups=[...$('#flowSheet tbody').querySelectorAll('.rowgroup td')].map((td,i)=>({i,name:td.textContent.trim()}));sel.innerHTML=groups.map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}function setCustomize(on){customizing=on;$('#customPanel').classList.toggle('open',on);document.querySelectorAll('.row-remove').forEach(x=>x.remove());if(on){$('#flowSheet tbody').querySelectorAll('tr:not(.rowgroup):not(.section-time-row)').forEach(row=>{const cell=row.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this row';b.addEventListener('click',()=>{if(confirm('Remove this row from the sheet?')){row.remove();refreshSections()}});cell.appendChild(b)}});$('#flowSheet tbody').querySelectorAll('tr.rowgroup').forEach(group=>{const cell=group.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this section and its rows';b.addEventListener('click',()=>{if(confirm('Remove this section and all rows in it?')){let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after}group.remove();refreshSections()}});cell.appendChild(b)}})}refreshSections()}function saveLayout(){const copy=$('#flowSheet').cloneNode(true);copy.querySelectorAll('.row-remove').forEach(x=>x.remove());localStorage.setItem(LAYOUT_KEY,JSON.stringify({table:copy.outerHTML}));$('#status').textContent='Sheet layout saved on this device.'}function loadLayout(){try{const saved=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(saved?.table){const wrap=document.createElement('div');wrap.innerHTML=saved.table;const restored=wrap.firstElementChild;if(restored?.id==='flowSheet')$('#flowSheet').replaceWith(restored)}}catch(e){console.warn('Could not load saved sheet layout',e)}}loadLayout();
 function removeSheetDashes(){
@@ -137,5 +173,52 @@ function renderNotes(){$('#noteCount').textContent=`${notes.length} ${notes.leng
 function buildHandoff(){const rows=[...$('#flowSheet tbody').rows].filter(r=>!r.classList.contains('rowgroup')&&!r.classList.contains('section-time-row'));const pending=[];rows.forEach(r=>{const label=r.cells[0]?.innerText.replace(/\n/g,' · ');const vals=[...r.querySelectorAll('input')].map(x=>x.type==='checkbox'?(x.checked?'done':'not checked'):x.value).filter(Boolean);if(vals.some(v=>v==='not checked'||v===''))pending.push(`${label}: ${vals.join(', ')}`)});handoff=`cageside. · SHIFT HANDOFF\n${$('#patientName').textContent} · ${$('#patientSignalment').textContent} · ${$('#patientWeight').textContent} kg\n\nReview these sheet entries:\n${pending.join('\n')||'No blank or unchecked entries detected.'}\n\nRecent nursing notes:\n${notes.slice(0,4).map(n=>`${n.time} · ${n.text}`).join('\n')||'None entered'}\n\nGenerated ${new Date().toLocaleString()}. Verify against the patient record.`;$('#handoff').innerHTML=`<div class="entry"><div><strong>Handoff summary</strong><small>${handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}</small></div></div>`}
 $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
 
+
+
+/* Blank cells remain blank; tapping a cell opens a small choice menu. */
+(function(){
+ const dashOnly=/^[\\s‐‑‒–—―−-]+$/;
+ const cleanField=input=>{
+  if(dashOnly.test(input.value||''))input.value='';
+  input.removeAttribute('placeholder');
+  input.setAttribute('autocomplete','off');
+  input.setAttribute('aria-label',input.getAttribute('aria-label')||'Blank treatment entry. Tap to choose an option.');
+ };
+ document.querySelectorAll('#flowSheet input:not([type=checkbox])').forEach(cleanField);
+ const oldMenu=()=>document.querySelector('.cageside-cell-menu')?.remove();
+ function openMenu(input){
+  oldMenu();
+  const menu=document.createElement('div');menu.className='cageside-cell-menu';menu.setAttribute('role','menu');
+  const choices=['Done','Not done','N/A','Hold'];
+  choices.forEach(value=>{const b=document.createElement('button');b.type='button';b.textContent=value;b.addEventListener('click',()=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));menu.remove()});menu.appendChild(b)});
+  const custom=document.createElement('input');custom.type='text';custom.placeholder='Enter value';custom.setAttribute('aria-label','Enter value');custom.value=input.value&&!choices.includes(input.value)?input.value:'';custom.addEventListener('keydown',e=>{if(e.key==='Enter'){input.value=custom.value;input.dispatchEvent(new Event('input',{bubbles:true}));menu.remove()}if(e.key==='Escape')menu.remove()});menu.appendChild(custom);
+  const clear=document.createElement('button');clear.type='button';clear.textContent='Clear';clear.addEventListener('click',()=>{input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));menu.remove()});menu.appendChild(clear);
+  document.body.appendChild(menu);
+  const rect=input.getBoundingClientRect();const width=menu.offsetWidth;const left=Math.max(8,Math.min(rect.left,window.innerWidth-width-8));menu.style.left=left+'px';menu.style.top=Math.min(rect.bottom+5,window.innerHeight-menu.offsetHeight-8)+'px';
+ }
+ document.querySelector('#flowSheet')?.addEventListener('click',e=>{
+  const input=e.target.closest('input:not([type=checkbox])');if(!input)return;
+  e.preventDefault();cleanField(input);openMenu(input);
+ });
+ document.querySelector('#flowSheet')?.addEventListener('focusin',e=>{
+  const input=e.target.closest('input:not([type=checkbox])');if(input)cleanField(input);
+ });
+ document.addEventListener('click',e=>{if(!e.target.closest('.cageside-cell-menu')&&!e.target.closest('#flowSheet input'))oldMenu()});
+ function printSheet(){window.print()}
+ function voiceNote(){
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Speech){const box=document.querySelector('#noteText');box?.focus();if(box)box.placeholder='Voice dictation is not supported in this browser. Type note here.';return}
+  const recognition=new Speech();recognition.lang='en-US';recognition.interimResults=false;
+  recognition.onresult=e=>{const box=document.querySelector('#noteText');if(box){box.value=(box.value?box.value+' ':'')+e.results[0][0].transcript;box.focus()}};
+  recognition.onerror=()=>{const status=document.querySelector('#status');if(status)status.textContent='Voice entry was not available. You can type the note.'};
+  recognition.start();
+ }
+ document.querySelector('#cagesideAddIcon')?.addEventListener('click',()=>document.querySelector('#addTreatment')?.click());
+ document.querySelector('#cagesideAddText')?.addEventListener('click',()=>document.querySelector('#addTreatment')?.click());
+ document.querySelector('#cagesideMicIcon')?.addEventListener('click',voiceNote);
+ document.querySelector('#cagesideMicText')?.addEventListener('click',voiceNote);
+ document.querySelector('#cagesideSheetIcon')?.addEventListener('click',printSheet);
+ document.querySelector('#cagesideSheetText')?.addEventListener('click',printSheet);
+})();
 
 </script></body></html>
