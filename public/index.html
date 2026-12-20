@@ -867,13 +867,13 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
 <nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 
 <section id="patientSetup" aria-labelledby="setupHeading">
- <div class="setup-intro"><h1 class="setup-title" id="setupHeading">New Patient Admission</h1><p class="setup-subtitle">Enter patient details and DVM orders to generate treatment sheet.</p></div>
+ <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Admit New Patient</h1></div>
  <form id="patientSetupForm">
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Admission type</h2></div></div>
-   <label class="setup-field setup-admission-select">Admission type<select name="admissionType" aria-label="Admission type"><option value="Hospitalization" selected>Hospitalization</option><option value="Outpatient">Outpatient</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>Choose admission type</h2></div></div>
+   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected disabled>Choose one</option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Weight, Age, Sex, and Patient Name are required.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient Info</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
     <label class="setup-field signalment-age">Age * <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
@@ -1439,6 +1439,17 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 })();
 </script>
 
+
+<style>
+/* Admission entry hierarchy: title, admission category, then patient information. */
+#patientSetup .setup-intro{margin:18px 0 12px}
+#patientSetup .setup-intro .setup-title{margin:0}
+#patientSetup .setup-admission-card{margin-bottom:12px}
+#patientSetup .setup-admission-card .setup-card-head{margin-bottom:8px}
+#patientSetup .setup-admission-card .setup-admission-select{max-width:100%;margin:0}
+#patientSetup .setup-admission-card .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
+#patientSetup .setup-signalment-grid{margin-top:2px}
+</style>
 </body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
