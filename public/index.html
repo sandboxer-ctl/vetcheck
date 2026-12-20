@@ -932,6 +932,53 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
  .cageside-toolbar .cageside-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
 }
 </style>
+
+<style>
+/* Align patient signalment fields into predictable, balanced rows. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:13px 12px!important;
+  align-items:end!important;
+}
+body.setup-mode #patientSetup .signalment-weight{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-age{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-sex{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-name{grid-column:span 3!important;grid-row:2!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-family{grid-column:span 3!important;grid-row:2!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-species{grid-column:span 3!important;grid-row:3!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-breed{grid-column:span 3!important;grid-row:3!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-id{grid-column:span 3!important;grid-row:4!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-client-id{grid-column:span 3!important;grid-row:4!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{display:flex!important;gap:5px!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{width:0!important;min-width:0!important;flex:1 1 auto!important}
+body.setup-mode #patientSetup .signalment-age .setup-inline{display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;gap:5px!important;flex-wrap:nowrap!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-age .age-part{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;min-width:0!important;flex:1 1 0!important}
+body.setup-mode #patientSetup .signalment-age .age-part input{width:100%!important;min-width:0!important;max-width:58px!important;text-align:center!important}
+body.setup-mode #patientSetup .signalment-age .age-unit{font-size:10px!important;white-space:nowrap!important}
+body.setup-mode #patientSetup .signalment-sex select,
+body.setup-mode #patientSetup .signalment-species select,
+body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-width:0!important}
+@media(max-width:600px){
+ body.setup-mode #patientSetup .setup-signalment-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px 8px!important}
+ body.setup-mode #patientSetup .signalment-weight,
+ body.setup-mode #patientSetup .signalment-age,
+ body.setup-mode #patientSetup .signalment-sex{grid-column:span 2!important}
+ body.setup-mode #patientSetup .signalment-name,
+ body.setup-mode #patientSetup .signalment-family,
+ body.setup-mode #patientSetup .signalment-species,
+ body.setup-mode #patientSetup .signalment-breed,
+ body.setup-mode #patientSetup .signalment-id,
+ body.setup-mode #patientSetup .signalment-client-id{grid-column:span 3!important}
+ body.setup-mode #patientSetup .signalment-age .age-part input{max-width:48px!important}
+}
+@media(max-width:360px){
+ body.setup-mode #patientSetup .setup-signalment-grid{gap:10px 6px!important}
+ body.setup-mode #patientSetup .signalment-weight .setup-weight-control{gap:3px!important}
+ body.setup-mode #patientSetup .signalment-age .setup-inline{gap:3px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
