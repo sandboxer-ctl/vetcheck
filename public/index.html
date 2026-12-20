@@ -1255,11 +1255,11 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <div class="bloodwork-order" data-bloodwork-order>
        <label class="setup-field">Test<select name="bloodworkType"><option value="">Select</option><option>PCV/TS</option><option>CBC</option><option>iSTAT</option><option>PCV/TS + iSTAT</option><option>Chemistry</option><option>Electrolytes</option><option>Coagulation</option><option>Blood glucose</option><option value="Other">Other</option></select></label>
        <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
-       <label class="setup-field">Start time<input name="bloodworkStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></label>
+       <label class="setup-field">Start time<input name="bloodworkStartTime" type="time" step="900"></label>
        <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
       </div>
      </div>
-     <button type="button" class="setup-add" id="addBloodworkOrder">＋ Add additional dx</button>
+     <button type="button" class="setup-add" id="addBloodworkOrder">+</button>
     </div>
     <div class="diagnostic-group">
      <div class="diagnostic-group-title">IMAGING</div>
@@ -1267,11 +1267,11 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <div class="bloodwork-order imaging-order" data-imaging-order>
        <label class="setup-field">Imaging<select name="imagingType"><option value="">Select</option><option>TXR</option><option>AXR</option><option>AUS</option><option>POCUS</option><option>PLUR</option><option>La:AO</option><option>CT</option><option>1V</option><option value="Other">Other</option></select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
-       <label class="setup-field">Start time<input name="imagingStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></label>
+       <label class="setup-field">Start time<input name="imagingStartTime" type="time" step="900"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
       </div>
      </div>
-     <button type="button" class="setup-add" id="addImagingOrder">＋ Add additional dx</button>
+     <button type="button" class="setup-add" id="addImagingOrder">+</button>
     </div>
    </div>
    <div class="treatment-subsection">
@@ -1287,31 +1287,31 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
       <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
-      <label class="setup-field">Start time<input name="ivfStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
+      <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="900"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">＋ Add IVF</button>
+    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">+</button>
     <div class="fluid-order-list" id="criOrderList" style="margin-top:14px"><div class="fluid-order-block cri-order">
      <div class="fluid-order-title">CRI</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label><label class="setup-field">Dose<input name="criDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Dose"></label><label class="setup-field">Dose units<input name="criDoseUnits" placeholder="e.g. mcg/kg/min"></label>
-      <label class="setup-field">Start time<input name="criStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
+      <label class="setup-field">Start time<input name="criStartTime" type="time" step="900"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">＋ Add CRI</button>
+    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">+</button>
    </div>
 
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>MEDICATIONS</strong></div>
-    <div id="setupMedications"></div><button type="button" class="setup-add setup-add-below" id="addSetupMedication"><span aria-hidden="true">＋</span> Add medication</button><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
+    <div id="setupMedications"></div><button type="button" class="setup-add setup-add-below" id="addSetupMedication">+</button><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
-    <div id="setupTreatments"></div><button type="button" class="setup-add setup-add-below" id="addSetupTreatment"><span aria-hidden="true">＋</span> Add order</button>
+    <div id="setupTreatments"></div><button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
    </div>
 
    <div class="treatment-subsection">
@@ -1560,7 +1560,7 @@ document.addEventListener('click',e=>{
  const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form||!list)return;
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();return el.matches('[list="quarterHourTimes"]')&&v? v+' '+(el.dataset.period||'AM'):v};
+ const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();if(!el.matches('input[type="time"]')||!v)return v;const m=v.match(/^(\\d{2}):(\\d{2})$/);if(!m)return v;const h=Number(m[1]);return (h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')};
  const field=(row,key)=>{const el=row.querySelector('[data-key="'+key+'"]');return clockValue(el).trim()};
  function val(n){const el=form.elements.namedItem(n);return clockValue(el)||''}
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
@@ -1571,7 +1571,7 @@ document.addEventListener('click',e=>{
  const medicationList=document.getElementById('setupMedications');
  function addMedication(){
   const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
@@ -1579,7 +1579,7 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupMedication').addEventListener('click',addMedication);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
@@ -2750,7 +2750,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   }
   document.addEventListener('focusout',function(e){
     const el=e.target;
-    if(!el.matches('input[list="quarterHourTimes"]'))return;
+    if(!el.matches('input[type="time"]'))return;
     if(el.dataset.clockEnhanced)return;
     if(!el.value.trim())return;
     const rounded=roundTime(el.value);
@@ -2758,7 +2758,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
     else {el.setCustomValidity('Enter a time such as 2:15 PM.');el.reportValidity();}
   });
   document.addEventListener('input',function(e){
-    if(e.target.matches('input[list="quarterHourTimes"]'))e.target.setCustomValidity('');
+    if(e.target.matches('input[type="time"]'))e.target.setCustomValidity('');
   });
 })();
 </script>
@@ -2796,14 +2796,14 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 (function(){
  const list=document.getElementById('quarterHourTimes');
  if(list){list.innerHTML='';for(let h=1;h<=12;h++)for(let m=0;m<60;m+=15){const o=document.createElement('option');o.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');list.append(o);}}
- const timeInput=el=>el.matches('input[list="quarterHourTimes"]');
+ const timeInput=el=>el.matches('input[type="time"]');
  function parse(v){const m=String(v||'').trim().toUpperCase().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/);if(!m)return null;let h=+m[1],min=+m[2];if(h<1||h>12||min>59)return null;return {value:String(h).padStart(2,'0')+':'+String(Math.round(min/15)*15%60).padStart(2,'0'),period:m[3]||''};}
  function enhance(el){if(el.dataset.clockEnhanced)return;el.dataset.clockEnhanced='1';el.dataset.period='AM';const wrap=document.createElement('span');wrap.className='time-entry';el.parentNode.insertBefore(wrap,el);wrap.append(el);const toggle=document.createElement('span');toggle.className='ampm-switch';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','AM or PM');const buttons={};['AM','PM'].forEach(period=>{const btn=document.createElement('button');btn.type='button';btn.className='ampm-option';btn.textContent=period;btn.setAttribute('aria-pressed','false');btn.addEventListener('click',()=>{el.dataset.period=period;updateToggle();el.dispatchEvent(new Event('change',{bubbles:true}));});buttons[period]=btn;toggle.append(btn);});wrap.append(toggle);function updateToggle(){['AM','PM'].forEach(period=>{buttons[period].classList.toggle('active',el.dataset.period===period);buttons[period].setAttribute('aria-pressed',String(el.dataset.period===period));});}const parsed=parse(el.value);if(parsed){el.value=parsed.value;if(parsed.period)el.dataset.period=parsed.period;}updateToggle();el.addEventListener('blur',()=>{if(!el.value.trim())return;const p=parse(el.value);if(!p){el.setCustomValidity('Use a time such as 05:45.');el.reportValidity();return;}el.value=p.value;if(p.period)el.dataset.period=p.period;updateToggle();el.setCustomValidity('');});el.addEventListener('input',()=>el.setCustomValidity(''));}
- function scan(root){if(root.matches?.('input[list="quarterHourTimes"]'))enhance(root);root.querySelectorAll?.('input[list="quarterHourTimes"]').forEach(enhance);}
+ function scan(root){if(root.matches?.('input[type="time"]'))enhance(root);root.querySelectorAll?.('input[type="time"]').forEach(enhance);}
  scan(document);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);}))).observe(document.body,{childList:true,subtree:true});
- document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){const list=document.getElementById('bloodworkOrderList'),first=list.querySelector('[data-bloodwork-order]'),clone=first.cloneNode(true);clone.querySelector('select').value='';const input=clone.querySelector('input[list="quarterHourTimes"]');input.value='';input.dataset.clockEnhanced='';delete input.dataset.period;const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(input,old);old.remove();}list.append(clone);scan(clone);}});
- document.addEventListener('click',e=>{const b=e.target.closest('#bloodworkOrderList .bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[list="quarterHourTimes"]');if(input)input.value='';}});
+ document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){const list=document.getElementById('bloodworkOrderList'),first=list.querySelector('[data-bloodwork-order]'),clone=first.cloneNode(true);clone.querySelector('select').value='';const input=clone.querySelector('input[type="time"]');input.value='';input.dataset.clockEnhanced='';delete input.dataset.period;const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(input,old);old.remove();}list.append(clone);scan(clone);}});
+ document.addEventListener('click',e=>{const b=e.target.closest('#bloodworkOrderList .bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[type="time"]');if(input)input.value='';}});
 })();
 </script>
 
@@ -2850,7 +2850,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 <script id="imaging-order-behavior">
 (function(){
  function sync(row){const sel=row.querySelector('select[name="imagingType"]'),wrap=row.querySelector('.imaging-custom-wrap'),input=row.querySelector('input[name="imagingCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
- function resetTime(row){const time=row.querySelector('input[list="quarterHourTimes"]');if(!time)return;time.value='';time.dataset.clockEnhanced='';delete time.dataset.period;const old=row.querySelector('.time-entry');if(old){old.parentNode.insertBefore(time,old);old.remove();}}
+ function resetTime(row){const time=row.querySelector('input[type="time"]');if(!time)return;time.value='';time.dataset.clockEnhanced='';delete time.dataset.period;const old=row.querySelector('.time-entry');if(old){old.parentNode.insertBefore(time,old);old.remove();}}
  document.querySelectorAll('#imagingOrderList [data-imaging-order]').forEach(sync);
  document.addEventListener('change',e=>{if(e.target.matches('#imagingOrderList select[name="imagingType"]'))sync(e.target.closest('[data-imaging-order]'));});
  document.addEventListener('click',e=>{
@@ -2933,4 +2933,26 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 #patientSetup .setup-subsection-head>strong{font:700 12px Arial,sans-serif;letter-spacing:.06em;color:#30485b}
 #patientSetup .setup-subsection-body{padding:12px;border-top:1px solid #edf1f4}
 #patientSetup .setup-treatments-card>.setup-card-head{margin-bottom:12px}
+</style>
+
+<style id="cageside-plus-and-native-time">
+#patientSetup .setup-add,
+#patientSetup .setup-add-below{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:42px!important;min-width:42px!important;height:40px!important;min-height:40px!important;
+ padding:0!important;margin:9px 0 4px!important;border:1px dashed #b9cbd9!important;
+ border-radius:10px!important;background:#f7fbfe!important;color:#477b9e!important;
+ font-size:25px!important;font-weight:400!important;line-height:1!important;
+}
+#patientSetup .setup-add-below{width:42px!important}
+#patientSetup input[type="time"]{
+ width:100%;min-width:0;min-height:44px;padding:8px 10px;
+ border:1px solid #dce4eb;border-radius:9px;background:#fff;color:#27313b;
+ font:inherit;font-size:14px;font-variant-numeric:tabular-nums;
+}
+#patientSetup input[type="time"]::-webkit-calendar-picker-indicator{opacity:.72;cursor:pointer}
+#patientSetup .time-entry{display:block!important;min-width:0}
+#patientSetup .time-entry input[type="time"]{width:100%;flex:none}
+#patientSetup .bloodwork-order .time-entry{display:block!important}
+#patientSetup .bloodwork-order .time-entry input[type="time"]{width:100%;min-height:42px}
 </style>
