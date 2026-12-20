@@ -115,6 +115,25 @@ body{background:#fff}
 .choice-menu button{border:0;text-align:left;border-radius:6px;background:#fff;padding:9px 10px;font-size:12px}
 .choice-menu button:hover{background:#eef2f6}
 @media(max-width:720px){.cageside-patient{align-items:flex-start;flex-wrap:wrap;padding:10px}.patient-line{font-size:12px;gap:5px}.patient-line strong{font-size:14px}.weight-edit{margin-left:0}.sheet td:first-child{min-width:155px;width:155px}}
+
+/* 2026-12 ICU sheet refinements */
+.cageside-logo{font-family:'Cooper Black',Georgia,serif!important;font-weight:400!important;letter-spacing:-1.1px!important}
+.cageside-logo-mark{display:none!important}
+#flowSheet td input:not([type=checkbox]){background:#fff!important;color:#252a30!important;border:1px solid #e5e8ec!important;border-radius:4px!important;box-shadow:none!important}
+#flowSheet td input:not([type=checkbox]):focus{background:#fff!important;outline:1px solid #b9c9dc!important}
+.sheet td input:not([type=checkbox]){background:#fff!important;color:#252a30!important;border:1px solid #e5e8ec!important}
+.due-dose{background:#dff0ff!important;border:1px solid #dff0ff!important;color:#245d86!important;min-height:32px;font-weight:750}
+.due-dose.completed{background:#e7e9ec!important;border-color:#e7e9ec!important;color:#707983!important}
+.due-dose.completed:after{content:none!important}
+.choice-cell,.note-cell,.todo-cell{background:#fff!important;border:1px solid #fff!important;min-height:31px}
+.choice-cell.has-value,.note-cell.has-value,.todo-cell.has-value{background:#e7e9ec!important;border-color:#e7e9ec!important;color:#5f6872!important}
+.note-cell,.todo-cell{width:100%;min-height:34px;border-radius:4px}
+.note-cell:not(:empty),.todo-cell:not(:empty){font-size:10px;font-weight:650}
+.sheet .section-time-row{display:none!important}
+.infusion-row .label-sub{line-height:1.4}
+#flowSheet .rowgroup td{background:#f6f7f8!important}
+@media print{.cageside-bottom-actions{display:none!important}}
+
 </style>
 </style>
 </head>
@@ -124,7 +143,7 @@ body{background:#fff}
  <div class="cageside-tools">
   <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
-  <button class="cageside-icon" id="cagesideSheetIcon" aria-label="Print sheet" title="Print sheet"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></button>
+  <button class="cageside-icon" id="cagesideSheetIcon" aria-label="Generate Shift SOAP" title="Generate Shift SOAP"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></button>
  </div>
 </header><main class="shell">
 <header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
@@ -145,20 +164,21 @@ body{background:#fff}
 <tr><td>Respiratory rate <span class="label-sub">/min</span></td><td><input value="28"></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr><td>Blood pressure <span class="label-sub">systolic · mmHg</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr class="rowgroup"><td colspan="7">Treatments</td></tr>
-<tr class="med-row"><td><strong>Maropitant</strong><span class="label-sub">1 mg/kg • IV • q24hr</span></td><td></td><td><button class="due-dose" type="button" data-dose="32.4 mg" aria-label="Maropitant due dose 32.4 milligrams">32.4 mg</button></td><td></td><td></td><td></td><td></td></tr>
-<tr class="med-row"><td><strong>IV fluids</strong><span class="label-sub">LRS • 90 mL/hr</span></td><td><button class="due-dose" type="button" data-dose="90 mL/hr">90 mL/hr</button></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr class="med-row"><td><strong>Catheter check</strong><span class="label-sub">Left cephalic</span></td><td><button class="due-dose" type="button" data-dose="Check">Check</button></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="med-row"><td><strong>Maropitant</strong><span class="label-sub">1 mg/kg • IV • q24hr • 10 mg/mL</span><span class="label-sub dose-amount" id="maropitantAmount">Due: 3.24 mL (32.4 mg)</span></td><td></td><td><button class="due-dose" type="button" data-dose="3.24 mL" aria-label="Maropitant due amount 3.24 milliliters">3.24 mL</button></td><td></td><td></td><td></td><td></td></tr>
+<tr class="rowgroup"><td colspan="7">Fluid Balance</td></tr>
 <tr class="choice-row" data-choice="appetite"><td><strong>Appetite</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td></tr>
 <tr class="choice-row" data-choice="vomiting"><td><strong>Vomiting</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td></tr>
 <tr class="choice-row" data-choice="regurgitation"><td><strong>Regurgitation</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record regurgitation"> </button></td></tr>
 <tr class="choice-row" data-choice="urination"><td><strong>Urination</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td><td><button class="choice-cell" type="button" data-kind="urine" aria-label="Record urination"> </button></td></tr>
-<tr class="choice-row" data-choice="defecation"><td><strong>Defecation</strong><span class="label-sub" data-current-label>Bristol fecal score: not recorded</span></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td></tr>
-<tr class="rowgroup"><td colspan="7">Fluid Balance</td></tr>
-<tr><td>Intake <span class="label-sub">mL</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr><td>Urine output <span class="label-sub">mL</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr><td>Other output <span class="label-sub">mL · emesis / drains / stool</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr class="rowgroup"><td colspan="7">Diagnostics</td></tr>
-<tr><td>Diagnostics / results <span class="label-sub">Test, value, or pending status</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+<tr class="choice-row" data-choice="defecation"><td><strong>Defecation</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td><td><button class="choice-cell" type="button" data-kind="fecal" aria-label="Record Bristol fecal score"> </button></td></tr>
+<tr class="rowgroup"><td colspan="7">Diagnostics / Results</td></tr>
+<tr><td>Diagnostics / results</td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+<tr class="rowgroup"><td colspan="7">Notes</td></tr>
+<tr class="note-entry-row"><td><strong>Nurse Notes</strong><span class="label-sub">Tap a blank cell to add a note</span></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td><td><button class="note-cell" type="button" aria-label="Add nurse note"></button></td></tr>
+<tr class="todo-entry-row"><td><strong>DVM To Do</strong><span class="label-sub">Neuro exam, auscult q4hr, etc.</span></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td><td><button class="todo-cell" type="button" aria-label="Add DVM task"></button></td></tr>
+<tr class="rowgroup"><td colspan="7">Infusions</td></tr>
+<tr class="med-row infusion-row"><td><strong>LRS</strong><span class="label-sub">IVF • q1hr</span><span class="label-sub" id="ivfDoseRate">90 mL/hr • 66.7 mL/kg/24hr</span></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td><td><button class="due-dose infusion-due" type="button" data-dose="90 mL/hr" aria-label="IV fluids due 90 milliliters per hour">90 mL/hr</button></td></tr>
+<tr class="med-row infusion-row"><td><strong>Metoclopramide</strong><span class="label-sub">CRI • mL/hr</span><span class="label-sub">Dose per DVM order • mg/kg/24hr</span></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td></tr>
 </tbody></table></div></section>
 <div class="lower-grid"><section class="panel"><div class="panel-head"><div><h2>Nursing notes</h2><div class="section-note">Time-stamped shift observations</div></div><span class="section-note" id="noteCount">0 notes</span></div><textarea class="note" id="noteText" placeholder="Observation, intervention, response…"></textarea><div class="note-actions no-print"><button class="primary" id="saveNote">Add note</button></div><div class="entry-list" id="notes"></div></section>
 <section class="panel"><div class="panel-head"><div><h2>Shift handoff</h2><div class="section-note">Outstanding items and recent notes</div></div><button id="makeHandoff">Generate</button></div><div class="entry-list" id="handoff"><div class="muted" style="font-size:12px">Generate a concise handoff from this sheet.</div></div><div class="note-actions no-print"><button id="copyHandoff">Copy handoff</button></div><div class="toast" id="status"></div></section></div>
@@ -167,11 +187,11 @@ body{background:#fff}
 <div class="cageside-bottom-actions" aria-label="Actions">
  <button type="button" id="cagesideAddText">＋ Add treatment</button>
  <button type="button" id="cagesideMicText">＋ Voice note</button>
- <button type="button" id="cagesideSheetText">▤ Print sheet</button>
+ <button type="button" id="cagesideSheetText">▤ Shift SOAP</button>
 </div>
 
 <script>
-const $=s=>document.querySelector(s);const notes=[];let handoff='';const defaultSheetHTML=$('#flowSheet').outerHTML;const LAYOUT_KEY='cageside-icu-sheet-layout-v1';let customizing=false;function refreshSections(){const sel=$('#rowSection');const groups=[...$('#flowSheet tbody').querySelectorAll('.rowgroup td')].map((td,i)=>({i,name:td.textContent.trim()}));sel.innerHTML=groups.map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}function setCustomize(on){customizing=on;$('#customPanel').classList.toggle('open',on);document.querySelectorAll('.row-remove').forEach(x=>x.remove());if(on){$('#flowSheet tbody').querySelectorAll('tr:not(.rowgroup):not(.section-time-row)').forEach(row=>{const cell=row.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this row';b.addEventListener('click',()=>{if(confirm('Remove this row from the sheet?')){row.remove();refreshSections()}});cell.appendChild(b)}});$('#flowSheet tbody').querySelectorAll('tr.rowgroup').forEach(group=>{const cell=group.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this section and its rows';b.addEventListener('click',()=>{if(confirm('Remove this section and all rows in it?')){let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after}group.remove();refreshSections()}});cell.appendChild(b)}})}refreshSections()}function saveLayout(){const copy=$('#flowSheet').cloneNode(true);copy.querySelectorAll('.row-remove').forEach(x=>x.remove());localStorage.setItem(LAYOUT_KEY,JSON.stringify({table:copy.outerHTML}));$('#status').textContent='Sheet layout saved on this device.'}function loadLayout(){try{const saved=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(saved?.table){const wrap=document.createElement('div');wrap.innerHTML=saved.table;const restored=wrap.firstElementChild;if(restored?.id==='flowSheet')$('#flowSheet').replaceWith(restored)}}catch(e){console.warn('Could not load saved sheet layout',e)}}loadLayout();
+const $=s=>document.querySelector(s);const notes=[];let handoff='';const defaultSheetHTML=$('#flowSheet').outerHTML;const LAYOUT_KEY='cageside-icu-sheet-layout-v2';let customizing=false;function refreshSections(){const sel=$('#rowSection');const groups=[...$('#flowSheet tbody').querySelectorAll('.rowgroup td')].map((td,i)=>({i,name:td.textContent.trim()}));sel.innerHTML=groups.map(g=>`<option value="${g.i}">${g.name}</option>`).join('')}function setCustomize(on){customizing=on;$('#customPanel').classList.toggle('open',on);document.querySelectorAll('.row-remove').forEach(x=>x.remove());if(on){$('#flowSheet tbody').querySelectorAll('tr:not(.rowgroup):not(.section-time-row)').forEach(row=>{const cell=row.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this row';b.addEventListener('click',()=>{if(confirm('Remove this row from the sheet?')){row.remove();refreshSections()}});cell.appendChild(b)}});$('#flowSheet tbody').querySelectorAll('tr.rowgroup').forEach(group=>{const cell=group.cells[0];if(cell&&!cell.querySelector('.row-remove')){const b=document.createElement('button');b.className='row-remove';b.type='button';b.textContent='×';b.title='Remove this section and its rows';b.addEventListener('click',()=>{if(confirm('Remove this section and all rows in it?')){let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after}group.remove();refreshSections()}});cell.appendChild(b)}})}refreshSections()}function saveLayout(){const copy=$('#flowSheet').cloneNode(true);copy.querySelectorAll('.row-remove').forEach(x=>x.remove());localStorage.setItem(LAYOUT_KEY,JSON.stringify({table:copy.outerHTML}));$('#status').textContent='Sheet layout saved on this device.'}function loadLayout(){try{const saved=JSON.parse(localStorage.getItem(LAYOUT_KEY)||'null');if(saved?.table){const wrap=document.createElement('div');wrap.innerHTML=saved.table;const restored=wrap.firstElementChild;if(restored?.id==='flowSheet')$('#flowSheet').replaceWith(restored)}}catch(e){console.warn('Could not load saved sheet layout',e)}}loadLayout();
 if(!$('#flowSheet tbody tr[data-vital="weight"]')){
  const vitals=[...$('#flowSheet tbody tr.rowgroup')].find(r=>/^vitals$/i.test(r.cells[0]?.textContent.trim()||''));
  if(vitals){const row=document.createElement('tr');row.dataset.vital='weight';row.innerHTML='<td>Weight <span class="label-sub">kg</span></td>'+Array.from({length:6},(_,i)=>`<td><input type="number" min="0.001" step="0.001" placeholder="" aria-label="Weight entry ${i+1}"></td>`).join('');vitals.after(row)}
@@ -213,7 +233,7 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
 /* Cageside interaction model: medication administration and structured nursing observations. */
 (function(){
  let weightUnit='kg',clockMode='12';
- const kg=32.4;
+ const kg=Number(document.querySelector('#patientWeight')?.textContent)||32.4;
  const weightValue=document.querySelector('#patientWeight');
  function setWeight(unit){
   weightUnit=unit;
@@ -237,7 +257,7 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
  document.querySelectorAll('.due-dose').forEach(btn=>btn.addEventListener('click',()=>{
   btn.classList.toggle('completed');
   btn.setAttribute('aria-pressed',btn.classList.contains('completed')?'true':'false');
-  btn.textContent=btn.classList.contains('completed')?'✓':btn.dataset.dose;
+  btn.textContent=btn.dataset.dose;
  }));
  const labels={
   appetite:[['G','Good/great'],['N','Normal'],['SI','Some interest'],['NE','Not eating']],
@@ -320,7 +340,7 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
   const input=e.target.closest('input:not([type=checkbox])');if(input)cleanField(input);
  });
  document.addEventListener('click',e=>{if(!e.target.closest('.cageside-cell-menu')&&!e.target.closest('#flowSheet input'))oldMenu()});
- function printSheet(){window.print()}
+ function printSheet(){buildHandoff();window.print()}
  function voiceNote(){
   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Speech){const box=document.querySelector('#noteText');box?.focus();if(box)box.placeholder='Voice dictation is not supported in this browser. Type note here.';return}
@@ -335,6 +355,33 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
  document.querySelector('#cagesideMicText')?.addEventListener('click',voiceNote);
  document.querySelector('#cagesideSheetIcon')?.addEventListener('click',printSheet);
  document.querySelector('#cagesideSheetText')?.addEventListener('click',printSheet);
+})();
+
+/* Per-shift note and task cells; completed entries become neutral grey. */
+(function(){
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ document.querySelectorAll('.note-cell').forEach(btn=>btn.addEventListener('click',()=>{
+  const value=prompt('Nurse note');if(value===null||!value.trim())return;
+  btn.textContent=value.trim();btn.classList.add('has-value');btn.title=value.trim();
+ }));
+ document.querySelectorAll('.todo-cell').forEach(btn=>btn.addEventListener('click',()=>{
+  const value=prompt('DVM task (for example, neuro exam or auscult q4hr)');if(value===null||!value.trim())return;
+  btn.textContent=value.trim();btn.classList.add('has-value');btn.title=value.trim();
+ }));
+ const wt=document.querySelector('#patientWeight');
+ function refreshDose(){
+  const kg=Number(wt?.textContent)||32.4;
+  const mg=kg*1;
+  const ml=mg/10;
+  const label=document.querySelector('#maropitantAmount');
+  const due=document.querySelector('.med-row:not(.infusion-row) .due-dose');
+  if(label)label.textContent='Due: '+ml.toFixed(2)+' mL ('+mg.toFixed(1)+' mg)';
+  if(due){due.dataset.dose=ml.toFixed(2)+' mL';due.textContent=due.classList.contains('completed')?due.dataset.dose:due.dataset.dose;due.setAttribute('aria-label','Maropitant due amount '+ml.toFixed(2)+' milliliters');}
+  const rate=document.querySelector('#ivfDoseRate');
+  if(rate)rate.textContent='90 mL/hr • '+((90*24)/kg).toFixed(1)+' mL/kg/24hr';
+ }
+ refreshDose();
+ const observer=new MutationObserver(refreshDose);if(wt)observer.observe(wt,{childList:true,characterData:true,subtree:true});
 })();
 
 </script></body></html>
