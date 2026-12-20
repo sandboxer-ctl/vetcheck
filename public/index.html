@@ -982,9 +982,10 @@ body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-
 </style>
 
 <style>
-/* Status starts with a quiet placeholder; custom entry appears only for Other. */
+/* Status defaults to the light-gray Choose One prompt until a real option is selected. */
 body.setup-mode #patientSetup select[name="admissionType"]{color:#a2aab2!important}
-body.setup-mode #patientSetup select[name="admissionType"]:valid:not([value=""]){color:#273746!important}
+body.setup-mode #patientSetup select[name="admissionType"]:has(option:checked[value=""]){color:#a2aab2!important}
+body.setup-mode #patientSetup select[name="admissionType"]:has(option:checked:not([value=""])){color:#273746!important}
 body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!important}
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
 </style>
@@ -1356,7 +1357,7 @@ document.addEventListener('click',e=>{
   document.getElementById('patientBreed').textContent=[val('species'),val('breed')].filter(Boolean).join(' · ');
   document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));document.getElementById('weightUnit').textContent='kg';
   document.getElementById('patientIDDisplay').textContent=val('record')?'ID '+val('record'):'';document.getElementById('clientIDDisplay').textContent=val('clientId')?'Client ID '+val('clientId'):'';
-  document.getElementById('patientAdmissionType').textContent=val('admissionType')==='Other'?val('customAdmission'):val('admissionType');
+  document.getElementById('patientAdmissionType').textContent=val('admissionType')==='Other'?(val('customAdmission')||'Other'):(val('admissionType')||'Choose One');
   document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
   const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
@@ -1519,9 +1520,9 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
  const style=document.createElement('style');style.textContent='.cageside-home-button{min-height:36px;padding:7px 11px;border:1px solid #dce8f0;border-radius:9px;background:#fff;color:#456176;font:600 11px Arial,sans-serif}@media(max-width:600px){.cageside-home-button{min-height:36px;padding:6px 9px}}';document.head.appendChild(style);
  form.addEventListener('submit',()=>{
   if(document.body.classList.contains('setup-mode'))return;
-  const fd=new FormData(form),status=clean(fd.get('admissionType'))==='Other'?clean(fd.get('customAdmission'))||'Other':clean(fd.get('admissionType'))||'Hospitalization';
+  const fd=new FormData(form),selectedStatus=clean(fd.get('admissionType')),status=selectedStatus==='Other'?clean(fd.get('customAdmission'))||'Other':selectedStatus;
   const first=clean(fd.get('name')),last=clean(fd.get('familyName'));
-  if(!first)return;
+  if(!first||!selectedStatus)return;
   const key=[first,last,status].join('|').toLocaleLowerCase();
   const existing=patients.findIndex(p=>p.key===key);
   const patient={key,first,last,status,species:clean(fd.get('species'))};
