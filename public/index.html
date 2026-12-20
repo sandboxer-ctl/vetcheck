@@ -1013,6 +1013,38 @@ body.auth-locked> :not(#cagesideLogin):not(style):not(script){display:none!impor
 @media(max-width:480px){#cagesideLogin{padding:18px}#cagesideLogin .auth-card{padding:26px 21px 21px;border-radius:19px}}
 </style>
 
+
+<style id="cageside-treatments-styles">
+#treatmentsPage{display:none;position:fixed;inset:0;z-index:2100;overflow:auto;background:#f7f9fb;color:#253746;padding:calc(10px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
+body.treatments-mode #treatmentsPage{display:block}
+body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treatments-mode>.shell,body.treatments-mode>.cageside-bottom-actions{display:none!important}
+.treatments-inner{max-width:760px;margin:0 auto;padding:0 16px}
+.treatments-brand{font-family:"Cooper Black",Georgia,serif;font-size:29px;letter-spacing:-1px;color:#17364d;padding:6px 2px 14px}
+.treatments-brand span{color:#75b8e5}
+.treatments-nav{display:flex;gap:0;overflow:auto;white-space:nowrap;border-bottom:1px solid #e7ebef;margin:0 -16px;padding:0 10px 10px}
+.treatments-nav button{flex:0 0 auto;border:0;background:transparent;padding:10px 13px;color:#4c5e6c;font:600 12px Arial}
+.treatments-nav button.active{color:#367eae;border-bottom:2px solid #75b8e5}
+.treatments-title{margin:22px 2px 4px;font-size:22px;color:#203444}
+.treatments-intro{margin:0 2px 16px;color:#87939d;font-size:12px}
+.treatment-card{margin:9px 0;border:1px solid #e5ebf0;border-radius:13px;background:#fff;overflow:hidden}
+.treatment-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:13px 15px;list-style:none;cursor:pointer}
+.treatment-card summary::-webkit-details-marker{display:none}
+.treatment-card summary strong{font-size:13px;color:#31495c}
+.treatment-card summary small{display:block;margin-top:3px;color:#8a98a3;font-size:11px;font-weight:400}
+.treatment-card summary:after{content:"";width:8px;height:8px;border-right:2px solid #7890a2;border-bottom:2px solid #7890a2;transform:rotate(45deg);transition:transform .15s}
+.treatment-card[open] summary:after{transform:rotate(225deg)}
+.treatment-body{padding:0 15px 16px;border-top:1px solid #f0f3f5}
+.treatment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.treatment-field{display:grid;gap:5px;min-width:0;color:#687b89;font-size:11px;font-weight:650}
+.treatment-field.full{grid-column:1/-1}
+.treatment-field input,.treatment-field select,.treatment-field textarea{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #dfe7ed;border-radius:8px;background:#fff;color:#293c4a;font:14px Arial}
+.treatment-field textarea{min-height:74px;resize:vertical}
+.treatment-add{margin-top:12px;padding:9px 12px;border:1px solid #d8e6f0;border-radius:8px;background:#f3f9fd;color:#32688d;font:700 11px Arial}
+.treatment-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 0;border-bottom:1px solid #eef2f5}
+.treatment-row:last-child{border-bottom:0}
+.treatment-note{margin:13px 0 0;color:#95a1aa;font-size:10px;line-height:1.45}
+@media(max-width:390px){.treatment-fields{gap:8px}.treatment-field input,.treatment-field select{font-size:13px}}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1508,6 +1540,23 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 .home-session-note{margin:14px 2px 0;color:#99a4ad;font-size:10px;line-height:1.4}
 @media(max-width:420px){#homePage{padding-left:11px;padding-right:11px}.home-brand{font-size:26px}.home-heading{font-size:21px}.home-patient{padding:12px}.home-status{font-size:9px;padding:6px 8px}}
 </style>
+
+<section id="treatmentsPage" aria-label="Treatments workspace">
+ <div class="treatments-inner">
+  <div class="treatments-brand">cageside<span>.</span></div>
+  <nav class="treatments-nav" aria-label="Main navigation">
+   <button type="button" data-treat-nav="patients">Patients</button><button type="button" data-treat-nav="sheets">ICU Sheets</button><button type="button" class="active" data-treat-nav="treatments">Treatments</button><button type="button" data-treat-nav="diagnostics">Diagnostics</button><button type="button" data-treat-nav="handoffs">Handoffs</button>
+  </nav>
+  <h1 class="treatments-title">Treatments</h1><p class="treatments-intro">Patient care orders, schedules, intake and output.</p>
+  <details class="treatment-card" open><summary><span><strong>IVF / CRI</strong><small>IV fluids and continuous-rate infusions</small></span></summary><div class="treatment-body"><div id="treatmentInfusions"></div><button type="button" class="treatment-add" data-add-treatment="infusion">＋ Add IVF / CRI</button></div></details>
+  <details class="treatment-card"><summary><span><strong>Medications</strong><small>Scheduled and as-needed medication orders</small></span></summary><div class="treatment-body"><div id="treatmentMeds"></div><button type="button" class="treatment-add" data-add-treatment="medication">＋ Add medication</button></div></details>
+  <details class="treatment-card"><summary><span><strong>Fluid Balance</strong><small>Track fluid intake, output and totals</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Intake amount (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field">Intake source<select><option value="">Select</option><option>IV fluids</option><option>Oral</option><option>Feeding</option><option>Other</option></select></label><label class="treatment-field">Urine output (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field">Other output (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field full">Notes<textarea placeholder="Additional fluid balance notes"></textarea></label></div></div></details>
+  <details class="treatment-card"><summary><span><strong>Appetite &amp; Feeding</strong><small>Appetite, feeding method and feeding frequency</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Appetite<select><option value="">Select</option><option>Normal</option><option>Increased</option><option>Decreased</option><option>None</option><option>Nauseous</option><option>Not assessed</option></select></label><label class="treatment-field">Feeding method<select><option value="">Select</option><option>Voluntary</option><option>Assisted</option><option>Feeding tube</option><option>Other</option></select></label><label class="treatment-field">Offer food<select><option value="">Select frequency</option><option>q2h</option><option>q4h</option><option>q6h</option><option>q8h</option><option>q12h</option><option>q24h</option><option>As directed</option></select></label><label class="treatment-field">Amount / diet<input placeholder="Diet and amount"></label><label class="treatment-field full">Feeding notes<textarea placeholder="Record intake, tolerance, assistance…"></textarea></label></div></div></details>
+  <details class="treatment-card"><summary><span><strong>Bathroom</strong><small>Urination, bowel movements and scheduled opportunities</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Bathroom opportunity<select><option value="">Select frequency</option><option>q2h</option><option>q4h</option><option>q6h</option><option>q8h</option><option>q12h</option><option>q24h</option><option>As needed</option></select></label><label class="treatment-field">Urination<select><option value="">Select</option><option>Normal</option><option>Increased</option><option>Decreased</option><option>None observed</option><option>Unable to assess</option></select></label><label class="treatment-field">Bowel movement<select><option value="">Select</option><option>Normal</option><option>Soft</option><option>Diarrhea</option><option>Constipated</option><option>None observed</option></select></label><label class="treatment-field">Assistance<select><option value="">Select</option><option>Independent</option><option>Leash walk</option><option>Carry / assist</option><option>Pad / kennel</option><option>Other</option></select></label><label class="treatment-field full">Bathroom notes<textarea placeholder="Record output, appearance, straining, accidents…"></textarea></label></div></div></details>
+  <details class="treatment-card"><summary><span><strong>Other</strong><small>Custom treatment or care instructions</small></span></summary><div class="treatment-body"><div id="treatmentOther"></div><button type="button" class="treatment-add" data-add-treatment="other">＋ Add custom item</button><p class="treatment-note">Custom fields and categories can be defined later.</p></div></details>
+  <p class="treatment-note">Prototype workspace: entries are not yet saved to a patient record or shared between staff.</p>
+ </div>
+</section>
 <section id="homePage" aria-label="Patient census">
  <div class="home-inner">
   <header class="home-top"><div class="home-brand" aria-label="cageside.">cageside<span>.</span></div><div class="home-top-actions"><button type="button" class="home-action-icon" id="homeQuickAdd" aria-label="Add patient">＋</button></div></header><nav class="home-category-nav" aria-label="Main navigation"><button type="button" class="active" data-workspace="patients">Patients</button><button type="button" data-workspace="sheets">ICU Sheets</button><button type="button" data-workspace="treatments">Treatments</button><button type="button" data-workspace="diagnostics">Diagnostics</button><button type="button" data-workspace="handoffs">Handoffs</button></nav>
@@ -1558,7 +1607,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
   document.getElementById('setupStatus').textContent='';
   window.scrollTo({top:0,behavior:'instant'});
  }
- document.getElementById('homeQuickAdd')?.addEventListener('click',showAdmission);const menuTrigger=document.getElementById('homeMenuTrigger'),menu=document.getElementById('homeMenu');menuTrigger?.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuTrigger.setAttribute('aria-expanded',String(opening))});document.querySelectorAll('[data-home-action]').forEach(b=>b.addEventListener('click',()=>{menu.hidden=true;menuTrigger.setAttribute('aria-expanded','false');if(b.dataset.homeAction==='admit')showAdmission();else if(b.dataset.homeAction==='sheet'){document.body.classList.remove('home-mode','setup-mode')}else showHome()}));document.querySelectorAll('[data-workspace]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-workspace]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.workspace==='patients')showHome();else if(b.dataset.workspace==='sheets'){document.body.classList.remove('home-mode','setup-mode')}else{const target=b.dataset.workspace==='handoffs'?document.getElementById('handoff'):b.dataset.workspace==='treatments'?document.getElementById('flowSheet'):null;if(target){document.body.classList.remove('home-mode','setup-mode');target.scrollIntoView({behavior:'smooth',block:'start'})}}}));
+ document.getElementById('homeQuickAdd')?.addEventListener('click',showAdmission);const menuTrigger=document.getElementById('homeMenuTrigger'),menu=document.getElementById('homeMenu');menuTrigger?.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuTrigger.setAttribute('aria-expanded',String(opening))});document.querySelectorAll('[data-home-action]').forEach(b=>b.addEventListener('click',()=>{menu.hidden=true;menuTrigger.setAttribute('aria-expanded','false');if(b.dataset.homeAction==='admit')showAdmission();else if(b.dataset.homeAction==='sheet'){document.body.classList.remove('home-mode','setup-mode')}else showHome()}));document.querySelectorAll('[data-workspace]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-workspace]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.workspace==='patients')showHome();else if(b.dataset.workspace==='sheets'){document.body.classList.remove('home-mode','setup-mode')}else if(b.dataset.workspace==='treatments'){document.body.classList.remove('home-mode','setup-mode');document.body.classList.add('treatments-mode');document.getElementById('treatmentsPage')?.scrollTo({top:0,behavior:'instant'});}else{const target=b.dataset.workspace==='handoffs'?document.getElementById('handoff'):null;if(target){document.body.classList.remove('home-mode','setup-mode','treatments-mode');target.scrollIntoView({behavior:'smooth',block:'start'})}}}));
  document.querySelectorAll('[data-home-sort]').forEach(b=>b.addEventListener('click',()=>{
   sortBy=b.dataset.homeSort;
   document.querySelectorAll('[data-home-sort]').forEach(x=>x.classList.toggle('active',x===b));render();
@@ -1603,6 +1652,35 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 #patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #e5edf3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#536b7d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
 </style>
 <script src="https://unpkg.com/@supabase/supabase-js@2.105.0/dist/umd/supabase.js"></script>
+
+<script id="cageside-treatments-script">
+(function(){
+ const page=document.getElementById('treatmentsPage');if(!page)return;
+ const templates={
+  infusion:[['Fluid / medication','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
+  medication:[['Medication','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
+  other:[['Custom item','text','Define later'],['Schedule','text','Optional'],['Notes','textarea','Details']]
+ };
+ function addRow(type){
+  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='medication'?'#treatmentMeds':'#treatmentOther');
+  const row=document.createElement('div');row.className='treatment-row';
+  templates[type].forEach(([label,kind,placeholder])=>{
+   const wrap=document.createElement('label');wrap.className='treatment-field'+(kind==='textarea'?' full':'');wrap.textContent=label;
+   const field=document.createElement(kind==='textarea'?'textarea':'input');if(kind!=='textarea')field.type=kind;field.placeholder=placeholder;wrap.append(field);row.append(wrap);
+  });
+  target.append(row);
+ }
+ page.querySelectorAll('[data-add-treatment]').forEach(btn=>btn.addEventListener('click',()=>addRow(btn.dataset.addTreatment)));
+ page.querySelectorAll('[data-treat-nav]').forEach(btn=>btn.addEventListener('click',()=>{
+  const dest=btn.dataset.treatNav;
+  if(dest==='treatments')return;
+  document.body.classList.remove('treatments-mode');
+  if(dest==='patients'){document.body.classList.add('home-mode');document.body.classList.remove('setup-mode');}
+  else if(dest==='sheets'){document.body.classList.remove('home-mode','setup-mode');}
+  else {const el=dest==='handoffs'?document.getElementById('handoff'):null;if(el){document.body.classList.remove('home-mode','setup-mode');el.scrollIntoView({behavior:'smooth',block:'start'});}}
+ }));
+})();
+</script>
 <script id="cageside-auth">
 (function(){
  const root=document.getElementById('cagesideLogin');
