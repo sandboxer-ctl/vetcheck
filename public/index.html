@@ -1253,7 +1253,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
      <div class="diagnostic-group-title">BLOODWORK</div>
      <div id="bloodworkOrderList" class="bloodwork-order-list">
       <div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field">Test<select name="bloodworkType"><option value="">Select bloodwork</option><option>PCV/TS</option><option>CBC</option><option>iSTAT</option><option>PCV/TS + iSTAT</option><option>Chemistry</option><option>Electrolytes</option><option>Coagulation</option><option>Blood glucose</option></select></label>
+       <label class="setup-field">Test<select name="bloodworkType"><option value="">Select bloodwork</option><option>PCV/TS</option><option>CBC</option><option>iSTAT</option><option>PCV/TS + iSTAT</option><option>Chemistry</option><option>Electrolytes</option><option>Coagulation</option><option>Blood glucose</option><option value="Other">Other</option></select></label>
+       <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
        <label class="setup-field">Start time<input name="bloodworkStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></label>
        <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
       </div>
@@ -2797,6 +2798,19 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);}))).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){const list=document.getElementById('bloodworkOrderList'),first=list.querySelector('[data-bloodwork-order]'),clone=first.cloneNode(true);clone.querySelector('select').value='';const input=clone.querySelector('input[list="quarterHourTimes"]');input.value='';input.dataset.clockEnhanced='';delete input.dataset.period;const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(input,old);old.remove();}list.append(clone);scan(clone);}});
  document.addEventListener('click',e=>{const b=e.target.closest('.bloodwork-remove');if(!b)return;const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');if(rows.length>1)b.closest('[data-bloodwork-order]').remove();else{const row=b.closest('[data-bloodwork-order]');row.querySelector('select').value='';const input=row.querySelector('input[list="quarterHourTimes"]');if(input)input.value='';}});
+})();
+</script>
+
+<style id="bloodwork-other-option-style">
+#patientSetup .bloodwork-order .bloodwork-custom-wrap{grid-column:1 / -2}
+#patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden]{display:none!important}
+</style>
+<script id="bloodwork-other-option-behavior">
+(function(){
+ function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
+ document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]').forEach(sync);
+ document.addEventListener('change',e=>{if(e.target.matches('#bloodworkOrderList select[name="bloodworkType"]'))sync(e.target.closest('[data-bloodwork-order]'));});
+ document.addEventListener('click',e=>{if(e.target.closest('#addBloodworkOrder')){setTimeout(()=>{const rows=document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]');const row=rows[rows.length-1];if(row){const input=row.querySelector('input[name="bloodworkCustom"]');if(input){input.value='';input.required=false;}sync(row);}},0);}});
 })();
 </script>
 </body>
