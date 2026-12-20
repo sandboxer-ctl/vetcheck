@@ -1327,6 +1327,118 @@ document.addEventListener('click',e=>{
 })();
 </script>
 
+
+<style>
+/* Cageside patient census: simple, mobile-first landing page. */
+#homePage{display:none;position:fixed;inset:0;z-index:2000;overflow:auto;background:#f6f9fc;color:#253746;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
+body.home-mode #homePage{display:block}
+body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
+.home-inner{width:100%;max-width:760px;margin:0 auto}
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 1px 18px}
+.home-brand{font-family:"Cooper Black",Georgia,serif;font-size:29px;font-weight:400;letter-spacing:-1.1px;color:#172b3b;white-space:nowrap}
+.home-brand span{color:#75b8e5}
+.home-new{border:0;border-radius:10px;background:#5b9dcc;color:#fff;font:700 13px Arial,sans-serif;padding:11px 15px;min-height:42px}
+.home-heading{margin:5px 0 3px;font-size:23px;line-height:1.2;letter-spacing:-.5px;color:#203444}
+.home-subtitle{margin:0;color:#7b8995;font-size:12px}
+.home-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
+.home-sort{display:inline-flex;padding:3px;border:1px solid #dce8f0;border-radius:999px;background:#fff;gap:2px}
+.home-sort button{border:0;border-radius:999px;background:transparent;color:#687b89;padding:8px 12px;font:600 11px Arial,sans-serif;min-height:34px}
+.home-sort button.active{background:#dceefa;color:#285b7c}
+.home-count{font-size:11px;color:#82909b;white-space:nowrap}
+.home-search{width:100%;min-height:43px;padding:10px 12px;border:1px solid #e1e9ef;border-radius:10px;background:#fff;font:14px Arial,sans-serif;color:#253746;outline:none}
+.home-search:focus{border-color:#91c4e6;box-shadow:0 0 0 2px #eaf5fc}
+.home-list{display:grid;gap:7px;margin-top:10px}
+.home-patient{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border:1px solid #e6edf2;border-radius:11px;background:#fff;text-align:left;min-height:66px}
+.home-patient-main{display:grid;gap:4px;min-width:0}
+.home-patient-name{font-size:14px;font-weight:700;color:#2a3b49;overflow-wrap:anywhere}
+.home-patient-meta{font-size:10px;color:#84919b}
+.home-status{flex:0 0 auto;border-radius:999px;padding:6px 9px;background:#eaf5fc;color:#356c91;font-size:10px;font-weight:700;white-space:nowrap}
+.home-status[data-status="Outpatient"]{background:#e5f3ff;color:#326b91}
+.home-status[data-status="Hospitalization"]{background:#dceefa;color:#285b7c}
+.home-status[data-status="Medical Boarding"]{background:#f0f3f6;color:#667786}
+.home-status[data-status="Other"]{background:#f1f3f5;color:#66717b}
+.home-empty{margin-top:12px;padding:32px 18px;border:1px dashed #d7e3ec;border-radius:12px;background:rgba(255,255,255,.75);text-align:center}
+.home-empty strong{display:block;margin-bottom:5px;color:#405567;font-size:13px}
+.home-empty p{margin:0;color:#84919b;font-size:11px;line-height:1.5}
+.home-session-note{margin:14px 2px 0;color:#99a4ad;font-size:10px;line-height:1.4}
+@media(max-width:420px){#homePage{padding-left:11px;padding-right:11px}.home-brand{font-size:26px}.home-heading{font-size:21px}.home-patient{padding:12px}.home-status{font-size:9px;padding:6px 8px}}
+</style>
+<section id="homePage" aria-label="Patient census">
+ <div class="home-inner">
+  <header class="home-top"><div class="home-brand">cageside<span>.</span></div><button type="button" class="home-new" id="homeNewPatient">+ New patient</button></header>
+  <h1 class="home-heading">ICU census</h1><p class="home-subtitle">All admitted patients, organized at a glance.</p>
+  <div class="home-tools"><div class="home-sort" role="group" aria-label="Sort patients by"><button type="button" class="active" data-home-sort="first">First name</button><button type="button" data-home-sort="last">Last name</button></div><span class="home-count" id="homeCount">0 patients</span></div>
+  <input class="home-search" id="homeSearch" type="search" placeholder="Find a patient…" aria-label="Search patients">
+  <div class="home-list" id="homePatientList"></div>
+  <div class="home-empty" id="homeEmpty"><strong>No patients yet</strong><p>New admissions will appear here, sorted alphabetically.</p></div>
+  <p class="home-session-note">This census currently lasts for this open app session only. Patient records are not saved or synced yet.</p>
+ </div>
+</section>
+<script>
+/* Session-only census. No patient details are written to browser storage. */
+(function(){
+ const home=document.getElementById('homePage'),form=document.getElementById('patientSetupForm');
+ if(!home||!form)return;
+ const patients=[];let sortBy='first';
+ const list=document.getElementById('homePatientList'),empty=document.getElementById('homeEmpty'),count=document.getElementById('homeCount'),search=document.getElementById('homeSearch');
+ const clean=s=>String(s||'').trim();
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  const q=clean(search.value).toLocaleLowerCase();
+  const rows=patients.filter(p=>(p.first+' '+p.last+' '+p.status+' '+p.species).toLocaleLowerCase().includes(q));
+  rows.sort((a,b)=>{
+   const primary=sortBy==='first'?a.first:b.last,other=sortBy==='first'?b.first:a.last;
+   return primary.localeCompare(other,undefined,{sensitivity:'base'})||
+    (sortBy==='first'?a.last.localeCompare(b.last,undefined,{sensitivity:'base'}):a.first.localeCompare(b.first,undefined,{sensitivity:'base'}));
+  });
+  count.textContent=patients.length+' '+(patients.length===1?'patient':'patients');
+  list.innerHTML=rows.map(p=>'<div class="home-patient" role="group"><span class="home-patient-main"><span class="home-patient-name">'+esc([p.first,p.last].filter(Boolean).join(' '))+'</span><span class="home-patient-meta">'+esc(p.species||'Species not entered')+'</span></span><span class="home-status" data-status="'+esc(p.status)+'">'+esc(p.status)+'</span></div>').join('');
+  empty.hidden=rows.length>0;
+  if(q&&rows.length===0){empty.hidden=false;empty.querySelector('strong').textContent='No matching patients';empty.querySelector('p').textContent='Try another name or status.'}
+  else {empty.querySelector('strong').textContent=patients.length?'No matching patients':'No patients yet';empty.querySelector('p').textContent=patients.length?'Try another name or status.':'New admissions will appear here, sorted alphabetically.'}
+ }
+ function showHome(){document.body.classList.add('home-mode');document.body.classList.remove('setup-mode');home.scrollTop=0;render()}
+ function showAdmission(){
+  document.body.classList.remove('home-mode');document.body.classList.add('setup-mode');
+  form.reset();
+  document.getElementById('setupMedications')?.replaceChildren();
+  document.getElementById('setupTreatments')?.replaceChildren();
+  const patientDetails=form.querySelector('details.setup-card');
+  if(patientDetails)patientDetails.open=true;
+  form.querySelectorAll('details.setup-card').forEach((d,i)=>{if(i>0)d.open=false});
+  document.getElementById('customAdmissionWrap').hidden=true;
+  ['customFluidWrap','customAdditiveWrap','customAdditiveUnitWrap','customFluidTimeWrap'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
+  document.querySelectorAll('[data-primary-role]').forEach(b=>b.classList.toggle('active',b.dataset.primaryRole==='LVT'));
+  const hidden=form.querySelector('input[name="primaryRole"]');if(hidden)hidden.value='LVT';
+  document.querySelectorAll('[data-setup-weight]').forEach(b=>b.classList.toggle('active',b.dataset.setupWeight==='lb'));
+  form.elements.weight.dataset.unit='lb';
+  document.getElementById('setupStatus').textContent='';
+  window.scrollTo({top:0,behavior:'instant'});
+ }
+ document.getElementById('homeNewPatient').addEventListener('click',showAdmission);
+ document.querySelectorAll('[data-home-sort]').forEach(b=>b.addEventListener('click',()=>{
+  sortBy=b.dataset.homeSort;
+  document.querySelectorAll('[data-home-sort]').forEach(x=>x.classList.toggle('active',x===b));render();
+ }));
+ search.addEventListener('input',render);
+ const homeButton=document.createElement('button');homeButton.type='button';homeButton.className='cageside-home-button';homeButton.textContent='Patients';homeButton.addEventListener('click',showHome);
+ document.querySelector('.cageside-toolbar')?.querySelector('.cageside-tools')?.prepend(homeButton);
+ const style=document.createElement('style');style.textContent='.cageside-home-button{min-height:36px;padding:7px 11px;border:1px solid #dce8f0;border-radius:9px;background:#fff;color:#456176;font:600 11px Arial,sans-serif}@media(max-width:600px){.cageside-home-button{min-height:36px;padding:6px 9px}}';document.head.appendChild(style);
+ form.addEventListener('submit',()=>{
+  if(document.body.classList.contains('setup-mode'))return;
+  const fd=new FormData(form),status=clean(fd.get('admissionType'))==='Other'?clean(fd.get('customAdmission'))||'Other':clean(fd.get('admissionType'))||'Hospitalization';
+  const first=clean(fd.get('name')),last=clean(fd.get('familyName'));
+  if(!first)return;
+  const key=[first,last,status].join('|').toLocaleLowerCase();
+  const existing=patients.findIndex(p=>p.key===key);
+  const patient={key,first,last,status,species:clean(fd.get('species'))};
+  if(existing>=0)patients[existing]=patient;else patients.push(patient);
+  render();
+ },false);
+ showHome();
+})();
+</script>
+
 </body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
