@@ -1211,7 +1211,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" aria-label="Weight required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
-    <label class="setup-field signalment-age">Age * <span class="age-unit">(years or months)</span> <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" placeholder="0" inputmode="numeric" aria-label="Age in years"><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="0" inputmode="numeric" aria-label="Age in months"><span class="age-unit">months</span></span></span></label>
+    <label class="setup-field signalment-age">Age * <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" placeholder="0" inputmode="numeric" aria-label="Age in years"><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="0" inputmode="numeric" aria-label="Age in months"><span class="age-unit">months</span></span></span></label>
     <label class="setup-field signalment-sex">Sex *<select name="sex" required><option value="">Select</option><option value="FS">Female Spayed (FS)</option><option value="FI">Female Intact (FI)</option><option value="MN">Male Neutered (MN)</option><option value="MI">Male Intact (MI)</option></select></label>
     <label class="setup-field signalment-name">Patient Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
@@ -3063,3 +3063,13 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 </script>
 
 <style id="bp-frequency-top-alignment">#patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.vital-frequency{align-self:start!important;margin-top:0!important}</style>
+
+<style id="age-and-compact-vital-time">
+#patientSetup .signalment-age{position:relative}
+#patientSetup .signalment-age>.age-unit{position:absolute;left:42px;top:0;font-size:10px!important;font-weight:400;color:#8996a1}
+#patientSetup .vitals-bulk-start .setup-field{max-width:150px!important}
+#patientSetup .vitals-bulk-start input[type="time"],
+#patientSetup .vital-start-time input[type="time"]{min-height:32px!important;height:32px!important;padding:4px 6px!important;font-size:12px!important}
+#patientSetup .vitals-bulk-start{align-items:end}
+#patientSetup .vital-start-time{font-size:10px!important}
+</style>
