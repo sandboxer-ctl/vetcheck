@@ -1263,10 +1263,16 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
     </div>
     <div class="diagnostic-group">
      <div class="diagnostic-group-title">IMAGING</div>
-     <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="Radiographs (Rads)">Radiographs (Rads)</label><label><input type="checkbox" name="diagnostics" value="Ultrasound">Ultrasound</label></div>
+     <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list">
+      <div class="bloodwork-order imaging-order" data-imaging-order>
+       <label class="setup-field">Imaging<select name="imagingType"><option value="">Select</option><option>TXR</option><option>AXR</option><option>AUS</option><option>POCUS</option><option>PLUR</option><option>La:AO</option><option>CT</option><option>1V</option><option value="Other">Other</option></select></label>
+       <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
+       <label class="setup-field">Start time<input name="imagingStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></label>
+       <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
+      </div>
+     </div>
+     <button type="button" class="setup-add" id="addImagingOrder">＋ Add imaging</button>
     </div>
-    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Imaging start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="05:45" autocomplete="off"></div>
-    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">Imaging frequency</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
@@ -2821,6 +2827,33 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .ampm-option.active{background:#4f91c2!important;color:#fff!important;box-shadow:0 1px 4px rgba(39,91,130,.25)!important}
 #patientSetup .ampm-option:focus-visible{outline:2px solid #347fb4!important;outline-offset:2px!important}
 </style>
+<style id="imaging-order-style">
+#patientSetup .imaging-order-list{display:grid;gap:8px;margin:9px 0}
+#patientSetup .imaging-order .imaging-custom-wrap{grid-column:1 / -2}
+#patientSetup .imaging-order .imaging-custom-wrap[hidden]{display:none!important}
+</style>
+<script id="imaging-order-behavior">
+(function(){
+ function sync(row){const sel=row.querySelector('select[name="imagingType"]'),wrap=row.querySelector('.imaging-custom-wrap'),input=row.querySelector('input[name="imagingCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
+ document.querySelectorAll('#imagingOrderList [data-imaging-order]').forEach(sync);
+ document.addEventListener('change',e=>{if(e.target.matches('#imagingOrderList select[name="imagingType"]'))sync(e.target.closest('[data-imaging-order]'));});
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#addImagingOrder')){
+   const list=document.getElementById('imagingOrderList'),first=list.querySelector('[data-imaging-order]'),clone=first.cloneNode(true);
+   clone.querySelector('select[name="imagingType"]').value='';
+   const custom=clone.querySelector('input[name="imagingCustom"]');custom.value='';custom.required=false;
+   const time=clone.querySelector('input[list="quarterHourTimes"]');time.value='';time.dataset.clockEnhanced='';
+   delete time.dataset.period;
+   const old=clone.querySelector('.time-entry');if(old){old.parentNode.insertBefore(time,old);old.remove();}
+   list.append(clone);sync(clone);
+  }
+  const remove=e.target.closest('.imaging-remove');if(!remove)return;
+  const rows=document.querySelectorAll('#imagingOrderList [data-imaging-order]');
+  if(rows.length>1)remove.closest('[data-imaging-order]').remove();
+  else{const row=remove.closest('[data-imaging-order]');row.querySelector('select[name="imagingType"]').value='';row.querySelector('input[name="imagingCustom"]').value='';row.querySelector('input[list="quarterHourTimes"]').value='';sync(row);}
+ });
+})();
+</script>
 </body>
 </html>
 
