@@ -256,6 +256,7 @@ body.setup-mode #patientSetup{display:block}
 #patientIDDisplay{font-size:10px;color:#77808b}#patientAdmissionType{font-size:10px;color:#54745f;font-weight:700}
 @media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
+.setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;color:#27313b;font:inherit}
 </style>
 </head>
 <body>
@@ -274,7 +275,7 @@ body.setup-mode #patientSetup{display:block}
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Patient admission</h1><p class="setup-subtitle">Enter patient details and clinician-directed orders to create the treatment sheet.</p></div>
  <form id="patientSetupForm">
   <section class="setup-card"><div class="setup-card-head"><div><h2>Admission type</h2></div></div>
-   <div class="setup-choice-row" role="group" aria-label="Admission type"><label><input type="radio" name="admissionType" value="Hospitalization" checked> Hospitalization</label><label><input type="radio" name="admissionType" value="Outpatient" > Outpatient</label><label><input type="radio" name="admissionType" value="Medical Boarding" > Medical Boarding</label><label><input type="radio" name="admissionType" value="Other" > Other</label></div>
+   <label class="setup-field setup-admission-select">Admission type<select name="admissionType" aria-label="Admission type"><option value="Hospitalization" selected>Hospitalization</option><option value="Outpatient">Outpatient</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Patient name and weight are required.</p></div></div>
@@ -590,7 +591,7 @@ document.addEventListener('click',e=>{
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
- form.querySelectorAll('[name=admissionType]').forEach(x=>x.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other'));
+ form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  form.elements.fluidType.addEventListener('change',()=>document.getElementById('customFluidWrap').hidden=form.elements.fluidType.value!=='Other');
  form.querySelectorAll('[name=fluidAdditives]').forEach(x=>x.addEventListener('change',()=>document.getElementById('customAdditiveWrap').hidden=!selected('fluidAdditives').includes('Other')));
  [['fluidUnit','fluidCustomUnit'],['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
