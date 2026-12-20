@@ -982,10 +982,10 @@ body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-
 </style>
 
 <style>
-/* Status defaults to the light-gray Choose One prompt until a real option is selected. */
-body.setup-mode #patientSetup select[name="admissionType"]{color:#a2aab2!important}
-body.setup-mode #patientSetup select[name="admissionType"]:has(option:checked[value=""]){color:#a2aab2!important}
-body.setup-mode #patientSetup select[name="admissionType"]:has(option:checked:not([value=""])){color:#273746!important}
+/* Empty prompts across patient setup stay light gray; actual selections use dark text. */
+body.setup-mode #patientSetup select{color:#273746!important}
+body.setup-mode #patientSetup select:has(option:checked[value=""]){color:#a2aab2!important}
+body.setup-mode #patientSetup select option[value=""]{color:#a2aab2!important}
 body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!important}
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
 </style>
