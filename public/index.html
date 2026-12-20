@@ -1524,12 +1524,7 @@ document.addEventListener('click',e=>{
  }
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
- form.elements.fluidType.addEventListener('change',()=>document.getElementById('customFluidWrap').hidden=form.elements.fluidType.value!=='Other');
- form.elements.fluidAdditive.addEventListener('change',()=>document.getElementById('customAdditiveWrap').hidden=form.elements.fluidAdditive.value!=='Other');
- form.elements.fluidAdditiveUnit.addEventListener('change',()=>document.getElementById('customAdditiveUnitWrap').hidden=form.elements.fluidAdditiveUnit.value!=='Other');
- const startSelect=form.elements.fluidStartTime;
- for(let minutes=0;minutes<1440;minutes+=15){const h=String(Math.floor(minutes/60)).padStart(2,'0'),m=String(minutes%60).padStart(2,'0'),o=document.createElement('option');o.value=h+':'+m;o.textContent=h+':'+m;startSelect.insertBefore(o,startSelect.querySelector('option[value="custom"]'));}
- startSelect.addEventListener('change',()=>document.getElementById('customFluidTimeWrap').hidden=startSelect.value!=='custom');
+ [['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap'],['criType','customCRIWrap']].forEach(([name,id])=>{const el=form.elements[name],wrap=document.getElementById(id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
@@ -1586,43 +1581,7 @@ document.addEventListener('click',e=>{
  form.addEventListener('submit',e=>{e.preventDefault();validateAge();if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
 })();
 </script>
-<script>
-(function(){
- const form=document.getElementById('patientSetupForm');
- if(!form)return;
- const cards=[...form.querySelectorAll(':scope > .setup-card')];
- const config=[
-  {label:'Patient',index:0},
-  {label:'Care team',index:2},
-  {label:'Fluids',index:3},
-  {label:'Diagnostics',index:4},
-  {label:'Medications',index:5},
-  {label:'Other',index:6}
- ];
- cards.forEach((card,i)=>card.id='setup-card-'+i);
- const nav=document.createElement('nav');
- nav.id='setupCategoryNav';nav.setAttribute('aria-label','Admission sections');
- config.forEach((item,i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=item.label;
-  b.addEventListener('click',()=>{
-   nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-   b.classList.add('active');
-   cards[item.index]?.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  if(i===0)b.classList.add('active');
-  nav.appendChild(b);
- });
- document.querySelector('.cageside-toolbar')?.after(nav);
- const observer=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-  if(!visible)return;
-  const idx=Number(visible.target.id.replace('setup-card-',''));
-  const match=config.find(x=>x.index===idx);
-  if(match){const i=config.indexOf(match);nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}
- },{rootMargin:'-20% 0px -65% 0px',threshold:[0,.2,.5]});
- cards.forEach(card=>observer.observe(card));
-})();
-</script>
+
 
 
 <script>\n/* Keep Patient Info and Treatments as the two clean setup panels. */
