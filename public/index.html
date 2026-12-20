@@ -342,6 +342,29 @@ body.setup-mode #patientSetup{display:block}
 .setup-signalment-grid .signalment-age .age-part{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:68px}
 .setup-signalment-grid .signalment-age .age-unit{display:block;line-height:1.2;text-align:center;font-size:11px;white-space:nowrap}
 @media(max-width:560px){.setup-signalment-grid .signalment-age .age-part{min-width:58px}.setup-signalment-grid .signalment-age .age-unit{font-size:10px}}
+
+/* Compact signalment row: weight left, age right on phones and tablets. */
+@media(max-width:900px){
+ #patientSetup .setup-signalment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+ #patientSetup .setup-signalment-grid .signalment-weight{grid-column:1;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-age{grid-column:2;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-sex{grid-column:1 / -1;min-width:0}
+ #patientSetup .setup-signalment-grid .setup-weight-control{display:flex;align-items:center;gap:5px;min-width:0}
+ #patientSetup .setup-signalment-grid .setup-weight-control>input{width:76px;max-width:calc(100% - 88px);min-width:0;flex:0 1 76px;padding:8px 7px}
+ #patientSetup .setup-signalment-grid .setup-segment{display:flex;flex:0 0 auto}
+ #patientSetup .setup-signalment-grid .setup-segment button{min-height:40px;padding:6px 8px}
+ #patientSetup .setup-signalment-grid .signalment-age .setup-inline{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-age .age-part{display:flex;align-items:center;gap:3px;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:42px;min-width:0;min-height:40px;padding:6px 3px}
+ #patientSetup .setup-signalment-grid .signalment-age .age-unit{font-size:10px;white-space:nowrap}
+}
+@media(max-width:390px){
+ #patientSetup .setup-signalment-grid{column-gap:7px}
+ #patientSetup .setup-signalment-grid .setup-weight-control>input{width:64px;max-width:calc(100% - 78px);flex-basis:64px}
+ #patientSetup .setup-signalment-grid .setup-segment button{padding:5px 6px}
+ #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:36px}
+}
+
 </style>
 </head>
 <body>
