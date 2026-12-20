@@ -58,19 +58,16 @@ body{background:#fff}
 .panel-head .top-actions button{display:none!important}
 .cageside-toolbar{position:sticky;top:0;z-index:120;margin:0;padding:9px max(14px,calc((100vw - 1320px)/2 + 20px));background:#fff;border-bottom:1px solid #e2e6eb;min-height:56px}
 .cageside-logo{font-size:22px;letter-spacing:-1.15px;font-weight:900}
-.cageside-logo-mark{width:30px;height:30px;border-radius:9px;background:#17191d}
+.cageside-logo-mark{width:30px;height:30px;border-radius:9px;background:var(--blue)}
 .cageside-tools{gap:9px}
 .cageside-icon{width:38px;height:38px;border-radius:10px;border-color:#d8dde4}
-#flowSheet td input:not([type=checkbox]){display:block;width:100%;min-width:34px;height:29px;min-height:29px;background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:3px;box-shadow:none!important;padding:2px 5px;cursor:pointer}
-#flowSheet td input:not([type=checkbox])::placeholder{opacity:0!important;color:transparent!important}
-#flowSheet td input:not([type=checkbox]):focus{outline:2px solid #8eb3ff!important;outline-offset:1px}
 .cageside-bottom-actions{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,64px);padding:14px 10px 20px;margin-top:10px;background:#fff;border-top:1px solid #e5e8ec}
 .cageside-bottom-actions button{font-size:12px;font-weight:650;color:#343a40}
 @media(max-width:720px){.cageside-toolbar{padding:7px 12px;min-height:52px}.shell{padding:10px 8px}.cageside-bottom-actions{justify-content:space-around;gap:4px}}
 
 .cageside-toolbar{position:sticky;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border-bottom:1px solid #dfe4e9;min-height:48px}
 .cageside-logo{display:flex;align-items:center;gap:8px;color:#222;font-size:21px;font-weight:850;letter-spacing:-1px}
-.cageside-logo-mark{width:27px;height:27px;border-radius:8px;background:#17191d;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:0}
+.cageside-logo-mark{width:27px;height:27px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:0}
 .cageside-tools{display:flex;align-items:center;gap:8px}
 .cageside-icon{width:36px;height:36px;padding:0;border:1px solid #dfe4e9;border-radius:9px;background:#fff;color:#202328;display:grid;place-items:center}
 .cageside-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -338,15 +335,15 @@ body.setup-mode #patientSetup{display:block}
 <div class="custom-panel no-print" id="customPanel"><div class="panel-head"><div><strong style="font-size:12px">Build your sheet</strong><div class="section-note">Add the monitoring fields and care rows your hospital uses. Changes can be saved on this device.</div></div><button id="closeCustomize">Done</button></div><div class="custom-grid"><label>Section<select id="rowSection"></select></label><label>Row name<input id="rowName" placeholder="e.g. Blood glucose"></label><label>Details / units<input id="rowDetail" placeholder="e.g. mmol/L"></label><button class="primary" id="addCustomRow">Add row</button></div><div class="custom-grid" style="grid-template-columns:1fr auto;margin-top:8px"><label>New section<input id="sectionName" placeholder="e.g. Respiratory support"></label><button id="addCustomSection">Add section</button></div><div class="custom-hint">While customizing, use × beside a row name to remove it. Existing patient entries remain in the sheet. Save layout stores the structure and entries locally in this browser.</div><div class="note-actions"><button id="resetLayout">Restore default</button><button class="primary" id="saveLayout">Save sheet layout</button></div></div>
 <div class="sticky-timebar"><div class="sticky-time-scroll" id="stickyTimeScroll"><table class="sheet" id="stickyTimeTable"><thead><tr id="stickyTimeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead></table></div></div><div class="sticky-sectionbar" id="stickySectionBar" aria-live="polite"></div><div class="sheet-wrap" id="sheetBodyScroll"><table class="sheet" id="flowSheet"><thead><tr id="timeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead><tbody>
 <tr class="rowgroup"><td colspan="7">Vitals</td></tr>
-<tr data-vital="weight"><td>Weight <span class="label-sub">kg</span></td><td><input aria-label="Weight at 8:00 PM" type="number" min="0.001" step="0.001" value="32.4"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td></tr>
-<tr><td>Temperature <span class="label-sub">°F</span></td><td><input value="101.8"></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr><td>Heart rate <span class="label-sub">bpm</span></td><td><input value="112"></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr><td>Respiratory rate <span class="label-sub">/min</span></td><td><input value="28"></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+<tr data-vital="weight"><td>Weight <span class="label-sub">kg</span></td><td><input aria-label="Weight at 8:00 PM" type="number" min="0.001" step="0.001" ></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td><td><input type="number" min="0.001" step="0.001"></td></tr>
+<tr><td>Temperature <span class="label-sub">°F</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+<tr><td>Heart rate <span class="label-sub">bpm</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+<tr><td>Respiratory rate <span class="label-sub">/min</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr><td>Blood pressure <span class="label-sub">systolic · mmHg</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr class="rowgroup"><td colspan="7">Treatments</td></tr>
 
 
-<tr class="med-row infusion-row"><td><strong>Metoclopramide</strong><span class="label-sub">CRI • mL/hr</span><span class="label-sub">Dose per DVM order • mg/kg/24hr</span></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td><td><button class="due-dose cri-dose" type="button" data-dose="Enter mL/hr" aria-label="Enter metoclopramide CRI rate">Enter rate</button></td></tr>
+
 <tr class="rowgroup"><td colspan="7">Fluid Balance</td></tr>
 <tr class="choice-row" data-choice="appetite"><td><strong>Appetite</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td><td><button class="choice-cell" type="button" data-kind="appetite" aria-label="Record appetite"> </button></td></tr>
 <tr class="choice-row" data-choice="vomiting"><td><strong>Vomiting</strong><span class="label-sub" data-current-label>Not recorded</span></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td><td><button class="choice-cell" type="button" data-kind="yesno" aria-label="Record vomiting"> </button></td></tr>
@@ -424,11 +421,12 @@ function buildHandoff(){
 /* Cageside interaction model: medication administration and structured nursing observations. */
 (function(){
  let weightUnit='kg',clockMode='12';
- const kg=Number(document.querySelector('#patientWeight')?.textContent)||32.4;
  const weightValue=document.querySelector('#patientWeight');
  function setWeight(unit){
+  const current=Number(weightValue?.textContent);
+  const kg=weightUnit==='kg'?current:current/2.2046226218;
   weightUnit=unit;
-  weightValue.textContent=unit==='kg'?kg.toFixed(1):(kg*2.2046226218).toFixed(1);
+  if(weightValue)weightValue.textContent=Number.isFinite(kg)&&kg>0?(unit==='kg'?kg:kg*2.2046226218).toFixed(1):'';
   document.querySelector('#weightUnit').textContent=unit;
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit===unit));
  }
