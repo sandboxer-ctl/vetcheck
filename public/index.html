@@ -388,10 +388,10 @@ body.setup-mode #patientSetup{display:block}
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Weight, Age, Sex, and Patient Name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><span>Weight</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
-    <label class="setup-field signalment-age">Age <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
-    <label class="setup-field signalment-sex">Sex<select name="sex" required><option value="">Select sex</option><option value="FS">FS · Female spayed</option><option value="FI">FI · Intact female</option><option value="MN">MN · Male neutered</option><option value="MI">MI · Intact male</option></select></label>
-    <label class="setup-field signalment-name">Patient name<input name="name" required placeholder="First Name"></label>
+    <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
+    <label class="setup-field signalment-age">Age * <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
+    <label class="setup-field signalment-sex">Sex *<select name="sex" required><option value="">Select sex</option><option value="FS">FS · Female spayed</option><option value="FI">FI · Intact female</option><option value="MN">MN · Male neutered</option><option value="MI">MI · Intact male</option></select></label>
+    <label class="setup-field signalment-name">Patient Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
     <label class="setup-field signalment-species">Species<select name="species"><option value="">Select species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></label>
     <label class="setup-field signalment-breed">Breed<select name="breed"><option value="">Select breed / type</option></select></label>
@@ -405,7 +405,7 @@ body.setup-mode #patientSetup{display:block}
    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Currently in Charge"></label>
    <div class="setup-field"><div class="setup-primary-line"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span></div><input name="primaryLVT" placeholder="Most Recent Caregiver"></div>
-   <label class="setup-field">Additional Care Team<input name="additionalMembers" placeholder="Specialists, Prev. Assigned, etc."></label>
+   <label class="setup-field">Other<input name="additionalMembers" placeholder="Optional"></label>
   </div></section>
   <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
    <div class="setup-grid">
