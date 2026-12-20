@@ -979,6 +979,13 @@ body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-
 }
 </style>
 
+<style>
+/* Status starts with a quiet placeholder; custom entry appears only for Other. */
+body.setup-mode #patientSetup select[name="admissionType"]{color:#a2aab2!important}
+body.setup-mode #patientSetup select[name="admissionType"]:valid:not([value=""]){color:#273746!important}
+body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!important}
+body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
+</style>
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
@@ -996,7 +1003,7 @@ body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Admit New Patient</h1></div>
  <form id="patientSetupForm">
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
-   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected aria-label="Blank"></option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
+   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected disabled>Choose One</option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
