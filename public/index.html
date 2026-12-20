@@ -49,7 +49,7 @@ body{background:#fff}
  .sheet th:first-child,.sheet td:first-child{min-width:145px;width:145px}
 }
 
-<style id="cageside-ui-revision">
+/* Cageside UI revision styles */
 /* Compact branded header and blank, selectable treatment cells */
 
 /* Remove the legacy text header and workspace tabs so the compact brand bar is the only header. */
@@ -146,7 +146,38 @@ body{background:#fff}
  .sticky-sectionbar{top:189px!important}
 }
 @media print{.patient.cageside-patient{position:static!important;top:auto!important}}
-</style>
+
+/* Final mobile-first light UI overrides */
+:root{color-scheme:light!important}
+html,body{background:#fff!important;color:#252a30!important;overflow-x:hidden!important}
+.cageside-toolbar,.patient.cageside-patient,.panel,.panel-head,.sticky-timebar,.sticky-time-scroll,.sheet-wrap,.cageside-bottom-actions{background:#fff!important;color:#252a30!important}
+#flowSheet,.sticky-timebar .sheet{width:100%!important;min-width:0!important;table-layout:fixed!important;background:#fff!important;color:#252a30!important}
+#flowSheet th,#flowSheet td,.sticky-timebar .sheet th{min-width:0!important;background:#fff!important;color:#252a30!important}
+#flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:112px!important;min-width:112px!important;max-width:112px!important;background:#f7f8fa!important;color:#252a30!important}
+#flowSheet th:not(:first-child),#flowSheet td:not(:first-child),.sticky-timebar .sheet th:not(:first-child){width:auto!important;min-width:0!important;padding-left:2px!important;padding-right:2px!important}
+#flowSheet td input:not([type=checkbox]){width:100%!important;min-width:0!important;background:#fff!important;color:#252a30!important;border:1px solid #e5e8ec!important;border-radius:5px!important}
+#flowSheet .rowgroup td{background:#f4f5f6!important;color:#59636e!important}
+#flowSheet .med-row td:first-child{background:#fff!important}
+.sheet .section-time-row{display:none!important}
+@media(max-width:720px){
+ .shell{padding:0!important}
+ .cageside-toolbar{position:sticky!important;top:0!important;padding:6px 10px!important;background:#fff!important}
+ .patient.cageside-patient{top:46px!important;padding:9px 11px!important;gap:8px!important}
+ .patient-line{font-size:11px!important;gap:4px!important}
+ .patient-line strong{font-size:13px!important}
+ .weight-edit{gap:6px!important}
+ .panel-head{top:99px!important;padding:8px 10px!important;flex-wrap:nowrap!important}
+ .panel-head h2{font-size:13px!important}
+ .time-format-control{font-size:10px!important}
+ .time-toggle button{padding:5px 6px!important}
+ .sticky-timebar{top:145px!important}
+ .sticky-sectionbar{top:189px!important}
+ #flowSheet th,#flowSheet td,.sticky-timebar .sheet th{padding:7px 2px!important;font-size:10px!important}
+ #flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:106px!important;min-width:106px!important;max-width:106px!important}
+ #flowSheet td input:not([type=checkbox]){height:30px!important;min-height:30px!important;padding:2px!important;font-size:11px!important}
+ .sheet-wrap,.sticky-time-scroll{overflow-x:hidden!important}
+ .cageside-bottom-actions{position:sticky!important;bottom:0!important;z-index:100!important;padding:10px 4px!important}
+}
 </style>
 </head>
 <body>
