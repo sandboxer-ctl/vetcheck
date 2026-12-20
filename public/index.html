@@ -2059,4 +2059,25 @@ body.setup-mode #patientSetup .setup-field[hidden]{display:none!important}
  body.setup-mode #patientSetup .setup-segment button{padding-left:8px!important;padding-right:8px!important}
  body.setup-mode #patientSetup .setup-team{gap:13px 10px!important}
 }
+
+/* Final patient intake adjustment: readable Required weight prompt and tighter age pairing. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;
+  column-gap:10px!important;
+}
+body.setup-mode #patientSetup .setup-weight-control{
+  grid-template-columns:minmax(112px,1fr) auto!important;
+  gap:6px!important;
+}
+body.setup-mode #patientSetup .setup-weight-control>input{
+  min-width:112px!important;
+  padding-left:10px!important;padding-right:10px!important;
+}
+body.setup-mode #patientSetup .signalment-age .setup-inline{gap:6px!important}
+@media(max-width:560px){
+  body.setup-mode #patientSetup .setup-signalment-grid{column-gap:9px!important}
+  body.setup-mode #patientSetup .setup-weight-control{grid-template-columns:minmax(108px,1fr) auto!important;gap:5px!important}
+  body.setup-mode #patientSetup .setup-weight-control>input{min-width:108px!important}
+  body.setup-mode #patientSetup .signalment-age .setup-inline{gap:4px!important}
+}
 </style>
