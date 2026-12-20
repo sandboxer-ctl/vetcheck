@@ -1002,3 +1002,30 @@ document.addEventListener('click',e=>{
  #patientSetup .setup-team .setup-primary-line .setup-role-toggle button{min-height:36px;padding:5px 9px;font-size:12px}
 }
 </style>
+
+
+<style>
+/* Clear, high-contrast button treatment for the primary caregiver role. */
+#patientSetup .setup-team .setup-primary-line .setup-role-toggle{
+  display:inline-flex!important;align-items:center;gap:5px!important;
+  padding:3px!important;border:1px solid #b9d8ee!important;
+  border-radius:10px!important;background:#f3f9fe!important;
+}
+#patientSetup .setup-team .setup-primary-line .setup-role-toggle button{
+  min-height:36px!important;min-width:58px!important;padding:7px 12px!important;
+  border:1px solid #c8ddeb!important;border-radius:7px!important;
+  background:#fff!important;color:#456176!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.1!important;
+  box-shadow:none!important;
+}
+#patientSetup .setup-team .setup-primary-line .setup-role-toggle button.active{
+  background:#a9d5f2!important;border-color:#78b9e5!important;
+  color:#244b66!important;font-weight:800!important;
+  box-shadow:inset 0 0 0 1px #78b9e5!important;
+}
+@media(max-width:720px){
+ #patientSetup .setup-team .setup-primary-line .setup-role-toggle button{
+  min-height:38px!important;min-width:62px!important;padding:8px 11px!important;font-size:12px!important;
+ }
+}
+</style>
