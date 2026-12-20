@@ -1247,6 +1247,10 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
        <label class="setup-field">R (/min)<input name="vitalRespiration" type="number" min="0" step="1" inputmode="numeric" placeholder="/min"></label>
        <label class="setup-field">BP (mmHg)<input name="vitalBloodPressure" placeholder="e.g. 120/80"></label>
       </div>
+      <div class="vitals-frequency">
+       <div class="setup-field-label">HOW OFTEN</div>
+       <label class="setup-field">Vitals frequency<div class="setup-q"><span>q</span><input name="vitalsEvery" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="—"><select name="vitalsUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
+      </div>
      </div>
     </div>
     <div class="diagnostic-group">
@@ -2882,6 +2886,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup details>.setup-accordion-head .setup-accordion-mark,
 #patientSetup details>.setup-subsection-head .setup-accordion-mark{margin-left:auto}
 #patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{position:relative}
+</style>
+
+<style id="vitals-frequency-style">
+#patientSetup .vitals-frequency{margin-top:12px;padding-top:12px;border-top:1px solid #e8eef3;display:grid;grid-template-columns:1fr;gap:8px}
+#patientSetup .vitals-frequency .setup-field{max-width:240px}
+#patientSetup .vitals-frequency .setup-q{display:flex;align-items:center;gap:6px}
+#patientSetup .vitals-frequency .setup-q>span{color:#738596;font-weight:700}
+#patientSetup .vitals-frequency .setup-q input{flex:1;min-width:0}
+#patientSetup .vitals-frequency .setup-q select{width:88px;flex:0 0 88px}
 </style>
 </body>
 </html>
