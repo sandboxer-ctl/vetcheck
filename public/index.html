@@ -880,10 +880,62 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#f5faff!import
 #homePage .home-heading{margin-top:20px!important}
 @media(max-width:420px){#homePage .home-top{padding-left:13px!important;padding-right:13px!important}#homePage .home-brand{font-size:27px!important}#homePage .home-category-nav{padding-left:9px!important;padding-right:9px!important}#homePage .home-category-nav button{padding:8px 12px!important;font-size:12px!important}}
 </style>
+
+<style>
+/* Brand correction: preserve the blue-gradient identity and compact iPhone header. */
+.cageside-toolbar.setup-toolbar{
+  min-height:68px!important;
+  padding:9px 16px!important;
+  gap:12px!important;
+  background:linear-gradient(112deg,#dceeff 0%,#a9d5f2 48%,#78b8e5 100%)!important;
+  border-bottom:1px solid #8fc2e5!important;
+  box-shadow:0 3px 14px rgba(43,105,151,.12)!important;
+}
+.cageside-logo.setup-logo{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:1px!important;
+  color:#173b58!important;
+  line-height:1.05!important;
+}
+.cageside-logo .brand-name{
+  display:block!important;
+  font-family:"Cooper Black","Arial Rounded MT Bold",Georgia,serif!important;
+  font-size:27px!important;
+  font-weight:900!important;
+  letter-spacing:-1.25px!important;
+  line-height:1!important;
+  color:#173b58!important;
+}
+.cageside-logo .brand-subtitle{
+  display:block!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.015em!important;
+  line-height:1.25!important;
+  color:#315d7c!important;
+}
+.cageside-toolbar .cageside-icon{
+  background:rgba(255,255,255,.78)!important;
+  border-color:rgba(43,91,126,.18)!important;
+  color:#214d70!important;
+  border-radius:12px!important;
+}
+@media(max-width:480px){
+ .cageside-toolbar.setup-toolbar{min-height:64px!important;padding:8px 11px!important;gap:8px!important}
+ .cageside-logo .brand-name{font-size:25px!important}
+ .cageside-logo .brand-subtitle{font-size:10px!important}
+ .cageside-toolbar .cageside-tools{gap:5px!important}
+ .cageside-toolbar .cageside-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+}
+</style>
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
- <div class="cageside-logo setup-logo"><span>cageside<span class="dot">.</span></span></div>
+ <div class="cageside-logo setup-logo" aria-label="cageside. Veterinary Patient Care"><span class="brand-name">cageside.</span><span class="brand-subtitle">Veterinary Patient Care</span></div>
  <div class="cageside-tools">
   <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
