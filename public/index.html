@@ -1002,7 +1002,7 @@ body.auth-locked> :not(#cagesideLogin):not(style):not(script){display:none!impor
 #cagesideLogin .auth-copy{margin:0 0 20px;color:#7a8b98;font-size:12px}
 #cagesideLogin label{display:block;margin:13px 0 6px;color:#536a7c;font-size:12px;font-weight:700}
 #cagesideLogin input,#cagesideLogin select{width:100%;height:48px;padding:0 13px;border:1px solid #d7e3ec;border-radius:10px;background:#fff;color:#253746;font:16px Arial,sans-serif}
-#cagesideLogin .auth-country-row{display:grid;grid-template-columns:1fr 1.45fr;gap:8px}
+#cagesideLogin .auth-country-row{display:grid;grid-template-columns:108px minmax(0,1fr);gap:8px}#cagesideLogin #cagesideCountryCode{display:block!important;width:100%;min-width:0;padding:0 8px;font-size:14px}#cagesideLogin #cagesidePhone{min-width:0}
 #cagesideLogin .auth-default-code{display:flex;align-items:center;gap:8px;margin:10px 0 2px;color:#6d8190;font-size:11px}
 #cagesideLogin .auth-default-code input{width:17px;height:17px;margin:0;accent-color:#6ba9d4}
 #cagesideLogin .auth-submit{width:100%;height:48px;margin-top:20px;border:0;border-radius:10px;background:#5b9dcc;color:#fff;font-size:14px;font-weight:750}
@@ -1057,12 +1057,11 @@ body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treat
   <form id="cagesideLoginForm">
    <label for="cagesidePhone">Phone number</label>
    <div class="auth-country-row">
-    <select id="cagesideCountryCode" aria-label="Country calling code" hidden>
+    <select id="cagesideCountryCode" aria-label="Country calling code">
      <option value="+1">+1 US / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+33">+33 France</option><option value="+49">+49 Germany</option><option value="+81">+81 Japan</option><option value="+91">+91 India</option><option value="+52">+52 Mexico</option><option value="+55">+55 Brazil</option><option value="+27">+27 South Africa</option>
     </select>
     <input id="cagesidePhone" type="tel" inputmode="tel" autocomplete="username" placeholder="502 345 3015" required>
    </div>
-   <label class="auth-default-code"><input id="cagesideUsePlusOne" type="checkbox" checked> Assume this number starts with +1</label>
    <label for="cagesidePassword">Password</label>
    <input id="cagesidePassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
    <button class="auth-submit" id="cagesideSignIn" type="submit">Sign in</button>
@@ -1688,14 +1687,12 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
  if(!root||!form)return;
  const phone=document.getElementById('cagesidePhone');
  const password=document.getElementById('cagesidePassword');
- const useOne=document.getElementById('cagesideUsePlusOne');
  const country=document.getElementById('cagesideCountryCode');
  const message=document.getElementById('cagesideAuthMessage');
  const submit=document.getElementById('cagesideSignIn');
  const projectUrl='https://rvmshjxytyvceqkvixuk.supabase.co';
  const publishableKey='sb_publishable_RxFOiBnm8e0WqexN9qN-Wg_XkyrP75n';
  document.body.classList.add('auth-locked');
- useOne.addEventListener('change',()=>{country.hidden=useOne.checked;});
  function setMessage(text,isError=true){message.textContent=text;message.style.color=isError?'#9b5151':'#548064';}
  function showApp(session){
   if(!session){document.body.classList.add('auth-locked');root.hidden=false;return;}
@@ -1722,7 +1719,7 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
  form.addEventListener('submit',async event=>{
   event.preventDefault();setMessage('');submit.disabled=true;submit.textContent='Signing in…';
   const digits=phone.value.replace(/[^0-9]/g,'');
-  const callingCode=useOne.checked?'+1':country.value;
+  const callingCode=country.value;
   const national=digits.replace(/^0+/,'');
   if(national.length<6){setMessage('Enter a valid phone number, including its area code.');submit.disabled=false;submit.textContent='Sign in';return;}
   const fullPhone=callingCode+national;
