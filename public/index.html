@@ -1222,8 +1222,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="ivfRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
       <label class="setup-field">Additives<select name="ivfAdditive"><option value="None" selected>None</option><option>KCl</option><option>KPhos</option><option>5% Dextrose</option><option>2.5% Dextrose</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveWrap" hidden>Custom additive<input name="customIVFAdditive" placeholder="Enter additive"></label>
-      <label class="setup-field">Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
-      <label class="setup-field">Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
+      <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
       <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="60"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
@@ -1525,6 +1525,10 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  [['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap'],['criType','customCRIWrap']].forEach(([name,id])=>{const el=form.elements[name],wrap=document.getElementById(id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
+ const additiveSelect=form.elements.ivfAdditive;
+ const additiveAmount=document.getElementById('ivfAdditiveAmountWrap'),additiveUnit=document.getElementById('ivfAdditiveUnitWrap'),customAdditive=document.getElementById('customIVFAdditiveWrap');
+ const updateAdditiveFields=()=>{const hasAdditive=additiveSelect.value!=='None';additiveAmount.hidden=!hasAdditive;additiveUnit.hidden=!hasAdditive;if(!hasAdditive){form.elements.ivfAdditiveAmount.value='';form.elements.ivfAdditiveUnit.selectedIndex=0;form.elements.ivfAdditiveCustomUnit.value='';customAdditive.hidden=true;document.getElementById('customIVFAdditiveUnitWrap').hidden=true;}else{customAdditive.hidden=additiveSelect.value!=='Other';}};
+ additiveSelect.addEventListener('change',updateAdditiveFields);updateAdditiveFields();
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
