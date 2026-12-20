@@ -388,13 +388,13 @@ body.setup-mode #patientSetup{display:block}
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Patient name and weight are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <label class="setup-field signalment-name">Patient name<input name="name" required placeholder="Patient name"></label>
-    <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Family name"></label>
+    <label class="setup-field signalment-name">Patient name<input name="name" required placeholder="First Name"></label>
+    <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
     <div class="setup-field signalment-weight"><span>Weight</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Enter weight" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
 <label class="setup-field signalment-age">Age <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">yrs</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">mos</span></span></span></label>
     <label class="setup-field signalment-sex">Sex<select name="sex"><option value="">Select sex</option><option value="FS">FS · Female spayed</option><option value="FI">FI · Intact female</option><option value="MN">MN · Male neutered</option><option value="MI">MI · Intact male</option></select></label>
     <label class="setup-field signalment-species">Species<select name="species"><option value="">Select species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></label>
-    <label class="setup-field signalment-breed">Breed<select name="breed"><option value="">Select breed</option><option>Mix</option><option>Toy</option><option>Small</option><option>Medium</option><option>Large</option><option>Extra Large</option></select></label>
+    <label class="setup-field signalment-breed">Breed<select name="breed"><option value="">Select breed / type</option></select></label>
     
     
     <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
@@ -404,7 +404,7 @@ body.setup-mode #patientSetup{display:block}
   <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2></div></div><div class="setup-team">
    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Currently in Charge"></label>
-   <div class="setup-field"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span><input name="primaryLVT" placeholder="Name"></div>
+   <div class="setup-field"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span><input name="primaryLVT" placeholder="Most Recent Caregiver"></div>
    <label class="setup-field">Additional Care Team<input name="additionalMembers" placeholder="Specialists, Prev. Assigned, etc."></label>
   </div></section>
   <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
@@ -704,6 +704,7 @@ document.addEventListener('click',e=>{
  };
  function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="">Select breed / type</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
 
+ refreshBreeds();
  speciesSelect.addEventListener('change',refreshBreeds);
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
  document.querySelectorAll('[data-setup-weight]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-setup-weight]').forEach(x=>x.classList.toggle('active',x===b));form.elements.weight.dataset.unit=b.dataset.setupWeight;}));
@@ -797,5 +798,29 @@ document.addEventListener('click',e=>{
  #patientSetup .setup-diagnostics label{min-height:40px;padding:7px 8px;font-size:11px}
  #patientSetup .setup-diagnostics label:nth-child(4){grid-column:1 / -1}
  #patientSetup .setup-diagnostics + .setup-timing{gap:8px}
+}
+</style>
+
+
+<style>
+/* Admission form refinements: equal signalment columns and compact caregiver role. */
+#patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important}
+#patientSetup .setup-signalment-grid .signalment-weight,
+#patientSetup .setup-signalment-grid .signalment-age{grid-column:span 1!important;min-width:0}
+#patientSetup .setup-signalment-grid .setup-weight-control{display:flex;align-items:center;gap:7px;min-width:0}
+#patientSetup .setup-signalment-grid .setup-weight-control>input{width:76px;max-width:76px;min-width:0;flex:0 1 76px}
+#patientSetup .setup-signalment-grid .setup-segment button{min-height:40px;padding:5px 9px}
+#patientSetup .setup-signalment-grid .signalment-age .setup-inline{gap:9px!important}
+#patientSetup .setup-signalment-grid .signalment-age .age-part input{width:46px!important;min-width:46px!important}
+#patientSetup .setup-team .setup-role-toggle{display:flex;gap:3px;width:max-content;max-width:100%;padding:3px;border:1px solid #dce5ed;border-radius:8px;background:#f7fbff}
+#patientSetup .setup-team .setup-role-toggle button{min-height:30px;padding:4px 10px;border:0;border-radius:6px;background:transparent;color:#536779;font-size:11px;line-height:1.1}
+#patientSetup .setup-team .setup-role-toggle button.active{background:#dceeff;color:#285f8d;font-weight:750;box-shadow:inset 0 0 0 1px #b9d9f1}
+#patientSetup .setup-team .setup-role-toggle+input{min-height:40px}
+@media(max-width:390px){
+ #patientSetup .setup-signalment-grid{column-gap:9px!important}
+ #patientSetup .setup-signalment-grid .setup-weight-control>input{width:58px;max-width:58px;flex-basis:58px}
+ #patientSetup .setup-signalment-grid .setup-segment button{padding:5px 7px}
+ #patientSetup .setup-signalment-grid .signalment-age .setup-inline{gap:5px!important}
+ #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:38px!important;min-width:38px!important}
 }
 </style>
