@@ -266,12 +266,12 @@ body.setup-mode #patientSetup{display:block}
     <label class="setup-field">Admission / case flag<input name="flag" placeholder="Optional"></label>
    </div>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2><p>Assign the clinicians and technicians for this shift.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2><p>Separate the admitting clinician from the team currently managing the patient.</p></div></div>
    <div class="setup-team">
-    <label class="setup-field">Attending DVM<input name="attending" placeholder="Doctor name"></label>
-    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Doctor name"></label>
-    <label class="setup-field">Primary technician<input name="tech" placeholder="Technician name"></label>
-    <label class="setup-field">Additional technicians<input name="techs" placeholder="Separate names with commas"></label>
+    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Doctor who admitted the patient"><small class="setup-footnote">Fixed to the admission record. Does not change with shift handoffs.</small></label>
+    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="DVM currently in charge"><small class="setup-footnote">Update when responsibility moves to another DVM.</small></label>
+    <label class="setup-field">Primary LVT / Assistant<input name="primaryLVT" placeholder="Primary LVT or assistant"><small class="setup-footnote">Primary nursing team member paired with the assigned DVM.</small></label>
+    <label class="setup-field">Additional Members<input name="additionalMembers" placeholder="Medicine, other LVTs, assistants…"><small class="setup-footnote">Add other services or team members involved in the case. Separate names with commas.</small></label>
    </div>
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Treatment orders</h2><p>Enter each patient-specific order manually. No preset drug library.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add medication</button></div>
@@ -587,7 +587,7 @@ document.addEventListener('click',e=>{
   const weightRow=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');
   if(weightRow?.querySelector('input'))weightRow.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  const team=[value('attending')&&'Attending: '+value('attending'),value('dvm')&&'DVM: '+value('dvm'),value('tech')&&'Tech: '+value('tech'),value('techs')&&'Additional techs: '+value('techs')].filter(Boolean);
+  const team=[value('admittingDVM')&&'Admitting DVM: '+value('admittingDVM'),value('dvm')&&'Assigned DVM: '+value('dvm'),value('primaryLVT')&&'Primary LVT/Assistant: '+value('primaryLVT'),value('additionalMembers')&&'Additional members: '+value('additionalMembers')].filter(Boolean);
   document.getElementById('careTeamSummary').textContent=team.join('  ·  ');
  }
  function populateTreatments(){
