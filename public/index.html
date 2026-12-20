@@ -1453,6 +1453,37 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
  }
 }
 </style>
+<style id="fluid-order-add-controls">
+/* Fluid order section: dark, clear labels and explicit add actions. */
+#patientSetup .fluid-order-seed{display:none!important}
+#patientSetup .fluid-order-title,
+#patientSetup .fluid-order-summary strong,
+#patientSetup .fluid-order-body .setup-field,
+#patientSetup .fluid-order-body .setup-field>span{
+ color:#111827!important;
+}
+#patientSetup .fluid-order-summary{
+ color:#111827!important;
+ background:#fff!important;
+}
+#patientSetup .fluid-add-order{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:42px!important;
+ margin:8px 8px 4px 0!important;
+ padding:0 18px!important;
+ border:1px solid #111827!important;
+ border-radius:11px!important;
+ background:#111827!important;
+ color:#fff!important;
+ font:700 13px Arial,sans-serif!important;
+ letter-spacing:.01em!important;
+ box-shadow:none!important;
+}
+#patientSetup .fluid-add-order:active{background:#303744!important}
+#patientSetup #ivfOrderList,#patientSetup #criOrderList{margin-top:0!important}
+</style>
 </head>
 <body>
 
@@ -1543,7 +1574,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
-    <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order">
+    <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order fluid-order-seed">
      <div class="fluid-order-title">IVF</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="ivfType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
@@ -1558,8 +1589,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">+</button>
-    <div class="fluid-order-list" id="criOrderList" style="margin-top:14px"><div class="fluid-order-block cri-order">
+    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">+ IVF</button>
+    <div class="fluid-order-list" id="criOrderList" style="margin-top:14px"><div class="fluid-order-block cri-order fluid-order-seed">
      <div class="fluid-order-title">CRI</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
@@ -1569,7 +1600,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
-    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">+</button>
+    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">+ CRI</button>
    </div>
 
    <div class="treatment-subsection">
@@ -1870,6 +1901,7 @@ document.addEventListener('click',e=>{
  function addFluidBlock(type){
   const list=document.getElementById(type==='ivf'?'ivfOrderList':'criOrderList'),first=list.querySelector('.fluid-order-block');
   const block=first.cloneNode(true);
+  block.classList.remove('fluid-order-seed');
   block.querySelectorAll('input').forEach(x=>{x.value='';});
   block.querySelectorAll('select').forEach(x=>{x.selectedIndex=0;});
   block.querySelectorAll('[hidden]').forEach(x=>x.hidden=true);
