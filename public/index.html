@@ -236,22 +236,22 @@ body.setup-mode #patientSetup{display:block}
 }
 /* Revised admission workflow */
 #patientSetup{max-width:900px;margin:16px auto;padding:0 14px 34px}.setup-intro{margin:0 0 14px}.setup-title{font-size:24px;margin:0 0 4px}
-.setup-card{border:1px solid #e1e7e4;border-radius:11px;box-shadow:none;padding:14px;margin-bottom:10px}.setup-card-head{margin-bottom:10px}
+.setup-card{border:1px solid #dce7f0;border-radius:11px;box-shadow:none;padding:14px;margin-bottom:10px}.setup-card-head{margin-bottom:10px}
 .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .setup-choice-row,.setup-checks{display:flex;flex-wrap:wrap;gap:8px}
-.setup-choice-row label,.setup-checks label{display:flex;align-items:center;gap:6px;border:1px solid #dfe5e1;border-radius:8px;padding:8px 10px;font-size:12px;color:#46544d;background:#fff}
-.setup-choice-row input,.setup-checks input{accent-color:#6f9b83}
+.setup-choice-row label,.setup-checks label{display:flex;align-items:center;gap:6px;border:1px solid #dce5ed;border-radius:8px;padding:8px 10px;font-size:12px;color:#46586a;background:#fff}
+.setup-choice-row input,.setup-checks input{accent-color:#78b6e5}
 .setup-inline{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}.age-part{flex:0 0 auto}.age-part{display:inline-flex;align-items:center;gap:6px}.setup-inline select{min-width:68px;width:76px;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;font:inherit;color:#27313b}.age-unit{color:#56636e;font-size:12px;font-weight:600}
 .setup-weight-control{display:flex;gap:8px;align-items:center}.setup-weight-control>input{flex:1;min-width:0}
 .setup-segment{display:flex;border:1px solid #dce2e9;border-radius:8px;overflow:hidden;flex-shrink:0}.setup-segment button{border:0;border-radius:0;padding:9px 12px;font-size:12px;color:#536b7c}
 .setup-segment button.active{background:#e5f3fc;color:#315f7d;font-weight:750}.required-mark{color:#a34b4b;font-size:9px;text-transform:uppercase}
 .setup-timing{display:grid;gap:5px;align-content:start}.setup-field-label{font-size:11px;font-weight:700;color:#687482}
-.setup-q{display:flex;align-items:center;gap:6px;min-width:0}.setup-q>span{font-weight:800;color:#536b5d}
+.setup-q{display:flex;align-items:center;gap:6px;min-width:0}.setup-q>span{font-weight:800;color:#526b80}
 .setup-q input,.setup-q select{min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:9px;background:#fff;color:#27313b;font:inherit}
 .setup-q input[type=number]{width:66px}.setup-q select{flex:1}.setup-q input[hidden],.setup-field[hidden]{display:none!important}
 .setup-custom-admission{margin-top:10px;max-width:360px}.setup-treatment-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr auto}
-.setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#fbfcfb;border-color:#e1e7e4}
-#patientIDDisplay{font-size:10px;color:#77808b}#patientAdmissionType{font-size:10px;color:#54745f;font-weight:700}
+.setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#f8fbfe;border-color:#dce7f0}
+#patientIDDisplay{font-size:10px;color:#77808b}#patientAdmissionType{font-size:10px;color:#3976a5;font-weight:700}
 @media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
 .setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;color:#27313b;font:inherit}
@@ -958,5 +958,25 @@ document.addEventListener('click',e=>{
  .cageside-bottom-actions button{min-height:44px;padding:8px 6px;font-size:12px}
  .panel,.patient,.metric{min-width:0;max-width:100%}
  input,select,textarea,button{max-width:100%;touch-action:manipulation}
+}
+</style>
+
+<style>
+/* iPhone admission polish: keep paired identity fields together and avoid Safari focus zoom. */
+@media(max-width:720px){
+ #patientSetup .setup-signalment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:10px;row-gap:13px}
+ #patientSetup .setup-signalment-grid .signalment-name,
+ #patientSetup .setup-signalment-grid .signalment-family{grid-column:span 1!important;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-name input,
+ #patientSetup .setup-signalment-grid .signalment-family input{font-size:16px!important;min-height:46px;padding:10px 8px}
+ #patientSetup .setup-signalment-grid .setup-field input,
+ #patientSetup .setup-signalment-grid .setup-field select{font-size:16px;min-height:46px}
+ #patientSetup .setup-card{padding:13px 12px}
+ #patientSetup{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+ #patientSetup .setup-signalment-grid{column-gap:7px}
+ #patientSetup .setup-signalment-grid .signalment-name input,
+ #patientSetup .setup-signalment-grid .signalment-family input{padding-left:6px;padding-right:6px}
 }
 </style>
