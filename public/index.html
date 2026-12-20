@@ -1764,6 +1764,17 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
 </script>
 
 
+
+<style id="cageside-patient-info-spacing-fix">
+/* Remove the oversized gap between the signalment row and Sex. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+  row-gap:10px!important;
+}
+@media(max-width:560px){
+  body.setup-mode #patientSetup .setup-signalment-grid{row-gap:10px!important}
+}
+</style>
+
 </body></html>
 <style>
 /* Age is entered as two optional blank numeric fields. */
