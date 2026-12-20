@@ -1193,7 +1193,16 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
    <div class="setup-field"><div class="setup-primary-line"><span>Primary</span><span class="setup-role-toggle"><button type="button" class="active" data-primary-role="LVT">LVT</button><button type="button" data-primary-role="Assistant">Assistant</button></span></div><input name="primaryLVT" placeholder="Current Caregiver"></div>
    <label class="setup-field">Other Members<input name="additionalMembers" placeholder="e.g. Specialist(s)"></label>
   </div></div></section>
-  <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
+  
+
+  <section class="setup-card"><div class="setup-card-head"><div><h2>DIAGNOSTICS</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
+   <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
+   <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Due timing</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>MEDICATIONS</h2><p>Select a medication, then enter the patient-specific order.</p></div><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
+   <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. No dose, concentration, route, or frequency is pre-filled. Verify each order against the current formulary and veterinarian’s order.</p>
+  </section>
+  <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>FLUID ORDERS</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
    <div class="setup-grid">
     <label class="setup-field">Type<select name="fluidType"><option value="None">None</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option value="Other">Other</option></select></label>
     <label class="setup-field" id="customFluidWrap" hidden>Custom fluid<input name="customFluid" placeholder="Enter fluid type"></label>
@@ -1206,14 +1215,6 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
     <label class="setup-field">Start time<select name="fluidStartTime" aria-label="Fluid start time"><option value="">Select time</option><option value="custom">Custom time…</option></select></label>
     <label class="setup-field" id="customFluidTimeWrap" hidden>Custom time<input name="fluidStartTimeCustom" type="time" step="60"></label>
     <label class="setup-field setup-span-3">Notes / calculation<textarea name="fluidNotes" rows="2" placeholder="e.g. 90 mL/kg/24 hr"></textarea></label></div></div>
-  </section>
-
-  <section class="setup-card"><div class="setup-card-head"><div><h2>DIAGNOSTICS</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
-   <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
-   <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Due timing</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
-  </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>MEDICATIONS</h2><p>Select a medication, then enter the patient-specific order.</p></div><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
-   <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. No dose, concentration, route, or frequency is pre-filled. Verify each order against the current formulary and veterinarian’s order.</p>
   </section>
   <section class="setup-card setup-nurse-card"><div class="setup-card-head"><div><h2>NURSE NOTES</h2><p>Admission observations and initial nursing notes.</p></div></div><label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="4" placeholder="Enter observations, interventions, patient response…"></textarea></label></section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>DVM TO DO</h2><p>Tasks and orders assigned to the DVM.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
