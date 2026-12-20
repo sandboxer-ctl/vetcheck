@@ -3023,3 +3023,10 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 #patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #d9e2ea;border-radius:9px;background:#fff;color:#30485b;font:14px Arial,sans-serif!important}
 #patientSetup .bloodwork-order .setup-field{min-width:0}
 </style>
+
+<style id="vitals-one-per-line">
+/* Give every vital its own full-width row on iPhone. */
+#patientSetup .diagnostic-vitals .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:0!important;width:100%!important}
+#patientSetup .diagnostic-vitals .vitals-grid>.vital-measure{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+#patientSetup .diagnostic-vitals .vitals-weight-row{width:100%!important}
+</style>
