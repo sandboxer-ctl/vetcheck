@@ -177,7 +177,7 @@ $('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEv
 
 /* Blank cells remain blank; tapping a cell opens a small choice menu. */
 (function(){
- const dashOnly=/^[\\s‐‑‒–—―−-]+$/;
+ const dashOnly=/^[-‐‑‒–—―−]+$/;
  const cleanField=input=>{
   if(dashOnly.test(input.value||''))input.value='';
   input.removeAttribute('placeholder');
