@@ -206,6 +206,7 @@ body.setup-mode #patientSetup{display:block}
 .setup-field input,.setup-field select,.setup-field textarea{width:100%;min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;color:#27313b;font:inherit;font-size:13px;outline:none}
 .setup-field input:focus,.setup-field select:focus,.setup-field textarea:focus{border-color:#6b9be0;box-shadow:0 0 0 3px #eaf2ff}
 .setup-field input::placeholder{color:#aab2bc}
+.setup-fluid-card{border-color:#c9dcf8;border-left:4px solid #4f8aff}.setup-fluid-card .setup-card-head h2{color:#326bd4}.setup-fluid-rate{display:flex;align-items:center;gap:9px}.setup-fluid-rate input{flex:1;min-width:0}.setup-fluid-rate span{flex-shrink:0;color:#326bd4;font-size:12px;font-weight:750;white-space:nowrap}
 .setup-span-2{grid-column:span 2}
 .setup-span-3{grid-column:span 3}
 .setup-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -297,14 +298,15 @@ body.setup-mode #patientSetup{display:block}
    <label class="setup-field">Primary LVT / Asst.<input name="primaryLVT" placeholder="Primary nursing team member"></label>
    <label class="setup-field">Other Members<input name="additionalMembers" placeholder="Medicine, other techs, assistants…"></label>
   </div></section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Choose None if there is no fluid order.</p></div></div>
+  <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>Fluid orders</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
    <div class="setup-grid">
     <label class="setup-field">Type<select name="fluidType"><option value="None">None</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option value="Other">Other</option></select></label>
     <label class="setup-field" id="customFluidWrap" hidden>Custom fluid<input name="customFluid" placeholder="Enter fluid type"></label>
-    <label class="setup-field">Rate<input name="fluidRate" placeholder="e.g. mL/hr"></label>
-    <div class="setup-field"><span>Additives</span><div class="setup-checks"><label><input type="checkbox" name="fluidAdditives" value="KCl">KCl</label><label><input type="checkbox" name="fluidAdditives" value="KPhos">KPhos</label><label><input type="checkbox" name="fluidAdditives" value="5% Dextrose">5% Dextrose</label><label><input type="checkbox" name="fluidAdditives" value="2.5% Dextrose">2.5% Dextrose</label><label><input type="checkbox" name="fluidAdditives" value="Other">Other</label><label><input type="checkbox" name="fluidAdditives" value="None">None</label></div></div>
+    <div class="setup-field"><span>Rate</span><div class="setup-fluid-rate"><input name="fluidRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Enter rate" aria-label="Fluid rate"><span>mL/hr</span></div></div>
+    <label class="setup-field">Additives<select name="fluidAdditive"><option value="None">None</option><option>KCl</option><option>KPhos</option><option>5% Dextrose</option><option>2.5% Dextrose</option><option value="Other">Other</option></select></label>
     <label class="setup-field" id="customAdditiveWrap" hidden>Custom additive<input name="customAdditive" placeholder="Enter additive"></label>
-    <div class="setup-timing"><span class="setup-field-label">Timing</span><div class="setup-q"><span>q</span><input name="fluidEvery" type="number" min="0" max="99" value="1" aria-label="Fluid interval number"><select name="fluidUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="fluidCustomUnit" placeholder="Custom unit" hidden></div></div>
+    <label class="setup-field">Start time<input name="fluidStartTime" type="time" aria-label="Fluid start time"></label>
+    <label class="setup-field setup-span-3">Notes / calculation<textarea name="fluidNotes" rows="2" placeholder="e.g. 90 mL/kg/24 hr"></textarea></label>
    </div>
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Diagnostics</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
@@ -593,8 +595,8 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  form.elements.fluidType.addEventListener('change',()=>document.getElementById('customFluidWrap').hidden=form.elements.fluidType.value!=='Other');
- form.querySelectorAll('[name=fluidAdditives]').forEach(x=>x.addEventListener('change',()=>document.getElementById('customAdditiveWrap').hidden=!selected('fluidAdditives').includes('Other')));
- [['fluidUnit','fluidCustomUnit'],['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
+ form.elements.fluidAdditive.addEventListener('change',()=>document.getElementById('customAdditiveWrap').hidden=form.elements.fluidAdditive.value!=='Other');
+ [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
  document.querySelectorAll('[data-setup-weight]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-setup-weight]').forEach(x=>x.classList.toggle('active',x===b));form.elements.weight.dataset.unit=b.dataset.setupWeight;}));
  function populatePatient(){
   const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
@@ -618,8 +620,8 @@ document.addEventListener('click',e=>{
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
   [...list.querySelectorAll('.setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const ft=val('fluidType'),fluid=ft==='Other'?val('customFluid'):ft,adds=selected('fluidAdditives').filter(x=>x!=='None').map(x=>x==='Other'?val('customAdditive'):x).filter(Boolean);
-  if(fluid&&fluid!=='None')addRow('Fluids · '+fluid,[val('fluidRate'),adds.length?'Additives: '+adds.join(', '):'',timing('fluid')].filter(Boolean).join(' · '));
+  const ft=val('fluidType'),fluid=ft==='Other'?val('customFluid'):ft,additive=val('fluidAdditive'),add=additive==='Other'?val('customAdditive'):additive;
+  if(fluid&&fluid!=='None')addRow('Fluids · '+fluid,[val('fluidRate')?val('fluidRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add:'',val('fluidStartTime')?'Start: '+val('fluidStartTime'):'',val('fluidNotes')?'Notes: '+val('fluidNotes'):''].filter(Boolean).join(' · '));
   selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,'Due '+timing('diagnostic')));
  }
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
