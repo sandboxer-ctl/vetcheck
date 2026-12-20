@@ -188,11 +188,59 @@ body{overscroll-behavior-y:auto}
  #flowSheet td input:not([type=checkbox]){height:30px;min-height:30px;padding:2px;font-size:11px}
 }
 @media print{.patient.cageside-patient{position:static!important;top:auto!important}}
+
+/* Page one: patient and shift setup */
+body.setup-mode .patient,body.setup-mode main>.panel,body.setup-mode .lower-grid,body.setup-mode .cageside-bottom-actions{display:none!important}
+#patientSetup{display:none;max-width:980px;margin:22px auto;padding:0 16px 36px}
+body.setup-mode #patientSetup{display:block}
+.setup-intro{margin:0 0 18px}
+.setup-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3976c9}
+.setup-title{font-size:27px;margin:4px 0 5px;color:#242a31}
+.setup-subtitle{font-size:13px;color:#77808b;margin:0}
+.setup-card{background:#fff;border:1px solid #e0e5eb;border-radius:13px;padding:17px;margin:0 0 13px;box-shadow:0 2px 8px rgba(32,48,65,.035)}
+.setup-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.setup-card-head h2{font-size:15px;margin:0;color:#303943}
+.setup-card-head p{font-size:11px;color:#77808b;margin:3px 0 0}
+.setup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.setup-field{display:grid;gap:5px;font-size:11px;font-weight:700;color:#687482;min-width:0}
+.setup-field input,.setup-field select,.setup-field textarea{width:100%;min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:10px;background:#fff;color:#27313b;font:inherit;font-size:13px;outline:none}
+.setup-field input:focus,.setup-field select:focus,.setup-field textarea:focus{border-color:#6b9be0;box-shadow:0 0 0 3px #eaf2ff}
+.setup-field input::placeholder{color:#aab2bc}
+.setup-span-2{grid-column:span 2}
+.setup-span-3{grid-column:span 3}
+.setup-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.setup-treatment{border:1px solid #e1e7ef;border-radius:10px;padding:12px;margin:0 0 9px;background:#fbfcfe}
+.setup-treatment-grid{display:grid;grid-template-columns:1.25fr .8fr .8fr .8fr .8fr 1fr auto;gap:8px;align-items:end}
+.setup-treatment-grid .setup-field{font-size:10px}
+.setup-treatment-grid input,.setup-treatment-grid select{padding:8px;font-size:12px}
+.setup-remove{border:0;background:#fff0f0;color:#a34b4b;padding:8px 10px}
+.setup-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.setup-primary{background:#3478cf!important;border-color:#3478cf!important;color:#fff!important;font-weight:750}
+.setup-add{background:#edf4ff!important;border-color:#cfe0f6!important;color:#2865ae!important;font-weight:700}
+.setup-footnote{font-size:10px;color:#788390;line-height:1.5;margin:12px 0 0}
+.setup-logo{font-family:'Cooper Black',Georgia,serif!important;font-size:28px!important;font-weight:400!important;letter-spacing:-1.4px!important;color:#222!important}
+.setup-logo .dot{color:#4f8aff}
+.cageside-toolbar.setup-toolbar{padding:12px 18px;min-height:58px}
+.cageside-toolbar.setup-toolbar .cageside-tools{display:none}
+#careTeamSummary{display:block;color:#647181;font-size:11px;margin-top:4px}
+#setupStatus{font-size:11px;color:#b16a24;min-height:15px}
+@media(max-width:720px){
+ #patientSetup{margin:14px auto;padding:0 10px 28px}
+ .setup-title{font-size:23px}
+ .setup-card{padding:13px}
+ .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .setup-span-3{grid-column:span 2}
+ .setup-team{grid-template-columns:1fr 1fr}
+ .setup-treatment-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .setup-treatment-grid .setup-field:first-child{grid-column:span 2}
+ .setup-treatment-grid .setup-remove{grid-column:span 2}
+ .cageside-toolbar.setup-toolbar{padding:9px 12px;min-height:50px}
+}
 </style>
 </head>
 <body>
-<header class="cageside-toolbar" aria-label="cageside. toolbar">
- <div class="cageside-logo"><span class="cageside-logo-mark" aria-hidden="true">+</span><span>cageside.</span></div>
+<header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
+ <div class="cageside-logo setup-logo"><span>cageside<span class="dot">.</span></span></div>
  <div class="cageside-tools">
   <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
@@ -201,9 +249,51 @@ body{overscroll-behavior-y:auto}
 </header><main class="shell">
 <header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
 <nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
-<section class="patient patient-compact cageside-patient" aria-label="Patient identity">
+
+<section id="patientSetup" aria-labelledby="setupHeading">
+ <div class="setup-intro"><div class="setup-kicker">New ICU admission · Page 1 of 2</div><h1 class="setup-title" id="setupHeading">Create patient & treatment sheet</h1><p class="setup-subtitle">Enter the patient, care team, and clinician-directed orders. This information will populate the ICU sheet.</p></div>
+ <form id="patientSetupForm">
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Required patient identity and current weight.</p></div></div>
+   <div class="setup-grid">
+    <label class="setup-field">Patient name<input name="name" required placeholder="Patient name"></label>
+    <label class="setup-field">Species<select name="species" required><option value="">Select species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></label>
+    <label class="setup-field">Breed<input name="breed" placeholder="Breed"></label>
+    <label class="setup-field">Age<input name="age" placeholder="e.g. 8 years"></label>
+    <label class="setup-field">Sex / reproductive status<input name="sex" placeholder="e.g. MN, FS"></label>
+    <label class="setup-field">Weight<input name="weight" type="number" min="0.001" step="0.001" required placeholder="0.0"></label>
+    <label class="setup-field">Weight unit<select name="weightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+    <label class="setup-field">Medical record number<input name="record" placeholder="Optional"></label>
+    <label class="setup-field">Admission / case flag<input name="flag" placeholder="Optional"></label>
+   </div>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Care team</h2><p>Assign the clinicians and technicians for this shift.</p></div></div>
+   <div class="setup-team">
+    <label class="setup-field">Attending DVM<input name="attending" placeholder="Doctor name"></label>
+    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Doctor name"></label>
+    <label class="setup-field">Primary technician<input name="tech" placeholder="Technician name"></label>
+    <label class="setup-field">Additional technicians<input name="techs" placeholder="Separate names with commas"></label>
+   </div>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Treatment orders</h2><p>Enter each patient-specific order manually. No preset drug library.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add medication</button></div>
+   <div id="setupTreatments"></div>
+   <p class="setup-footnote">Enter the prescribed dose, concentration, route, and frequency exactly as ordered. Any calculated volume is a draft calculation and must be checked by the prescribing clinician before administration.</p>
+  </section>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Fluids & shift details</h2><p>Optional patient-specific fluid plan and handoff context.</p></div></div>
+   <div class="setup-grid">
+    <label class="setup-field">Fluid type<input name="fluidType" placeholder="e.g. LRS"></label>
+    <label class="setup-field">Fluid rate<input name="fluidRate" placeholder="e.g. 90 mL/hr"></label>
+    <label class="setup-field">Additives / instructions<input name="fluidAdditives" placeholder="Optional"></label>
+    <label class="setup-field">Shift date<input name="shiftDate" type="date"></label>
+    <label class="setup-field">Shift<select name="shift"><option value="">Select shift</option><option>Day</option><option>Night</option><option>Other</option></select></label>
+    <label class="setup-field">Handoff notes<input name="handoff" placeholder="Optional"></label>
+   </div>
+  </section>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Generate ICU Sheet →</button></div>
+ </form>
+</section>
+\n<section class="patient patient-compact cageside-patient" aria-label="Patient identity">
  <div class="patient-line"><strong id="patientName">Max Smith</strong><span>•</span><span id="patientAge">8yr</span><span>•</span><span id="patientSex">MN</span><span>•</span><span id="patientBreed">Golden Retriever</span></div>
- <div class="weight-edit"><span class="weight-value"><strong id="patientWeight">32.4</strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
+ <span id="careTeamSummary"></span><div class="weight-edit"><span class="weight-value"><strong id="patientWeight">32.4</strong><b id="weightUnit">kg</b></span><div class="unit-toggle" role="group" aria-label="Weight units"><button type="button" class="active" data-weight-unit="kg">kg</button><button type="button" data-weight-unit="lb">lb</button></div></div>
 </section>
 
 
@@ -458,4 +548,81 @@ document.addEventListener('click',e=>{
  btn.dataset.dose=n+' mL/hr';btn.textContent=btn.dataset.dose;btn.classList.remove('completed');
 },true);
 
+
+/* Page 1 patient setup and handoff into the live ICU sheet. */
+(function(){
+ const form=document.getElementById('patientSetupForm');
+ const list=document.getElementById('setupTreatments');
+ if(!form||!list)return;
+ document.body.classList.add('setup-mode');
+ let orderCount=0;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function addOrder(data={}){
+  orderCount++;
+  const row=document.createElement('div');row.className='setup-treatment';
+  row.innerHTML='<div class="setup-treatment-grid">'+
+   '<label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Medication name" value="'+esc(data.name)+'"></label>'+
+   '<label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label>'+
+   '<label class="setup-field">Dose<input data-key="dose" placeholder="e.g. 1" value="'+esc(data.dose)+'"></label>'+
+   '<label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label>'+
+   '<label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label>'+
+   '<label class="setup-field">Frequency / timing<input data-key="frequency" placeholder="e.g. q24hr" value="'+esc(data.frequency)+'"></label>'+
+   '<button type="button" class="setup-remove" aria-label="Remove medication">Remove</button></div>';
+  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());
+  list.appendChild(row);
+ }
+ document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
+ function value(name){return String(new FormData(form).get(name)||'').trim()}
+ function populatePatient(){
+  const name=value('name'),age=value('age'),sex=value('sex'),breed=value('breed'),species=value('species');
+  document.getElementById('patientName').textContent=name;
+  document.getElementById('patientAge').textContent=age;
+  document.getElementById('patientSex').textContent=sex;
+  document.getElementById('patientBreed').textContent=[species,breed].filter(Boolean).join(' · ');
+  const weight=Number(value('weight'))||0,unit=value('weightUnit')||'kg';
+  const kg=unit==='lb'?weight/2.2046226218:weight;
+  document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));
+  document.getElementById('weightUnit').textContent='kg';
+  document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
+  const team=[value('attending')&&'Attending: '+value('attending'),value('dvm')&&'DVM: '+value('dvm'),value('tech')&&'Tech: '+value('tech'),value('techs')&&'Additional techs: '+value('techs')].filter(Boolean);
+  document.getElementById('careTeamSummary').textContent=team.join('  ·  ');
+ }
+ function populateTreatments(){
+  const body=document.querySelector('#flowSheet tbody');
+  if(!body)return;
+  const groups=[...body.querySelectorAll('tr.rowgroup')];
+  const treatmentGroup=groups.find(r=>/^treatments$/i.test(r.cells[0]?.textContent.trim()));
+  if(!treatmentGroup)return;
+  let next=treatmentGroup.nextElementSibling;
+  while(next&&!next.classList.contains('rowgroup')){const after=next.nextElementSibling;next.remove();next=after;}
+  const orders=[...list.querySelectorAll('.setup-treatment')];
+  orders.forEach(order=>{
+   const v=k=>order.querySelector('[data-key="'+k+'"]').value.trim();
+   const details=[v('dose')&&v('units')?v('dose')+' '+v('units'):'',v('route'),v('frequency'),v('concentration')].filter(Boolean).join(' · ');
+   const tr=document.createElement('tr');tr.className='med-row';
+   const first=document.createElement('td');first.innerHTML='<strong>'+esc(v('name'))+'</strong>'+(details?'<span class="label-sub">'+esc(details)+'</span>':'');
+   tr.appendChild(first);
+   const count=document.querySelectorAll('#timeHead th').length-1;
+   for(let i=0;i<count;i++){const td=document.createElement('td');if(i===0&&/q1\s*hr|hourly/i.test(v('frequency'))){const b=document.createElement('button');b.type='button';b.className='due-dose';b.textContent='Due';td.appendChild(b)}tr.appendChild(td)}
+   treatmentGroup.parentNode.insertBefore(tr,treatmentGroup.nextElementSibling);
+  });
+  const fluid=[value('fluidType'),value('fluidRate'),value('fluidAdditives')].filter(Boolean);
+  if(fluid.length){
+   const tr=document.createElement('tr');tr.className='med-row';
+   const first=document.createElement('td');first.innerHTML='<strong>'+esc(fluid[0]||'Fluids')+'</strong><span class="label-sub">'+esc(fluid.slice(1).join(' · '))+'</span>';tr.appendChild(first);
+   const count=document.querySelectorAll('#timeHead th').length-1;
+   for(let i=0;i<count;i++){const td=document.createElement('td');tr.appendChild(td)}
+   treatmentGroup.parentNode.insertBefore(tr,treatmentGroup.nextElementSibling);
+  }
+ }
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  populatePatient();populateTreatments();
+  document.body.classList.remove('setup-mode');
+  document.getElementById('setupStatus').textContent='';
+  window.scrollTo({top:0,behavior:'instant'});
+  const toolbar=document.querySelector('.cageside-toolbar');if(toolbar)toolbar.classList.remove('setup-toolbar');
+ });
+})();
 </script></body></html>
