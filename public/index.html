@@ -1150,7 +1150,22 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 }
 </style>
 
-</head>
+<style id="treatments-unified-layout">
+#patientSetup .setup-treatments-card{border-color:#dce5ee}
+#patientSetup .treatment-subsection{padding:13px 0;border-top:1px solid #e8edf2}
+#patientSetup .treatment-subsection:first-of-type{border-top:0;padding-top:0}
+#patientSetup .treatment-subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:#536579;font:800 11px Arial,sans-serif;letter-spacing:.07em}
+#patientSetup .fluid-order-block{padding:12px;border:1px solid #e4eaf0;border-radius:10px;background:#fbfdff;margin:0 0 10px}
+#patientSetup .fluid-order-title{font:800 12px Arial,sans-serif;color:#3478cf;margin:0 0 10px}
+#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#patientSetup .setup-treatments-card .setup-q{display:flex;align-items:center;gap:6px}
+#patientSetup .setup-treatments-card .setup-q input{min-width:0;width:60px}
+#patientSetup .setup-treatments-card .setup-q select{min-width:0;flex:1}
+#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#patientSetup .setup-treatments-card .setup-treatment-grid .setup-remove{align-self:end}
+#patientSetup .setup-treatments-card .setup-footnote{font-size:10px;color:#8995a1;margin:8px 0 0}
+@media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:1fr 1fr}}
+</style>\n</head>
 <body>
 
 
@@ -1195,30 +1210,54 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
   </div></div></section>
   
 
-  <section class="setup-card"><div class="setup-card-head"><div><h2>DIAGNOSTICS</h2><p>Select multiple diagnostics and set their due timing.</p></div></div>
-   <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
-   <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Due timing</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
-  </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>MEDICATIONS</h2><p>Select a medication, then enter the patient-specific order.</p></div><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
-   <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. No dose, concentration, route, or frequency is pre-filled. Verify each order against the current formulary and veterinarian’s order.</p>
-  </section>
-  <section class="setup-card setup-fluid-card"><div class="setup-card-head"><div><h2>FLUID ORDERS</h2><p>Optional. Enter the prescribed pump rate, calculation notes, and start time.</p></div></div>
-   <div class="setup-grid">
-    <label class="setup-field">Type<select name="fluidType"><option value="None">None</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option value="Other">Other</option></select></label>
-    <label class="setup-field" id="customFluidWrap" hidden>Custom fluid<input name="customFluid" placeholder="Enter fluid type"></label>
-    <div class="setup-field"><span>Rate</span><div class="setup-fluid-rate"><input name="fluidRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Enter rate" aria-label="Fluid rate"><span>mL/hr</span></div></div>
-    <label class="setup-field">Additive<select name="fluidAdditive"><option value="None">None</option><option>KCl</option><option>KPhos</option><option>5% Dextrose</option><option>2.5% Dextrose</option><option value="Other">Other</option></select></label>
-    <label class="setup-field" id="customAdditiveWrap" hidden>Custom additive<input name="customAdditive" placeholder="Enter additive"></label>
-    <label class="setup-field">Additive dose<input name="fluidAdditiveDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
-    <label class="setup-field">Dose unit<select name="fluidAdditiveUnit"><option>mEq/L</option><option>mmol/L</option><option>mg/L</option><option>g/L</option><option>%</option><option>mEq/bag</option><option value="Other">Other</option></select></label>
-    <label class="setup-field" id="customAdditiveUnitWrap" hidden>Custom dose unit<input name="fluidAdditiveCustomUnit" placeholder="Enter unit"></label>
-    <label class="setup-field">Start time<select name="fluidStartTime" aria-label="Fluid start time"><option value="">Select time</option><option value="custom">Custom time…</option></select></label>
-    <label class="setup-field" id="customFluidTimeWrap" hidden>Custom time<input name="fluidStartTimeCustom" type="time" step="60"></label>
-    <label class="setup-field setup-span-3">Notes / calculation<textarea name="fluidNotes" rows="2" placeholder="e.g. 90 mL/kg/24 hr"></textarea></label></div></div>
-  </section>
-  <section class="setup-card setup-nurse-card"><div class="setup-card-head"><div><h2>NURSE NOTES</h2><p>Admission observations and initial nursing notes.</p></div></div><label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="4" placeholder="Enter observations, interventions, patient response…"></textarea></label></section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>DVM TO DO</h2><p>Tasks and orders assigned to the DVM.</p></div><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
-   <div id="setupTreatments"></div>
+  <section class="setup-card setup-treatments-card">
+   <div class="setup-card-head"><div><h2>TREATMENTS</h2><p>Orders, schedules, fluids, diagnostics, and care notes.</p></div></div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
+    <div class="fluid-order-block">
+     <div class="fluid-order-title">IVF</div>
+     <div class="setup-grid">
+      <label class="setup-field">Type<select name="ivfType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="customIVFWrap" hidden>Custom type<input name="customIVF" placeholder="Enter fluid type"></label>
+      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="ivfRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
+      <label class="setup-field">Additives<select name="ivfAdditive"><option value="None" selected>None</option><option>KCl</option><option>KPhos</option><option>5% Dextrose</option><option>2.5% Dextrose</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="customIVFAdditiveWrap" hidden>Custom additive<input name="customIVFAdditive" placeholder="Enter additive"></label>
+      <label class="setup-field">Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
+      <label class="setup-field">Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
+      <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="60"></label>
+      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
+     </div>
+    </div>
+    <div class="fluid-order-block">
+     <div class="fluid-order-title">CRI</div>
+     <div class="setup-grid">
+      <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
+      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
+      <label class="setup-field">Start time<input name="criStartTime" type="time" step="60"></label>
+      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
+     </div>
+    </div>
+   </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
+    <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
+    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="time" step="60"></div>
+    <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
+   </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>MEDICATIONS</strong><button type="button" class="setup-add" id="addSetupMedication">＋ Add medication</button></div>
+    <div id="setupMedications"></div><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
+   </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
+    <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
+   </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>DVM TO DO</strong><button type="button" class="setup-add" id="addSetupTreatment">＋ Add order</button></div>
+    <div id="setupTreatments"></div>
+   </div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -1471,7 +1510,7 @@ document.addEventListener('click',e=>{
  const medicationList=document.getElementById('setupMedications');
  function addMedication(){
   const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><div class="setup-timing"><span class="setup-field-label">Timing</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="60"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
@@ -1479,7 +1518,7 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupMedication').addEventListener('click',addMedication);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><div class="setup-timing"><span class="setup-field-label">Timing</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="60"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
@@ -1534,10 +1573,12 @@ document.addEventListener('click',e=>{
   let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
-  [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const ft=val('fluidType'),fluid=ft==='Other'?val('customFluid'):ft,additive=val('fluidAdditive'),add=additive==='Other'?val('customAdditive'):additive;
-  if(fluid&&fluid!=='None'){const additiveDose=val('fluidAdditiveDose'),addUnit=val('fluidAdditiveUnit')==='Other'?val('fluidAdditiveCustomUnit'):val('fluidAdditiveUnit'),start=startSelect.value==='custom'?val('fluidStartTimeCustom'):val('fluidStartTime');addRow('Fluids · '+fluid,[val('fluidRate')?val('fluidRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(additiveDose?' '+additiveDose+' '+addUnit:''):'',start?'Start: '+start:'',val('fluidNotes')?'Notes: '+val('fluidNotes'):''].filter(Boolean).join(' · '));}
-  selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,'Due '+timing('diagnostic')));
+  [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
+  const ivfType=val('ivfType'),ivf=ivfType==='Other'?val('customIVF'):ivfType,ivfAddType=val('ivfAdditive'),ivfAdd=ivfAddType==='Other'?val('customIVFAdditive'):ivfAddType;
+  if(ivf&&ivf!=='None')addRow('IVF · '+ivf,[val('ivfRate')?val('ivfRate')+' mL/hr':'',ivfAdd&&ivfAdd!=='None'?'Additive: '+ivfAdd+(val('ivfAdditiveAmount')?' '+val('ivfAdditiveAmount')+' '+val('ivfAdditiveUnit'):''):'',val('ivfStartTime')?'Start: '+val('ivfStartTime'):'',val('ivfEvery')?'q'+val('ivfEvery')+val('ivfUnit'):''].filter(Boolean).join(' · '));
+  const criType=val('criType'),cri=criType==='Other'?val('customCRI'):criType;
+  if(cri&&cri!=='None')addRow('CRI · '+cri,[val('criRate')?val('criRate')+' mL/hr':'',val('criStartTime')?'Start: '+val('criStartTime'):'',val('criEvery')?'q'+val('criEvery')+val('criUnit'):''].filter(Boolean).join(' · '));
+  selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
  }
  const ageYears=form.elements.namedItem('ageYears'),ageMonths=form.elements.namedItem('ageMonths');
  const validateAge=()=>{const entered=ageYears.value.trim()!==''||ageMonths.value.trim()!=='';ageYears.setCustomValidity(entered?'':'Enter the patient age in years, months, or both.');};
@@ -1584,134 +1625,22 @@ document.addEventListener('click',e=>{
 </script>
 
 
-<script>
-/* Admission accordion: STATUS stays visible; all other groups open on tap. */
-(function(){const form=document.getElementById('patientSetupForm');if(!form||form.dataset.collapsibleReady)return;form.dataset.collapsibleReady='1';const cards=[...form.querySelectorAll(':scope > .setup-card')];const status=cards.find(c=>c.classList.contains('setup-admission-card')),patient=cards.find(c=>c.querySelector('.setup-signalment-grid')),ivf=cards.find(c=>c.classList.contains('setup-fluid-card')),meds=cards.find(c=>c.querySelector('#setupMedications')),diagnostics=cards.find(c=>c.querySelector('.setup-diagnostics')),nurse=cards.find(c=>c.classList.contains('setup-nurse-card')),todo=cards.find(c=>c.querySelector('#setupTreatments')),actions=form.querySelector('.setup-actions');[status,patient,ivf,meds,diagnostics,nurse,todo].filter(Boolean).forEach(c=>form.insertBefore(c,actions));[patient,ivf,meds,diagnostics,nurse,todo].filter(Boolean).forEach(card=>{const head=card.querySelector(':scope > .setup-card-head');if(!head)return;const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';const title=head.querySelector('h2'),sub=head.querySelector('p'),copy=document.createElement('span');copy.className='setup-accordion-copy';copy.innerHTML=(title?'<strong>'+title.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');summary.append(copy);const add=head.querySelector('button');if(add)summary.append(add);summary.append(mark);const body=document.createElement('div');body.className='setup-accordion-body';[...card.children].forEach(n=>{if(n!==head)body.append(n)});const details=document.createElement('details');details.className=card.className;details.append(summary,body);card.replaceWith(details)});form.querySelectorAll('.setup-accordion-head button').forEach(b=>b.addEventListener('click',e=>e.stopPropagation()))})();
-
-
-<style>
-/* Cageside patient census: simple, mobile-first landing page. */
-#homePage{display:none;position:fixed;inset:0;z-index:2000;overflow:auto;background:#f6f9fc;color:#253746;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
-body.home-mode #homePage{display:block}
-body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
-.home-inner{width:100%;max-width:760px;margin:0 auto}
-.home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 1px 18px}
-.home-brand{font-family:"Cooper Black",Georgia,serif;font-size:29px;font-weight:400;letter-spacing:-1.1px;color:#172b3b;white-space:nowrap}
-.home-brand span{color:#75b8e5}
-.home-new{border:0;border-radius:10px;background:#5b9dcc;color:#fff;font:700 13px Arial,sans-serif;padding:11px 15px;min-height:42px}
-.home-heading{margin:5px 0 3px;font-size:23px;line-height:1.2;letter-spacing:-.5px;color:#203444}
-.home-subtitle{margin:0;color:#7b8995;font-size:12px}
-.home-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
-.home-sort{display:inline-flex;padding:3px;border:1px solid #dce8f0;border-radius:999px;background:#fff;gap:2px}
-.home-sort button{border:0;border-radius:999px;background:transparent;color:#687b89;padding:8px 12px;font:600 11px Arial,sans-serif;min-height:34px}
-.home-sort button.active{background:#dceefa;color:#285b7c}
-.home-count{font-size:11px;color:#82909b;white-space:nowrap}
-.home-search{width:100%;min-height:43px;padding:10px 12px;border:1px solid #e1e9ef;border-radius:10px;background:#fff;font:14px Arial,sans-serif;color:#253746;outline:none}
-.home-search:focus{border-color:#91c4e6;box-shadow:0 0 0 2px #eaf5fc}
-.home-list{display:grid;gap:7px;margin-top:10px}
-.home-patient{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border:1px solid #e6edf2;border-radius:11px;background:#fff;text-align:left;min-height:66px}
-.home-patient-main{display:grid;gap:4px;min-width:0}
-.home-patient-name{font-size:14px;font-weight:700;color:#2a3b49;overflow-wrap:anywhere}
-.home-patient-meta{font-size:10px;color:#84919b}
-.home-status{flex:0 0 auto;border-radius:999px;padding:6px 9px;background:#eaf5fc;color:#356c91;font-size:10px;font-weight:700;white-space:nowrap}
-.home-status[data-status="Outpatient"]{background:#e5f3ff;color:#326b91}
-.home-status[data-status="Hospitalization"]{background:#dceefa;color:#285b7c}
-.home-status[data-status="Medical Boarding"]{background:#f0f3f6;color:#667786}
-.home-status[data-status="Other"]{background:#f1f3f5;color:#66717b}
-.home-empty{margin-top:12px;padding:32px 18px;border:1px dashed #d7e3ec;border-radius:12px;background:rgba(255,255,255,.75);text-align:center}
-.home-empty strong{display:block;margin-bottom:5px;color:#405567;font-size:13px}
-.home-empty p{margin:0;color:#84919b;font-size:11px;line-height:1.5}
-.home-session-note{margin:14px 2px 0;color:#99a4ad;font-size:10px;line-height:1.4}
-@media(max-width:420px){#homePage{padding-left:11px;padding-right:11px}.home-brand{font-size:26px}.home-heading{font-size:21px}.home-patient{padding:12px}.home-status{font-size:9px;padding:6px 8px}}
-</style>
-
-<section id="treatmentsPage" aria-label="Treatments workspace">
- <div class="treatments-inner">
-  <div class="treatments-brand">cageside<span>.</span></div>
-  <nav class="treatments-nav" aria-label="Main navigation">
-   <button type="button" data-treat-nav="patients">Patients</button><button type="button" data-treat-nav="sheets">ICU Sheets</button><button type="button" class="active" data-treat-nav="treatments">Treatments</button><button type="button" data-treat-nav="diagnostics">Diagnostics</button><button type="button" data-treat-nav="handoffs">Handoffs</button>
-  </nav>
-  <h1 class="treatments-title">Treatments</h1><p class="treatments-intro">Patient care orders, schedules, intake and output.</p>
-  <details class="treatment-card" open><summary><span><strong>IVF / CRI</strong><small>IV fluids and continuous-rate infusions</small></span></summary><div class="treatment-body"><div id="treatmentInfusions"></div><button type="button" class="treatment-add" data-add-treatment="infusion">＋ Add IVF / CRI</button></div></details>
-  <details class="treatment-card"><summary><span><strong>Medications</strong><small>Scheduled and as-needed medication orders</small></span></summary><div class="treatment-body"><div id="treatmentMeds"></div><button type="button" class="treatment-add" data-add-treatment="medication">＋ Add medication</button></div></details>
-  <details class="treatment-card"><summary><span><strong>Fluid Balance</strong><small>Track fluid intake, output and totals</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Intake amount (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field">Intake source<select><option value="">Select</option><option>IV fluids</option><option>Oral</option><option>Feeding</option><option>Other</option></select></label><label class="treatment-field">Urine output (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field">Other output (mL)<input type="number" min="0" step="any" placeholder="Enter amount"></label><label class="treatment-field full">Notes<textarea placeholder="Additional fluid balance notes"></textarea></label></div></div></details>
-  <details class="treatment-card"><summary><span><strong>Appetite &amp; Feeding</strong><small>Appetite, feeding method and feeding frequency</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Appetite<select><option value="">Select</option><option>Normal</option><option>Increased</option><option>Decreased</option><option>None</option><option>Nauseous</option><option>Not assessed</option></select></label><label class="treatment-field">Feeding method<select><option value="">Select</option><option>Voluntary</option><option>Assisted</option><option>Feeding tube</option><option>Other</option></select></label><label class="treatment-field">Offer food<select><option value="">Select frequency</option><option>q2h</option><option>q4h</option><option>q6h</option><option>q8h</option><option>q12h</option><option>q24h</option><option>As directed</option></select></label><label class="treatment-field">Amount / diet<input placeholder="Diet and amount"></label><label class="treatment-field full">Feeding notes<textarea placeholder="Record intake, tolerance, assistance…"></textarea></label></div></div></details>
-  <details class="treatment-card"><summary><span><strong>Bathroom</strong><small>Urination, bowel movements and scheduled opportunities</small></span></summary><div class="treatment-body"><div class="treatment-fields"><label class="treatment-field">Bathroom opportunity<select><option value="">Select frequency</option><option>q2h</option><option>q4h</option><option>q6h</option><option>q8h</option><option>q12h</option><option>q24h</option><option>As needed</option></select></label><label class="treatment-field">Urination<select><option value="">Select</option><option>Normal</option><option>Increased</option><option>Decreased</option><option>None observed</option><option>Unable to assess</option></select></label><label class="treatment-field">Bowel movement<select><option value="">Select</option><option>Normal</option><option>Soft</option><option>Diarrhea</option><option>Constipated</option><option>None observed</option></select></label><label class="treatment-field">Assistance<select><option value="">Select</option><option>Independent</option><option>Leash walk</option><option>Carry / assist</option><option>Pad / kennel</option><option>Other</option></select></label><label class="treatment-field full">Bathroom notes<textarea placeholder="Record output, appearance, straining, accidents…"></textarea></label></div></div></details>
-  <details class="treatment-card"><summary><span><strong>Other</strong><small>Custom treatment or care instructions</small></span></summary><div class="treatment-body"><div id="treatmentOther"></div><button type="button" class="treatment-add" data-add-treatment="other">＋ Add custom item</button><p class="treatment-note">Custom fields and categories can be defined later.</p></div></details>
-  <p class="treatment-note">Prototype workspace: entries are not yet saved to a patient record or shared between staff.</p>
- </div>
-</section>
-<section id="homePage" aria-label="Patient census">
- <div class="home-inner">
-  <header class="home-top"><div class="home-brand" aria-label="cageside.">cageside<span>.</span></div><div class="home-top-actions"><button type="button" class="home-action-icon" id="homeQuickAdd" aria-label="Add patient">＋</button></div></header><nav class="home-category-nav" aria-label="Main navigation"><button type="button" class="active" data-workspace="patients">Patients</button><button type="button" data-workspace="sheets">ICU Sheets</button><button type="button" data-workspace="treatments">Treatments</button><button type="button" data-workspace="diagnostics">Diagnostics</button><button type="button" data-workspace="handoffs">Handoffs</button></nav>
-  <h1 class="home-heading">ICU census</h1><p class="home-subtitle">All admitted patients, organized at a glance.</p>
-  <div class="home-tools"><div class="home-sort" role="group" aria-label="Sort patients by"><button type="button" class="active" data-home-sort="first">First name</button><button type="button" data-home-sort="last">Last name</button></div><span class="home-count" id="homeCount">0 patients</span></div>
-  <input class="home-search" id="homeSearch" type="search" placeholder="Find a patient…" aria-label="Search patients">
-  <div class="home-list" id="homePatientList"></div>
-  <div class="home-empty" id="homeEmpty"><strong>No patients yet</strong><p>New admissions will appear here, sorted alphabetically.</p></div>
-  <p class="home-session-note">This census currently lasts for this open app session only. Patient records are not saved or synced yet.</p>
- </div>
-</section>
-<script>
-/* Session-only census. No patient details are written to browser storage. */
+<script>\n/* Keep Patient Info and Treatments as the two clean setup panels. */
 (function(){
- const home=document.getElementById('homePage'),form=document.getElementById('patientSetupForm');
- if(!home||!form)return;
- const patients=[];let sortBy='first';
- const list=document.getElementById('homePatientList'),empty=document.getElementById('homeEmpty'),count=document.getElementById('homeCount'),search=document.getElementById('homeSearch');
- const clean=s=>String(s||'').trim();
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function render(){
-  const q=clean(search.value).toLocaleLowerCase();
-  const rows=patients.filter(p=>(p.first+' '+p.last+' '+p.status+' '+p.species).toLocaleLowerCase().includes(q));
-  rows.sort((a,b)=>{
-   const primary=sortBy==='first'?a.first:b.last,other=sortBy==='first'?b.first:a.last;
-   return primary.localeCompare(other,undefined,{sensitivity:'base'})||
-    (sortBy==='first'?a.last.localeCompare(b.last,undefined,{sensitivity:'base'}):a.first.localeCompare(b.first,undefined,{sensitivity:'base'}));
-  });
-  count.textContent=patients.length+' '+(patients.length===1?'patient':'patients');
-  list.innerHTML=rows.map(p=>'<div class="home-patient" role="group"><span class="home-patient-main"><span class="home-patient-name">'+esc([p.first,p.last].filter(Boolean).join(' '))+'</span><span class="home-patient-meta">'+esc(p.species||'Species not entered')+'</span></span><span class="home-status" data-status="'+esc(p.status)+'">'+esc(p.status)+'</span></div>').join('');
-  empty.hidden=rows.length>0;
-  if(q&&rows.length===0){empty.hidden=false;empty.querySelector('strong').textContent='No matching patients';empty.querySelector('p').textContent='Try another name or status.'}
-  else {empty.querySelector('strong').textContent=patients.length?'No matching patients':'No patients yet';empty.querySelector('p').textContent=patients.length?'Try another name or status.':'New admissions will appear here, sorted alphabetically.'}
- }
- function showHome(){document.body.classList.add('home-mode');document.body.classList.remove('setup-mode');home.scrollTop=0;render()}
- function showAdmission(){
-  document.body.classList.remove('home-mode');document.body.classList.add('setup-mode');
-  form.reset();
-  document.getElementById('setupMedications')?.replaceChildren();
-  document.getElementById('setupTreatments')?.replaceChildren();
-  form.querySelectorAll('details.setup-card').forEach(d=>{d.open=false});
-  document.getElementById('customAdmissionWrap').hidden=true;
-  ['customFluidWrap','customAdditiveWrap','customAdditiveUnitWrap','customFluidTimeWrap'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
-  document.querySelectorAll('[data-primary-role]').forEach(b=>b.classList.toggle('active',b.dataset.primaryRole==='LVT'));
-  const hidden=form.querySelector('input[name="primaryRole"]');if(hidden)hidden.value='LVT';
-  document.querySelectorAll('[data-setup-weight]').forEach(b=>b.classList.toggle('active',b.dataset.setupWeight==='lb'));
-  form.elements.weight.dataset.unit='lb';
-  document.getElementById('setupStatus').textContent='';
-  window.scrollTo({top:0,behavior:'instant'});
- }
- document.getElementById('homeQuickAdd')?.addEventListener('click',showAdmission);const menuTrigger=document.getElementById('homeMenuTrigger'),menu=document.getElementById('homeMenu');menuTrigger?.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuTrigger.setAttribute('aria-expanded',String(opening))});document.querySelectorAll('[data-home-action]').forEach(b=>b.addEventListener('click',()=>{menu.hidden=true;menuTrigger.setAttribute('aria-expanded','false');if(b.dataset.homeAction==='admit')showAdmission();else if(b.dataset.homeAction==='sheet'){document.body.classList.remove('home-mode','setup-mode')}else showHome()}));document.querySelectorAll('[data-workspace]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-workspace]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.workspace==='patients')showHome();else if(b.dataset.workspace==='sheets'){document.body.classList.remove('home-mode','setup-mode')}else if(b.dataset.workspace==='treatments'){document.body.classList.remove('home-mode','setup-mode');document.body.classList.add('treatments-mode');document.getElementById('treatmentsPage')?.scrollTo({top:0,behavior:'instant'});}else{const target=b.dataset.workspace==='handoffs'?document.getElementById('handoff'):null;if(target){document.body.classList.remove('home-mode','setup-mode','treatments-mode');target.scrollIntoView({behavior:'smooth',block:'start'})}}}));
- document.querySelectorAll('[data-home-sort]').forEach(b=>b.addEventListener('click',()=>{
-  sortBy=b.dataset.homeSort;
-  document.querySelectorAll('[data-home-sort]').forEach(x=>x.classList.toggle('active',x===b));render();
- }));
- search.addEventListener('input',render);
- const homeButton=document.createElement('button');homeButton.type='button';homeButton.className='cageside-home-button';homeButton.textContent='Patients';homeButton.addEventListener('click',showHome);
- document.querySelector('.cageside-toolbar')?.querySelector('.cageside-tools')?.prepend(homeButton);
- const style=document.createElement('style');style.textContent='.cageside-home-button{min-height:36px;padding:7px 11px;border:1px solid #dce8f0;border-radius:9px;background:#fff;color:#456176;font:600 11px Arial,sans-serif}@media(max-width:600px){.cageside-home-button{min-height:36px;padding:6px 9px}}';document.head.appendChild(style);
- form.addEventListener('submit',()=>{
-  if(document.body.classList.contains('setup-mode'))return;
-  const fd=new FormData(form),selectedStatus=clean(fd.get('admissionType')),status=selectedStatus==='Other'?clean(fd.get('customAdmission'))||'Other':selectedStatus;
-  const first=clean(fd.get('name')),last=clean(fd.get('familyName'));
-  if(!first||!selectedStatus)return;
-  const key=[first,last,status].join('|').toLocaleLowerCase();
-  const existing=patients.findIndex(p=>p.key===key);
-  const patient={key,first,last,status,species:clean(fd.get('species'))};
-  if(existing>=0)patients[existing]=patient;else patients.push(patient);
-  render();
- },false);
- showHome();
+ const form=document.getElementById('patientSetupForm');if(!form)return;
+ const cards=[...form.querySelectorAll(':scope > .setup-card')];
+ const patient=cards.find(c=>c.querySelector('.setup-signalment-grid'));
+ const treatments=cards.find(c=>c.classList.contains('setup-treatments-card'));
+ [patient,treatments].filter(Boolean).forEach(card=>{
+  const head=card.querySelector(':scope > .setup-card-head');if(!head)return;
+  const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';
+  const title=head.querySelector('h2'),sub=head.querySelector('p'),copy=document.createElement('span');copy.className='setup-accordion-copy';
+  copy.innerHTML=(title?'<strong>'+title.textContent+'</strong>':'')+(sub?'<small>'+sub.textContent+'</small>':'');
+  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+  summary.append(copy,mark);const body=document.createElement('div');body.className='setup-accordion-body';
+  [...card.children].forEach(n=>{if(n!==head)body.append(n)});
+  const details=document.createElement('details');details.className=card.className;details.open=card===patient;details.append(summary,body);card.replaceWith(details);
+ });
 })();
 </script>
 
