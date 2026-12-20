@@ -885,3 +885,13 @@ document.addEventListener('click',e=>{
 #patientSetup .signalment-age .age-unit{font-size:12px!important;font-weight:600;white-space:nowrap}
 #patientSetup .signalment-weight .setup-weight-control>input::placeholder{font-size:13px;color:#8795a2}
 </style>
+
+<style>
+/* Keep patient first and family names together on one row on every screen. */
+#patientSetup .setup-signalment-grid .signalment-name,
+#patientSetup .setup-signalment-grid .signalment-family{grid-column:span 1!important;min-width:0}
+@media(max-width:560px){
+ #patientSetup .setup-signalment-grid .signalment-name{grid-column:1!important}
+ #patientSetup .setup-signalment-grid .signalment-family{grid-column:2!important}
+}
+</style>
