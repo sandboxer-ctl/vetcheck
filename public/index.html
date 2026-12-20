@@ -2572,3 +2572,16 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </style>
 </body>
 </html>
+
+/* All unselected dropdown prompts stay muted until a real choice is made. */
+body.setup-mode #patientSetup select:has(option:checked[value=""]),
+body.setup-mode #patientSetup select:has(option:checked[value="None"]){
+  color:#aab2bc!important;
+}
+body.setup-mode #patientSetup select option[value=""],
+body.setup-mode #patientSetup select option[value="None"]{
+  color:#aab2bc!important;
+}
+body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([value="None"])){
+  color:#27313b!important;
+}
