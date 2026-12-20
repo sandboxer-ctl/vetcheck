@@ -1238,7 +1238,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
       <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
-      <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="60"></label>
+      <label class="setup-field">Start time<input name="ivfStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
@@ -1249,7 +1249,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
-      <label class="setup-field">Start time<input name="criStartTime" type="time" step="60"></label>
+      <label class="setup-field">Start time<input name="criStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
@@ -1258,7 +1258,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
     <div class="setup-checks setup-diagnostics"><label><input type="checkbox" name="diagnostics" value="PCV/TS">PCV/TS</label><label><input type="checkbox" name="diagnostics" value="CBC">CBC</label><label><input type="checkbox" name="diagnostics" value="iSTAT">iSTAT</label><label><input type="checkbox" name="diagnostics" value="PCV/TS + iSTAT">PCV/TS + iSTAT</label><label><input type="checkbox" name="diagnostics" value="NSAID">NSAID</label></div>
-    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="time" step="60"></div>
+    <div class="setup-timing" style="margin-top:13px"><span class="setup-field-label">Start time</span><input name="diagnosticStartTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></div>
     <div class="setup-timing" style="margin-top:9px"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input name="diagnosticEvery" type="number" min="0" max="99" value="1"><select name="diagnosticUnit"><option value="sec">sec</option><option value="min">min</option><option value="hr" selected>hr</option><option value="day">day</option><option value="other">other</option></select><input name="diagnosticCustomUnit" placeholder="Custom unit" hidden></div></div>
    </div>
    <div class="treatment-subsection">
@@ -1525,7 +1525,7 @@ document.addEventListener('click',e=>{
  const medicationList=document.getElementById('setupMedications');
  function addMedication(){
   const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="60"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
@@ -1533,7 +1533,7 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupMedication').addEventListener('click',addMedication);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="60"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="text" inputmode="text" list="quarterHourTimes" placeholder="Select or type time" autocomplete="off"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>sec</option><option>min</option><option selected>hr</option><option>day</option><option>other</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
@@ -2570,6 +2570,135 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   body.setup-mode #patientSetup .signalment-age .age-unit{font-size:10px!important}
 }
 </style>
+
+<datalist id="quarterHourTimes">
+<option value="12:00 AM"></option>
+<option value="12:15 AM"></option>
+<option value="12:30 AM"></option>
+<option value="12:45 AM"></option>
+<option value="1:00 AM"></option>
+<option value="1:15 AM"></option>
+<option value="1:30 AM"></option>
+<option value="1:45 AM"></option>
+<option value="2:00 AM"></option>
+<option value="2:15 AM"></option>
+<option value="2:30 AM"></option>
+<option value="2:45 AM"></option>
+<option value="3:00 AM"></option>
+<option value="3:15 AM"></option>
+<option value="3:30 AM"></option>
+<option value="3:45 AM"></option>
+<option value="4:00 AM"></option>
+<option value="4:15 AM"></option>
+<option value="4:30 AM"></option>
+<option value="4:45 AM"></option>
+<option value="5:00 AM"></option>
+<option value="5:15 AM"></option>
+<option value="5:30 AM"></option>
+<option value="5:45 AM"></option>
+<option value="6:00 AM"></option>
+<option value="6:15 AM"></option>
+<option value="6:30 AM"></option>
+<option value="6:45 AM"></option>
+<option value="7:00 AM"></option>
+<option value="7:15 AM"></option>
+<option value="7:30 AM"></option>
+<option value="7:45 AM"></option>
+<option value="8:00 AM"></option>
+<option value="8:15 AM"></option>
+<option value="8:30 AM"></option>
+<option value="8:45 AM"></option>
+<option value="9:00 AM"></option>
+<option value="9:15 AM"></option>
+<option value="9:30 AM"></option>
+<option value="9:45 AM"></option>
+<option value="10:00 AM"></option>
+<option value="10:15 AM"></option>
+<option value="10:30 AM"></option>
+<option value="10:45 AM"></option>
+<option value="11:00 AM"></option>
+<option value="11:15 AM"></option>
+<option value="11:30 AM"></option>
+<option value="11:45 AM"></option>
+<option value="12:00 PM"></option>
+<option value="12:15 PM"></option>
+<option value="12:30 PM"></option>
+<option value="12:45 PM"></option>
+<option value="1:00 PM"></option>
+<option value="1:15 PM"></option>
+<option value="1:30 PM"></option>
+<option value="1:45 PM"></option>
+<option value="2:00 PM"></option>
+<option value="2:15 PM"></option>
+<option value="2:30 PM"></option>
+<option value="2:45 PM"></option>
+<option value="3:00 PM"></option>
+<option value="3:15 PM"></option>
+<option value="3:30 PM"></option>
+<option value="3:45 PM"></option>
+<option value="4:00 PM"></option>
+<option value="4:15 PM"></option>
+<option value="4:30 PM"></option>
+<option value="4:45 PM"></option>
+<option value="5:00 PM"></option>
+<option value="5:15 PM"></option>
+<option value="5:30 PM"></option>
+<option value="5:45 PM"></option>
+<option value="6:00 PM"></option>
+<option value="6:15 PM"></option>
+<option value="6:30 PM"></option>
+<option value="6:45 PM"></option>
+<option value="7:00 PM"></option>
+<option value="7:15 PM"></option>
+<option value="7:30 PM"></option>
+<option value="7:45 PM"></option>
+<option value="8:00 PM"></option>
+<option value="8:15 PM"></option>
+<option value="8:30 PM"></option>
+<option value="8:45 PM"></option>
+<option value="9:00 PM"></option>
+<option value="9:15 PM"></option>
+<option value="9:30 PM"></option>
+<option value="9:45 PM"></option>
+<option value="10:00 PM"></option>
+<option value="10:15 PM"></option>
+<option value="10:30 PM"></option>
+<option value="10:45 PM"></option>
+<option value="11:00 PM"></option>
+<option value="11:15 PM"></option>
+<option value="11:30 PM"></option>
+<option value="11:45 PM"></option>
+</datalist>
+<script>
+(function(){
+  function roundTime(value){
+    const s=String(value||'').trim().toUpperCase();
+    const m=s.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/);
+    if(!m)return null;
+    let h=Number(m[1]),min=Number(m[2]||0),ap=m[3]||'';
+    if(min>59)return null;
+    if(ap){if(h<1||h>12)return null;h=h%12+(ap==='PM'?12:0);}
+    else {if(h>23)return null;}
+    let total=h*60+min;
+    total=Math.round(total/15)*15;
+    total=(total+1440)%1440;
+    const rh=Math.floor(total/60),rm=total%60,period=rh<12?'AM':'PM',displayHour=rh%12||12;
+    return displayHour+':'+String(rm).padStart(2,'0')+' '+period;
+  }
+  document.addEventListener('focusout',function(e){
+    const el=e.target;
+    if(!el.matches('input[list="quarterHourTimes"]'))return;
+    if(!el.value.trim())return;
+    const rounded=roundTime(el.value);
+    if(rounded){el.value=rounded;el.classList.add('fluid-entered');el.setCustomValidity('');}
+    else {el.setCustomValidity('Enter a time such as 2:15 PM.');el.reportValidity();}
+  });
+  document.addEventListener('input',function(e){
+    if(e.target.matches('input[list="quarterHourTimes"]'))e.target.setCustomValidity('');
+  });
+})();
+</script>
+
 </body>
 </html>
 
