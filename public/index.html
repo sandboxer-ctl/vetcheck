@@ -266,6 +266,28 @@ body.setup-mode #patientSetup{display:block}
 @media(max-width:720px){.setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Clean, touch-friendly signalment layout across phone and tablet. */
+/* Keep sex directly beside age on phone and tablet. */
+@media(max-width:900px){
+ .setup-signalment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .setup-signalment-grid .signalment-weight{grid-column:1 / -1}
+ .setup-signalment-grid .signalment-age{grid-column:1;min-width:0}
+ .setup-signalment-grid .signalment-sex{grid-column:2;min-width:0}
+ .setup-signalment-grid .signalment-age .setup-inline{gap:5px;flex-wrap:nowrap}
+ .setup-signalment-grid .signalment-age .age-part{gap:3px;min-width:0}
+ .setup-signalment-grid .signalment-age .setup-inline select{width:48px;min-width:48px;padding:7px 4px}
+ .setup-signalment-grid .signalment-age .age-unit{font-size:10px;white-space:nowrap}
+ .setup-signalment-grid .signalment-sex select{width:100%;min-width:0}
+}
+@media(max-width:560px){
+ .setup-signalment-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+ .setup-signalment-grid .signalment-weight{grid-column:1 / -1}
+ .setup-signalment-grid .signalment-age{grid-column:1}
+ .setup-signalment-grid .signalment-sex{grid-column:2}
+ .setup-signalment-grid .signalment-age .setup-inline{gap:4px}
+ .setup-signalment-grid .signalment-age .setup-inline select{width:43px;min-width:43px;min-height:44px;padding:6px 3px}
+ .setup-signalment-grid .signalment-age .age-unit{font-size:9px}
+}
+
 .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}
 .setup-signalment-grid .setup-field{gap:6px;font-size:12px;color:#526171}
 .setup-signalment-grid .setup-field input,.setup-signalment-grid .setup-field select{min-height:44px;padding:10px 11px;border-color:#d8e3eb;border-radius:9px;font-size:14px}
