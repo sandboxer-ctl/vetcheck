@@ -1056,3 +1056,23 @@ document.addEventListener('click',e=>{
  }
 }
 </style>
+
+
+<style>
+/* Give the weight entry enough room to display its Required placeholder. */
+@media(max-width:720px){
+ #patientSetup .setup-signalment-grid{
+   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;
+   column-gap:10px!important;
+ }
+ #patientSetup .setup-signalment-grid .signalment-weight{grid-column:1!important;min-width:0}
+ #patientSetup .setup-signalment-grid .signalment-age{grid-column:2!important;min-width:0}
+ #patientSetup .setup-signalment-grid .setup-weight-control{display:flex!important;gap:5px!important;min-width:0}
+ #patientSetup .setup-signalment-grid .setup-weight-control>input{
+   width:auto!important;max-width:none!important;min-width:82px!important;
+   flex:1 1 82px!important;padding-left:8px!important;padding-right:8px!important;
+ }
+ #patientSetup .setup-signalment-grid .setup-segment{flex:0 0 auto!important}
+ #patientSetup .setup-signalment-grid .setup-segment button{padding-left:7px!important;padding-right:7px!important}
+}
+</style>
