@@ -1165,6 +1165,11 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .setup-treatments-card .setup-treatment-grid .setup-remove{align-self:end}
 #patientSetup .setup-treatments-card .setup-footnote{font-size:10px;color:#8995a1;margin:8px 0 0}
 @media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:1fr 1fr}}
+</style>\n<style id="multiple-fluid-orders">
+#patientSetup .fluid-add-order{margin-top:8px}
+#patientSetup .fluid-order-block{position:relative}
+#patientSetup .fluid-remove-order{display:inline-flex;margin-top:10px}
+#patientSetup .fluid-order-list .fluid-order-block+.fluid-order-block{margin-top:10px}
 </style>\n</head>
 <body>
 
@@ -1214,7 +1219,7 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
    <div class="setup-card-head"><div><h2>TREATMENTS</h2><p>Orders, schedules, fluids, diagnostics, and care notes.</p></div></div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
-    <div class="fluid-order-block">
+    <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order">
      <div class="fluid-order-title">IVF</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="ivfType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
@@ -1228,8 +1233,9 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="60"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
-    </div>
-    <div class="fluid-order-block">
+    </div></div>
+    <button type="button" class="setup-add fluid-add-order" id="addIVFOrder">＋ Add IVF</button>
+    <div class="fluid-order-list" id="criOrderList" style="margin-top:14px"><div class="fluid-order-block cri-order">
      <div class="fluid-order-title">CRI</div>
      <div class="setup-grid">
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
@@ -1238,7 +1244,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
       <label class="setup-field">Start time<input name="criStartTime" type="time" step="60"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
-    </div>
+    </div></div>
+    <button type="button" class="setup-add fluid-add-order" id="addCRIOrder">＋ Add CRI</button>
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
@@ -1524,11 +1531,30 @@ document.addEventListener('click',e=>{
  }
  document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
- [['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap'],['criType','customCRIWrap']].forEach(([name,id])=>{const el=form.elements[name],wrap=document.getElementById(id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
- const additiveSelect=form.elements.ivfAdditive;
- const additiveAmount=document.getElementById('ivfAdditiveAmountWrap'),additiveUnit=document.getElementById('ivfAdditiveUnitWrap'),customAdditive=document.getElementById('customIVFAdditiveWrap');
- const updateAdditiveFields=()=>{const hasAdditive=additiveSelect.value!=='None';additiveAmount.hidden=!hasAdditive;additiveUnit.hidden=!hasAdditive;if(!hasAdditive){form.elements.ivfAdditiveAmount.value='';form.elements.ivfAdditiveUnit.selectedIndex=0;form.elements.ivfAdditiveCustomUnit.value='';customAdditive.hidden=true;document.getElementById('customIVFAdditiveUnitWrap').hidden=true;}else{customAdditive.hidden=additiveSelect.value!=='Other';}};
- additiveSelect.addEventListener('change',updateAdditiveFields);updateAdditiveFields();
+ function bindFluidBlock(block,type){
+  const field=n=>block.querySelector('[name="'+n+'"]');
+  const pairs=type==='ivf'?[['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap']]:[['criType','customCRIWrap']];
+  pairs.forEach(([name,id])=>{const el=field(name),wrap=block.querySelector('#'+id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
+  if(type==='ivf'){
+   const select=field('ivfAdditive'),amount=block.querySelector('#ivfAdditiveAmountWrap'),unit=block.querySelector('#ivfAdditiveUnitWrap'),custom=block.querySelector('#customIVFAdditiveWrap'),customUnit=block.querySelector('#customIVFAdditiveUnitWrap');
+   const update=()=>{const has=select.value!=='None';amount.hidden=!has;unit.hidden=!has;if(!has){field('ivfAdditiveAmount').value='';field('ivfAdditiveUnit').selectedIndex=0;field('ivfAdditiveCustomUnit').value='';custom.hidden=true;customUnit.hidden=true;}else custom.hidden=select.value!=='Other';};
+   select.addEventListener('change',update);field('ivfAdditiveUnit').addEventListener('change',()=>customUnit.hidden=field('ivfAdditiveUnit').value!=='Other');update();
+  }
+ }
+ function addFluidBlock(type){
+  const list=document.getElementById(type==='ivf'?'ivfOrderList':'criOrderList'),first=list.querySelector('.fluid-order-block');
+  const block=first.cloneNode(true);
+  block.querySelectorAll('input').forEach(x=>{x.value='';});
+  block.querySelectorAll('select').forEach(x=>{x.selectedIndex=0;});
+  block.querySelectorAll('[hidden]').forEach(x=>x.hidden=true);
+  block.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);
+  const remove=document.createElement('button');remove.type='button';remove.className='setup-remove fluid-remove-order';remove.textContent='Remove';remove.addEventListener('click',()=>block.remove());
+  block.appendChild(remove);list.appendChild(block);bindFluidBlock(block,type);
+ }
+ document.querySelectorAll('#ivfOrderList .fluid-order-block').forEach(b=>bindFluidBlock(b,'ivf'));
+ document.querySelectorAll('#criOrderList .fluid-order-block').forEach(b=>bindFluidBlock(b,'cri'));
+ document.getElementById('addIVFOrder').addEventListener('click',()=>addFluidBlock('ivf'));
+ document.getElementById('addCRIOrder').addEventListener('click',()=>addFluidBlock('cri'));
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
@@ -1573,10 +1599,9 @@ document.addEventListener('click',e=>{
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
   [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const ivfType=val('ivfType'),ivf=ivfType==='Other'?val('customIVF'):ivfType,ivfAddType=val('ivfAdditive'),ivfAdd=ivfAddType==='Other'?val('customIVFAdditive'):ivfAddType;
-  if(ivf&&ivf!=='None')addRow('IVF · '+ivf,[val('ivfRate')?val('ivfRate')+' mL/hr':'',ivfAdd&&ivfAdd!=='None'?'Additive: '+ivfAdd+(val('ivfAdditiveAmount')?' '+val('ivfAdditiveAmount')+' '+val('ivfAdditiveUnit'):''):'',val('ivfStartTime')?'Start: '+val('ivfStartTime'):'',val('ivfEvery')?'q'+val('ivfEvery')+val('ivfUnit'):''].filter(Boolean).join(' · '));
-  const criType=val('criType'),cri=criType==='Other'?val('customCRI'):criType;
-  if(cri&&cri!=='None')addRow('CRI · '+cri,[val('criRate')?val('criRate')+' mL/hr':'',val('criStartTime')?'Start: '+val('criStartTime'):'',val('criEvery')?'q'+val('criEvery')+val('criUnit'):''].filter(Boolean).join(' · '));
+  const local=(block,name)=>block.querySelector('[name="'+name+'"]')?.value?.trim()||'';
+  document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):''].filter(Boolean).join(' · '));});
+  document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
   selected('diagnostics').forEach(x=>addRow('Diagnostic · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
  }
  const ageYears=form.elements.namedItem('ageYears'),ageMonths=form.elements.namedItem('ageMonths');
