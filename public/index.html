@@ -316,6 +316,25 @@ body.setup-mode #patientSetup{display:block}
  .setup-signalment-grid{gap:14px}
 }
 
+
+/* Streamlined age + sex pair: balanced columns and aligned controls. */
+@media(max-width:900px){
+ .setup-signalment-grid .signalment-age,
+ .setup-signalment-grid .signalment-sex{grid-column:span 1;min-width:0;align-self:end}
+ .setup-signalment-grid .signalment-age .setup-inline{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-height:44px}
+ .setup-signalment-grid .signalment-age .age-part{display:flex;align-items:center;gap:3px;min-width:0}
+ .setup-signalment-grid .signalment-age .age-part select{width:48px;min-width:48px;height:44px;padding:6px 3px}
+ .setup-signalment-grid .signalment-age .age-unit{font-size:10px;white-space:nowrap}
+ .setup-signalment-grid .signalment-sex select{width:100%;min-width:0;height:44px;padding:8px 7px;font-size:13px}
+}
+@media(max-width:560px){
+ .setup-signalment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .setup-signalment-grid .signalment-age .setup-inline{gap:4px}
+ .setup-signalment-grid .signalment-age .age-part{gap:2px}
+ .setup-signalment-grid .signalment-age .age-part select{width:44px;min-width:44px;padding:5px 2px}
+ .setup-signalment-grid .signalment-age .age-unit{font-size:9px}
+ .setup-signalment-grid .signalment-sex select{font-size:12px;padding-left:6px;padding-right:4px}
+}
 </style>
 </head>
 <body>
