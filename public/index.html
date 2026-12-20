@@ -2758,34 +2758,13 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 <option value="11:30 PM"></option>
 <option value="11:45 PM"></option>
 </datalist>
-<script>
+<script id="native-time-input-behavior">
 (function(){
-  function roundTime(value){
-    const s=String(value||'').trim().toUpperCase();
-    const m=s.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(AM|PM)?$/);
-    if(!m)return null;
-    let h=Number(m[1]),min=Number(m[2]||0),ap=m[3]||'';
-    if(min>59)return null;
-    if(ap){if(h<1||h>12)return null;h=h%12+(ap==='PM'?12:0);}
-    else {if(h>23)return null;}
-    let total=h*60+min;
-    total=Math.round(total/15)*15;
-    total=(total+1440)%1440;
-    const rh=Math.floor(total/60),rm=total%60,period=rh<12?'AM':'PM',displayHour=rh%12||12;
-    return displayHour+':'+String(rm).padStart(2,'0')+' '+period;
-  }
-  document.addEventListener('focusout',function(e){
-    const el=e.target;
-    if(!el.matches('input[type="time"]'))return;
-    if(el.dataset.clockEnhanced)return;
-    if(!el.value.trim())return;
-    const rounded=roundTime(el.value);
-    if(rounded){el.value=rounded;el.classList.add('fluid-entered');el.setCustomValidity('');}
-    else {el.setCustomValidity('Enter a time such as 2:15 PM.');el.reportValidity();}
-  });
-  document.addEventListener('input',function(e){
-    if(e.target.matches('input[type="time"]'))e.target.setCustomValidity('');
-  });
+ document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.matches('input[type="time"]')&&el.value){el.classList.add('fluid-entered');el.setCustomValidity('');}
+ });
+ document.addEventListener('input',e=>{if(e.target.matches('input[type="time"]'))e.target.setCustomValidity('');});
 })();
 </script>
 
@@ -2830,13 +2809,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 })();
 </script>
 
-<style id="obvious-ampm-segmented-toggle">
-#patientSetup .time-entry{gap:7px!important}
-#patientSetup .ampm-switch{display:inline-flex!important;flex:0 0 auto!important;align-self:stretch!important;min-width:92px!important;padding:3px!important;gap:2px!important;border:1px solid #cbd9e5!important;border-radius:10px!important;background:#eaf0f5!important;box-shadow:inset 0 1px 2px rgba(30,55,75,.08)!important}
-#patientSetup .ampm-option{flex:1!important;min-width:39px!important;padding:0 9px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#718092!important;font-size:12px!important;font-weight:800!important;letter-spacing:.02em!important}
-#patientSetup .ampm-option.active{background:#4f91c2!important;color:#fff!important;box-shadow:0 1px 4px rgba(39,91,130,.25)!important}
-#patientSetup .ampm-option:focus-visible{outline:2px solid #347fb4!important;outline-offset:2px!important}
-</style>
+
 <style id="imaging-order-style">
 /* One shared diagnostic-order layout for Bloodwork and Imaging. */
 #patientSetup .bloodwork-order-list{display:grid;gap:8px;margin:9px 0}
@@ -3009,4 +2982,9 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
  #patientSetup .setup-subsection-body{padding:0 9px 9px!important}
  #patientSetup .setup-nested-body,#patientSetup .fluid-order-body{padding:9px!important}
 }
+</style>
+
+<style id="simple-native-clock-style">
+#patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #d9e2ea;border-radius:9px;background:#fff;color:#30485b;font:14px Arial,sans-serif!important}
+#patientSetup .bloodwork-order .setup-field{min-width:0}
 </style>
