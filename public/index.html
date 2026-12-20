@@ -388,8 +388,8 @@ body.setup-mode #patientSetup{display:block}
   </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Weight, sex, patient name, and age are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><span>Weight</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Enter weight" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
-    <label class="setup-field signalment-age">Age <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">yrs</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">mos</span></span></span></label>
+    <div class="setup-field signalment-weight"><span>Weight</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
+    <label class="setup-field signalment-age">Age <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
     <label class="setup-field signalment-sex">Sex<select name="sex" required><option value="">Select sex</option><option value="FS">FS · Female spayed</option><option value="FI">FI · Intact female</option><option value="MN">MN · Male neutered</option><option value="MI">MI · Intact male</option></select></label>
     <label class="setup-field signalment-name">Patient name<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
@@ -875,4 +875,13 @@ document.addEventListener('click',e=>{
  #patientSetup .setup-signalment-grid .signalment-age .setup-inline{gap:5px!important}
  #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:38px!important;min-width:38px!important}
 }
+</style>
+
+<style>
+/* Clearer signalment typography and full age-unit labels. */
+#patientSetup .setup-signalment-grid>.setup-field{font-size:13px!important;gap:7px!important}
+#patientSetup .setup-signalment-grid>.setup-field input,
+#patientSetup .setup-signalment-grid>.setup-field select{font-size:15px!important}
+#patientSetup .signalment-age .age-unit{font-size:12px!important;font-weight:600;white-space:nowrap}
+#patientSetup .signalment-weight .setup-weight-control>input::placeholder{font-size:13px;color:#8795a2}
 </style>
