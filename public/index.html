@@ -1921,3 +1921,37 @@ body.home-mode>.cageside-toolbar,body.home-mode>.shell{display:none!important}
  }
 }
 </style>
+
+
+<style id="cageside-signalment-row-fix">
+/* Final layout lock: weight + age on row one, sex on row two. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  column-gap:12px!important;
+  row-gap:13px!important;
+  align-items:end!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-weight{
+  grid-column:1!important;grid-row:1!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-age{
+  grid-column:2!important;grid-row:1!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-sex{
+  grid-column:1 / -1!important;grid-row:2!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-name{
+  grid-column:1!important;grid-row:3!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-family{
+  grid-column:2!important;grid-row:3!important;min-width:0!important;
+}
+@media(max-width:560px){
+  body.setup-mode #patientSetup .setup-signalment-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:10px!important;
+  }
+}
+</style>
