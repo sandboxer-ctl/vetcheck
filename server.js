@@ -16,4 +16,4 @@ app.get("*", (_req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, "0.0.0.0", () => console.log("Cageside listening on " + port));
+app.listen(port, "0.0.0.0", () => console.log("cageside. listening on " + port));
