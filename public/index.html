@@ -386,7 +386,7 @@ body.setup-mode #patientSetup{display:block}
    <label class="setup-field setup-admission-select">Admission type<select name="admissionType" aria-label="Admission type"><option value="Hospitalization" selected>Hospitalization</option><option value="Outpatient">Outpatient</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
-  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Weight, sex, patient name, and age are required.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>Patient signalment</h2><p>Weight, Age, Sex, and Patient Name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
     <label class="setup-field signalment-age">Age <span class="setup-inline"><span class="age-part"><input name="ageYears" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="Age in years" placeholder=""><span class="age-unit">years</span></span><span class="age-part"><input name="ageMonths" type="number" min="0" max="11" step="1" inputmode="numeric" aria-label="Additional age in months" placeholder=""><span class="age-unit">months</span></span></span></label>
@@ -1075,4 +1075,15 @@ document.addEventListener('click',e=>{
  #patientSetup .setup-signalment-grid .setup-segment{flex:0 0 auto!important}
  #patientSetup .setup-signalment-grid .setup-segment button{padding-left:7px!important;padding-right:7px!important}
 }
+</style>
+
+
+<style>
+/* Exact admission signalment order on desktop, tablet, and iPhone. */
+#patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important}
+#patientSetup .setup-signalment-grid .signalment-weight{grid-column:1!important;grid-row:1!important}
+#patientSetup .setup-signalment-grid .signalment-age{grid-column:2!important;grid-row:1!important}
+#patientSetup .setup-signalment-grid .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
+#patientSetup .setup-signalment-grid .signalment-name{grid-column:1!important;grid-row:3!important}
+#patientSetup .setup-signalment-grid .signalment-family{grid-column:2!important;grid-row:3!important}
 </style>
