@@ -423,6 +423,49 @@ button,.nav-item,.section-note,.meta,.muted,
 }
 </style>
 
+
+<style>
+/* Refined type scale: Arial only; 12px primary, 10px supporting text. */
+html,body,button,input,select,textarea,*{
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+body{font-size:12px!important;line-height:1.4}
+#patientSetup{font-size:12px!important}
+#patientSetup .setup-title,
+#patientSetup .setup-card-head h2,
+#patientSetup h1,#patientSetup h2,#patientSetup h3,
+.patient h1,.panel-head h2,.cageside-logo{
+  font-size:12px!important;line-height:1.35!important;
+  letter-spacing:0!important;font-weight:700!important;
+}
+#patientSetup .setup-field,
+#patientSetup .setup-field>span,
+#patientSetup .setup-primary-line,
+#patientSetup .setup-role-toggle button,
+#patientSetup input,#patientSetup select,#patientSetup textarea,
+button,.nav-item,.sheet,.sheet th,.sheet td,
+.cageside-bottom-actions,.dose-grid label,
+.tool-card h3,.dose-results{
+  font-size:12px!important;
+}
+#patientSetup .setup-subtitle,
+#patientSetup .setup-card-head p,
+#patientSetup .setup-hint,#patientSetup small,
+.section-note,.meta,.muted,.label-sub,
+.sheet .label-sub,.tool-card p,.tool-disclaimer,
+.footer,.dose-reference-note,.custom-hint,
+#patientSetup input::placeholder,#patientSetup textarea::placeholder{
+  font-size:10px!important;
+}
+.sheet td input:not([type=checkbox]){
+  font-size:12px!important;
+}
+@media(max-width:720px){
+  #patientSetup input,#patientSetup select,#patientSetup textarea,
+  .sheet td input:not([type=checkbox]){font-size:12px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
