@@ -366,6 +366,63 @@ body.setup-mode #patientSetup{display:block}
 }
 
 </style>
+
+<style>
+/* Global typography: Arial only, with a restrained 12px / 10px scale. */
+html,body,button,input,select,textarea{
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+body{font-size:12px!important;line-height:1.4}
+#patientSetup,.setup-card,#patientSetup label,
+#patientSetup input,#patientSetup select,#patientSetup textarea,
+.panel,.panel-head,.sheet,.sheet th,.sheet td,
+.cageside-toolbar,.cageside-bottom-actions,
+button,.dose-grid,.tool-grid{
+  font-family:Arial,Helvetica,sans-serif!important;
+}
+#patientSetup{font-size:12px!important}
+#patientSetup .setup-title,
+#patientSetup .setup-card-head h2,
+#patientSetup h1,#patientSetup h2,#patientSetup h3,
+.patient h1,.panel-head h2,.cageside-logo{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12px!important;line-height:1.35!important;
+  letter-spacing:0!important;font-weight:700!important;
+}
+#patientSetup .setup-subtitle,
+#patientSetup .setup-card-head p,
+#patientSetup .setup-field,
+#patientSetup .setup-field label,
+#patientSetup .setup-field>span,
+#patientSetup .setup-primary-line,
+#patientSetup .setup-role-toggle button,
+#patientSetup input,#patientSetup select,#patientSetup textarea,
+button,.nav-item,.section-note,.meta,.muted,
+.sheet,.sheet th,.sheet td,
+.cageside-bottom-actions,.cageside-icon,
+.dose-grid label,.tool-card h3,.tool-card p,
+.dose-results,.dose-warning,.dose-reference-note{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12px!important;
+}
+#patientSetup .setup-hint,#patientSetup small,
+.section-note,.meta,.muted,.label-sub,
+.sheet .label-sub,.tool-disclaimer,.footer,
+.dose-reference-note,.custom-hint{
+  font-size:10px!important;
+}
+#patientSetup input::placeholder,#patientSetup textarea::placeholder{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:10px!important;
+}
+.sheet td input,.sheet th,.sheet td{font-size:10px!important}
+@media(max-width:720px){
+  #patientSetup input,#patientSetup select,#patientSetup textarea,
+  .sheet td input{font-size:12px!important}
+  #patientSetup input::placeholder{font-size:10px!important}
+}
+</style>
+
 </head>
 <body>
 <header class="cageside-toolbar setup-toolbar" aria-label="cageside. toolbar">
