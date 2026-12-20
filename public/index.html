@@ -336,6 +336,12 @@ body.setup-mode #patientSetup{display:block}
  .setup-signalment-grid .signalment-age .age-unit{font-size:9px}
  .setup-signalment-grid .signalment-sex select{font-size:12px;padding-left:6px;padding-right:4px}
 }
+
+/* Stack age units directly beneath their number selectors. */
+.setup-signalment-grid .signalment-age .setup-inline{align-items:flex-start;gap:12px}
+.setup-signalment-grid .signalment-age .age-part{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:68px}
+.setup-signalment-grid .signalment-age .age-unit{display:block;line-height:1.2;text-align:center;font-size:11px;white-space:nowrap}
+@media(max-width:560px){.setup-signalment-grid .signalment-age .age-part{min-width:58px}.setup-signalment-grid .signalment-age .age-unit{font-size:10px}}
 </style>
 </head>
 <body>
