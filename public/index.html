@@ -7931,9 +7931,21 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const breedRow=breedField.querySelector('.breed-control-row');
   if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
   else breedField.append(type);
+  const colorSection=document.createElement('details');
+  colorSection.className='signalment-group-accordion patient-color-accordion';
+  colorSection.dataset.group='color-markings';
+  const colorSummary=document.createElement('summary');
+  colorSummary.className='signalment-group-summary';
+  const colorTitle=document.createElement('strong');colorTitle.textContent='COLOR OR MARKINGS';
+  const colorMark=document.createElement('span');colorMark.className='setup-accordion-mark';colorMark.setAttribute('aria-hidden','true');
+  colorSummary.append(colorTitle,colorMark);
+  const colorBody=document.createElement('div');colorBody.className='signalment-group-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<span>Color</span><input name="coatColor" placeholder="Color or markings (optional)">';
-  breedField.insertAdjacentElement('afterend',color);
+  color.innerHTML='<span>Color or Markings</span><input name="coatColor" placeholder="Enter color or markings (optional)">';
+  colorBody.append(color);colorSection.append(colorSummary,colorBody);
+  const breedAccordion=breedField.closest('.signalment-group-accordion');
+  if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
+  else breedField.insertAdjacentElement('afterend',colorSection);
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
    Feline:['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']
