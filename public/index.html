@@ -4812,4 +4812,28 @@ body{background:
 #patientSetup .fetchvet-static-clock{background:linear-gradient(110deg,#e7f2ff 0%,#eeebff 100%)!important;border-color:#d6e0f5!important}
 #patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#49699e!important}
 .brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch{background:linear-gradient(100deg,#579bea 0%,#7b8fe9 58%,#a28ce9 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+
+/* Final mobile fit: keep the time value and AM/PM control inside one bordered field. */
+#patientSetup .cageside-start-time-field{width:100%!important;min-width:0!important;max-width:100%!important}
+#patientSetup .cageside-start-time-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 46px!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
+#patientSetup .cageside-start-time-picker{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:32px!important;padding:0 4px!important;box-sizing:border-box!important;font-size:14px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#patientSetup .cageside-start-time-period{width:46px!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#patientSetup .fetchvet-static-clock .cageside-start-time-controls{max-width:none!important}
+#patientSetup .fetchvet-static-clock .cageside-start-time-field{flex:1 1 180px!important;min-width:0!important}
+
+/* Home-page color stays clipped to each component's own outline. */
+#homePage,#homePage *{box-sizing:border-box!important}
+#homePage .home-patient,#homePage .home-empty,#homePage .home-sort,#homePage .home-search,#homePage .home-action-icon,#homePage .home-category-nav button{
+ background-clip:padding-box!important;
+}
+#homePage .home-patient,#homePage .home-empty,#homePage .home-sort{
+ overflow:hidden!important;
+ border-radius:15px!important;
+}
+#homePage .home-patient{border:1px solid #dce7f7!important;background:linear-gradient(125deg,#fff 0%,#f4f8ff 100%)!important}
+#homePage .home-empty{border:1px dashed #cbd9f2!important;background:linear-gradient(125deg,#fff 0%,#f1f4ff 100%)!important}
+#homePage .home-sort{border:1px solid #dce5f5!important;background:rgba(255,255,255,.92)!important}
+#homePage .home-search{border:1px solid #dce5f5!important;background:#fff!important}
+#homePage .home-action-icon{border:1px solid #d5e2f8!important;background:linear-gradient(135deg,#dceeff 0%,#c9d8ff 100%)!important;color:#456baf!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
+#homePage .home-category-nav button.active{border:1px solid #d7def5!important;background:linear-gradient(135deg,#eaf3ff 0%,#eeeaff 100%)!important;color:#4d6eaa!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important}
 </style>
