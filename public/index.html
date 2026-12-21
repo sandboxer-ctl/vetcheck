@@ -2068,6 +2068,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     <span class="patient-status-final-label">CURRENTLY</span>
     <input type="hidden" name="patientStatus" value="admitted">
    </div>
+   <label class="patient-ready-discharge"><input type="checkbox" name="readyForDischarge" value="yes"> <span>Ready for Discharge?</span></label>
    <details class="status-subsection">
     <summary>Code Status</summary>
     <div class="status-subsection-body">
@@ -10243,14 +10244,26 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   if(patientStatusToggle&&!patientStatusToggle.dataset.bound){
    patientStatusToggle.dataset.bound='1';
    const statusInput=root.querySelector('input[name="patientStatus"]');
-   patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(button=>button.addEventListener('click',()=>{
-    if(statusInput)statusInput.value=button.dataset.patientStatus;
+   const readyForDischarge=root.querySelector('input[name="readyForDischarge"]');
+   const admittedButton=patientStatusToggle.querySelector('[data-patient-status="admitted"]');
+   const waitingButton=patientStatusToggle.querySelector('[data-patient-status="waiting"]');
+   const setPatientStatus=value=>{
+    if(statusInput)statusInput.value=value;
     patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(item=>{
-     const active=item===button;
+     const active=item.dataset.patientStatus===value;
      item.classList.toggle('active',active);
      item.setAttribute('aria-pressed',String(active));
     });
+   };
+   patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(button=>button.addEventListener('click',()=>{
+    if(button===admittedButton&&readyForDischarge?.checked)return;
+    setPatientStatus(button.dataset.patientStatus);
    }));
+   readyForDischarge?.addEventListener('change',()=>{
+    if(admittedButton)admittedButton.disabled=readyForDischarge.checked;
+    if(waitingButton)waitingButton.textContent=readyForDischarge.checked?'Waiting (for discharge!)':'Waiting';
+    if(readyForDischarge.checked)setPatientStatus('waiting');
+   });
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
@@ -10374,6 +10387,11 @@ body.setup-mode #patientSetup .patient-status-final .patient-status-toggle{order
 body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;height:26px!important;min-height:26px!important;margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#66577e!important;font:inherit!important;font-size:11px!important;font-weight:650!important;line-height:1!important}
 body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button.active{background:linear-gradient(110deg,#e0cff8 0%,#d9defa 52%,#cce8fb 100%)!important;color:#51466c!important;font-weight:800!important}
 body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:1!important;display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
+</style>
+<style id="patient-ready-discharge-style">
+body.setup-mode #patientSetup .patient-ready-discharge{display:flex!important;align-items:center!important;gap:7px!important;width:max-content!important;margin:9px 0 2px!important;color:#51466c!important;font-size:12px!important;font-weight:650!important;cursor:pointer!important}
+body.setup-mode #patientSetup .patient-ready-discharge input{width:16px!important;height:16px!important;margin:0!important;accent-color:#7f55a9!important}
+body.setup-mode #patientSetup .patient-status-toggle button:disabled{opacity:.38!important;cursor:not-allowed!important;filter:grayscale(.25)!important}
 </style>
 </body>
 </html>
