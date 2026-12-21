@@ -10988,3 +10988,28 @@ html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  background:#fff!important;color:#51466c!important;font:13px Arial,Helvetica,sans-serif!important;
 }
 </style>
+<style id="fetchvet-age-row-layout-correction">
+html body.setup-mode #patientSetup .signalment-age{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+ grid-template-rows:auto 40px!important;align-items:center!important;column-gap:8px!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading{display:contents!important}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading>span{
+ grid-column:1/-1!important;grid-row:1!important;align-self:start!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-toggle{
+ grid-column:1!important;grid-row:2!important;position:static!important;
+ align-self:center!important;width:104px!important;min-width:104px!important;
+ max-width:104px!important;height:40px!important;min-height:40px!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
+ grid-column:2!important;grid-row:2!important;align-self:center!important;
+ width:100%!important;min-width:0!important;
+}
+html body.setup-mode #patientSetup .signalment-age .dob-fields{
+ grid-column:2!important;grid-row:2!important;align-self:center!important;
+ width:100%!important;min-width:0!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
+html body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important}
+</style>
