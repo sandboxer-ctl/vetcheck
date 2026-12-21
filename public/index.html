@@ -1681,6 +1681,10 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
     <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
     <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
    </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>OTHER</strong></div>
+    <label class="setup-field">Other notes<textarea name="otherTreatmentNotes" rows="3" placeholder="Enter additional treatment details…"></textarea></label>
+   </div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -4243,3 +4247,32 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 </style>
 </body>
 </html>
+<style id="cageside-treatment-sections-match-vitals-v1">
+/* Treatment subsections use the same independent accordion-card treatment as Vitals. */
+#patientSetup details.setup-treatments-card{padding:0!important}
+#patientSetup details.setup-treatments-card>.setup-accordion-head{
+ background:linear-gradient(105deg,rgba(239,233,255,.7),rgba(231,244,255,.68) 55%,rgba(233,249,242,.58))!important;
+}
+#patientSetup details.setup-treatments-card>.setup-accordion-body{padding:10px 12px 12px!important}
+#patientSetup details.setup-subsection-accordion{
+ display:block!important;overflow:hidden!important;min-width:0!important;
+ margin:7px 0!important;padding:0!important;
+ border:1px solid rgba(194,199,229,.52)!important;border-radius:13px!important;
+ background:linear-gradient(125deg,#fbf9ff 0%,#f5faff 58%,#f4fcf9 100%)!important;
+ box-shadow:0 3px 12px rgba(111,121,164,.045)!important;
+}
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:44px!important;margin:0!important;padding:10px 12px!important;
+ background:linear-gradient(100deg,rgba(240,233,255,.68),rgba(231,244,255,.72) 58%,rgba(231,249,242,.62))!important;
+ color:#56627f!important;
+}
+#patientSetup details.setup-subsection-accordion>.setup-subsection-body{padding:12px!important}
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head strong{
+ color:#56627f!important;font:800 11px/1.25 Arial,sans-serif!important;letter-spacing:.075em!important;
+}
+#patientSetup .setup-treatments-card .treatment-subsection{padding:0!important;border:0!important;margin:0!important}
+#patientSetup .setup-treatments-card .setup-footnote{margin:8px 0 0!important}
+#patientSetup .setup-treatments-card textarea[name="nurseNotes"],
+#patientSetup .setup-treatments-card textarea[name="otherTreatmentNotes"]{width:100%;min-height:92px}
+</style>
