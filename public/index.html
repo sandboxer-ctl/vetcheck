@@ -8335,3 +8335,20 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
  }
 }
 </style>
+
+<style id="fetchvet-sex-toggle-compact-final">
+/* Keep Male/Female as a compact pill instead of stretching across the field. */
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ display:inline-flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;max-width:104px!important;height:34px!important;
+ min-height:34px!important;max-height:34px!important;align-self:center!important;
+ box-sizing:border-box!important;gap:2px!important;padding:3px!important;
+ border-radius:999px!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle>button{
+ flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ padding:0 2px!important;font:650 10px/1 Arial,Helvetica,sans-serif!important;
+ border:0!important;border-radius:999px!important;white-space:nowrap!important;
+}
+</style>
