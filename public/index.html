@@ -2640,6 +2640,8 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').toLowerCase();
+  if(['canine','feline','avian','exotic','other'].includes(value)) document.documentElement.setAttribute('data-patient-species',value);
+  else document.documentElement.removeAttribute('data-patient-species');
   const toys={
    canine:{label:'tennis ball',art:'<svg viewBox="0 0 32 32" role="presentation"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 7.8c5.8 2.2 8.8 7.3 8.6 16.3M24.6 7.8c-5.8 2.2-8.8 7.3-8.6 16.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'},
    feline:{label:'fish-bone toy',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M7 16c-3-4-5-4-5-1 0 1 1 2 2 2-1 1-2 2-2 3 0 3 3 3 6-1l19 0 5 4v-6l-5-6-5 4H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 15-3-5m9 5-3-5m9 5-3-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'},
@@ -9663,24 +9665,21 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 <style id="fetchvet-species-colorways-v1">
 /* Species colorways: change visual accents only; preserve clinical status colors and form geometry. */
 html[data-patient-species="canine"]{
- --species-accent:#4f9889;--species-accent-dark:#347568;
- --species-soft:#dcefe9;--species-mid:#b9ddd3;--species-pale:#f3faf7;
- --species-line:#c9e3da;--species-ink:#365d53;
+ --species-accent:#568fc9;--species-accent-dark:#376fa8;
+ --species-soft:#e0edf9;--species-mid:#c4dcf2;--species-pale:#f5f9fd;
+ --species-line:#cbdff1;--species-ink:#365b7c;
 }
 html[data-patient-species="feline"]{
  --species-accent:#a86f92;--species-accent-dark:#85516f;
  --species-soft:#f1dfeb;--species-mid:#e5c5d9;--species-pale:#fcf6fa;
  --species-line:#ead3e0;--species-ink:#65485a;
 }
+html[data-patient-species="avian"],
+html[data-patient-species="exotic"],
 html[data-patient-species="other"]{
- --species-accent:#b1874e;--species-accent-dark:#8d6835;
- --species-soft:#f4e9d5;--species-mid:#ead6b4;--species-pale:#fcf9f2;
- --species-line:#eadbbf;--species-ink:#665236;
-}
-html[data-patient-species="other"]{
- --species-accent:#e6a36e;--species-accent-dark:#b87542;
- --species-soft:#fbe8d9;--species-mid:#f4d1b5;--species-pale:#fff8f2;
- --species-line:#f0d4bf;--species-ink:#754f36;
+ --species-accent:#c9a94f;--species-accent-dark:#987d32;
+ --species-soft:#f5edcf;--species-mid:#eadca9;--species-pale:#fdfbf3;
+ --species-line:#e9dfbd;--species-ink:#6b5a2d;
 }
 html[data-patient-species] body,
 html[data-patient-species] #homePage,
