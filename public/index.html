@@ -2640,7 +2640,7 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').toLowerCase();
-  const palette=value==='canine'?'canine':value==='feline'?'feline':(value==='avian'||value==='exotic')?'avian-exotic':value==='other'?'other':'';
+  const palette=value==='canine'?'canine':value==='feline'?'feline':value?'other':'';
   if(palette)document.documentElement.dataset.patientSpecies=palette;
   else delete document.documentElement.dataset.patientSpecies;
   const toys={
@@ -2652,7 +2652,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
    let toy=brand.querySelector('.species-brand-toy');
    if(!toy){toy=document.createElement('span');toy.className='species-brand-toy';toy.setAttribute('aria-hidden','true');brand.appendChild(toy);}
-   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.hidden=!item;
+   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.style.color=({canine:'#4f9889',feline:'#a86f92',avian:'#d6b84f',exotic:'#d6b84f',other:'#e6a36e'})[value]||'#9a79b8';toy.hidden=!item;
   });
  }
  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
@@ -9675,17 +9675,16 @@ html[data-patient-species="feline"]{
  --species-soft:#f1dfeb;--species-mid:#e5c5d9;--species-pale:#fcf6fa;
  --species-line:#ead3e0;--species-ink:#65485a;
 }
-html[data-patient-species="avian-exotic"]{
- --species-accent:#d6b84f;--species-accent-dark:#a98a25;
- --species-soft:#f8f0c9;--species-mid:#eee0a0;--species-pale:#fffdf3;
- --species-line:#eadfae;--species-ink:#6d5b25;
+html[data-patient-species="other"]{
+ --species-accent:#b1874e;--species-accent-dark:#8d6835;
+ --species-soft:#f4e9d5;--species-mid:#ead6b4;--species-pale:#fcf9f2;
+ --species-line:#eadbbf;--species-ink:#665236;
 }
 html[data-patient-species="other"]{
  --species-accent:#e6a36e;--species-accent-dark:#b87542;
  --species-soft:#fbe8d9;--species-mid:#f4d1b5;--species-pale:#fff8f2;
  --species-line:#f0d4bf;--species-ink:#754f36;
 }
-html[data-patient-species] .species-brand-toy{color:var(--species-accent)!important}
 html[data-patient-species] body,
 html[data-patient-species] #homePage,
 html[data-patient-species] #patientSetup,
