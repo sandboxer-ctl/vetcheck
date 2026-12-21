@@ -6679,6 +6679,14 @@ body.setup-mode #patientSetup .signalment-group-body{
  display:flex!important;flex-direction:column!important;gap:10px!important;
  padding:12px!important;min-width:0!important;
 }
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:start!important;gap:10px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field{
+ min-width:0!important;width:100%!important;
+}
+
 body.setup-mode #patientSetup .signalment-group-body>.setup-field{
  display:flex!important;flex-direction:column!important;grid-column:auto!important;
  width:100%!important;min-width:0!important;
