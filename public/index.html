@@ -7186,3 +7186,43 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
  if(title&&toggle.previousElementSibling!==title)title.insertAdjacentElement('afterend',toggle);
 })();
 </script>
+
+<script id="force-patient-care-team-standalone-section">
+(()=>{
+ const placeTeam=()=>{
+  const root=document.getElementById('patientSetup');
+  const form=root?.querySelector('#patientSetupForm')||root;
+  if(!root||!form)return;
+  let team=root.querySelector('.setup-team-accordion');
+  const wrap=root.querySelector('.setup-team-wrap');
+  if(!team&&wrap){
+   team=document.createElement('details');
+   team.className='setup-team-accordion';
+   const summary=document.createElement('summary');
+   summary.className='signalment-group-summary';
+   const title=document.createElement('strong');title.textContent='PATIENT CARE TEAM';
+   const mark=document.createElement('span');mark.className='setup-accordion-mark';
+   mark.setAttribute('aria-hidden','true');
+   summary.append(title,mark);
+   const body=document.createElement('div');body.className='signalment-group-body';
+   team.append(summary,body);body.append(wrap);
+  }
+  if(!team)return;
+  const title=team.querySelector(':scope > summary strong');
+  if(title)title.textContent='PATIENT CARE TEAM';
+  const status=form.querySelector('.setup-admission-card');
+  if(status&&team.parentElement!==status.parentElement)status.insertAdjacentElement('afterend',team);
+  else if(status&&status.nextElementSibling!==team)status.insertAdjacentElement('afterend',team);
+  const patientInfo=form.querySelector('.setup-patient-info-card');
+  if(patientInfo&&patientInfo.contains(team))team.remove();
+  if(status&&team.parentElement!==status.parentElement)status.parentElement.insertBefore(team,status.nextSibling);
+  const teamWrap=team.querySelector('.setup-team-wrap');
+  const heading=teamWrap?.querySelector('.setup-team-heading');if(heading)heading.remove();
+  const grid=teamWrap?.querySelector('.setup-team');
+  if(grid){grid.style.display='grid';grid.style.gridTemplateColumns='minmax(0,1fr)';}
+ };
+ placeTeam();
+ const root=document.getElementById('patientSetup');
+ if(root)new MutationObserver(placeTeam).observe(root,{childList:true,subtree:true});
+})();
+</script>
