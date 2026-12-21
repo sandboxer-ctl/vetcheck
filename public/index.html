@@ -4982,7 +4982,9 @@ body{background:
 /* Keep the EKG start-time control compact instead of stretching across the page. */
 #patientSetup .ekg-start-time-area{width:204px!important;max-width:204px!important;min-width:0!important}
 #patientSetup .ekg-start-time-area .cageside-start-time-field{width:204px!important;max-width:204px!important;flex:0 0 204px!important}
-#patientSetup .ekg-start-time-area .cageside-start-time-controls{width:204px!important;max-width:204px!important;min-width:0!important}
+#patientSetup .ekg-start-time-area .cageside-start-time-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;align-items:center!important;gap:5px!important;width:204px!important;max-width:204px!important;min-width:0!important}
+#patientSetup .ekg-start-time-area .cageside-start-time-period{grid-column:2!important;justify-self:end!important;flex:0 0 76px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
+#patientSetup .ekg-start-time-area .cageside-start-time-picker{grid-column:1!important;min-width:0!important;width:100%!important}
 
 /* Individual clocks: keep the AM/PM switch at the far right of the time picker. */
 #patientSetup .vital-start-time .vital-time-control,
