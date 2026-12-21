@@ -4500,7 +4500,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   };
   picker.addEventListener('change',sync);
   period.addEventListener('click',()=>{period.textContent=period.textContent==='AM'?'PM':'AM';sync();});
-  controls.append(picker,period);field.append(caption,controls,value);if(host.classList.contains('diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
+  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
   field._refresh=refresh;field._value=value;return field;
  };
  window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
@@ -4552,10 +4552,11 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  if(diagnostics){
   const groups=[...diagnostics.querySelectorAll(':scope > .diagnostic-group, :scope > .diagnostic-group-accordion')];
-  const bloodwork=groups.find(x=>/BLOODWORK/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
-  const imaging=groups.find(x=>/IMAGING/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
-  const bloodworkHost=bloodwork?.querySelector('.diagnostic-group-title');
-  const imagingHost=imaging?.querySelector('.diagnostic-group-title');
+  const headerOf=group=>group?.querySelector(':scope > .diagnostic-group-title, :scope > summary');
+  const bloodwork=groups.find(x=>/BLOODWORK/i.test(headerOf(x)?.textContent||''));
+  const imaging=groups.find(x=>/IMAGING/i.test(headerOf(x)?.textContent||''));
+  const bloodworkHost=headerOf(bloodwork);
+  const imagingHost=headerOf(imaging);
   // Unchecking Apply to all exposes one independent clock for each Diagnostics subsection.
   ensureGroup(diagnostics,'diagnostics',[
    {host:bloodworkHost,name:'diagnosticsBloodworkStartTime',label:'Bloodwork'},
