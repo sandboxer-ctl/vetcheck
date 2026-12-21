@@ -7872,3 +7872,21 @@ body.setup-mode #patientSetup .signalment-species .species-control-row select{
  }
 }
 </style>
+
+<style id="fetchvet-age-weight-input-width-parity">
+/* Match the Age and Current Weight entry fields at the same full width. */
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;gap:6px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ display:flex!important;align-self:flex-start!important;width:auto!important;
+ flex:0 0 auto!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input,
+body.setup-mode #patientSetup .signalment-age .age-entry-single,
+body.setup-mode #patientSetup .signalment-age .age-entry-single input{
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;box-sizing:border-box!important;
+}
+</style>
