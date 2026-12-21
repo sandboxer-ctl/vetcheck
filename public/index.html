@@ -7365,19 +7365,23 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   root.querySelectorAll('[data-breed-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshBreedMode,0)));
   species?.addEventListener('change',()=>setTimeout(refreshBreedMode,0));
   refreshBreedMode();
-  // Weight: whole-number and two-digit decimal dropdowns, combined into the existing form value.
+  // Weight: whole number + visible decimal point + one decimal digit.
   const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
   if(weight&&control&&!control.querySelector('.weight-parts')){
    const parts=document.createElement('div');parts.className='weight-parts';
    const whole=document.createElement('select');whole.name='weightWhole';whole.required=false;whole.setAttribute('aria-label','Weight whole number');
-   whole.innerHTML='<option value="" selected>-</option>'+Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');whole.selectedIndex=0;
+   whole.innerHTML=Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
+   whole.value='0';
+   const point=document.createElement('span');point.className='weight-decimal-point';point.textContent='.';point.setAttribute('aria-hidden','true');
    const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.required=false;decimal.setAttribute('aria-label','Weight decimal');
-   decimal.innerHTML='<option value="" selected>-</option>'+Array.from({length:100},(_,i)=>'<option value="'+String(i).padStart(2,'0')+'">'+String(i).padStart(2,'0')+'</option>').join('');decimal.selectedIndex=0;
-   parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';weight.required=false;
-   const sync=()=>{if(whole.value!==''&&decimal.value!==''){weight.value=(Number(whole.value)+Number(decimal.value)/100).toFixed(2);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));}else weight.value='';};
-   const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Number(weight.value);whole.value=String(Math.min(222,Math.floor(n)));decimal.value=String(Math.round((n-Math.floor(n))*100)).padStart(2,'0');}};
-   whole.addEventListener('change',sync);decimal.addEventListener('change',sync);weight.addEventListener('change',display);display();
-   const style=document.createElement('style');style.textContent='body.setup-mode #patientSetup .weight-parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 auto;min-width:0}body.setup-mode #patientSetup .weight-parts select{width:100%;min-width:0}';document.head.append(style);
+   decimal.innerHTML=Array.from({length:10},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
+   decimal.value='0';
+   parts.append(whole,point,decimal);control.insertBefore(parts,weight);weight.type='hidden';weight.required=false;
+   const sync=()=>{weight.value=(Number(whole.value)+Number(decimal.value)/10).toFixed(1);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));};
+   const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Math.max(0,Math.min(222.9,Number(weight.value)));whole.value=String(Math.floor(n));decimal.value=String(Math.round((n-Math.floor(n))*10));}};
+   whole.addEventListener('change',sync);decimal.addEventListener('change',sync);weight.addEventListener('change',display);
+   if(weight.value!=='')display();else sync();
+   const style=document.createElement('style');style.textContent='body.setup-mode #patientSetup .weight-parts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;flex:1 1 auto;min-width:0}body.setup-mode #patientSetup .weight-parts select{width:100%;min-width:0}body.setup-mode #patientSetup .weight-decimal-point{font:700 20px Arial,Helvetica,sans-serif;color:#51466c;line-height:1}';document.head.append(style);
   }
   // CPR/DNR/Unknown is a true three-way status control; Unknown clears the CPR/DNR choice.
   const cprValue=form.elements.namedItem('cprStatus'),unknown=form.querySelector('#cprUnknown');
