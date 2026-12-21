@@ -1580,7 +1580,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>VITALS</strong></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
-     <div class="setup-field-label">VITALS</div><div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
+     <div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
      <div class="vitals-entry">
       <div class="vitals-weight-row">
        <div class="vital-measure vital-weight-measure"><div class="vital-title-line"><div class="vital-name">Weight <span class="vital-unit-toggle"><button type="button" class="active" data-vital-weight="kg">kg</button><button type="button" data-vital-weight="lb">lb</button></span><input type="hidden" name="vitalWeight" data-vital-weight-unit="kg"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Weight frequency interval"><select name="vitalWeightUnit" aria-label="Weight frequency unit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalWeightStartTime" aria-label="Weight start time" step="900" lang="en-US"></label></div></div>
@@ -1701,10 +1701,6 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
     <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
-   </div>
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>OTHER NOTES</strong></div>
-    <label class="setup-field">Other notes<textarea name="otherTreatmentNotes" rows="3" placeholder="Enter additional treatment details…"></textarea></label>
    </div>
    </div>
    </div>
@@ -2064,7 +2060,7 @@ document.addEventListener('click',e=>{
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
   [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');return clockValue(el).trim()};
+  const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');if(!el)return '';if(el.multiple)return [...el.selectedOptions].map(option=>option.value).join(', ');return clockValue(el).trim()};
   document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
   document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
   document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]').forEach(block=>{const name=local(block,'bloodworkType');if(name)addRow('Bloodwork · '+name,[local(block,'bloodworkStartTime')?'Start: '+local(block,'bloodworkStartTime'):'',local(block,'bloodworkEvery')?'q'+local(block,'bloodworkEvery')+local(block,'bloodworkUnit'):''].filter(Boolean).join(' · '));});
@@ -3219,7 +3215,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </style>
 <script id="bloodwork-other-option-behavior">
 (function(){
- function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
+ function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.multiple?[...sel.selectedOptions].some(option=>option.value==='Other'):sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
  document.addEventListener('change',e=>{if(e.target.matches('#bloodworkOrderList select[name="bloodworkType"]'))sync(e.target.closest('[data-bloodwork-order]'));});
  document.addEventListener('click',e=>{
   if(e.target.closest('#addBloodworkOrder')){const t=document.getElementById('bloodworkOrderTemplate'),list=document.getElementById('bloodworkOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);sync(row);}}
