@@ -11078,7 +11078,7 @@ body.setup-mode #patientSetup .setup-treatments-card{
 body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
  gap:16px!important;width:100%!important;max-width:100%!important;
- padding:16px 18px 22px!important;box-sizing:border-box!important;
+ padding:16px 0 22px!important;box-sizing:border-box!important;
 }
 body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection.setup-subsection-accordion{
  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
@@ -11087,7 +11087,10 @@ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>detai
  background:linear-gradient(125deg,#fbf9fd 0%,#fff 58%,#f8fbff 100%)!important;
  overflow:hidden!important;
 }
-body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-head{
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection.setup-subsection-accordion{
+  width:calc(100% - 40px)!important;max-width:calc(100% - 40px)!important;margin-left:20px!important;
+ }
+ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-head{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  width:100%!important;min-height:68px!important;box-sizing:border-box!important;
  margin:0!important;padding:18px 20px!important;border:0!important;border-radius:0!important;
@@ -11138,7 +11141,7 @@ body.setup-mode #patientSetup .setup-treatments-card .vitals-grid{
 }
 @media(max-width:600px){
  body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body{
-  padding:12px 12px 18px!important;gap:12px!important;
+  padding:12px 0 18px!important;gap:12px!important;
  }
  body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-head{
   min-height:62px!important;padding:16px 16px!important;
