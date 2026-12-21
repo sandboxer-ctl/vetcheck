@@ -8129,19 +8129,16 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    else breedField.append(type);
   }
   if(!root.querySelector('.patient-color-accordion')){
-  const colorSection=document.createElement('details');
-  colorSection.className='signalment-group-accordion patient-color-accordion';
-  colorSection.open=true;
+  const colorSection=document.createElement('div');
+  colorSection.className='patient-color-accordion';
   colorSection.dataset.group='color-markings';
-  const colorSummary=document.createElement('summary');
-  colorSummary.className='signalment-group-summary';
-  const colorTitle=document.createElement('strong');colorTitle.textContent='COLOR';
-  const colorMark=document.createElement('span');colorMark.className='setup-accordion-mark';colorMark.setAttribute('aria-hidden','true');
-  colorSummary.append(colorTitle,colorMark);
-  const colorBody=document.createElement('div');colorBody.className='signalment-group-body';
+  const colorTitle=document.createElement('strong');
+  colorTitle.className='patient-color-title';
+  colorTitle.textContent='COLOR';
+  const colorBody=document.createElement('div');colorBody.className='patient-color-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<select name="coatColor" aria-label="Coat color" required><option value="" selected disabled>Select color</option><option>Black</option><option>White</option><option>Brown</option><option>Chocolate</option><option>Tan</option><option>Fawn</option><option>Cream</option><option>Gray</option><option>Blue</option><option>Silver</option><option>Red</option><option>Orange</option><option>Ginger</option><option>Yellow</option><option>Gold</option><option>Brindle</option><option>Merle</option><option>Calico</option><option>Tortoiseshell</option><option>Other</option></select>';
-  colorBody.append(color);
+  color.innerHTML='<select name="coatColor" aria-label="Coat color" required><option value="" selected disabled>select color</option></select>';
+  colorBody.append(colorTitle,color);
   const specialMarkingsWrap=document.createElement('label');
   specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
   specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>special markings?</span>';
@@ -8166,7 +8163,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    }
   });
   colorBody.append(specialMarkingsWrap);
-  colorSection.append(colorSummary,colorBody);
+  colorSection.append(colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
@@ -8215,7 +8212,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const coatColorSelect=color.querySelector('select[name="coatColor"]');
   const dogColors=['Black','White','Brown','Chocolate','Liver','Tan','Fawn','Cream','Gold','Yellow','Red','Apricot','Sable','Gray','Blue','Silver','Brindle','Roan','Blue Merle','Red Merle','Chocolate Merle','Tricolor','Bicolor','Parti-color','Piebald','Harlequin','Ticked','Speckled','Agouti','Other'];
   const catColors=['Black','White','Brown','Blue (gray)','Chocolate','Cinnamon','Lilac','Fawn','Red (orange)','Cream','Silver','Golden','Seal','Smoke','Shaded','Brown Tabby','Silver Tabby','Blue Tabby','Red Tabby','Cream Tabby','Classic Tabby','Mackerel Tabby','Spotted Tabby','Ticked Tabby','Tortoiseshell','Blue-Cream','Calico','Dilute Calico','Torbie','Bicolor','Van','Colorpoint','Lynx Point','Tortie Point','Other'];
-  const otherColors=['Black','White','Brown','Gray','Blue','Green','Yellow','Red','Orange','Cream','Tan','Patterned','Multicolored','Other'];
+  const otherColors=['Black','White','Brown','Gray','Cream','Tan','Red','Orange','Yellow','Other'];
   const dogBreedColors={
    'Labrador Retriever':['Black','Chocolate','Yellow'],
    'Golden Retriever':['Dark Golden','Golden','Light Golden'],
@@ -8278,7 +8275,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    let options=selectedSpecies==='Canine'?dogColors:selectedSpecies==='Feline'?catColors:otherColors;
    if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=dogBreedColors[selectedBreed];
    if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=catBreedColors[selectedBreed];
-   coatColorSelect.replaceChildren(new Option('Select coat color',''));
+   coatColorSelect.replaceChildren(new Option('select color',''));
    options.forEach(value=>coatColorSelect.add(new Option(value,value)));
    if([...coatColorSelect.options].some(option=>option.value===previous))coatColorSelect.value=previous;
   }
@@ -9757,6 +9754,22 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
  })).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();
 </script>
+<style id="fetchvet-color-section-clean-layout">
+body.setup-mode #patientSetup .patient-color-accordion{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+}
+body.setup-mode #patientSetup .patient-color-body{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .patient-color-title{
+ display:block!important;margin:0!important;padding:0!important;
+ color:#3f4246!important;font:600 13px/1.3 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .patient-color-field{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+}
+</style>
 </body>
 </html>
 
