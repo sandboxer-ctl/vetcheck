@@ -5156,6 +5156,39 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 <script id="admission-sex-state-sync">
 (()=>{const root=document.getElementById('patientSetup');if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady='1';const field=root.querySelector('.signalment-sex');if(!field)return;const gender=field.querySelector('.sex-gender-select'),hidden=field.querySelector('input[name="sex"]'),unknown=field.querySelector('[data-sex-unknown]'),buttons=[...field.querySelectorAll('[data-sex-status]')];let status='no';function sync(){const g=gender.value;if(!g){hidden.value='';return;}hidden.value=unknown.checked?(g+'_UNKNOWN'):(g==='F'?(status==='yes'?'FS':'FI'):(status==='yes'?'MN':'MI'));}buttons.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.sexStatus;unknown.checked=false;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});sync();}));gender.addEventListener('change',sync);unknown.addEventListener('change',()=>{if(unknown.checked){buttons.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});}else{status='no';buttons.forEach(x=>{const on=x.dataset.sexStatus==='no';x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});}sync();});sync();})();
 </script>
+
+<style id="home-page-spacing-and-surface-reset">
+/* Home screen: one spacing system and a quiet, consistent lavender/blue surface palette. */
+#homePage{background:#f7f8fc!important;color:#3f4246!important;min-height:100dvh!important;padding:calc(8px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+#homePage .home-inner{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:0 18px!important;box-sizing:border-box!important}
+#homePage .home-top{min-height:54px!important;padding:4px 0 12px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#homePage .home-brand{font-size:29px!important;line-height:1!important}
+#homePage .home-top-actions{gap:8px!important}
+#homePage .home-action-icon{width:38px!important;height:38px!important;background:#fff!important;border:1px solid #e7eaf2!important;box-shadow:0 1px 3px rgba(50,60,90,.04)!important}
+#homePage .home-category-nav{display:flex!important;flex-direction:row!important;gap:4px!important;margin:0 -18px!important;padding:8px 18px 12px!important;overflow-x:auto!important;border-bottom:1px solid #e8eaf1!important;background:transparent!important}
+#homePage .home-category-nav button{flex:0 0 auto!important;min-height:40px!important;padding:8px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#666b78!important;font-size:12px!important}
+#homePage .home-category-nav button.active{color:#4d4e72!important;border-color:#dfe2f4!important;background:linear-gradient(110deg,#eee8fb 0%,#e7e9fb 55%,#e3f0fa 100%)!important;box-shadow:none!important}
+#homePage .home-heading{margin:24px 0 5px!important;color:#3f4246!important;font-size:24px!important;line-height:1.2!important;letter-spacing:-.45px!important;font-weight:700!important}
+#homePage .home-subtitle{margin:0!important;color:#777d8a!important;font-size:12px!important;line-height:1.5!important}
+#homePage .home-tools{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;margin:20px 0 12px!important}
+#homePage .home-sort{display:flex!important;align-items:center!important;gap:3px!important;min-width:0!important;padding:3px!important;border:1px solid #e5e8f0!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+#homePage .home-sort button{min-height:32px!important;padding:7px 11px!important;border-radius:9px!important;background:transparent!important;color:#747987!important;font-size:11px!important}
+#homePage .home-sort button.active{background:linear-gradient(110deg,#e9e3f8 0%,#e1e5f8 55%,#deedf8 100%)!important;color:#4d506b!important;box-shadow:none!important}
+#homePage .home-count{color:#7e8490!important;font-size:11px!important}
+#homePage .home-search{display:block!important;width:100%!important;min-height:46px!important;margin:0!important;padding:11px 14px!important;border:1px solid #e3e7ef!important;border-radius:12px!important;background:#fff!important;color:#3f4246!important;font-size:13px!important;box-shadow:0 1px 3px rgba(50,60,90,.035)!important;box-sizing:border-box!important}
+#homePage .home-search::placeholder{color:#9a9eaa!important}
+#homePage .home-search:focus{outline:none!important;border-color:#b9bde5!important;box-shadow:0 0 0 3px rgba(163,169,222,.16)!important}
+#homePage .home-list{display:grid!important;gap:10px!important;width:100%!important;margin:12px 0 0!important}
+#homePage .home-patient{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:68px!important;margin:0!important;padding:13px 14px!important;border:1px solid #e5e8f0!important;border-radius:13px!important;background:#fff!important;box-shadow:0 1px 4px rgba(50,60,90,.04)!important;box-sizing:border-box!important}
+#homePage .home-patient-name{color:#3f4246!important;font-size:14px!important;line-height:1.35!important}
+#homePage .home-patient-meta{color:#858a96!important;font-size:10px!important;line-height:1.45!important}
+#homePage .home-status{flex:0 0 auto!important;padding:5px 9px!important;border:1px solid #e0e4f3!important;border-radius:999px!important;background:#eef0fa!important;color:#5e6380!important;box-shadow:none!important}
+#homePage .home-empty{width:100%!important;margin:12px 0 0!important;padding:28px 18px!important;border:1px dashed #d9deea!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important;text-align:center!important;box-sizing:border-box!important}
+#homePage .home-empty strong{color:#50556e!important;font-size:14px!important}
+#homePage .home-empty p{color:#818795!important;font-size:11px!important;line-height:1.5!important}
+#homePage .home-session-note{width:100%!important;margin:14px 0 0!important;padding:0!important;color:#8b909b!important;font-size:10px!important;line-height:1.45!important}
+@media(max-width:420px){#homePage .home-inner{padding-left:16px!important;padding-right:16px!important}#homePage .home-category-nav{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}#homePage .home-heading{font-size:23px!important}#homePage .home-tools{gap:7px!important}#homePage .home-sort button{padding-left:9px!important;padding-right:9px!important}}
+</style>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
