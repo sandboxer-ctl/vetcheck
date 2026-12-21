@@ -2016,6 +2016,27 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row{dis
 body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description{width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;padding:6px 9px!important;border:1px solid #ded5e9!important;border-radius:8px!important;background:#fff!important;font-size:12px!important}
 body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description[hidden]{display:none!important}
 </style>
+<style id="fetchvet-belongings-typography">
+/* Keep the custom belongings picker in the same type system as admission fields. */
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-picker,
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-picker *{
+ font-family:Arial,Helvetica,sans-serif!important;
+}
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-picker>summary{
+ font:400 14px/1.35 Arial,Helvetica,sans-serif!important;
+ letter-spacing:0!important;
+ color:#31273b!important;
+}
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-picker-menu label,
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-select-all{
+ font:500 13px/1.35 Arial,Helvetica,sans-serif!important;
+ letter-spacing:0!important;
+ color:#51466c!important;
+}
+html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongings"] .belongings-description{
+ font:400 13px/1.35 Arial,Helvetica,sans-serif!important;
+}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
