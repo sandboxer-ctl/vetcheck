@@ -6726,7 +6726,42 @@ body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggl
  flex:0 0 154px!important;width:154px!important;min-width:154px!important;
  align-self:center!important;margin:0!important;
 }
-</style></body>
+</style>
+<style id="unified-admission-segmented-toggles">
+/* Every patient-admission segmented toggle uses the exact lb/kg control treatment. */
+body.setup-mode #patientSetup .setup-role-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:stretch!important;
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ gap:2px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;
+ border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+ box-shadow:inset 0 1px 2px rgba(90,76,125,.06)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ margin:0!important;padding:0 2px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#766b87!important;
+ font:650 10px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;
+ box-shadow:none!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+/* Keep the age and other choice groups the same width as the weight-unit toggle. */
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle,
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:7px 0 0!important;}
+</style>
+</body>
 </html>
 
 <style id="age-estimate-known-gradient-toggle">
@@ -6968,6 +7003,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(teamGrid){teamGrid.style.display='grid';teamGrid.style.gridTemplateColumns='minmax(0,1fr)';}
  }
  // Species mix/purebred selector and color entry.
+ const genderToggle=root.querySelector('.signalment-sex .sex-gender-toggle');
+ if(genderToggle)genderToggle.classList.add('setup-role-toggle');
  const speciesField=root.querySelector('.signalment-species');
  const breedField=root.querySelector('.signalment-breed');
  const species=speciesField?.querySelector('select[name="species"]');
@@ -6975,6 +7012,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  if(species&&breed&&!speciesField.querySelector('.breed-type-toggle')){
   const type=document.createElement('div');type.className='breed-type-toggle';
   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
+  type.classList.add('setup-role-toggle');
   speciesField.append(type);
   const color=document.createElement('label');color.className='setup-field patient-color-field';
   color.innerHTML='<span>Color</span><input name="coatColor" placeholder="Color or markings (optional)">';
