@@ -7310,12 +7310,12 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   if(!root||!form||root.dataset.admissionRefinementsReady)return;
   root.dataset.admissionRefinementsReady='1';
   const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
-  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];const placeholder=[...species.options].find(o=>!o.value);const ordered=order.map(v=>[...species.options].find(o=>o.value===v)).filter(Boolean);species.replaceChildren(...(placeholder?[placeholder]:[]),...ordered);}
+  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];const placeholder=[...species.options].find(o=>!o.value);const ordered=order.map(v=>[...species.options].find(o=>o.value===v)).filter(Boolean);species.replaceChildren(...(placeholder?[placeholder]:[]),...ordered);species.value='';}
   // The Mix/Purebred switch owns the list. Keep the requested domestic names readable.
   const mix=()=>root.querySelector('[data-breed-type="mix"]')?.classList.contains('active');
   const refreshBreedMode=()=>{
    const type=root.querySelector('.breed-type-toggle'),pure=type?.querySelector('[data-breed-type="purebred"]');
-   if(pure&&species)pure.textContent=species.value==='Canine'?'AKC Recognized':species.value==='Feline'?'AFC Recognized':'Purebred';
+   if(pure)pure.textContent='Purebred';
    if(!breed||!species)return;
    if(mix()){
     const vals=species.value==='Canine'?['Toy','Mini','Small','Medium','Large','XLarge']:species.value==='Feline'?['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']:[];
@@ -7331,10 +7331,10 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
   if(weight&&control&&!control.querySelector('.weight-parts')){
    const parts=document.createElement('div');parts.className='weight-parts';
-   const whole=document.createElement('select');whole.name='weightWhole';whole.required=true;whole.setAttribute('aria-label','Weight whole number');
-   whole.innerHTML='<option value="">0-222</option>'+Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
-   const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.required=true;decimal.setAttribute('aria-label','Weight decimal');
-   decimal.innerHTML='<option value="">00-99</option>'+Array.from({length:100},(_,i)=>'<option value="'+String(i).padStart(2,'0')+'">'+String(i).padStart(2,'0')+'</option>').join('');
+   const whole=document.createElement('select');whole.name='weightWhole';whole.required=false;whole.setAttribute('aria-label','Weight whole number');
+   whole.innerHTML='<option value="">-</option>'+Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
+   const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.required=false;decimal.setAttribute('aria-label','Weight decimal');
+   decimal.innerHTML='<option value="">-</option>'+Array.from({length:100},(_,i)=>'<option value="'+String(i).padStart(2,'0')+'">'+String(i).padStart(2,'0')+'</option>').join('');
    parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';weight.required=false;
    const sync=()=>{if(whole.value!==''&&decimal.value!==''){weight.value=(Number(whole.value)+Number(decimal.value)/100).toFixed(2);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));}else weight.value='';};
    const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Number(weight.value);whole.value=String(Math.min(222,Math.floor(n)));decimal.value=String(Math.round((n-Math.floor(n))*100)).padStart(2,'0');}};
@@ -7527,6 +7527,14 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="fetchvet-admission-dropdown-consistency">
+/* Keep reproductive status visually identical to the other admission dropdowns. */
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:10px 12px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;color:#39264c!important;font-family:inherit!important;font-size:14px!important;font-weight:450!important;line-height:1.3!important;box-shadow:none!important;outline:none!important;box-sizing:border-box!important;}
+/* Native select menus inherit lowercase presentation without changing stored values. */
+body.setup-mode #patientSetup select,body.setup-mode #patientSetup select option{text-transform:lowercase!important;}
+</style>
 </body>
 </html>
 
@@ -7807,7 +7815,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   };
   const updatePureLabel=()=>{
    const pure=type.querySelector('[data-breed-type="purebred"]');
-   if(pure)pure.textContent=(species.value==='Canine'||species.value==='Feline')?(species.value==='Canine'?'AKC Recognized':'AFC Recognized'):'Purebred';
+   if(pure)pure.textContent='Purebred';
   };
 
   const buttons=[...type.querySelectorAll('button')];
