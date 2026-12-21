@@ -9684,5 +9684,25 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 
 
 <style id="fetchvet-reproductive-status-final-layout">body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;grid-template-rows:44px!important;gap:9px!important;width:100%!important;min-width:0!important;align-items:center!important}body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{display:flex!important;align-items:center!important;gap:2px!important;width:104px!important;min-width:104px!important;height:36px!important;padding:3px!important;border:1px solid #d9cfe9!important;border-radius:999px!important;background:#f8f5fd!important;box-sizing:border-box!important}body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button{flex:1 1 0!important;min-width:0!important;height:28px!important;padding:0 3px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#766b87!important;font:650 11px/1 Arial,Helvetica,sans-serif!important;box-shadow:none!important}body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button.active{background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;color:#51466c!important;box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important}body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{display:block!important;width:100%!important;min-width:0!important;margin:0!important}body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!important;width:100%!important;min-width:0!important;height:44px!important;box-sizing:border-box!important;padding:0 28px 0 10px!important;border:1px solid #d9cfe9!important;border-radius:10px!important;background:#fff!important;color:#51466c!important;font:500 13px Arial,Helvetica,sans-serif!important;text-align:left!important}@media(max-width:360px){body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{grid-template-columns:1fr!important;grid-template-rows:36px 44px!important}.sex-gender-toggle{grid-column:1!important}.sex-status-select-label{grid-column:1!important}}</style>
+
+<!-- Remove only stray literal newline-marker text nodes; preserve code and user-entered text. -->
+<script id="fetchvet-remove-stray-newline-markers">
+(()=>{
+ const marker=/^(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*(?:\\\\[nr]|\\/n|n\\/)(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*$/i;
+ const clean=()=>{
+  const root=document.body;if(!root)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const remove=[];let node;
+  while((node=walker.nextNode())){
+   const parent=node.parentElement;
+   if(parent&&parent.closest('script,style,textarea,pre,code'))continue;
+   if(marker.test(node.nodeValue||''))remove.push(node);
+  }
+  remove.forEach(node=>node.remove());
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+ const start=()=>{if(!document.body)return;new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
