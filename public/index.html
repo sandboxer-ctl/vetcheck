@@ -1737,6 +1737,53 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{
  grid-column:1 / -1!important;font-size:11px!important;color:#625271!important;
 }
 body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
+</style><style id="fetchvet-age-toggle-left-layout">
+body.setup-mode #patientSetup .signalment-age .age-entry-row{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+ align-items:start!important;gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .age-mode-toggle{
+ grid-column:1!important;grid-row:1!important;align-self:start!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields,
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{
+ grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;
+ margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:start!important;gap:8px!important;min-height:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;gap:6px!important;min-height:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields[hidden],
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields[hidden]{display:none!important;}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .age-unit-field,
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-unit-field{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .age-unit-field input,
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-unit-field input{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:42px!important;box-sizing:border-box!important;text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .age-unit-field>span,
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-unit-field>span{
+ display:block!important;width:100%!important;text-align:center!important;
+ font-size:11px!important;line-height:1.2!important;color:#625271!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-age-result{
+ grid-column:1 / -1!important;font-size:10px!important;color:#625271!important;
+}
+@media(max-width:360px){
+ body.setup-mode #patientSetup .signalment-age .age-entry-row{grid-template-columns:92px minmax(0,1fr)!important;gap:6px!important;}
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .age-mode-toggle{width:92px!important;min-width:92px!important;max-width:92px!important;}
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{gap:4px!important;}
+}
 </style></head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -7249,12 +7296,18 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const byGroup=name=>root.querySelector('.signalment-group-accordion[data-group="'+name+'"] .signalment-group-body');
- // Keep the Age heading and DOB/Estimate switch above the selected entry fields.
+ // Place DOB/Estimate toggle on the left, with the selected age fields on its right.
  const age=byGroup('age'),ageField=age?.querySelector('.signalment-age');
  if(ageField){
   const heading=ageField.querySelector('.age-entry-heading');
   const toggle=heading?.querySelector('.age-mode-toggle');
-  if(heading&&toggle) heading.append(toggle);
+  const est=ageField.querySelector('.estimated-age-fields');
+  const dob=ageField.querySelector('.dob-fields');
+  if(heading&&toggle&&est&&dob){
+   heading.querySelector('span')?.remove();
+   const row=document.createElement('div');row.className='age-entry-row';
+   row.append(toggle,est,dob);heading.replaceWith(row);
+  }
  }
  // Patient name: the accordion title identifies the pair; the inputs carry their own prompts.
  const identity=byGroup('identity');
