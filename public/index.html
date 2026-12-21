@@ -8529,7 +8529,7 @@ body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head{position:r
 body.setup-mode #patientSetup .setup-treatments-card[open]>.setup-accordion-head .cageside-time-format,
 body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head .cageside-time-format{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
- position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ position:absolute!important;left:54%!important;top:50%!important;transform:translate(-50%,-50%)!important;
  flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;
  align-self:center!important;z-index:5!important;pointer-events:auto!important;
 }
@@ -10253,7 +10253,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const syncDischargeStatus=()=>{
     const discharge=!!readyForDischarge?.checked;
     if(admittedButton)admittedButton.disabled=discharge;
-    if(waitingButton)waitingButton.textContent=discharge?'Waiting (for discharge!)':'Waiting';
+    if(waitingButton)waitingButton.textContent='Waiting';
     if(discharge)setPatientStatus('waiting');
    };
    readyForDischarge?.addEventListener('change',syncDischargeStatus);
