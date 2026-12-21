@@ -2046,6 +2046,20 @@ body.setup-mode #patientSetup .setup-actions>button.setup-primary{
  border:0!important;box-shadow:0 3px 8px rgba(126,67,184,.18)!important;
 }
 </style>
+<style id="fetchvet-single-belongings-picker">
+body.setup-mode #patientSetup .belongings-field{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important}
+body.setup-mode #patientSetup .belongings-field>span{font:600 13px/1.35 Arial,Helvetica,sans-serif!important;color:#51466c!important}
+body.setup-mode #patientSetup .belongings-picker{position:relative!important;width:100%!important}
+body.setup-mode #patientSetup .belongings-picker>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;padding:9px 12px!important;border:1px solid #ded5e9!important;border-radius:10px!important;background:#fff!important;color:#51466c!important;cursor:pointer!important;list-style:none!important}
+body.setup-mode #patientSetup .belongings-picker>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .belongings-picker-menu{position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:0!important;z-index:100!important;display:flex!important;flex-direction:column!important;gap:10px!important;max-height:min(55vh,360px)!important;overflow-y:auto!important;padding:12px!important;margin:0!important;border:1px solid #ded5e9!important;border-radius:12px!important;background:#fff!important;box-shadow:0 8px 24px rgba(42,28,58,.16)!important}
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row{display:grid!important;grid-template-columns:16px minmax(72px,auto) minmax(0,1fr)!important;align-items:center!important;gap:9px!important;width:100%!important}
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description{width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;padding:6px 9px!important;border:1px solid #ded5e9!important;border-radius:8px!important;background:#fff!important;font:400 12px/1.35 Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description[hidden]{display:none!important}
+body.setup-mode #patientSetup .belongings-picker-menu label{display:flex;align-items:center;gap:8px}
+body.setup-mode #patientSetup select[name="belongings"]{display:none!important}
+body.setup-mode #patientSetup .belongings-select-all{display:flex!important;align-items:center!important;gap:8px!important;color:#51466c!important;font-size:12px!important}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -2158,18 +2172,13 @@ body.setup-mode #patientSetup .setup-actions>button.setup-primary{
    </details>
     </div>
    </details>
-   <details class="status-subsection">
-    <summary>belongings</summary>
-    <div class="status-subsection-body">
-     <label class="setup-field">
-      <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option><option value="None" selected>none</option>
-      </select>
-     </label>
-     <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
-     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
-    </div>
-   </details>
+   <div class="setup-field belongings-field">
+    <span>belongings</span>
+    <select name="belongings" multiple size="1" aria-label="Patient belongings">
+     <option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option><option value="None" selected>none</option>
+    </select>
+    <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
+   </div>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
@@ -7593,7 +7602,7 @@ body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{
   const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
   location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
   // Belongings multi-select, select-all, and custom Other text.
-  const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
+  const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll');
   if(belongings){
    const picker=document.createElement('details');picker.className='belongings-picker';
    const summary=document.createElement('summary');summary.textContent='Choose Belongings';picker.append(summary);
@@ -7602,7 +7611,7 @@ body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{
     const label=document.createElement('label');label.className='belongings-option-row';
     const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
     const name=document.createElement('span');name.textContent=option.textContent;
-    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional Description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
+    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder=option.value==='Other'?'describe other belongings':'optional description';description.setAttribute('aria-label',option.value==='Other'?'describe other belongings':option.textContent+' optional description');description.hidden=!check.checked;
     label.append(check,name,description);menu.append(label);
     check.addEventListener('change',()=>{
      if(option.value==='None'){
