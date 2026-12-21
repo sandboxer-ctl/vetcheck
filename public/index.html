@@ -4926,6 +4926,31 @@ body.setup-mode #patientSetup .signalment-age .age-unit-select{width:auto!import
 </style>
 <style id="fetchvet-estimated-age-either-field">#patientSetup .estimated-age-fields{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}#patientSetup .estimated-age-fields input{width:58px;min-width:0}#patientSetup .estimated-age-fields span{font-size:12px;white-space:nowrap}</style>
 <style id="fetchvet-dob-numeric-field-sizing">#patientSetup .dob-fields input[name="dobMonth"],#patientSetup .dob-fields input[name="dobDay"]{width:54px}#patientSetup .dob-fields input[name="dobYear"]{width:76px}#patientSetup .dob-fields input{text-align:center}</style>
+
+<style id="fetchvet-dob-toggle-match-care-team">
+/* DOB Yes/No uses the exact same segmented-pill geometry as LVT/Assistant. */
+body.setup-mode #patientSetup .dob-toggle{
+ display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;
+ gap:1px!important;padding:1px!important;margin:0!important;
+ border:1px solid #c7d9e6!important;border-radius:999px!important;
+ background:#f7fbfe!important;overflow:hidden!important;align-self:flex-start!important;
+}
+body.setup-mode #patientSetup .dob-toggle button{
+ min-width:0!important;min-height:23px!important;height:23px!important;
+ padding:2px 7px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#71818f!important;
+ font-size:10px!important;font-weight:650!important;line-height:1!important;
+ box-shadow:none!important;
+}
+body.setup-mode #patientSetup .dob-toggle button.active{
+ background:#dfe7f1!important;color:#244d69!important;font-weight:700!important;
+}
+@media(max-width:560px){
+ body.setup-mode #patientSetup .dob-toggle button{
+  min-height:22px!important;height:22px!important;padding:2px 6px!important;font-size:9px!important;
+ }
+}
+</style>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
