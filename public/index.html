@@ -2060,6 +2060,31 @@ body.setup-mode #patientSetup .belongings-picker-menu label{display:flex;align-i
 body.setup-mode #patientSetup select[name="belongings"]{display:none!important}
 body.setup-mode #patientSetup .belongings-select-all{display:flex!important;align-items:center!important;gap:8px!important;color:#51466c!important;font-size:12px!important}
 </style>
+<style id="fetchvet-patient-belongings-minimizer">
+/* Keep the standalone BELONGINGS minimizer visually consistent after it moves into Patient Information. */
+body.setup-mode #patientSetup .patient-belongings-subsection{
+ display:block!important;width:100%!important;margin:0 0 9px!important;
+ border:1px solid #e5deed!important;border-radius:12px!important;
+ background:#fff!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .patient-belongings-subsection>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ list-style:none!important;cursor:pointer!important;padding:12px 14px!important;
+ font:700 13px Arial,Helvetica,sans-serif!important;color:#51466c!important;
+ background:linear-gradient(105deg,#f0eafb 0%,#e6e8fa 55%,#e1eff9 100%)!important;
+}
+body.setup-mode #patientSetup .patient-belongings-subsection>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .patient-belongings-subsection>summary:after{
+ content:"+";display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;
+ border:1px solid #b9acd2!important;background:linear-gradient(135deg,#fff,#eee8fa)!important;
+ color:#51466c!important;font:700 17px/1 Arial,Helvetica,sans-serif!important;margin-left:10px!important;
+}
+body.setup-mode #patientSetup .patient-belongings-subsection[open]>summary:after{content:"−"}
+body.setup-mode #patientSetup .patient-belongings-subsection .status-subsection-body{
+ padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important;
+}
+</style>
 <style id="fetchvet-patient-status-header-color-match">
 /* Match the outer Patient Status accordion to the Patient Information headers. */
 body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion{
