@@ -5064,8 +5064,8 @@ html,body{min-height:100%;background:#f8fafb!important;color:#344653!important;b
 body{background-color:#f8fafb!important;color:#344653!important}
 main.shell,.shell,#homePage,#patientSetup,#patientSetupForm{background:#f8fafb!important;color:#344653!important}
 .cageside-toolbar.setup-toolbar{
- background:linear-gradient(105deg,#e4f2ef 0%,#e6f5f2 55%,#eaf7ed 100%)!important;
- border-bottom:1px solid #d8e9e5!important;box-shadow:0 5px 22px rgba(83,139,143,.10)!important
+ background:linear-gradient(105deg,#d9ebff 0%,#bde8e3 52%,#d8f0c7 100%)!important;
+ border-bottom:1px solid #c6e3d9!important;box-shadow:0 5px 22px rgba(83,139,143,.12)!important
 }
 #homePage{background:#f8fafb!important;color:#344653!important}
 #patientSetup,#patientSetupForm{background:transparent!important}
@@ -5075,8 +5075,21 @@ main.shell,.shell,#homePage,#patientSetup,#patientSetupForm{background:#f8fafb!i
  box-shadow:0 6px 22px rgba(76,126,129,.055)!important;border-radius:15px!important
 }
 #patientSetup .setup-card-head,#patientSetup details.setup-treatments-card>.setup-accordion-head,
-#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
- background:linear-gradient(105deg,#edf5fb 0%,#eef7f2 100%)!important
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head,
+body.setup-mode #patientSetup .setup-nested-summary,
+body.setup-mode #patientSetup .fluid-order-summary{
+ background:linear-gradient(105deg,#e3f0ff 0%,#e1f3e9 100%)!important;
+ border-color:#d5e7e1!important
+}
+#patientSetup .setup-card-head h2,#patientSetup .setup-accordion-title,
+#patientSetup .setup-subsection-head strong,#patientSetup .setup-nested-summary strong{
+ color:#315d70!important
+}
+#patientSetup .setup-title,body.setup-mode #patientSetup .setup-intro .setup-title,
+#homePage .home-heading{
+ background:linear-gradient(100deg,#2588f5 0%,#35b6c8 48%,#78bd45 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important
 }
 #patientSetup button.primary,#patientSetup button.setup-add,#patientSetup button.setup-add-below,
 #patientSetup button[type=submit],#patientSetup .setup-submit{
@@ -5098,11 +5111,12 @@ main.shell,.shell,#homePage,#patientSetup,#patientSetupForm{background:#f8fafb!i
  background:linear-gradient(110deg,#e7f3ff 0%,#e8f6f0 100%)!important;border-color:#d6e7e3!important
 }
 #patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#477e7a!important}
-.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch{
- background:linear-gradient(105deg,#2588f5 0%,#38bdf0 42%,#8bdc28 72%,#b7ed32 100%)!important;
+.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch,.treatments-brand .brand-fetch{
+ background:linear-gradient(105deg,#2588f5 0%,#38bdf0 38%,#75d64a 72%,#b7ed32 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;color:transparent!important
 }
+.brand-vet,#homePage .home-brand .brand-vet,.cageside-logo .brand-vet,.treatments-brand .brand-vet{color:#344653!important}
 #patientSetup .cageside-start-time-period button.active,
 #patientSetup .time-format-switch-option.active{
  background:linear-gradient(120deg,#e2efff,#e2f3eb)!important;color:#397d79!important
