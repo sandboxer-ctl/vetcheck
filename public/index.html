@@ -1714,8 +1714,8 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
        <label class="setup-field ekg-interval-field">Frequency
         <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
        </label>
-       <div class="vitals-bulk-start ekg-bulk-start"><label class="setup-field">Start Time<input type="time" name="ekgStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" name="ekgApplyStartTimeToAll" id="applyEkgStartTime" checked><span>Apply to all</span></label></div>
       </div>
+      <div class="ekg-start-time-area" id="ekgStartTimeArea"></div>
      </div>
     </div>
     </div>
@@ -4559,10 +4559,15 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   spec.list&&new MutationObserver(sync).observe(spec.list,{childList:true,subtree:true});
   sync();
  });
- // EKG uses the same single shared Start Time row as Vitals.
+ // EKG has one always-visible start clock with AM/PM, regardless of telemetry mode.
  const ekgChoice=root.querySelector('.ekg-continuous-choice');
  const ekgValue=root.querySelector('#ekgContinuousTelemetry');
  const ekgFields=root.querySelector('#ekgScheduledFields');
+ const ekgClockHost=root.querySelector('#ekgStartTimeArea');
+ if(ekgClockHost&&!ekgClockHost.dataset.clockReady){
+  ekgClockHost.dataset.clockReady='1';
+  addClock(ekgClockHost,'ekgStartTime','EKG','ekgStartTime');
+ }
  if(ekgChoice&&ekgValue&&ekgFields){
   const syncEkg=()=>{
    const continuous=ekgValue.value==='true';
