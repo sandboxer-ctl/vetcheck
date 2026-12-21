@@ -6988,7 +6988,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const weightGroup=root.querySelector('.signalment-group-accordion[data-group="weight"]');
  const weight=weightGroup?.querySelector('.signalment-weight');
  if(weight){
-  const heading=weight.querySelector('.weight-heading');if(heading)heading.remove();
+  const heading=weight.querySelector('.weight-heading');if(heading){let label=heading.querySelector('span');if(!label){label=document.createElement('span');heading.prepend(label);}label.textContent='CURRENT WEIGHT';heading.style.display='flex';}
   const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
   if(control&&units){control.prepend(units);}
  }
@@ -7289,4 +7289,34 @@ body.setup-mode #patientSetup .sex-gender-toggle button::before,
 body.setup-mode #patientSetup .sex-gender-toggle button::after,
 body.setup-mode #patientSetup .breed-type-toggle button::before,
 body.setup-mode #patientSetup .breed-type-toggle button::after{content:none!important;display:none!important}
+</style>
+
+<style id="fetchvet-current-weight-visibility-final">
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"]{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"]>.signalment-group-body{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .signalment-weight{
+ display:flex!important;flex-direction:column!important;gap:7px!important;
+ width:100%!important;min-width:0!important;visibility:visible!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-heading{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ min-height:18px!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-heading span{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#3f4246!important;-webkit-text-fill-color:#3f4246!important;
+ font:600 12px/1.25 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control input{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ flex:1 1 auto!important;width:0!important;min-width:0!important;
+}
 </style>
