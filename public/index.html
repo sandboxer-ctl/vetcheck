@@ -10160,11 +10160,11 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   if(team&&!team.dataset.refreshed){
    team.dataset.refreshed='1';
    team.replaceChildren();
-   const subsection=(title,body)=>{
+   const subsection=title=>{
     const details=make('details',{class:'status-subsection care-team-subsection'});
-    details.append(make('summary',{},title),body);
+    const summary=make('summary',{},title);
     const content=make('div',{class:'status-subsection-body'});
-    details.replaceChildren(details.querySelector('summary'),content);
+    details.append(summary,content);
     return {details,content};
    };
    const field=(title,node)=>{
@@ -10174,12 +10174,12 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     return label;
    };
 
-   const admittingSection=subsection('ADMITTING DVM',null);
+   const admittingSection=subsection('ADMITTING DVM');
    const admitting=make('input',{type:'text',name:'admittingDVM',placeholder:'Initial Examiner','aria-label':'Admitting DVM',required:'required',class:'team-entry'});
    admittingSection.content.append(field('',admitting));
    team.append(admittingSection.details);
 
-   const assignedSection=subsection('ASSIGNED DVM',null);
+   const assignedSection=subsection('ASSIGNED DVM');
    const assigned=make('select',{name:'assignedDVMMode','aria-label':'Assigned DVM',class:'team-select'});
    assigned.add(new Option('Attending','attending'));
    assigned.add(new Option('Other DVM','other'));
@@ -10199,7 +10199,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(assignedSection.details);
    syncAssigned();
 
-   const caregiverSection=subsection('PRIMARY LVT / ASSISTANT',null);
+   const caregiverSection=subsection('PRIMARY LVT / ASSISTANT');
    const line=make('div',{class:'team-role-row'});
    const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
    const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
@@ -10215,7 +10215,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    caregiverSection.content.append(line,roleValue);
    team.append(caregiverSection.details);
 
-   const otherSection=subsection('OTHER MEMBERS',null);
+   const otherSection=subsection('OTHER MEMBERS');
    const otherName=make('input',{type:'text',name:'additionalMembers',placeholder:'e.g. Specialist(s)','aria-label':'Other team members',class:'team-entry'});
    otherSection.content.append(field('',otherName));
    team.append(otherSection.details);
