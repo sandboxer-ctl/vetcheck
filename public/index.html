@@ -7400,7 +7400,129 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
  margin-top:0!important;padding-top:0!important;border-top:0!important
 }
-</style></body>
+</style>
+<style id="fetchvet-record-tools-style">
+.fetchvet-record-dialog{width:min(680px,calc(100vw - 28px));max-height:88vh;border:1px solid #ded6eb;border-radius:20px;padding:0;color:#51466c;background:#fff;box-shadow:0 24px 80px rgba(34,22,55,.25)}
+.fetchvet-record-dialog::backdrop{background:rgba(30,23,44,.48);backdrop-filter:blur(3px)}
+.fetchvet-record-dialog .fr-head{padding:18px 20px;background:linear-gradient(110deg,#eee5fb,#e4e8fb 55%,#e0eff9);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fetchvet-record-dialog .fr-head h2{margin:0;font:700 17px Arial,sans-serif;color:#4d4267}
+.fetchvet-record-dialog .fr-head p{margin:4px 0 0;font:12px Arial,sans-serif;color:#706785}
+.fetchvet-record-dialog .fr-close{border:0;background:rgba(255,255,255,.75);border-radius:50%;width:34px;height:34px;font-size:21px;color:#625579}
+.fetchvet-record-dialog .fr-body{padding:18px 20px;display:flex;flex-direction:column;gap:13px;overflow:auto;max-height:calc(88vh - 140px)}
+.fetchvet-record-dialog label{display:flex;flex-direction:column;gap:6px;font:600 12px Arial,sans-serif;color:#625779}
+.fetchvet-record-dialog select,.fetchvet-record-dialog textarea{box-sizing:border-box;width:100%;border:1px solid #ded5e9;border-radius:10px;background:#fff;color:#51466c;padding:11px 12px;font:14px Arial,sans-serif;min-height:44px}
+.fetchvet-record-dialog textarea{min-height:170px;resize:vertical;line-height:1.5}
+.fetchvet-record-dialog .fr-destination{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fetchvet-record-dialog .fr-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;padding:14px 20px;border-top:1px solid #eee9f3}
+.fetchvet-record-dialog button.fr-action{border:1px solid #ded5e9;border-radius:10px;padding:10px 14px;background:#fff;color:#594d70;font:600 13px Arial,sans-serif;min-height:40px}
+.fetchvet-record-dialog button.fr-primary{border:0;background:linear-gradient(105deg,#9d83df,#7999e8);color:white}
+.fetchvet-record-dialog .fr-voice-tools{display:flex;gap:8px;flex-wrap:wrap}
+.fetchvet-record-dialog .fr-status{font:12px Arial,sans-serif;color:#756b87;min-height:16px}
+.fetchvet-record-dialog .fr-hint{font:11px/1.45 Arial,sans-serif;color:#817790;margin:0}
+.fetchvet-record-entry{margin:10px 0;padding:12px;border:1px solid #e7e0ef;border-radius:12px;background:#fbfaff;color:#51466c;white-space:pre-wrap;font:13px/1.5 Arial,sans-serif}
+.fetchvet-record-entry time{display:block;margin-top:8px;color:#8a8099;font-size:10px}
+.fetchvet-record-entry audio{display:block;width:100%;margin-top:8px}
+@media(max-width:520px){.fetchvet-record-dialog .fr-destination{grid-template-columns:1fr}.fetchvet-record-dialog .fr-body{padding:14px}.fetchvet-record-dialog .fr-head{padding:14px}}
+</style>
+<script id="fetchvet-soap-add-dictation-tools">
+(()=>{
+ const init=()=>{
+  if(window.__fetchvetRecordToolsReady)return;window.__fetchvetRecordToolsReady=true;
+  const form=document.getElementById('patientSetupForm'),root=document.getElementById('patientSetup');
+  if(!form||!root)return;
+  const categories={
+   'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
+   'Patient Status':['Code Status','Location','Discharge','Belongings','Additional Status'],
+   'Patient Care Team':['Admitting DVM','Assigned DVM','Primary LVT / Assistant','Other Team Members','Team Notes'],
+   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
+  };
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
+  dialog.innerHTML='<div class="fr-head"><div><h2 class="fr-title">Patient record</h2><p class="fr-subtitle">Add information to the active patient record.</p></div><button type="button" class="fr-close" aria-label="Close">×</button></div><div class="fr-body"><div class="fr-destination"><label>Section<select class="fr-category"></select></label><label>Subsection<select class="fr-subsection"></select></label></div><label class="fr-content-label">Entry<textarea class="fr-content" placeholder="Enter patient information…"></textarea></label><div class="fr-extra"></div><p class="fr-status" role="status" aria-live="polite"></p></div><div class="fr-actions"><button type="button" class="fr-action fr-cancel">Cancel</button><button type="button" class="fr-action fr-primary fr-save">Add to patient record</button></div>';
+  document.body.append(dialog);
+  const title=dialog.querySelector('.fr-title'),subtitle=dialog.querySelector('.fr-subtitle'),category=dialog.querySelector('.fr-category'),subsection=dialog.querySelector('.fr-subsection'),content=dialog.querySelector('.fr-content'),contentLabel=dialog.querySelector('.fr-content-label'),extra=dialog.querySelector('.fr-extra'),status=dialog.querySelector('.fr-status'),save=dialog.querySelector('.fr-save');
+  let mode='add',recording=null,recordedBlob=null,recordedUrl='',recognition=null;
+  const setCategoryOptions=()=>{category.innerHTML=Object.keys(categories).map(k=>'<option>'+esc(k)+'</option>').join('');setSubsections();};
+  const setSubsections=()=>{subsection.innerHTML=(categories[category.value]||[]).map(v=>'<option>'+esc(v)+'</option>').join('');};
+  category.addEventListener('change',setSubsections);setCategoryOptions();
+  const getValue=name=>{const el=form.elements.namedItem(name);if(!el)return '';if(el instanceof RadioNodeList)return [...el].filter(x=>x.checked).map(x=>x.value).join(', ');if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.multiple)return [...el.selectedOptions].map(o=>o.textContent).join(', ');return String(el.value||'').trim();};
+  const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
+  const makeSOAP=()=>{
+   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','Location'),textField('cprStatus','Code status')].filter(Boolean);
+   const subjective=[textField('nurseNotes','Nurse notes'),textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
+   const objective=[];
+   const sheet=document.getElementById('flowSheet');
+   if(sheet){
+    [...sheet.querySelectorAll('tbody tr')].forEach(tr=>{
+     if(tr.classList.contains('rowgroup'))return;
+     const label=tr.cells[0]?.innerText?.replace(/\s+/g,' ').trim();if(!label)return;
+     const values=[...tr.cells].slice(1).map((td,i)=>{const v=td.querySelector('input,select,textarea');const value=v?(v.type==='checkbox'?(v.checked?'Yes':''):v.value):td.textContent.trim();if(!String(value||'').trim())return '';const time=sheet.querySelectorAll('thead tr:first-child th')[i+1]?.textContent.trim()||('Column '+(i+1));return time+': '+String(value).trim();}).filter(Boolean);
+     if(values.length)objective.push(label+' — '+values.join('; '));
+    });
+   }
+   const diag=[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order],#imagingOrderList [data-imaging-order]')].map(row=>[...row.querySelectorAll('select,input')].map(el=>el.value).filter(Boolean).join(' · ')).filter(Boolean);
+   if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
+   const plan=[];
+   const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
+   plan.push(...collectRows('#setupMedications .setup-medication','Medication'));
+   plan.push(...collectRows('#setupTreatments .setup-treatment','DVM to do'));
+   plan.push(...collectRows('.fluid-order-block','Fluid order'));
+   const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
+   plan.push(...fluid);
+   const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','Assigned DVM'),textField('primaryLVT','Primary LVT / Assistant'),textField('additionalMembers','Other team members')].filter(Boolean);
+   const now=new Date().toLocaleString();
+   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the treatment sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
+  };
+  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):root.querySelector('.setup-treatments-card');
+  const appendEntry=(text,blob,url)=>{
+   const card=targetCard();if(!card)throw new Error('The selected patient section could not be found.');
+   const label=subsection.value;
+   let details=[...card.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.trim().toLowerCase()===label.toLowerCase());
+   if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap,.treatment-subsection-body')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
+   let subsectionBlock=[...card.querySelectorAll('.treatment-subsection')].find(el=>el.querySelector('.treatment-subhead strong')?.textContent.trim().toLowerCase()===label.toLowerCase());
+   if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
+   details=document.createElement('details');details.open=true;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
+  };
+  const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
+  const open=(nextMode)=>{
+   resetDialog();mode=nextMode;setCategoryOptions();content.value='';content.readOnly=false;contentLabel.hidden=false;
+   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and the treatment sheet. Review before adding.';content.value=makeSOAP();category.value='Patient Care Plan';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
+   else if(mode==='voice'){title.textContent='Dictation & Recording';subtitle.textContent='Speak or record a note, then choose where it belongs.';content.placeholder='Dictated text appears here. You can also type or edit it.';contentLabel.firstChild.textContent='Dictation / note';save.textContent='Save note to patient record';extra.innerHTML='<div class="fr-voice-tools"><button type="button" class="fr-action" data-voice-dictate>Start dictation</button><button type="button" class="fr-action" data-voice-record>Start recording</button><button type="button" class="fr-action" data-voice-stop disabled>Stop recording</button></div><p class="fr-hint">Dictation availability depends on browser speech-recognition support. Audio recording requires microphone permission. You can review the transcript or recording before saving.</p><div class="fr-audio-preview"></div>';}
+   else{title.textContent='Add to Patient Record';subtitle.textContent='Choose a section and subsection for the new information.';content.placeholder='Enter information to add…';contentLabel.firstChild.textContent='Information';save.textContent='Add to patient record';}
+   dialog.showModal?dialog.showModal():dialog.setAttribute('open','');
+  };
+  dialog.querySelector('.fr-close').addEventListener('click',()=>dialog.close());
+  dialog.querySelector('.fr-cancel').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',resetDialog);
+  dialog.querySelector('[data-voice-dictate]')?.addEventListener('click',()=>{});
+  dialog.addEventListener('click',async e=>{
+   const dictate=e.target.closest('[data-voice-dictate]');
+   if(dictate){
+    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!Speech){status.textContent='Live dictation is not supported in this browser. Use your keyboard microphone or record audio.';return;}
+    try{recognition=new Speech();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;dictate.disabled=true;status.textContent='Listening…';recognition.onresult=event=>{let finalText='';for(let i=event.resultIndex;i<event.results.length;i++)finalText+=event.results[i][0].transcript+(event.results[i].isFinal?' ':'');if(finalText)content.value=(content.value+' '+finalText).trim();};recognition.onerror=()=>{status.textContent='Dictation stopped. Review the text before saving.';dictate.disabled=false;};recognition.onend=()=>{dictate.disabled=false;if(status.textContent==='Listening…')status.textContent='Dictation finished.';};recognition.start();}catch(err){status.textContent='Could not start dictation. Check microphone permission.';dictate.disabled=false;}return;
+   }
+   const rec=e.target.closest('[data-voice-record]');
+   if(rec){
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Audio recording is not supported in this browser.';return;}
+    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];recording=new MediaRecorder(stream);recording.ondataavailable=ev=>{if(ev.data?.size)chunks.push(ev.data);};recording.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recordedBlob=new Blob(chunks,{type:recording.mimeType||'audio/webm'});if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(recordedBlob);const preview=dialog.querySelector('.fr-audio-preview');preview.innerHTML='<audio controls></audio>';preview.querySelector('audio').src=recordedUrl;status.textContent='Recording ready. Review it before saving.';dialog.querySelector('[data-voice-record]').disabled=false;dialog.querySelector('[data-voice-stop]').disabled=true;};recording.start();rec.disabled=true;dialog.querySelector('[data-voice-stop]').disabled=false;status.textContent='Recording…';}catch(err){status.textContent='Microphone permission was not granted or recording could not start.';}return;
+   }
+   if(e.target.closest('[data-voice-stop]')){if(recording&&recording.state!=='inactive')recording.stop();return;}
+  });
+  save.addEventListener('click',()=>{
+   const value=content.value.trim();if(!value){status.textContent='Enter or dictate information before saving.';content.focus();return;}
+   try{appendEntry(value,recordedBlob,recordedUrl);status.textContent='Added to '+category.value+' · '+subsection.value+'.';save.disabled=true;save.textContent='Added';setTimeout(()=>{if(dialog.open)dialog.close();save.disabled=false;},700);}catch(err){status.textContent=err.message||'Could not add this entry.';}
+  });
+  // Capture the toolbar actions before the old print / generic-note handlers.
+  const bind=(id,handler)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();handler();},true);};
+  bind('cagesideSheetIcon',()=>open('soap'));bind('cagesideSheetText',()=>open('soap'));
+  bind('cagesideMicIcon',()=>open('voice'));bind('cagesideMicText',()=>open('voice'));
+  bind('cagesideAddIcon',()=>open('add'));bind('cagesideAddText',()=>open('add'));
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</body>
 </html>
 
 <style id="age-estimate-known-gradient-toggle">
