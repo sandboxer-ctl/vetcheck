@@ -4573,7 +4573,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   const master=addClock(group,key+'SectionStartTime',label);
   const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
   const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.append(group);
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.insertAdjacentElement('afterend',group);
   let index=0;
   const attach=row=>{
    if(!row||row.dataset['clock_'+key]==='1')return;
@@ -4622,7 +4622,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
      const master=addClock(group,key+'SectionStartTime',title);
      const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
      const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-     applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);heading.append(group);
+     applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);heading.insertAdjacentElement('afterend',group);
      let index=0;
      const attach=row=>{
       if(!row||row.classList.contains('fluid-order-seed')||row.dataset[key]==='1')return;
