@@ -7457,7 +7457,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const breed=breedField?.querySelector('select[name="breed"]');
  if(species&&breed&&!breedField.querySelector('.breed-type-toggle')){
   const type=document.createElement('div');type.className='breed-type-toggle';
-  type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
+  type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">AKC Recognized</button>';
   type.classList.add('setup-role-toggle');
   const breedRow=breedField.querySelector('.breed-control-row');
   if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
@@ -7466,7 +7466,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   color.innerHTML='<span>Color</span><input name="coatColor" placeholder="Color or markings (optional)">';
   breedField.insertAdjacentElement('afterend',color);
   const mixOptions={
-   Canine:['Toy Mix','Mini Mix','Small Mix','Medium Mix','Large Mix','XLarge Mix'],
+   Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
    Feline:['DSH','DMH','DLH']
   };
   const setMix=()=>{
@@ -7474,14 +7474,32 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    breed.innerHTML='<option value="">Select</option>';
    options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;breed.appendChild(o);});
   };
-  const setPure=()=>{species.dispatchEvent(new Event('change',{bubbles:true}));};
+  const setPure=()=>{
+   species.dispatchEvent(new Event('change',{bubbles:true}));
+   [...breed.options].forEach(option=>{
+    const value=option.value.toLowerCase();
+    if(!value)return;
+    if(species.value==='Canine'&&(/mix|mixed breed|all-american|shelter|unknown|not listed/.test(value)))option.remove();
+    if(species.value==='Feline'&&(/domestic|mixed breed|unknown|not listed/.test(value)))option.remove();
+   });
+  };
+  const updatePureLabel=()=>{
+   const pure=type.querySelector('[data-breed-type="purebred"]');
+   if(pure)pure.textContent=species.value==='Canine'?'AKC Recognized':'Purebred';
+  };
+
   const buttons=[...type.querySelectorAll('button')];
   buttons.forEach(b=>b.addEventListener('click',()=>{
     const isMix=b.dataset.breedType==='mix';
     buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
     if(isMix)setMix();else setPure();
   }));
-  species.addEventListener('change',()=>{if(type.querySelector('[data-breed-type="mix"].active'))setMix();});
+  species.addEventListener('change',()=>{
+   updatePureLabel();
+   if(type.querySelector('[data-breed-type="mix"].active'))setMix();
+   else setPure();
+  });
+  updatePureLabel();
   setMix();
  }
 })();
