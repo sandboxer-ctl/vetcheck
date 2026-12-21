@@ -3383,18 +3383,18 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  -webkit-tap-highlight-color:transparent!important;
 }
 #patientSetup summary::-webkit-details-marker{display:none!important}
-#patientSetup summary.setup-accordion-head:after,
-#patientSetup summary.setup-subsection-head:after,
-#patientSetup summary.setup-nested-summary:after,
-#patientSetup summary.fluid-order-summary:after{
+#patientSetup summary.setup-accordion-head:not(:has(.setup-accordion-mark)):after,
+#patientSetup summary.setup-subsection-head:not(:has(.setup-accordion-mark)):after,
+#patientSetup summary.setup-nested-summary:not(:has(.setup-accordion-mark)):not(:has(.setup-nested-mark)):after,
+#patientSetup summary.fluid-order-summary:not(:has(.setup-nested-mark)):after{
  content:"+";display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;
  border-radius:50%;background:linear-gradient(135deg,#eee7ff,#e3f3ff 55%,#e1f7ef);
  color:#786bb1;font:400 18px/1 Arial,sans-serif;
 }
-#patientSetup details[open]>summary.setup-accordion-head:after,
-#patientSetup details[open]>summary.setup-subsection-head:after,
-#patientSetup details[open]>summary.setup-nested-summary:after,
-#patientSetup details[open]>summary.fluid-order-summary:after{content:"−"}
+#patientSetup details[open]>summary.setup-accordion-head:not(:has(.setup-accordion-mark)):after,
+#patientSetup details[open]>summary.setup-subsection-head:not(:has(.setup-accordion-mark)):after,
+#patientSetup details[open]>summary.setup-nested-summary:not(:has(.setup-accordion-mark)):not(:has(.setup-nested-mark)):after,
+#patientSetup details[open]>summary.fluid-order-summary:not(:has(.setup-nested-mark)):after{content:"−"}
 #patientSetup details:not([open])>.setup-accordion-body,
 #patientSetup details:not([open])>.setup-subsection-body,
 #patientSetup details:not([open])>.setup-nested-body,
