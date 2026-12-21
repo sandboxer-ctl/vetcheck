@@ -7748,6 +7748,43 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  }
 }
 </style>
+
+<style id="fetchvet-sex-status-full-width-v4">
+/* Final override: make the Sex section and reproductive-status select use the full available form width. */
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion[data-group="sex"],
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]{
+ display:block!important;grid-column:1 / -1!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body{
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:none!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:10px!important;width:100%!important;min-width:0!important;max-width:none!important;
+ box-sizing:border-box!important;overflow:visible!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
+ order:0!important;align-self:flex-start!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
+ order:1!important;display:block!important;flex:0 0 48px!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:48px!important;min-height:48px!important;max-height:48px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:48px!important;min-height:48px!important;max-height:48px!important;
+ padding:0 36px 0 14px!important;box-sizing:border-box!important;
+ font:500 14px/1.2 Arial,Helvetica,sans-serif!important;
+ text-align:left!important;text-align-last:left!important;white-space:nowrap!important;
+}
+</style>
 </body>
 
 <style id="fetchvet-admission-final-dropdown-overrides">
