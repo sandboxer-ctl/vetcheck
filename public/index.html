@@ -4068,31 +4068,16 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  const formatSwitch=makeSwitch(clockMode,['12h','24h'],'time-format-switch','Clock display format',next=>{clockMode=next;fields.forEach(input=>input._vitalTime?.refresh());});
  const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
  formatRow.append(formatSwitch.box);
- const intro=root.querySelector('.setup-intro');
- if(intro)intro.append(formatRow);
- const wrap=(input)=>{
-  const box=document.createElement('span');box.className='vital-time-control';
-  const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label','Start time');
-  let period='AM';
-  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(clockMode==='24h'?h:(h%12)+(ampm.get()==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=clockMode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const populate=(preserve=input.value)=>{text.replaceChildren(new Option('Select',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(preserve);};
-  if(input.value){const [h]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
-  const ampm=makeSwitch(period,['AM','PM'],'ampm-switch','AM or PM',()=>sync());
-  const initial=input.value||'';input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
-  box.append(text,ampm.box,input);input.parentNode.insertBefore(box,input);
-  populate();if(initial)setFrom24(initial);ampm.box.hidden=clockMode==='24h';
-  function sync(){const value=current24();ampm.box.hidden=clockMode==='24h';if(!value){input.value='';return;}input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
-  text.addEventListener('change',sync);
-  input._vitalTime={text,period:ampm,get value(){return input.value;},refresh:()=>{const value=input.value;populate(value);ampm.set(period);ampm.box.hidden=clockMode==='24h';},set:value=>{setFrom24(value);ampm.set(period);sync();}};
- };
- fields.forEach(wrap);
- fields.filter(x=>x.name!=='vitalsBulkStartTime').forEach(input=>{const row=input.closest('.vital-measure'),label=input.closest('.vital-start-time');if(row&&label)row.append(label);});
- const bulk=root.querySelector('[name="vitalsBulkStartTime"]'),applyAll=root.querySelector('#applyVitalsStartTime'),individual=fields.filter(x=>x!==bulk);
- const syncMode=()=>{const shared=!!applyAll?.checked;individual.forEach(x=>{const label=x.closest('.vital-start-time');if(label)label.hidden=shared;});if(shared&&bulk?._vitalTime?.value)individual.forEach(x=>x._vitalTime?.set(bulk.value));};
- applyAll?.addEventListener('change',syncMode);
- bulk?._vitalTime?.text?.addEventListener('change',()=>{if(applyAll?.checked)individual.forEach(x=>x._vitalTime?.set(bulk.value));});
- syncMode();
+ const carePlan=root.querySelector('.setup-treatments-card');
+ const carePlanHead=carePlan?.querySelector(':scope > summary.setup-accordion-head, :scope > .setup-card-head');
+ if(carePlanHead){
+  let toggle=carePlanHead.querySelector('.cageside-time-format');
+  if(!toggle){toggle=document.createElement('div');toggle.className='cageside-time-format';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');carePlanHead.append(toggle);}
+  const draw=()=>{
+   toggle.replaceChildren();
+   ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
+  };draw();
+ }
 })();
 </script>
 
@@ -8537,23 +8522,26 @@ body.setup-mode #patientSetup .setup-intro{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  flex-wrap:nowrap!important;gap:8px!important;position:relative!important;
 }
-body.setup-mode #patientSetup .setup-intro .cageside-time-format{
+body.setup-mode #patientSetup .setup-intro .cageside-time-format{display:none!important}
+body.setup-mode #patientSetup .setup-treatments-card:not([open])>.setup-accordion-head .cageside-time-format{display:none!important}
+body.setup-mode #patientSetup .setup-treatments-card[open]>.setup-accordion-head .cageside-time-format,
+body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head .cageside-time-format{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
- position:static!important;inset:auto!important;flex:0 0 auto!important;
- width:auto!important;min-width:0!important;margin:0 0 0 auto!important;
- align-self:center!important;z-index:5!important;pointer-events:auto!important;
+ position:static!important;inset:auto!important;flex:0 0 auto!important;width:auto!important;
+ min-width:0!important;margin:0 0 0 auto!important;align-self:center!important;
+ z-index:5!important;pointer-events:auto!important;
 }
-body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
+body.setup-mode #patientSetup .setup-treatments-card .cageside-time-format button{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
- min-width:42px!important;width:auto!important;height:30px!important;
- pointer-events:auto!important;
-}
-</style>
-<script id="ensure-admission-clock-toggle-visible">
+ min-width:42px!important;width:auto!important;height:30px!important;pointer-events:auto!important;
+}</style>
+<script id="ensure-care-plan-clock-toggle">
 (()=>{
- const root=document.getElementById('patientSetup'),intro=root?.querySelector('.setup-intro');
- if(!root||!intro)return;
- let toggle=intro.querySelector('.cageside-time-format');
+ const root=document.getElementById('patientSetup'),card=root?.querySelector('.setup-treatments-card');
+ if(!root||!card)return;
+ const head=card.querySelector(':scope > summary.setup-accordion-head, :scope > .setup-card-head');
+ if(!head)return;
+ let toggle=head.querySelector('.cageside-time-format');
  if(!toggle){
   toggle=document.createElement('div');toggle.className='cageside-time-format';
   toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');
@@ -8563,8 +8551,8 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
    ['12h','24h'].forEach(value=>{
     const button=document.createElement('button');button.type='button';button.textContent=value;
     button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));
-    button.addEventListener('click',()=>{
-     mode=value;draw();
+    button.addEventListener('click',event=>{
+     event.preventDefault();event.stopPropagation();mode=value;draw();
      root.querySelectorAll('input[type="time"]').forEach(input=>input.lang=mode==='12h'?'en-US':'en-GB');
      root.querySelectorAll('.cageside-start-time-field').forEach(field=>field._refresh?.());
     });
@@ -8573,8 +8561,7 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
   };
   draw();
  }
- const title=intro.querySelector('.setup-title');
- if(title&&toggle.previousElementSibling!==title)title.insertAdjacentElement('afterend',toggle);
+ if(toggle.parentElement!==head)head.append(toggle);
 })();
 </script>
 
