@@ -4382,12 +4382,29 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const enhance=select=>{
   if(!select||select.dataset.dropdownReady)return;select.dataset.dropdownReady='1';
-  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';details.open=select.name==='imagingType';
+  if(select.name==='imagingType'){
+   const panel=document.createElement('div');panel.className='diagnostic-imaging-options';
+   [...select.options].forEach(option=>{
+    const label=document.createElement('label');label.className='diagnostic-imaging-option';
+    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
+    checkbox.addEventListener('change',()=>{
+     option.selected=checkbox.checked;
+     select.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    const name=document.createElement('span');name.textContent=option.textContent;
+    label.append(checkbox,name);panel.append(label);
+   });
+   select.classList.add('diagnostic-multi-native');
+   select.before(panel);
+   select.after(select);
+   return;
+  }
+  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';
   const summary=document.createElement('summary');summary.className='diagnostic-multi-trigger';
   const text=document.createElement('span');text.className='diagnostic-multi-summary';
   const chevron=document.createElement('span');chevron.className='diagnostic-multi-chevron';chevron.textContent='⌄';summary.append(text,chevron);
   const panel=document.createElement('div');panel.className='diagnostic-multi-options';
-  [...select.options].forEach((option,index)=>{
+  [...select.options].forEach(option=>{
    const label=document.createElement('label');label.className='diagnostic-multi-option';
    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
    checkbox.addEventListener('change',()=>{option.selected=checkbox.checked;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();});
@@ -4402,9 +4419,16 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   if(event.target.closest('#addBloodworkOrder')){const row=root.querySelector('#bloodworkOrderList [data-bloodwork-order]:last-child');if(row)scan(row);}
   if(event.target.closest('#addImagingOrder')){const row=root.querySelector('#imagingOrderList [data-imaging-order]:last-child');if(row)scan(row);}
  });
+ document.addEventListener('change',event=>{
+  if(event.target.matches('#imagingOrderList select[name="imagingType"]')){
+   const row=event.target.closest('[data-imaging-order]');
+   const checks=row?.querySelectorAll('.diagnostic-imaging-option input')||[];
+   checks.forEach((checkbox,index)=>{checkbox.checked=!!event.target.options[index]?.selected;});
+  }
+ });
 })();
 </script>
-<style id="cageside-diagnostic-multiselect-dropdown-style">
+\n<style id="diagnostic-imaging-visible-options-style">\n#patientSetup .diagnostic-imaging-options{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-height:280px;overflow-y:auto;border:1px solid #dce4eb;border-radius:10px;background:#fff;margin-top:6px}\n#patientSetup .diagnostic-imaging-option{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px;border-bottom:1px solid #f0f3f6;color:#273847;font:600 14px/1.35 Arial,sans-serif}\n#patientSetup .diagnostic-imaging-option:last-child{border-bottom:0}\n#patientSetup .diagnostic-imaging-option input{width:18px;height:18px;flex:0 0 auto;accent-color:#8b91c8}\n</style>\n<style id="cageside-diagnostic-multiselect-dropdown-style">
 #patientSetup .diagnostic-multi-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 #patientSetup .diagnostic-multi-dropdown{position:relative;min-width:0;width:100%}
 #patientSetup .diagnostic-multi-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:9px 12px;border:1px solid #dce4eb;border-radius:10px;background:linear-gradient(110deg,#faf8ff,#f4faff);color:#273847;font:600 15px Arial,sans-serif;list-style:none;cursor:pointer}
