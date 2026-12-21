@@ -1185,7 +1185,26 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .fluid-order-block select.fluid-entered{color:#27313b}
 #patientSetup .fluid-order-block input[type="time"]{color:#a1aab5}
 #patientSetup .fluid-order-block input[type="time"].fluid-entered{color:#27313b}
-</style>\n
+</style>\n<style id="cageside-vitals-individual-start-click-v1">
+#patientSetup .vital-frequency .cageside-subsection-start-time{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;margin:5px 0 0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+#patientSetup .vital-frequency .cageside-subsection-start-time .cageside-start-time-caption{
+ display:none!important;
+}
+#patientSetup .vital-frequency .cageside-subsection-start-time .cageside-start-time-controls{
+ width:100%!important;max-width:none!important;min-height:38px!important;
+ border:1px solid #dfe6ed!important;border-radius:10px!important;
+ background:linear-gradient(110deg,#faf8ff,#f4faff)!important;
+}
+#patientSetup .vital-frequency .cageside-subsection-start-time .cageside-start-time-picker{
+ min-height:30px!important;font-size:14px!important;
+}
+#patientSetup .vital-frequency .cageside-subsection-start-time[hidden]{display:none!important}
+</style>
+
 <style id="vital-start-time-inline-quarter-hour">
 #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(96px,1fr) 26px!important;align-items:start!important}
 #patientSetup .vital-title-line{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:flex-start!important;gap:6px!important;min-width:0!important;flex-wrap:nowrap!important}
@@ -4460,10 +4479,10 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   });
   const measures=[...vitalsSection.querySelectorAll('.vital-measure')];
   const specs=measures.map((measure,index)=>{
-   const title=measure.querySelector(':scope > .vital-title-line');
+   const frequency=measure.querySelector(':scope > .vital-frequency');
    const raw=(measure.querySelector('.vital-name')?.textContent||('Vital'+index)).trim().split(/\\s+/)[0];
    const name=raw.replace(/[^a-z0-9]/gi,'')||('Vital'+index);
-   return {host:title||measure,name:'vitals'+name+'StartTime',label:raw};
+   return {host:frequency||measure,name:'vitals'+name+'StartTime',label:raw};
   });
   ensureGroup(vitalsSection,'vitals',specs);
  }
