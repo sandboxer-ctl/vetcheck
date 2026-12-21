@@ -6762,6 +6762,87 @@ body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
 body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:7px 0 0!important;}
 </style>
+
+<style id="fetchvet-patient-block-parity-final">
+/* Make every patient-information accordion a consistent, full-width block. */
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion{
+ box-sizing:border-box!important;
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ border:1px solid #e5ddec!important;
+ border-radius:12px!important;
+ background:rgba(255,255,255,.82)!important;
+ overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion>.signalment-group-summary{
+ box-sizing:border-box!important;
+ display:flex!important;
+ width:100%!important;
+ min-height:46px!important;
+ height:46px!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ padding:0 14px!important;
+ margin:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion>.signalment-group-summary strong{
+ display:block!important;
+ margin:0!important;
+ font:700 11px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.045em!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion>.signalment-group-body{
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ padding:12px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .signalment-weight{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:8px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-heading{
+ display:flex!important;
+ align-items:center!important;
+ min-height:18px!important;
+ margin:0!important;
+ padding:0!important;
+ font:600 12px/1.25 Arial,Helvetica,sans-serif!important;
+ color:#625271!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-heading span{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ color:#625271!important;
+ -webkit-text-fill-color:#625271!important;
+ font:600 12px/1.25 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ gap:8px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control input{
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+</style>
 </body>
 </html>
 
