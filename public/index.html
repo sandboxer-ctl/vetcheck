@@ -7480,6 +7480,11 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    let details=[...card.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.trim().toLowerCase()===label.toLowerCase());
    if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap,.treatment-subsection-body')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
    let subsectionBlock=[...card.querySelectorAll('.treatment-subsection')].find(el=>el.querySelector('.treatment-subhead strong')?.textContent.trim().toLowerCase()===label.toLowerCase());
+   if(!subsectionBlock&&category.value==='Patient Care Plan'){
+    subsectionBlock=[...card.querySelectorAll('.diagnostic-group')].find(el=>el.querySelector('.diagnostic-group-title')?.textContent.trim().toLowerCase()===label.toLowerCase());
+    if(!subsectionBlock&&label==='Fluid Orders')subsectionBlock=card.querySelector('.treatment-work-inner');
+    if(!subsectionBlock&&label==='Treatments')subsectionBlock=card.querySelector('.treatment-work-section');
+   }
    if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
    details=document.createElement('details');details.open=true;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
   };
