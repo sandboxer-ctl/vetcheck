@@ -10007,6 +10007,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const primary=make('label',{class:'family-primary-row'});
    const primaryCheck=make('input',{type:'checkbox',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
    primary.append(primaryCheck,make('span',{},'Primary Contact?'));
+   const primaryRowTemplate=primary.cloneNode(true);
    const clientId=field('Client ID','clientId','optional','text','');
    clientId.classList.add('family-client-id-field');
    primaryClientRow.append(clientId,primary);
@@ -10156,7 +10157,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const index=contactCount++;
     const heading=make('div',{class:'family-contact-entry-title'},'Contact '+(index+1));
     const entry=make('section',{class:'family-contact-entry'});
-    const primaryRow=card.querySelector('.family-primary-row');
+    let primaryRow=card.querySelector('.family-primary-row');
+    if(!primaryRow)primaryRow=primaryRowTemplate.cloneNode(true);
     if(primaryRow)heading.append(primaryRow);
     const remove=make('button',{type:'button',class:'family-remove-contact-button','aria-label':'Remove contact '+(index+1)},'Remove contact');
     remove.addEventListener('click',()=>{
