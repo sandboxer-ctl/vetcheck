@@ -4492,7 +4492,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   };
   picker.addEventListener('change',sync);
   period.addEventListener('click',()=>{period.textContent=period.textContent==='AM'?'PM':'AM';sync();});
-  controls.append(picker,period);field.append(caption,controls,value);host.append(field);refresh();
+  controls.append(picker,period);field.append(caption,controls,value);if(host.classList.contains('diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
   field._refresh=refresh;field._value=value;return field;
  };
  window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
@@ -4603,7 +4603,8 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  border:0!important;border-radius:0!important;background:transparent!important;
 }
 #patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-caption{
- display:none!important;
+ display:block!important;margin:0 0 5px!important;color:#66788c!important;
+ font:650 11px Arial,sans-serif!important;
 }
 #patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-controls{
  width:100%!important;max-width:none!important;min-height:38px!important;
