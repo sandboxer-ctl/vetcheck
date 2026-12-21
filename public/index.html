@@ -7540,75 +7540,28 @@ body.setup-mode #patientSetup select,body.setup-mode #patientSetup select option
 
 
 
-<style id="fetchvet-sex-controls-canonical">
-/* Canonical Sex field layout: clear label, compact gender toggle, adjacent status select. */
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex{
- display:grid!important;
- grid-template-columns:142px minmax(0,1fr)!important;
- grid-template-rows:auto 34px!important;
- align-items:center!important;
- gap:8px 12px!important;
- width:100%!important;min-width:0!important;margin:0!important;
- box-sizing:border-box!important;
+<style id="fetchvet-patient-fields-horizontal-centering">
+/* Center field contents horizontally throughout every Patient Admission section. */
+body.setup-mode #patientSetup input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.setup-mode #patientSetup select,
+body.setup-mode #patientSetup textarea{
+ text-align:center!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-field-label{
- grid-column:1/-1!important;grid-row:1!important;
- display:block!important;width:100%!important;margin:0!important;
- text-align:left!important;
+body.setup-mode #patientSetup select{
+ text-align-last:center!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
- grid-column:1!important;grid-row:2!important;
- display:flex!important;flex:0 0 142px!important;
- width:142px!important;min-width:142px!important;max-width:142px!important;
- height:34px!important;min-height:34px!important;max-height:34px!important;
- align-items:center!important;justify-content:center!important;
- gap:2px!important;padding:3px!important;margin:0!important;
- box-sizing:border-box!important;border:1px solid #c9c2e8!important;
- border-radius:999px!important;
- background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
- overflow:hidden!important;
+body.setup-mode #patientSetup input::placeholder,
+body.setup-mode #patientSetup textarea::placeholder{
+ text-align:center!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button{
- display:flex!important;flex:1 1 0!important;width:0!important;min-width:0!important;
- height:26px!important;min-height:26px!important;max-height:26px!important;
- align-items:center!important;justify-content:center!important;
- margin:0!important;padding:0 3px!important;border:0!important;border-radius:999px!important;
- background:transparent!important;color:#766b87!important;
- text-align:center!important;white-space:nowrap!important;
- font:700 11px/1 Arial,Helvetica,sans-serif!important;
+/* Keep multi-line notes centered while preserving their existing dimensions. */
+body.setup-mode #patientSetup textarea{
+ text-align:center!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button.active,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button[aria-pressed="true"]{
- background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
- color:#51466c!important;font-weight:750!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
- grid-column:2!important;grid-row:2!important;
+/* Keep Male/Female button captions centered inside their existing gradient toggle. */
+body.setup-mode #patientSetup .sex-gender-toggle>button{
  display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;min-width:0!important;height:34px!important;
- min-height:34px!important;max-height:34px!important;
- margin:0!important;padding:0!important;align-self:center!important;
- box-sizing:border-box!important;font-size:0!important;line-height:0!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
- display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
- height:34px!important;min-height:34px!important;max-height:34px!important;
- margin:0!important;padding:0 10px!important;box-sizing:border-box!important;
- text-align:center!important;text-align-last:center!important;
- border:1px solid #dedfe5!important;border-radius:9px!important;
- background:#f1f2f4!important;color:#858993!important;
- font:500 12px/1.2 Arial,Helvetica,sans-serif!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select option{
- text-align:center!important;color:#4c4f57!important;background:#fff!important;
-}
-@media(max-width:380px){
- body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex{
-  grid-template-columns:124px minmax(0,1fr)!important;gap:8px!important;
- }
- body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
-  width:124px!important;min-width:124px!important;max-width:124px!important;flex-basis:124px!important;
- }
+ text-align:center!important;
 }
 </style>
 
