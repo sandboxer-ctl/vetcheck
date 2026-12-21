@@ -6606,6 +6606,105 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  body.setup-mode #patientSetup .signalment-weight .setup-role-toggle{flex:0 0 100px!important;width:100px!important;min-width:100px!important;}
 }
 </style>
+
+<script id="all-admission-groups-minimize">
+(function(){
+ const grid=document.querySelector('#patientSetup .setup-signalment-grid');
+ if(!grid||grid.dataset.groupsMinimized==='1')return;
+ grid.dataset.groupsMinimized='1';
+ const groups=[
+  {title:'AGE',nodes:['.signalment-age'],area:'age'},
+  {title:'PATIENT NAME',nodes:['.signalment-name','.signalment-family'],area:'identity'},
+  {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
+  {title:'SEX',nodes:['.signalment-sex'],area:'sex'},
+  {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
+  {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
+  {title:'PATIENT ID',nodes:['.signalment-id'],area:'patient-id'},
+  {title:'CLIENT',nodes:['.signalment-client-id'],area:'client'}
+ ];
+ groups.forEach(group=>{
+  const nodes=group.nodes.map(selector=>grid.querySelector(':scope > '+selector)).filter(Boolean);
+  if(!nodes.length)return;
+  const details=document.createElement('details');
+  details.className='signalment-group-accordion';
+  details.dataset.group=group.area;
+  const summary=document.createElement('summary');
+  summary.className='signalment-group-summary';
+  const label=document.createElement('strong');label.textContent=group.title;
+  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+  summary.append(label,mark);
+  const body=document.createElement('div');body.className='signalment-group-body';
+  nodes.forEach(node=>body.append(node));
+  details.append(summary,body);
+  grid.append(details);
+ });
+ const team=document.querySelector('#patientSetup .setup-team-wrap');
+ if(team&&!team.closest('details')){
+  const details=document.createElement('details');details.className='setup-team-accordion';
+  const summary=document.createElement('summary');summary.className='signalment-group-summary';
+  const label=document.createElement('strong');label.textContent='CARE TEAM';
+  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+  summary.append(label,mark);
+  const body=document.createElement('div');body.className='signalment-group-body';
+  team.parentNode.insertBefore(details,team);details.append(summary,body);body.append(team);
+ }
+})();
+</script>
+<style id="all-admission-groups-minimize-style">
+body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ row-gap:9px!important;column-gap:0!important;align-items:stretch!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion{
+ grid-column:1 / -1!important;min-width:0!important;width:100%!important;
+ border:1px solid #e5ddec!important;border-radius:12px!important;
+ background:rgba(255,255,255,.78)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;min-height:44px!important;width:100%!important;
+ padding:10px 12px!important;box-sizing:border-box!important;
+ list-style:none!important;cursor:pointer!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;border-radius:11px!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .signalment-group-summary strong{
+ font:700 11px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.045em!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion:not([open])>.signalment-group-body,
+body.setup-mode #patientSetup .setup-team-accordion:not([open])>.signalment-group-body{display:none!important}
+body.setup-mode #patientSetup .signalment-group-body{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ padding:12px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.setup-field{
+ display:flex!important;flex-direction:column!important;grid-column:auto!important;
+ width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-weight{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) auto!important;
+ align-items:center!important;gap:8px!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+ align-items:center!important;gap:8px!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex .sex-status-row{
+ grid-column:1 / -1!important;justify-content:flex-start!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex .sex-status-label{display:inline!important}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-name,
+body.setup-mode #patientSetup .signalment-group-body>.signalment-family{width:100%!important}
+body.setup-mode #patientSetup .setup-team-accordion{
+ margin-top:12px!important;border:1px solid #e5ddec!important;
+ border-radius:12px!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-team-accordion>.signalment-group-summary{
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+}
+</style>
 </body>
 </html>
 
