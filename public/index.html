@@ -1978,7 +1978,7 @@ html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]
  text-align:left!important;text-align-last:left!important;white-space:nowrap!important;
 }
 </style>
-</head>
+\n<style id="fetchvet-species-brand-toys-v1">\n.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy,.treatments-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;font-size:17px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(1px)!important;min-width:19px!important}\n.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}\n@media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{font-size:16px!important;margin-left:6px!important}}\n</style>\n</head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
 (()=>{
@@ -2643,6 +2643,12 @@ document.addEventListener('click',e=>{
   const palette=value==='canine'?'canine':value==='feline'?'feline':value?'other':'';
   if(palette)document.documentElement.dataset.patientSpecies=palette;
   else delete document.documentElement.dataset.patientSpecies;
+  const toys={canine:{symbol:'🎾',label:'tennis ball'},feline:{symbol:'🦴',label:'fish-bone toy'},avian:{symbol:'🦜',label:'parakeet'},exotic:{symbol:'🐹',label:'calico guinea pig'}};
+  document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
+   let toy=brand.querySelector('.species-brand-toy');
+   if(!toy){toy=document.createElement('span');toy.className='species-brand-toy';toy.setAttribute('aria-hidden','true');brand.appendChild(toy);}
+   const item=toys[value];toy.textContent=item?item.symbol:'' ;toy.title=item?item.label:'FetchVet';toy.hidden=!item;
+  });
  }
  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
  applySpeciesColorway();
