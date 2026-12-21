@@ -7536,6 +7536,28 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!i
 /* Native select menus inherit lowercase presentation without changing stored values. */
 body.setup-mode #patientSetup select,body.setup-mode #patientSetup select option{text-transform:lowercase!important;}
 </style>
+
+<style id="fetchvet-sex-control-content-center">
+/* Center the contents inside each Sex field/control without changing the row layout. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-field-label,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
+ text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
+ align-items:center!important;justify-content:center!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
+ text-align-last:center!important;
+}
+</style>
+
 </body>
 
 <style id="fetchvet-admission-final-dropdown-overrides">
