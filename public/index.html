@@ -1902,6 +1902,49 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  white-space:nowrap!important;
 }
 </style>
+
+<style id="fetchvet-sex-status-width-fix-v2">
+/* Keep the reproductive-status prompt fully visible beside the sex toggle. */
+html body.setup-mode #patientSetup .signalment-sex{
+ display:grid!important;
+ grid-template-columns:90px minmax(180px,1fr)!important;
+ grid-template-rows:44px!important;
+ column-gap:8px!important;row-gap:0!important;
+ align-items:center!important;
+ width:100%!important;min-width:0!important;
+ overflow:visible!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ grid-column:1!important;grid-row:1!important;
+ width:90px!important;min-width:90px!important;max-width:90px!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ grid-column:2!important;grid-row:1!important;
+ display:block!important;width:100%!important;min-width:0!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ box-sizing:border-box!important;padding:0 22px 0 8px!important;
+ font:500 12px/1 Arial,Helvetica,sans-serif!important;
+ text-align:left!important;text-align-last:left!important;
+ white-space:nowrap!important;
+}
+@media(max-width:360px){
+ html body.setup-mode #patientSetup .signalment-sex{
+  grid-template-columns:1fr!important;grid-template-rows:36px 44px!important;
+  row-gap:7px!important;
+ }
+ html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+  grid-column:1!important;grid-row:1!important;
+ }
+ html body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+  grid-column:1!important;grid-row:2!important;
+ }
+}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
