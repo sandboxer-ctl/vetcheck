@@ -1639,6 +1639,21 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
     </div></div>
     </div>
     <div class="fluid-kind-section">
+     <div class="fluid-kind-heading"><strong>SQ</strong><button type="button" class="setup-add fluid-add-order" id="addSQOrder" aria-label="Add SQ order">+</button></div>
+     <div class="fluid-order-list" id="sqOrderList"><div class="fluid-order-block sq-order fluid-order-seed">
+      <div class="fluid-order-title">SQ</div>
+      <div class="setup-grid">
+       <label class="setup-field">Type<select name="sqType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
+       <label class="setup-field" id="customSQWrap" hidden>Custom type<input name="customSQ" placeholder="Enter fluid type"></label>
+       <label class="setup-field">Volume<div class="setup-fluid-rate"><input name="sqVolume" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Volume"><span>mL</span></div></label>
+       <label class="setup-field">Site<select name="sqSite"><option value="">Select</option><option>Left shoulder</option><option>Right shoulder</option><option>Left flank</option><option>Right flank</option><option>Other</option></select></label>
+       <label class="setup-field">Start time<input name="sqStartTime" type="time" step="900" lang="en-US"></label>
+       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="sqEvery" type="number" min="0" max="999" placeholder="—"><select name="sqUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
+       <label class="setup-field">Notes<input name="sqNotes" placeholder="Optional notes"></label>
+      </div>
+     </div></div>
+    </div>
+    <div class="fluid-kind-section">
      <div class="fluid-kind-heading"><strong>CRI</strong><button type="button" class="setup-add fluid-add-order" id="addCRIOrder" aria-label="Add CRI order">+</button></div>
      <div class="fluid-order-list" id="criOrderList"><div class="fluid-order-block cri-order fluid-order-seed">
      <div class="fluid-order-title">CRI</div>
@@ -1948,21 +1963,30 @@ document.addEventListener('click',e=>{
    select.addEventListener('change',update);field('ivfAdditiveUnit').addEventListener('change',()=>customUnit.hidden=field('ivfAdditiveUnit').value!=='Other');update();
   }
  }
+ function markFluidOrder(block){
+  if(block.querySelector(':scope > .fluid-crossout'))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='fluid-crossout';btn.textContent='×';btn.setAttribute('aria-label','Cross out fluid order');btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const crossed=block.classList.toggle('fluid-order-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.setAttribute('aria-label',crossed?'Restore fluid order':'Cross out fluid order');btn.textContent=crossed?'↶':'×';});
+  const head=block.querySelector(':scope > summary, :scope > .fluid-order-title');if(head){head.appendChild(btn);}else block.appendChild(btn);
+ }
  function addFluidBlock(type){
-  const list=document.getElementById(type==='ivf'?'ivfOrderList':'criOrderList'),first=list.querySelector('.fluid-order-block');
-  const block=first.cloneNode(true);
-  block.classList.remove('fluid-order-seed');
+  const id=type==='ivf'?'ivfOrderList':type==='cri'?'criOrderList':'sqOrderList';
+  const list=document.getElementById(id),first=list?.querySelector('.fluid-order-block');
+  if(!first)return;
+  const block=first.cloneNode(true);block.classList.remove('fluid-order-seed','fluid-order-crossed');
   block.querySelectorAll('input').forEach(x=>{x.value='';});
   block.querySelectorAll('select').forEach(x=>{x.selectedIndex=0;});
   block.querySelectorAll('[hidden]').forEach(x=>x.hidden=true);
   block.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);
-  const remove=document.createElement('button');remove.type='button';remove.className='setup-remove fluid-remove-order';remove.textContent='Remove';remove.addEventListener('click',()=>block.remove());
-  block.appendChild(remove);list.appendChild(block);bindFluidBlock(block,type);
+  block.querySelectorAll('.fluid-crossout').forEach(x=>x.remove());
+  list.appendChild(block);bindFluidBlock(block,type);markFluidOrder(block);
  }
- document.querySelectorAll('#ivfOrderList .fluid-order-block').forEach(b=>bindFluidBlock(b,'ivf'));
- document.querySelectorAll('#criOrderList .fluid-order-block').forEach(b=>bindFluidBlock(b,'cri'));
+ document.querySelectorAll('#ivfOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'ivf');markFluidOrder(b);});
+ document.querySelectorAll('#criOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'cri');markFluidOrder(b);});
+ document.querySelectorAll('#sqOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'sq');markFluidOrder(b);});
  document.getElementById('addIVFOrder').addEventListener('click',()=>addFluidBlock('ivf'));
  document.getElementById('addCRIOrder').addEventListener('click',()=>addFluidBlock('cri'));
+ document.getElementById('addSQOrder').addEventListener('click',()=>addFluidBlock('sq'));
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
@@ -3898,6 +3922,29 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .time-format-switch-option.active{background:linear-gradient(120deg,#eee7ff,#e4f2ff)!important;color:#456d92!important}
 #patientSetup .vital-time-control{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
 #patientSetup .ampm-switch[hidden]{display:none!important}
+</style>
+<style id="fluid-sq-and-crossout">
+#patientSetup .fluid-kind-section{position:relative}
+#patientSetup .fluid-kind-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#patientSetup .fluid-kind-heading>strong{color:#526b7e!important;font:700 11px Arial,sans-serif!important;letter-spacing:.07em!important}
+#patientSetup .fluid-order-block{position:relative!important}
+#patientSetup .fluid-crossout{
+ display:inline-grid!important;place-items:center!important;flex:0 0 26px!important;
+ width:26px!important;height:26px!important;margin-left:auto!important;
+ border:1px solid #e0e6ec!important;border-radius:50%!important;
+ background:#f5f7f9!important;color:#788695!important;
+ font:400 18px/1 Arial,sans-serif!important;
+}
+#patientSetup .fluid-order-crossed{opacity:.58!important}
+#patientSetup .fluid-order-crossed .setup-grid,
+#patientSetup .fluid-order-crossed .setup-nested-body,
+#patientSetup .fluid-order-crossed .fluid-order-body{
+ opacity:.55!important;text-decoration:line-through!important;
+}
+#patientSetup .fluid-order-crossed .fluid-crossout{
+ background:#eaf0f4!important;color:#54738a!important;border-color:#cbd8e2!important;
+}
+#patientSetup .fluid-order-title{display:flex!important;align-items:center!important;gap:8px!important}
 </style></body>
 </html>
 
