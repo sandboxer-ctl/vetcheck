@@ -2076,11 +2076,11 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     </div>
    </details>
    <details class="status-subsection" open>
-    <summary>Location</summary>
+    <summary>location</summary>
     <div class="status-subsection-body">
      <label class="setup-field setup-admission-select">
-      <span>Location</span>
-      <select name="admissionType" aria-label="Location">
+      <span>location</span>
+      <select name="admissionType" aria-label="location">
        <option value="" selected disabled>Choose location</option>
        <option value="Outpatient">Outpatient (OP)</option>
        <option value="Hospitalization">Hospitalization (ICU)</option>
@@ -7508,7 +7508,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   };
   codeButtons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();syncCode(b.dataset.cprStatus==='yes'?'yes':b.dataset.cprStatus==='no'?'no':'unknown');},true));
   syncCode(cprValue?.value||'unknown');
-  // Location is shown beside Code Status; preserve the existing Other-location field.
+  // location is shown beside Code Status; preserve the existing Other-location field.
   const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
   location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
   // Belongings multi-select, select-all, and custom Other text.
@@ -7590,7 +7590,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   if(!form||!root)return;
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
-   'Patient Status':['Code Status','Location','Discharge','Belongings','Additional Status'],
+   'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
    'Patient Care Team':['Admitting DVM','Assigned DVM','Primary LVT / Assistant','Other Team Members','Team Notes'],
    'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
   };
@@ -7606,7 +7606,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const getValue=name=>{const el=form.elements.namedItem(name);if(!el)return '';if(el instanceof RadioNodeList)return [...el].filter(x=>x.checked).map(x=>x.value).join(', ');if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.multiple)return [...el.selectedOptions].map(o=>o.textContent).join(', ');return String(el.value||'').trim();};
   const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
   const makeSOAP=()=>{
-   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','Location'),textField('cprStatus','Code status')].filter(Boolean);
+   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
    const subjective=[textField('nurseNotes','Nurse notes'),textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
    const objective=[];
    const sheet=document.getElementById('flowSheet');
@@ -8139,7 +8139,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   colorBody.append(color);
   const specialMarkingsWrap=document.createElement('label');
   specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
-  specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>Special markings?</span>';
+  specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>special markings?</span>';
   const specialMarkingsCheck=specialMarkingsWrap.querySelector('input');
   let specialMarkingsComment=null;
   specialMarkingsCheck.addEventListener('change',()=>{
@@ -8151,7 +8151,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
      comment.name='specialMarkingsDescription';
      comment.rows=2;
      comment.placeholder='Description';
-     comment.setAttribute('aria-label','Special markings comment');
+     comment.setAttribute('aria-label','special markings comment');
      specialMarkingsComment.append(comment);
     }
     specialMarkingsWrap.insertAdjacentElement('afterend',specialMarkingsComment);
