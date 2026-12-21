@@ -2702,7 +2702,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
   const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'Assigned DVM: '+val('dvm'),val('primaryLVT')&&'Primary LVT/Assistant: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
+  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Primary Caretaker: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
  function insertRows(){
   const body=document.querySelector('#flowSheet tbody');if(!body)return;
@@ -7573,7 +7573,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
-   'Patient Care Team':['Admitting DVM','Assigned DVM','Primary LVT / Assistant','Other Team Members','Team Notes'],
+   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Primary Caretaker','Other Team Members','Team Notes'],
    'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7609,7 +7609,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    plan.push(...collectRows('.fluid-order-block','Fluid order'));
    const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
    plan.push(...fluid);
-   const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','Assigned DVM'),textField('primaryLVT','Primary LVT / Assistant'),textField('additionalMembers','Other team members')].filter(Boolean);
+   const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
    const now=new Date().toLocaleString();
    return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the treatment sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
   };
@@ -10179,8 +10179,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    admittingSection.content.append(field('',admitting));
    team.append(admittingSection.details);
 
-   const assignedSection=subsection('ASSIGNED DVM');
-   const assigned=make('select',{name:'assignedDVMMode','aria-label':'Assigned DVM',class:'team-select'});
+   const assignedSection=subsection('DVM IN CHARGE');
+   const assigned=make('select',{name:'assignedDVMMode','aria-label':'DVM IN CHARGE',class:'team-select'});
    assigned.add(new Option('Admitting DVM','same'));
    assigned.add(new Option('Other DVM','other'));
    assigned.value='same';
@@ -10204,7 +10204,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(assignedSection.details);
    syncAssigned();
 
-   const caregiverSection=subsection('PRIMARY LVT / ASSISTANT');
+   const caregiverSection=subsection('PRIMARY CARETAKER');
    const line=make('div',{class:'team-role-row'});
    const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
    const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
