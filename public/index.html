@@ -4571,6 +4571,8 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
    const shared=apply.checked;
    if(ekgMaster)ekgMaster.hidden=!shared;
    if(individual)individual.hidden=shared;
+   if(ekgMaster?._value)ekgMaster._value.disabled=!scheduled||!shared;
+   if(individual?._value)individual._value.disabled=!scheduled||shared;
    const freq=ekgFields.querySelector('input[name="ekgEvery"]');
    if(freq)freq.disabled=!scheduled;
    const masterValue=ekgMaster?._value?.value||'';
