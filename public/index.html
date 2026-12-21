@@ -2075,23 +2075,20 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </div>
     </div>
    </details>
-   <details class="status-subsection">
-    <summary>location</summary>
-    <div class="status-subsection-body">
-     <label class="setup-field setup-admission-select">
-      <select name="admissionType" aria-label="location">
-       <option value="" selected disabled>Select Location</option>
-       <option value="Outpatient">Outpatient (OP)</option>
-       <option value="Hospitalization">Hospitalization (ICU)</option>
-       <option value="Medical Boarding">Medical Boarding (Med Board)</option>
-       <option value="Other">Other</option>
-      </select>
-     </label>
-     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
-      Custom location<input name="customAdmission" placeholder="Enter location">
-     </label>
-    </div>
-   </details>
+   <div class="status-subsection-body location-field">
+    <label class="setup-field setup-admission-select">
+     <select name="admissionType" aria-label="location">
+      <option value="" selected disabled>Select Location</option>
+      <option value="Outpatient">Outpatient (OP)</option>
+      <option value="Hospitalization">Hospitalization (ICU)</option>
+      <option value="Medical Boarding">Medical Boarding (Med Board)</option>
+      <option value="Other">Other</option>
+     </select>
+    </label>
+    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
+     Custom location<input name="customAdmission" placeholder="Enter location">
+    </label>
+   </div>
    <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
