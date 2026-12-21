@@ -4978,3 +4978,112 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  -webkit-text-fill-color:transparent!important;color:transparent!important;
 }
 </style>
+
+<!-- fetchvet-full-page-aura-v3 -->
+<style id="fetchvet-full-page-aura-v3">
+:root{
+ --blue:#78c9e8!important;--green:#8ed8b0!important;
+ --bg:#f5f9fb!important;--line:#e2eaf0!important;
+ --ink:#303b45!important;--muted:#74818b!important;
+}
+/* One cohesive, airy aura across the entire app */
+html{min-height:100%;background:#f5f9fb!important}
+body{
+ min-height:100vh!important;
+ background:
+  radial-gradient(ellipse at 4% 4%,rgba(139,211,239,.34),transparent 34%),
+  radial-gradient(ellipse at 96% 9%,rgba(170,226,197,.32),transparent 34%),
+  radial-gradient(ellipse at 76% 88%,rgba(229,204,240,.26),transparent 38%),
+  radial-gradient(ellipse at 10% 96%,rgba(255,218,229,.26),transparent 34%),
+  linear-gradient(135deg,#f6fbff 0%,#f4fbf8 34%,#fbf7ff 68%,#fff8fb 100%)!important;
+ background-attachment:fixed!important;
+ color:#303b45!important;
+}
+.cageside-toolbar.setup-toolbar{
+ background:linear-gradient(105deg,rgba(222,244,253,.96) 0%,rgba(228,248,239,.96) 52%,rgba(243,232,250,.96) 100%)!important;
+ border-bottom:1px solid rgba(204,224,231,.85)!important;
+ box-shadow:0 5px 22px rgba(83,125,145,.09)!important;
+ backdrop-filter:blur(18px)!important;
+}
+#patientSetup{background:transparent!important}
+#patientSetup .setup-intro{background:transparent!important}
+#patientSetup .setup-title{
+ background:linear-gradient(100deg,#48aee0 0%,#55c3c5 48%,#72c991 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+#patientSetup .setup-card,
+#patientSetup details.setup-treatments-card,
+#patientSetup details.setup-subsection-accordion,
+#patientSetup .diagnostic-group{
+ background:rgba(255,255,255,.84)!important;
+ border:1px solid rgba(218,231,235,.9)!important;
+ box-shadow:0 7px 24px rgba(78,111,126,.055)!important;
+ border-radius:16px!important;
+}
+#patientSetup .setup-card-head,
+#patientSetup details.setup-treatments-card>.setup-accordion-head,
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
+ background:linear-gradient(100deg,rgba(229,245,252,.9),rgba(232,248,239,.88) 55%,rgba(246,237,251,.9))!important;
+}
+#patientSetup .setup-card-head h2,
+#patientSetup .setup-subsection-head,
+#patientSetup .setup-accordion-head{
+ color:#465866!important;
+}
+#patientSetup input:not([type=checkbox]):not([type=radio]),
+#patientSetup select,
+#patientSetup textarea{
+ border-color:#dce8eb!important;
+ background:rgba(255,255,255,.96)!important;
+ border-radius:10px!important;
+ box-shadow:inset 0 1px 2px rgba(50,90,105,.025)!important;
+}
+#patientSetup input:focus,
+#patientSetup select:focus,
+#patientSetup textarea:focus{
+ outline:3px solid rgba(111,197,205,.17)!important;
+ border-color:#86cbd0!important;
+}
+#patientSetup button.primary,
+#patientSetup button.setup-add,
+#patientSetup button.setup-add-below,
+#patientSetup .setup-submit,
+#patientSetup button[type=submit]{
+ background:linear-gradient(105deg,#62bde8 0%,#66c9c6 52%,#83d39c 100%)!important;
+ border:0!important;color:#173d48!important;
+ box-shadow:0 4px 12px rgba(91,186,185,.18)!important;
+}
+#patientSetup .app-nav,
+.app-nav{
+ background:rgba(255,255,255,.72)!important;
+ border:1px solid rgba(218,231,235,.9)!important;
+ box-shadow:0 4px 16px rgba(78,111,126,.045)!important;
+ backdrop-filter:blur(14px)!important;
+}
+#patientSetup .nav-item.active,
+.nav-item.active{
+ background:linear-gradient(105deg,#e3f4fc,#e6f7ee)!important;
+ color:#397e83!important;
+}
+#patientSetup .diagnostic-group-title>.fetchvet-diagnostic-clock{
+ background:linear-gradient(105deg,#eaf7fc,#eaf8f0 58%,#f5effb)!important;
+ border-color:#d9e9e8!important;
+}
+#patientSetup .fetchvet-diagnostic-apply{color:#477d79!important}
+#patientSetup .fetchvet-diagnostic-clock input[type=time],
+#patientSetup .fetchvet-order-clock input[type=time]{
+ border-color:#d5e6e7!important;
+}
+#patientSetup .setup-segment button.active,
+#patientSetup .setup-segment button[aria-pressed=true]{
+ background:linear-gradient(105deg,#dff2fb,#e2f5e9)!important;
+ color:#397b7b!important;
+}
+@media(max-width:600px){
+ body{background-attachment:scroll!important}
+ #patientSetup .setup-card,
+ #patientSetup details.setup-treatments-card,
+ #patientSetup details.setup-subsection-accordion{border-radius:14px!important}
+}
+</style>
