@@ -8043,6 +8043,108 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   });
   updatePureLabel();
   setMix();
+
+  const coatColorSelect=color.querySelector('select[name="coatColor"]');
+  const dogColors=['Black','White','Brown','Chocolate','Liver','Tan','Fawn','Cream','Gold','Yellow','Red','Apricot','Sable','Gray','Blue','Silver','Brindle','Roan','Blue Merle','Red Merle','Chocolate Merle','Tricolor','Bicolor','Parti-color','Piebald','Harlequin','Ticked','Speckled','Agouti','Other'];
+  const catColors=['Black','White','Brown','Blue (gray)','Chocolate','Cinnamon','Lilac','Fawn','Red (orange)','Cream','Silver','Golden','Seal','Smoke','Shaded','Brown Tabby','Silver Tabby','Blue Tabby','Red Tabby','Cream Tabby','Classic Tabby','Mackerel Tabby','Spotted Tabby','Ticked Tabby','Tortoiseshell','Blue-Cream','Calico','Dilute Calico','Torbie','Bicolor','Van','Colorpoint','Lynx Point','Tortie Point','Other'];
+  const otherColors=['Black','White','Brown','Gray','Blue','Green','Yellow','Red','Orange','Cream','Tan','Patterned','Multicolored','Other'];
+  const dogBreedColors={
+   'Labrador Retriever':['Black','Chocolate','Yellow'],
+   'Golden Retriever':['Dark Golden','Golden','Light Golden'],
+   'German Shepherd Dog':['Black and Tan','Black and Red','Sable','Black','Gray','Bi-color','White'],
+   'French Bulldog':['Brindle','Fawn','Cream','White','Brindle and White','Fawn and White','Fawn Brindle'],
+   'Australian Shepherd':['Black','Blue Merle','Red','Red Merle','Black Tricolor','Blue Merle Tricolor','Red Tricolor','Red Merle Tricolor'],
+   'Shetland Sheepdog':['Sable','Tri-color','Blue Merle','Bi-blue','Bi-black','Black and Tan'],
+   'Border Collie':['Black and White','Red and White','Blue Merle','Red Merle','Sable','Tricolor','Liver','Lilac'],
+   'Dachshund':['Black and Tan','Black and Cream','Chocolate and Tan','Chocolate and Cream','Red','Cream','Wheaten','Blue and Tan','Isabella and Tan','Wild Boar','Brindle','Dapple','Piebald','Sable'],
+   'Poodle (Standard)':['Black','White','Brown','Cream','Apricot','Red','Silver','Blue','Gray','Cafe-au-lait','Silver Beige'],
+   'Poodle (Miniature)':['Black','White','Brown','Cream','Apricot','Red','Silver','Blue','Gray','Cafe-au-lait','Silver Beige'],
+   'Poodle (Toy)':['Black','White','Brown','Cream','Apricot','Red','Silver','Blue','Gray','Cafe-au-lait','Silver Beige'],
+   'Rottweiler':['Black and Mahogany','Black and Tan','Black and Rust'],
+   'Doberman Pinscher':['Black and Rust','Red and Rust','Blue and Rust','Fawn and Rust'],
+   'Boxer':['Fawn','Brindle','White'],
+   'Great Dane':['Black','Blue','Fawn','Brindle','Harlequin','Mantle','Merle','White'],
+   'Chihuahua':['Black','Black and Tan','Chocolate','Cream','Fawn','Red','Sable','Blue','White','Merle','Parti-color'],
+   'Pomeranian':['Orange','Orange Sable','Black','White','Cream','Blue','Chocolate','Beaver','Wolf Sable','Brindle','Parti-color'],
+   'Siberian Husky':['Black and White','Gray and White','Red and White','Agouti and White','Sable and White','White','Piebald'],
+   'Beagle':['Tri-color','Black and Tan','Red and White','Lemon and White','Chocolate Tri-color'],
+   'Cocker Spaniel':['Black','ASCOB','Parti-color','Black and Tan','Brown and Tan','Roan'],
+   'English Cocker Spaniel':['Black','Liver','Red','Golden','Lemon','Black and Tan','Liver and Tan','Blue Roan','Orange Roan','Liver Roan','Parti-color'],
+   'Dalmatian':['Black Spotted','Liver Spotted'],
+   'Weimaraner':['Mouse Gray','Silver Gray','Blue Gray'],
+   'Vizsla':['Golden Rust','Rust','Golden'],
+   'Boston Terrier':['Black and White','Brindle and White','Seal and White'],
+   'Bull Terrier':['White','Brindle','Fawn','Red','Tri-color','Black Brindle'],
+   'Cane Corso':['Black','Black Brindle','Gray','Gray Brindle','Fawn','Red','Chestnut Brindle','Formentino'],
+   'Bernese Mountain Dog':['Black','Rust','White','Tricolor'],
+   'Newfoundland':['Black','Brown','Gray','Landseer (Black and White)'],
+   'Shiba Inu':['Red','Sesame','Black and Tan','Cream'],
+   'Akita':['Red','Fawn','White','Brindle','Pinto'],
+   'Catahoula Leopard Dog':['Blue Merle','Red Merle','Brindle','Solid','Patchwork'],
+   'Australian Cattle Dog':['Blue','Blue Mottled','Blue Speckled','Red Mottled','Red Speckled']
+  };
+  const catBreedColors={
+   'Siamese':['Seal Point','Chocolate Point','Blue Point','Lilac Point','Flame Point','Cream Point','Lynx Point','Tortie Point'],
+   'Ragdoll':['Seal','Blue','Chocolate','Lilac','Flame','Cream','Lynx','Tortie','Mitted','Bicolor','Colorpoint'],
+   'Russian Blue':['Blue'],
+   'Bombay':['Black'],
+   'Bengal':['Brown Tabby','Snow','Silver','Charcoal','Blue','Melanistic'],
+   'Maine Coon':['Black','White','Red','Cream','Blue','Silver','Brown Tabby','Red Tabby','Tortoiseshell','Calico','Smoke','Shaded'],
+   'Persian':['Black','White','Blue','Red','Cream','Chocolate','Lilac','Silver','Golden','Smoke','Shaded','Tabby','Calico','Tortoiseshell','Bicolor'],
+   'British Shorthair':['Blue','Black','White','Cream','Red','Chocolate','Lilac','Cinnamon','Fawn','Silver Tabby','Golden','Colorpoint','Bicolor'],
+   'Abyssinian':['Ruddy','Red (Sorrel)','Blue','Fawn'],
+   'Burmese':['Sable','Champagne','Blue','Platinum'],
+   'Birman':['Seal Point','Blue Point','Chocolate Point','Lilac Point','Red Point','Cream Point','Tortie Point'],
+   'Himalayan':['Seal Point','Blue Point','Chocolate Point','Lilac Point','Flame Point','Cream Point','Lynx Point','Tortie Point'],
+   'Bengal':['Brown Tabby','Snow','Silver','Charcoal','Blue','Melanistic'],
+   'American Shorthair':['Silver Tabby','Brown Tabby','Blue','Black','White','Red','Cream','Calico','Tortoiseshell','Bicolor'],
+   'Oriental':['Black','White','Blue','Chocolate','Lilac','Cinnamon','Fawn','Red','Cream','Smoke','Tabby','Tortoiseshell','Bicolor'],
+   'Sphynx':['Black','White','Blue','Red','Cream','Chocolate','Lilac','Tortoiseshell','Calico','Tabby','Pointed']
+  };
+  function refreshCoatColors(){
+   if(!coatColorSelect)return;
+   const previous=coatColorSelect.value;
+   const selectedSpecies=species.value;
+   const selectedBreed=breed.value;
+   const pure=!!type.querySelector('[data-breed-type="purebred"].active');
+   let options=selectedSpecies==='Canine'?dogColors:selectedSpecies==='Feline'?catColors:otherColors;
+   if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=dogBreedColors[selectedBreed];
+   if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=catBreedColors[selectedBreed];
+   coatColorSelect.replaceChildren(new Option('Select coat color',''));
+   options.forEach(value=>coatColorSelect.add(new Option(value,value)));
+   if([...coatColorSelect.options].some(option=>option.value===previous))coatColorSelect.value=previous;
+  }
+  species.addEventListener('change',refreshCoatColors);
+  breed.addEventListener('change',refreshCoatColors);
+  type.addEventListener('click',event=>{if(event.target.closest('[data-breed-type]'))setTimeout(refreshCoatColors,0);});
+  refreshCoatColors();
+
+  function labelForSelect(select){
+   if(select.getAttribute('aria-label'))return select.getAttribute('aria-label').toLowerCase();
+   const label=select.closest('label');
+   if(label){
+    const text=[...label.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join(' ').trim();
+    if(text)return text.replace(/[:*]+$/,'').toLowerCase();
+   }
+   const name=select.name||'option';
+   return name.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').toLowerCase();
+  }
+  function clarifySelectPrompts(scope){
+   (scope||root).querySelectorAll('select').forEach(select=>{
+    const prompt=[...select.options].find(option=>option.value===''&&/^select$/i.test(option.textContent.trim()));
+    if(prompt)prompt.textContent='Select '+labelForSelect(select);
+   });
+  }
+  clarifySelectPrompts(root);
+  const selectPromptObserver=new MutationObserver(records=>{
+   records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===Node.ELEMENT_NODE){
+     if(node.matches?.('select'))clarifySelectPrompts(node.parentElement||root);
+     else if(node.querySelectorAll)clarifySelectPrompts(node);
+    }
+   }));
+  });
+  selectPromptObserver.observe(root,{childList:true,subtree:true});
  }
 })();
 </script>
