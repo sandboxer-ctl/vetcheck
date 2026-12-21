@@ -4161,6 +4161,24 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   const h=node.querySelector(':scope > .fluid-order-title');
   if(h)convert(node,h.textContent.trim(),'nested',h);
  });
+ // Each vital measurement has its own independent minimizer.
+ form.querySelectorAll('.diagnostic-vitals .vital-measure').forEach(node=>{
+  if(node.tagName==='DETAILS')return;
+  const heading=node.querySelector(':scope > .vital-title-line');
+  if(!heading)return;
+  const details=document.createElement('details');
+  details.className=(node.className||'')+' vital-measure-accordion';
+  details.open=false;
+  const summary=document.createElement('summary');
+  summary.className='setup-nested-summary vital-measure-summary';
+  [...heading.childNodes].forEach(child=>summary.append(child));
+  summary.append(makeMark());
+  const body=document.createElement('div');
+  body.className='setup-nested-body vital-measure-body';
+  [...node.children].forEach(child=>{if(child!==heading)body.append(child);});
+  details.append(summary,body);
+  node.replaceWith(details);
+ });
  // BP settings remain a separate nested accordion.
  form.querySelectorAll('.bp-details').forEach(node=>{
   if(node.closest('details.bp-settings-accordion'))return;
@@ -4172,6 +4190,13 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  });
 })();
 </script>
+<style id="vitals-independent-accordion-style">
+#patientSetup details.vital-measure-accordion{display:block!important;min-width:0!important;overflow:hidden!important;width:100%!important}
+#patientSetup details.vital-measure-accordion>.vital-measure-summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-height:46px!important;padding:11px 12px!important;box-sizing:border-box!important;list-style:none!important}
+#patientSetup details.vital-measure-accordion>.vital-measure-summary::-webkit-details-marker{display:none!important}
+#patientSetup details.vital-measure-accordion>.vital-measure-summary .vital-name{flex:1!important;min-width:0!important}
+#patientSetup details.vital-measure-accordion>.vital-measure-body{padding:10px 12px 12px!important}
+</style>
 <style id="reliable-setup-accordion-visibility">
 #patientSetup details.setup-card,
 #patientSetup details.setup-subsection-accordion,
