@@ -11061,3 +11061,209 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  background:#fff!important;color:#51466c!important;font:13px Arial,Helvetica,sans-serif!important;
 }
 </style>
+
+<style id="fetchvet-signalment-layout-canonical">
+/* Signalment layout: weight first, then age and sex as balanced side-by-side fields. */
+html body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:start!important;
+ column-gap:12px!important;
+ row-gap:12px!important;
+}
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-weight,
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion[data-group="weight"]{
+ grid-column:1 / -1!important;
+ min-width:0!important;
+}
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age,
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion[data-group="age"]{
+ grid-column:1!important;
+ min-width:0!important;
+}
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-sex,
+html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion[data-group="sex"]{
+ grid-column:2!important;
+ min-width:0!important;
+}
+html body.setup-mode #patientSetup .signalment-age,
+html body.setup-mode #patientSetup .signalment-weight,
+html body.setup-mode #patientSetup .signalment-sex{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:6px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading>span{
+ flex:0 1 auto!important;
+ min-width:0!important;
+ white-space:nowrap!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+html body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle,
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ display:inline-flex!important;
+ flex:0 0 104px!important;
+ width:104px!important;
+ min-width:104px!important;
+ max-width:104px!important;
+ height:34px!important;
+ min-height:34px!important;
+ max-height:34px!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ gap:2px!important;
+ margin:0!important;
+ padding:3px!important;
+ box-sizing:border-box!important;
+ border:1px solid #d9cfe9!important;
+ border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+ overflow:hidden!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-toggle button,
+html body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle button,
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button{
+ display:flex!important;
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:26px!important;
+ min-height:26px!important;
+ max-height:26px!important;
+ align-items:center!important;
+ justify-content:center!important;
+ margin:0!important;
+ padding:0 3px!important;
+ border:0!important;
+ border-radius:999px!important;
+ background:transparent!important;
+ color:#766b87!important;
+ font:650 10px/1 Arial,Helvetica,sans-serif!important;
+ white-space:nowrap!important;
+ box-shadow:none!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-toggle button.active,
+html body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle button.active,
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;
+ font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields,
+html body.setup-mode #patientSetup .signalment-age .dob-fields{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ gap:6px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
+html body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{
+ display:none!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-entry-single,
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields select{
+ display:block!important;
+ flex:1 1 auto!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields select,
+html body.setup-mode #patientSetup .signalment-age .dob-fields input,
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ height:40px!important;
+ min-height:40px!important;
+ max-height:40px!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-age .dob-unit-field{
+ display:flex!important;
+ flex:1 1 0!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ gap:3px!important;
+}
+html body.setup-mode #patientSetup .signalment-age .dob-unit-field input{
+ width:100%!important;
+ min-width:0!important;
+ text-align:center!important;
+}
+html body.setup-mode #patientSetup .signalment-sex{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:7px!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:40px!important;
+ min-height:40px!important;
+ max-height:40px!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ gap:8px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+html body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ flex:0 0 auto!important;
+ margin:0!important;
+}
+html body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:40px!important;
+ min-height:40px!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:360px){
+ html body.setup-mode #patientSetup .setup-signalment-grid{column-gap:8px!important;row-gap:10px!important;}
+ html body.setup-mode #patientSetup .signalment-age .age-entry-heading{gap:4px!important;}
+ html body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+ html body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle,
+ html body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+  flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
+ }
+}
+</style>
