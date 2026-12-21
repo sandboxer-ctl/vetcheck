@@ -5436,4 +5436,18 @@ body.setup-mode #patientSetup .dob-toggle button{
  height:26px!important;min-height:26px!important;font-size:11px!important;
  padding:0 5px!important;
 }
+
+/* Keep Current Weight and kg/lb together on one line; label leads visually. */
+body.setup-mode #patientSetup .signalment-weight .weight-heading{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+ width:100%!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
+ display:block!important;flex:0 1 auto!important;min-width:0!important;
+ font-size:15px!important;font-weight:700!important;line-height:1.2!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-toggle{
+ flex:0 0 100px!important;width:100px!important;height:32px!important;
+}
 </style>
