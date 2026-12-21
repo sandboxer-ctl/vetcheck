@@ -2640,9 +2640,6 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').toLowerCase();
-  const palette=value==='canine'?'canine':value==='feline'?'feline':value?'other':'';
-  if(palette)document.documentElement.dataset.patientSpecies=palette;
-  else delete document.documentElement.dataset.patientSpecies;
   const toys={
    canine:{label:'tennis ball',art:'<svg viewBox="0 0 32 32" role="presentation"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 7.8c5.8 2.2 8.8 7.3 8.6 16.3M24.6 7.8c-5.8 2.2-8.8 7.3-8.6 16.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'},
    feline:{label:'fish-bone toy',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M7 16c-3-4-5-4-5-1 0 1 1 2 2 2-1 1-2 2-2 3 0 3 3 3 6-1l19 0 5 4v-6l-5-6-5 4H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 15-3-5m9 5-3-5m9 5-3-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'},
