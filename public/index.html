@@ -387,6 +387,19 @@ body.setup-mode #patientSetup .setup-team .setup-primary-line>span:first-child{m
 
 
 .diagnostic-group{display:grid;gap:8px;margin-top:14px}.diagnostic-group-title{font-size:11px;font-weight:800;letter-spacing:.07em;color:#7b688e}.diagnostic-group+.diagnostic-group{padding-top:12px;border-top:1px solid #eee8f3}
+/* Diagnostics: two clean, configurable catalog groups. */
+#patientSetup .fetchvet-diagnostic-category{gap:12px}
+#patientSetup .fetchvet-diagnostic-controls{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:9px;align-items:end}
+#patientSetup .fetchvet-diagnostic-controls .setup-field{margin:0}
+#patientSetup .fetchvet-diagnostic-controls select{min-height:44px}
+#patientSetup .fetchvet-diagnostic-selected{display:grid;gap:7px}
+#patientSetup .fetchvet-diagnostic-order{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:8px 10px;border:1px solid rgba(174,153,195,.38);border-radius:10px;background:rgba(255,255,255,.78);color:#51465c;font-size:13px;font-weight:650}
+#patientSetup .fetchvet-diagnostic-admin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;padding-top:10px;border-top:1px solid rgba(174,153,195,.28)}
+#patientSetup .fetchvet-diagnostic-admin .setup-field{margin:0}
+#patientSetup .fetchvet-diagnostic-admin .setup-add{min-height:42px;padding:0 13px;font-size:12px;white-space:nowrap}
+#patientSetup .fetchvet-diagnostic-controls .setup-add{width:42px;height:42px;min-height:42px;margin:0;border-radius:11px}
+@media(max-width:420px){#patientSetup .fetchvet-diagnostic-admin{grid-template-columns:minmax(0,1fr)}#patientSetup .fetchvet-diagnostic-admin .setup-add{justify-self:start}}
+
 
 /* FINAL visual correction: weight label matches DOB label; restore lavender-to-blue (not purple-only). */
 body.setup-mode #patientSetup .signalment-weight .weight-heading>span,
@@ -2155,61 +2168,80 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
-    <div class="diagnostic-group">
-     <div class="diagnostic-group-title">BLOODWORK</div>
-     <div class="fetchvet-static-clock" data-fetchvet-static-clock="bloodwork">
-      <label class="fetchvet-static-master">◷ Start time<input type="time" step="900" name="bloodworkSharedStartTime" aria-label="Bloodwork shared start time"></label>
-      <label class="fetchvet-static-apply"><input type="checkbox" name="bloodworkApplyStartTimeToAll" checked>Apply to all</label>
+    <div class="diagnostic-group fetchvet-diagnostic-category" data-diagnostic-category="in-house">
+     <div class="diagnostic-group-title">IN-HOUSE</div>
+     <div class="fetchvet-diagnostic-controls">
+      <label class="setup-field">Select test<select class="fetchvet-diagnostic-select" aria-label="Select in-house diagnostic"><option value="">select a test</option></select></label>
+      <button type="button" class="setup-add fetchvet-diagnostic-add" aria-label="Add selected in-house diagnostic">+</button>
      </div>
-     <div id="bloodworkOrderList" class="bloodwork-order-list"></div>
-     <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field bloodwork-option-field">Option<select name="bloodworkType" aria-label="Bloodwork option"><option value="">Select</option><option>Canine Full (CBC/CHEM17/LYTES)</option><option>CBC</option><option>CHEM 10</option><option>cPL/fPL</option><option>Feline Full (CBC/CHEM/LYTES)</option><option>iSTAT + PCV/TS</option><option>Other</option><option>PCV/TS</option><option>PLT #</option><option>PT</option><option>PT/PTT</option><option>PTT</option></select></label>
-       <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
-       <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
-       <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><select name="bloodworkUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
-       <label class="setup-field bloodwork-row-start" hidden>Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
-      </div></template>
-     <button type="button" class="setup-add" id="addBloodworkOrder">+</button>
-    </div>
-    <div class="diagnostic-group">
-     <div class="diagnostic-group-title">IMAGING</div>
-     <div class="fetchvet-static-clock" data-fetchvet-static-clock="imaging">
-      <label class="fetchvet-static-master">◷ Start time<input type="time" step="900" name="imagingSharedStartTime" aria-label="Imaging shared start time"></label>
-      <label class="fetchvet-static-apply"><input type="checkbox" name="imagingApplyStartTimeToAll" checked>Apply to all</label>
-     </div>
-     <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
-     <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <div class="setup-field bloodwork-option-field imaging-cascade">
-        <label class="setup-field">Image modality<select name="imagingCategory" aria-label="Image modality"><option value="">Select</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="CT">CT</option><option value="MRI">MRI</option><option value="Scope">Scope</option><option value="Other">Other</option></select></label>
-        <label class="setup-field imaging-body-wrap" hidden>Body part<select name="imagingBodyPart" aria-label="Body part" disabled><option value="">Select</option></select></label>
-        <label class="setup-field imaging-detail-wrap" hidden>Views / study<select name="imagingDetail" aria-label="Views or study" disabled><option value="">Select</option></select></label>
-        <input type="hidden" name="imagingType" value="">
-       </div>
-       <label class="setup-field imaging-custom-wrap" hidden>Custom type<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
-       <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
-       <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
-       <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
-      </div></template>
-     <button type="button" class="setup-add" id="addImagingOrder">+</button>
-    </div>
-    <div class="diagnostic-group ekg-order">
-     <div class="diagnostic-group-title">EKG</div>
-     <div class="ekg-frequency-row">
-      <div class="ekg-continuous-choice" role="group" aria-label="Continuous telemetry">
-       <span class="ekg-choice-label">Continuous Telemetry</span>
-       <button type="button" class="ekg-yes active" data-ekg-continuous="yes" aria-pressed="true">Yes</button>
-       <button type="button" class="ekg-no" data-ekg-continuous="no" aria-pressed="false">No</button>
-      </div>
-      <input type="hidden" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" value="true">
-      <div class="ekg-scheduled-fields" id="ekgScheduledFields" hidden>
-       <label class="setup-field ekg-interval-field">Frequency
-        <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
-       </label>
-      </div>
-      <div class="ekg-start-time-area" id="ekgStartTimeArea"></div>
+     <div class="fetchvet-diagnostic-selected" aria-live="polite"></div>
+     <div class="fetchvet-diagnostic-admin">
+      <label class="setup-field">Add catalog option<input class="fetchvet-diagnostic-new" type="text" placeholder="enter test name"></label>
+      <button type="button" class="setup-add fetchvet-diagnostic-save">add option</button>
      </div>
     </div>
+    <div class="diagnostic-group fetchvet-diagnostic-category" data-diagnostic-category="send-out">
+     <div class="diagnostic-group-title">SEND-OUT</div>
+     <div class="fetchvet-diagnostic-controls">
+      <label class="setup-field">Select test<select class="fetchvet-diagnostic-select" aria-label="Select send-out diagnostic"><option value="">select a test</option></select></label>
+      <button type="button" class="setup-add fetchvet-diagnostic-add" aria-label="Add selected send-out diagnostic">+</button>
+     </div>
+     <div class="fetchvet-diagnostic-selected" aria-live="polite"></div>
+     <div class="fetchvet-diagnostic-admin">
+      <label class="setup-field">Add catalog option<input class="fetchvet-diagnostic-new" type="text" placeholder="enter test or panel name"></label>
+      <button type="button" class="setup-add fetchvet-diagnostic-save">add option</button>
+     </div>
     </div>
+   </div>
+   <script>
+   (() => {
+    const storageKey='fetchvet-diagnostic-catalog-v1';
+    const categories=[...document.querySelectorAll('#patientSetup .fetchvet-diagnostic-category')];
+    if(!categories.length)return;
+    let catalog={ 'in-house':[], 'send-out':[] };
+    try{
+     const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+     for(const key of Object.keys(catalog)) if(Array.isArray(saved[key])) catalog[key]=saved[key].filter(v=>typeof v==='string'&&v.trim());
+    }catch(_){}
+    const selected={ 'in-house':[], 'send-out':[] };
+    const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(catalog));}catch(_){}};
+    const render=category=>{
+     const key=category.dataset.diagnosticCategory;
+     const select=category.querySelector('.fetchvet-diagnostic-select');
+     const current=select.value;
+     select.replaceChildren(new Option('select a test',''));
+     catalog[key].forEach(name=>select.add(new Option(name,name)));
+     if(catalog[key].includes(current))select.value=current;
+     const list=category.querySelector('.fetchvet-diagnostic-selected');
+     list.replaceChildren();
+     selected[key].forEach((name,index)=>{
+      const row=document.createElement('div');row.className='fetchvet-diagnostic-order';row.dataset.diagnosticOrder='true';
+      const label=document.createElement('span');label.textContent=name;
+      const remove=document.createElement('button');remove.type='button';remove.className='bloodwork-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove '+name);
+      remove.addEventListener('click',()=>{selected[key].splice(index,1);render(category);});
+      row.append(label,remove);list.append(row);
+     });
+    };
+    categories.forEach(category=>{
+     const key=category.dataset.diagnosticCategory;
+     category.querySelector('.fetchvet-diagnostic-save').addEventListener('click',()=>{
+      const input=category.querySelector('.fetchvet-diagnostic-new');
+      const name=input.value.trim();
+      if(!name)return;
+      if(!catalog[key].some(v=>v.toLowerCase()===name.toLowerCase()))catalog[key].push(name);
+      input.value='';persist();render(category);
+     });
+     category.querySelector('.fetchvet-diagnostic-new').addEventListener('keydown',event=>{
+      if(event.key==='Enter'){event.preventDefault();category.querySelector('.fetchvet-diagnostic-save').click();}
+     });
+     category.querySelector('.fetchvet-diagnostic-add').addEventListener('click',()=>{
+      const value=category.querySelector('.fetchvet-diagnostic-select').value;
+      if(value&&!selected[key].includes(value)){selected[key].push(value);render(category);}
+     });
+     render(category);
+    });
+   })();
+   </script>
    <div class="treatment-subsection treatment-work-section">
     <div class="treatment-subhead"><strong>TREATMENTS</strong></div>
     <div class="treatment-work-inner">
