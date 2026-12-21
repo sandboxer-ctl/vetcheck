@@ -4457,7 +4457,60 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   });
   ensureGroup(vitalsSection,'vitals',specs);
  }
- // Diagnostics now use static, dedicated controls in the markup.
+ // Diagnostics reuse the exact Vitals clock builder and global 12h/24h switch.
+ const diagnosticSpecs=[
+  {key:'bloodwork',list:form.querySelector('#bloodworkOrderList'),row:'.bloodwork-order',field:'bloodworkStartTime'},
+  {key:'imaging',list:form.querySelector('#imagingOrderList'),row:'.imaging-order',field:'imagingStartTime'}
+ ];
+ diagnosticSpecs.forEach(spec=>{
+  const panel=root.querySelector('[data-fetchvet-static-clock="'+spec.key+'"]');
+  if(!panel||panel.dataset.vitalsClockReady)return;
+  panel.dataset.vitalsClockReady='1';
+  panel.replaceChildren();
+  const master=addClock(panel,spec.key+'SharedStartTime',spec.key+' shared',spec.key+'SharedStartTime');
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=spec.key+'ApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));panel.append(applyWrap);
+  const sync=()=>{
+   const shared=!!apply.checked;
+   spec.list?.querySelectorAll(spec.row).forEach(row=>{
+    let backing=row.querySelector('input[name="'+spec.field+'"]');
+    if(!backing){
+     backing=document.createElement('input');backing.type='hidden';backing.name=spec.field;row.append(backing);
+    }
+    let field=row.querySelector('[data-start-time-name="'+spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'"]');
+    if(!field){
+     const rowClock=addClock(row,spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'StartTime',spec.key+' order',spec.field);
+     if(rowClock)rowClock.classList.add('cageside-individual-start-time');
+    }
+    const individual=row.querySelector('.cageside-start-time-field');
+    if(individual)individual.hidden=shared;
+    if(shared&&master?._value?.value){
+     backing.value=master._value.value;
+     const hidden=row.querySelector('input[type="hidden"][name="'+spec.field+'"]');
+     if(hidden)hidden.value=master._value.value;
+     const picker=individual?.querySelector('select');
+     if(picker){const h=Number(master._value.value.slice(0,2));picker.value=mode==='24h'?master._value.value:String(h%12||12).padStart(2,'0')+master._value.value.slice(2);}
+     const period=individual?.querySelector('.cageside-start-time-period');
+     if(period)period.textContent=Number(master._value.value.slice(0,2))>=12?'PM':'AM';
+    }
+   });
+  };
+  apply.addEventListener('change',sync);
+  master?._value?.addEventListener('change',()=>{
+   if(apply.checked){
+    spec.list?.querySelectorAll(spec.row).forEach(row=>{
+     let backing=row.querySelector('input[name="'+spec.field+'"]');
+     if(!backing){backing=document.createElement('input');backing.type='hidden';backing.name=spec.field;row.append(backing);}
+     backing.value=master._value.value;
+     const individual=row.querySelector('.cageside-start-time-field');
+     const hidden=individual?.querySelector('input[type="hidden"]');if(hidden)hidden.value=master._value.value;
+    });
+   }
+  });
+  spec.list&&new MutationObserver(sync).observe(spec.list,{childList:true,subtree:true});
+  sync();
+ });
  // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
  if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
@@ -4514,100 +4567,26 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 
 
 <!-- fetchvet-static-diagnostic-clocks-v1 -->
-<style id="fetchvet-static-diagnostic-clocks-v2-style">
-#patientSetup .fetchvet-static-clock{display:flex!important;align-items:flex-end!important;gap:12px!important;flex-wrap:wrap!important;width:100%!important;margin:9px 0 12px!important;padding:12px!important;border:1px solid #d5dff2!important;border-radius:13px!important;background:linear-gradient(110deg,#eaf3ff 0%,#f0edff 100%)!important}
-#patientSetup .fetchvet-static-master{display:grid!important;gap:5px!important;flex:1 1 180px!important;min-width:0!important;color:#405a80!important;font-size:12px!important;font-weight:700!important}
-#patientSetup .fetchvet-static-clock .vital-time-control{display:flex!important;align-items:center!important;gap:5px!important;width:100%!important;min-height:42px!important;padding:3px!important;border:1px solid #cbd8ef!important;border-radius:9px!important;background:#fff!important}
-#patientSetup .fetchvet-static-clock .vital-time-text{flex:1 1 auto!important;width:1px!important;min-width:0!important;max-width:none!important;height:34px!important;min-height:34px!important;padding:3px 8px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#283e62!important;font:650 16px Arial,sans-serif!important;text-align:center!important}
-#patientSetup .fetchvet-static-clock .ampm-switch{display:inline-flex!important;flex:0 0 76px!important;width:76px!important;min-width:76px!important;height:30px!important;padding:2px!important;gap:1px!important;border:0!important;border-radius:7px!important;background:#e8eef3!important}
-#patientSetup .fetchvet-static-clock .ampm-option{flex:1!important;min-width:0!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#81909d!important;font-size:11px!important;font-weight:750!important}
-#patientSetup .fetchvet-static-clock .ampm-option.active{background:#fff!important;color:#356f99!important;box-shadow:0 1px 2px rgba(35,63,82,.14)!important}
-#patientSetup .fetchvet-static-apply{display:flex!important;align-items:center!important;gap:7px!important;min-height:42px!important;white-space:nowrap!important;color:#526b99!important;font-size:12px!important;font-weight:700!important}
-#patientSetup .fetchvet-static-apply input{width:17px!important;height:17px!important;accent-color:#739be5!important}
-#patientSetup .bloodwork-row-start,#patientSetup .imaging-row-start{grid-column:1/-1!important;margin-top:5px!important}
-#patientSetup .bloodwork-row-start[hidden],#patientSetup .imaging-row-start[hidden]{display:none!important}
-</style>
-<script id="fetchvet-static-diagnostic-clocks-v2">
-(()=> {
- const root=document.getElementById('patientSetup');if(!root)return;
- const specs=[
-  {key:'bloodwork',list:'#bloodworkOrderList',row:'[data-bloodwork-order]',field:'bloodworkStartTime'},
-  {key:'imaging',list:'#imagingOrderList',row:'[data-imaging-order]',field:'imagingStartTime'}
- ];
- let mode='12h';
- const readMode=()=>{const active=root.querySelector('.cageside-time-format button.active');mode=active?.textContent?.trim()==='24h'?'24h':'12h';};
- const makeOptions=select=>{
-  const previous=select.value;select.replaceChildren(new Option('Select',''));
-  for(let h=(mode==='24h'?0:1);h<=(mode==='24h'?23:12);h++){
-   for(const m of [0,15,30,45]){
-    const v=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-    select.add(new Option(v,v));
-   }
-  }
-  select.value=mode==='24h'?previous:(previous?String((Number(previous.slice(0,2))%12)||12).padStart(2,'0')+previous.slice(2):'');
- };
- const wrap=input=>{
-  if(input.dataset.fetchvetClockWrapped)return;
-  input.dataset.fetchvetClockWrapped='1';
-  const value=input.value;
-  const box=document.createElement('span');box.className='vital-time-control';
-  const select=document.createElement('select');select.className='vital-time-text';select.setAttribute('aria-label','Start time');
-  const toggle=document.createElement('span');toggle.className='ampm-switch';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','AM or PM');
-  let period=value?(Number(value.slice(0,2))>=12?'PM':'AM'):'AM';
-  const buttons={};
-  ['AM','PM'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='ampm-option';b.textContent=p;b.setAttribute('aria-pressed',String(period===p));b.addEventListener('click',()=>{period=p;sync();});buttons[p]=b;toggle.append(b);});
-  const refresh=()=>{
-   const v=input.value;
-   if(!v){select.value='';period='AM';}
-   else{const h=Number(v.slice(0,2));period=h>=12?'PM':'AM';select.value=mode==='24h'?v:String(h%12||12).padStart(2,'0')+v.slice(2);}
-   Object.entries(buttons).forEach(([p,b])=>{b.classList.toggle('active',p===period);b.setAttribute('aria-pressed',String(p===period));});
-   toggle.hidden=mode==='24h';
-  };
-  const sync=()=>{
-   if(!select.value){input.value='';refresh();input.dispatchEvent(new Event('change',{bubbles:true}));return;}
-   const [hh,mm]=select.value.split(':').map(Number);
-   const h=mode==='24h'?hh:(hh%12)+(period==='PM'?12:0);
-   input.value=String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');
-   refresh();input.dispatchEvent(new Event('change',{bubbles:true}));
-  };
-  makeOptions(select);select.addEventListener('change',sync);
-  input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
-  box.append(select,toggle,input);input.parentNode.insertBefore(box,input);refresh();
-  input.addEventListener('change',refresh);
-  input._fetchvetClockRefresh=()=>{makeOptions(select);refresh();};
- };
- const applyAll=key=>{
-  const spec=specs.find(x=>x.key===key);if(!spec)return;
-  const panel=root.querySelector('[data-fetchvet-static-clock="'+key+'"]');if(!panel)return;
-  const master=panel.querySelector('input[name="'+key+'SharedStartTime"]');
-  const apply=panel.querySelector('input[type=checkbox]');
-  if(master)wrap(master);
-  root.querySelectorAll(spec.list+' '+spec.row).forEach(row=>{
-   const field=row.querySelector('input[name="'+spec.field+'"]');if(!field)return;
-   wrap(field);
-   const label=field.closest('label');if(!label)return;
-   label.hidden=!!apply?.checked;
-   if(apply?.checked&&master?.value){field.value=master.value;field.dispatchEvent(new Event('change',{bubbles:true}));}
-  });
- };
- const init=()=>{readMode();specs.forEach(x=>applyAll(x.key));};
- root.addEventListener('change',event=>{
-  const panel=event.target.closest('[data-fetchvet-static-clock]');
-  if(panel){applyAll(panel.dataset.fetchvetStaticClock);return;}
-  const spec=specs.find(x=>event.target.matches(x.list+' '+x.row+' input[name="'+x.field+'"]'));
-  if(spec){const master=root.querySelector('[data-fetchvet-static-clock="'+spec.key+'"] input[type=hidden]');const apply=root.querySelector('[data-fetchvet-static-clock="'+spec.key+'"] input[type=checkbox]');if(master&&apply?.checked)master.value=event.target.value;}
- });
- root.addEventListener('click',event=>{
-  if(event.target.closest('.cageside-time-format button')){
-   window.setTimeout(()=>{readMode();root.querySelectorAll('[data-fetchvet-static-clock] input[data-fetchvet-clock-wrapped="1"]').forEach(x=>x._fetchvetClockRefresh?.());},0);
-  }
- });
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- new MutationObserver(()=>{init();}).observe(root,{childList:true,subtree:true});
-})();
-</script>
+
+
 <style id="fetchvet-native-clock-controls-v1">
 #patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid #cbd8ef;border-radius:9px;background:#fff;color:#283e62;font:16px Arial,sans-serif}
+</style>
+<style id="fetchvet-mobile-fit-v1">
+#patientSetup,#patientSetup *{box-sizing:border-box}
+#patientSetup .diagnostic-group,#patientSetup .treatment-subsection,#patientSetup .setup-card{min-width:0;max-width:100%}
+#patientSetup .fetchvet-static-clock{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;min-width:0;width:100%;max-width:100%;margin:8px 0 12px;padding:9px;border:1px solid #dce5f5;border-radius:12px;background:linear-gradient(110deg,#edf5ff 0%,#f1efff 100%)}
+#patientSetup .fetchvet-static-clock .cageside-start-time-field{flex:1 1 155px;min-width:0;max-width:100%;margin:0}
+#patientSetup .fetchvet-static-clock .cageside-start-time-controls{width:100%;max-width:100%;min-width:0}
+#patientSetup .fetchvet-static-clock .cageside-start-time-picker{width:100%;min-width:0;max-width:100%}
+#patientSetup .fetchvet-static-clock .cageside-start-time-apply{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#patientSetup .bloodwork-order,#patientSetup .imaging-order{min-width:0;max-width:100%}
+#patientSetup .bloodwork-order>* ,#patientSetup .imaging-order>*{min-width:0;max-width:100%}
+#patientSetup .setup-field,#patientSetup .diagnostic-group-title{min-width:0;overflow-wrap:anywhere}
+#patientSetup select,#patientSetup input,#patientSetup button{max-width:100%}
+#patientSetup .setup-field select,#patientSetup .setup-field input{min-width:0;width:100%}
+#patientSetup .diagnostic-group-title{white-space:normal;line-height:1.3}
+@media(max-width:430px){#patientSetup .fetchvet-static-clock{gap:7px;padding:8px}#patientSetup .fetchvet-static-clock .cageside-start-time-field{flex-basis:140px}#patientSetup .fetchvet-static-clock .cageside-start-time-apply{font-size:11px}}
 </style>
 </body>
 </html>
