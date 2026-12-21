@@ -2065,7 +2065,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      <button type="button" data-patient-status="admitted" class="active" aria-pressed="true">Admitted</button>
      <button type="button" data-patient-status="waiting" aria-pressed="false">Waiting</button>
     </div>
-    <span class="patient-status-final-label">CURRENT STATUS</span>
+    <span class="patient-status-final-label">CURRENTLY</span>
     <input type="hidden" name="patientStatus" value="admitted">
    </div>
    <details class="status-subsection">
@@ -10368,13 +10368,12 @@ body.setup-mode #patientSetup select[name="admissionType"] option{
 </style>
 
 <style id="patient-status-final-toggle">
-/* Keep the Current Status label beside the shared pill-style segmented toggle. */
-body.setup-mode #patientSetup .patient-status-final{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:10px!important;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
-body.setup-mode #patientSetup .patient-status-final .patient-status-toggle{order:1!important;flex:0 0 auto!important}
-body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:2!important;display:inline-block!important;flex:0 0 auto!important;font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c;white-space:nowrap}
-body.setup-mode #patientSetup .patient-status-toggle{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:none!important;gap:2px!important;margin:0!important;padding:2px!important;border:1px solid #e3d6ef!important;border-radius:999px!important;background:#f9f5fc!important;overflow:hidden!important;vertical-align:middle}
-body.setup-mode #patientSetup .patient-status-toggle button{flex:0 0 auto!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:4px 11px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#78628d!important;font:inherit!important;font-size:11px!important;font-weight:650!important}
-body.setup-mode #patientSetup .patient-status-toggle button.active{background:linear-gradient(105deg,#e8dcfa 0%,#d9dcfa 48%,#cce8fb 100%)!important;border-color:#c4c9ef!important;color:#51466c!important;font-weight:800!important}
+/* Match the kg/lb control: compact segmented toggle on the left, descriptor on the right. */
+body.setup-mode #patientSetup .patient-status-final{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
+body.setup-mode #patientSetup .patient-status-final .patient-status-toggle{order:0!important;display:inline-flex!important;align-items:stretch!important;justify-content:stretch!important;box-sizing:border-box!important;width:100px!important;min-width:100px!important;max-width:100px!important;height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 100px!important;gap:0!important;padding:2px!important;border:1px solid #c9b4ec!important;border-radius:999px!important;overflow:hidden!important;background:#f5f0fc!important;vertical-align:middle!important}
+body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;height:26px!important;min-height:26px!important;margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#66577e!important;font:inherit!important;font-size:11px!important;font-weight:650!important;line-height:1!important}
+body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button.active{background:linear-gradient(110deg,#e0cff8 0%,#d9defa 52%,#cce8fb 100%)!important;color:#51466c!important;font-weight:800!important}
+body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:1!important;display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
 </style>
 </body>
 </html>
