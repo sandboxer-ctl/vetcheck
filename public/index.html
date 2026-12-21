@@ -7976,17 +7976,27 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const specialMarkingsWrap=document.createElement('label');
   specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
   specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>Special markings?</span>';
-  const specialMarkingsComment=document.createElement('label');
-  specialMarkingsComment.className='setup-field patient-markings-description';
-  specialMarkingsComment.hidden=true;
-  specialMarkingsComment.innerHTML='<textarea aria-label="Special markings comment" name="specialMarkingsDescription" rows="2" placeholder="Add a comment"></textarea>';
   const specialMarkingsCheck=specialMarkingsWrap.querySelector('input');
-  const specialMarkingsInput=specialMarkingsComment.querySelector('textarea');
+  let specialMarkingsComment=null;
   specialMarkingsCheck.addEventListener('change',()=>{
-   specialMarkingsComment.hidden=!specialMarkingsCheck.checked;
-   if(!specialMarkingsCheck.checked)specialMarkingsInput.value='';
+   if(specialMarkingsCheck.checked){
+    if(!specialMarkingsComment){
+     specialMarkingsComment=document.createElement('div');
+     specialMarkingsComment.className='setup-field patient-markings-description';
+     const comment=document.createElement('textarea');
+     comment.name='specialMarkingsDescription';
+     comment.rows=2;
+     comment.placeholder='Add a comment';
+     comment.setAttribute('aria-label','Special markings comment');
+     specialMarkingsComment.append(comment);
+    }
+    specialMarkingsWrap.insertAdjacentElement('afterend',specialMarkingsComment);
+   }else if(specialMarkingsComment){
+    specialMarkingsComment.remove();
+    specialMarkingsComment.querySelector('textarea').value='';
+   }
   });
-  colorBody.append(specialMarkingsWrap,specialMarkingsComment);
+  colorBody.append(specialMarkingsWrap);
   colorSection.append(colorSummary,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
