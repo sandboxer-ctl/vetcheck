@@ -4282,23 +4282,36 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  #patientSetup .vitals-bulk-start .ampm-switch{flex-basis:62px!important;width:62px!important;min-width:62px!important}
 }
 </style>
-<script id="cageside-bloodwork-row-start-sync-v1">
+<script id="cageside-bloodwork-row-start-sync-v2">
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const group=root.querySelector('[data-start-group="diagnostics"]');
  const apply=group?.querySelector('input[type="checkbox"]');
  const master=group?.querySelector('input[name="diagnosticsBloodworkStartTime"]');
  const rows=()=>[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]')];
+ let serial=0;
  const sync=()=>{
-  // If the shared Apply to all control is unavailable, default to shared mode.
+  // If shared mode is active, only the Diagnostics master clock is shown.
   const shared=apply ? apply.checked : true;
   rows().forEach(row=>{
-   const wrap=row.querySelector('.bloodwork-row-start');
-   const input=wrap?.querySelector('input[type="time"]');
-   if(!wrap)return;
-   wrap.hidden=shared;
-   wrap.style.setProperty('display',shared?'none':'flex','important');
-   if(shared&&master?.value&&input)input.value=master.value;
+   let field=row.querySelector('.bloodwork-row-start');
+   if(!field)return;
+   if(!field.dataset.customClockReady){
+    const previous=field.querySelector('input[type="time"]')?.value||master?.value||'';
+    field.remove();
+    field=window.cagesideCreateStartClock?.(row,'bloodworkRow'+(++serial)+'Clock','Bloodwork','bloodworkStartTime');
+    if(!field)return;
+    field.classList.add('bloodwork-row-start','cageside-subsection-start-time');
+    field._value.value=previous;
+    if(previous){const picker=field.querySelector('select');if(picker)picker.value=previous;}
+    field.dataset.customClockReady='1';
+   }
+   field.hidden=shared;
+   field.style.setProperty('display',shared?'none':'flex','important');
+   if(shared&&master?.value){
+    field._value.value=master.value;
+    const picker=field.querySelector('select');if(picker)picker.value=master.value;
+   }
   });
  };
  apply?.addEventListener('change',sync);
@@ -4483,14 +4496,14 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   }
   return out;
  };
- const addClock=(host,name,label)=>{
+ const addClock=(host,name,label,fieldName=name)=>{
   if(!host||host.querySelector('[data-start-time-name="'+name+'"]'))return null;
   const field=document.createElement('div');field.className='cageside-start-time-field';field.dataset.startTimeName=name;
   const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷  Start time';caption.htmlFor=name+'Picker';
   const controls=document.createElement('div');controls.className='cageside-start-time-controls';
   const picker=document.createElement('select');picker.id=name+'Picker';picker.className='cageside-start-time-picker';picker.setAttribute('aria-label',label+' start time');
   const period=document.createElement('button');period.type='button';period.className='cageside-start-time-period';period.textContent='AM';period.setAttribute('aria-label','Switch AM or PM');
-  const value=document.createElement('input');value.type='hidden';value.name=name;
+  const value=document.createElement('input');value.type='hidden';value.name=fieldName;
   const refresh=()=>{
    const old=value.value;picker.replaceChildren(new Option('Select time',''));
    timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
@@ -4509,6 +4522,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   controls.append(picker,period);field.append(caption,controls,value);host.append(field);refresh();
   field._refresh=refresh;field._value=value;return field;
  };
+ window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
  const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
  const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection, :scope > .treatment-other-inner > .treatment-subsection')];
  const ensureGroup=(section,key,childSpecs)=>{
