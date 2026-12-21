@@ -428,6 +428,28 @@ button.primary,button.btn-primary,.btn-primary,.primary-button{
  border-color:#c4c9ef!important;
 }
 
+
+/* Patient information and status title bands use the fetch lavender-to-blue gradient. */
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head,
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head{
+ margin:-17px -17px 13px!important;padding:12px 17px!important;
+ border-radius:12px 12px 0 0!important;
+ background:linear-gradient(105deg,#b88be9 0%,#a99be9 28%,#929feb 56%,#79b9ed 82%,#70c9ec 100%)!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head h2,
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head h2{
+ color:#3f4246!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field{margin:0 0 10px!important;gap:5px!important}
+body.setup-mode #patientSetup .setup-cpr-field .setup-primary-line{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;min-height:36px!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
+ width:100px!important;min-width:100px!important;max-width:100px!important;
+ height:32px!important;min-height:32px!important;flex:0 0 100px!important;
+}
+
 </style>
 
 <style>
@@ -1673,7 +1695,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 <section id="patientSetup" aria-labelledby="setupHeading">
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">NEW PATIENT ADMISSION</h1></div>
  <form id="patientSetupForm">
-  <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
+  <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button></div></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div></div>
     <div class="setup-field signalment-age"><div class="dob-question-row"><span>Known DOB? *</span><div class="dob-toggle-wrap"><div class="setup-role-toggle dob-toggle" role="group" aria-label="Known date of birth"><button type="button" data-dob-known="yes" aria-pressed="false">Yes</button><button type="button" class="active" data-dob-known="no" aria-pressed="true">No</button></div><span class="dob-age-result" aria-live="polite"></span></div></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><input type="hidden" name="dobKnown" value="no"></div>
@@ -1696,6 +1718,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
+   <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>CPR</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="CPR status"><button type="button" data-cpr-status="yes" aria-pressed="false">Yes</button><button type="button" data-cpr-status="no" aria-pressed="false">No</button></span></div><input type="hidden" name="cprStatus" value=""></div>
    <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Status" required><option value="" selected disabled>Choose One</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
@@ -2171,6 +2194,17 @@ document.addEventListener('click',e=>{
   btn.addEventListener('click',()=>{const crossed=section.classList.toggle('fluid-kind-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.textContent=crossed?'↶':'×';btn.setAttribute('aria-label',crossed?'Restore fluid category':'Cross out this fluid category');});
   heading.appendChild(btn);
  });
+ // CPR status uses the same segmented control as the patient setup toggles.
+ const cprButtons=[...form.querySelectorAll('[data-cpr-status]')];
+ const cprValue=form.elements.namedItem('cprStatus');
+ cprButtons.forEach(button=>button.addEventListener('click',()=>{
+  cprValue.value=button.dataset.cprStatus;
+  cprButtons.forEach(option=>{
+   const active=option===button;
+   option.classList.toggle('active',active);
+   option.setAttribute('aria-pressed',String(active));
+  });
+ }));
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  // Make the complete segmented control a hit target, including its outer
  // padding/border. Taps on either half select that half; button taps retain
