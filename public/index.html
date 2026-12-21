@@ -3736,6 +3736,28 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 })();
 </script>
 
+
+<style id="vitals-clock-readability">
+/* Slightly enlarge the time controls so the selected time is easy to read on iPhone. */
+#patientSetup .vitals-bulk-start input[type="time"],
+#patientSetup .vital-start-time input[type="time"]{
+ min-height:40px!important;height:40px!important;padding:6px 9px!important;
+ font-size:16px!important;line-height:1.2!important;
+}
+#patientSetup .vital-start-time .vital-time-control,
+#patientSetup .vitals-bulk-start .vital-time-control{
+ min-height:46px!important;padding:5px 8px!important;gap:8px!important;
+}
+#patientSetup .vital-start-time .vital-time-text,
+#patientSetup .vitals-bulk-start .vital-time-text{
+ min-height:36px!important;height:36px!important;font-size:16px!important;
+}
+#patientSetup .vital-start-time .ampm-switch,
+#patientSetup .vitals-bulk-start .ampm-switch{
+ min-height:34px!important;height:34px!important;font-size:12px!important;
+}
+</style>
+
 </body>
 </html>
 
