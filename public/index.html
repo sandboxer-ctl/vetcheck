@@ -1693,7 +1693,33 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      </div>
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <label class="setup-field bloodwork-option-field">Option<select name="imagingType" aria-label="Imaging option"><option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - VD</option><option>1 View Chest - Left Lateral</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - VD</option><option>2 View Chest Rads (2VTXR)</option><option>2V Extremity - Left Front (LF)</option><option>2V Extremity - Left Hind (LR)</option><option>2V Extremity - Right Front (RF)</option><option>2V Extremity - Right Hind (RR)</option><option>3 View Abdomen (3VAXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>Echo</option><option>GDV Check (Right Lat Abd)</option><option>Met Check (Right Lat Chest)</option><option>Other</option></select></label>
+       <label class="setup-field bloodwork-option-field">Option<select name="imagingType" aria-label="Imaging option">
+        <optgroup label="Chest">
+         <option>1 View Chest - Left Lateral</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - VD</option><option>2 View Chest Rads (2VTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>Met Check (Right Lat Chest)</option>
+        </optgroup>
+        <optgroup label="Abdomen">
+         <option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - VD</option><option>3 View Abdomen (3VAXR)</option><option>GDV Check (Right Lat Abd)</option>
+        </optgroup>
+        <optgroup label="Extremities">
+         <option>2V Extremity - Left Front (LF)</option><option>2V Extremity - Right Front (RF)</option><option>2V Extremity - Left Hind (LR)</option><option>2V Extremity - Right Hind (RR)</option><option>Other extremity radiographs</option>
+        </optgroup>
+        <optgroup label="Spine">
+         <option>Cervical spine</option><option>Thoracic spine</option><option>Lumbar spine</option><option>Lumbosacral spine</option><option>Full spine</option>
+        </optgroup>
+        <optgroup label="Pelvis and Hips">
+         <option>Pelvis</option><option>Hip radiographs</option><option>OFA hip study</option>
+        </optgroup>
+        <optgroup label="Skull and Dental">
+         <option>Skull radiographs</option><option>Dental radiographs</option>
+        </optgroup>
+        <optgroup label="Cardiac">
+         <option>Echo</option>
+        </optgroup>
+        <optgroup label="Ultrasound">
+         <option>Abdominal ultrasound</option><option>Thoracic ultrasound</option><option>Focused abdominal ultrasound (AFAST)</option><option>Focused thoracic ultrasound (TFAST)</option><option>Musculoskeletal ultrasound</option>
+        </optgroup>
+        <option>Other</option>
+       </select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
        <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
