@@ -5017,6 +5017,71 @@ body.setup-mode #patientSetup .dob-toggle button.active{
  flex:0 0 auto;align-self:center!important;
 }
 </style>
+<style id="admission-toggle-consistency-final">
+
+/* Admission signalment + care-team controls: one consistent segmented-toggle system. */
+body.setup-mode #patientSetup .signalment-weight .weight-heading,
+body.setup-mode #patientSetup .signalment-age .dob-question-row,
+body.setup-mode #patientSetup .setup-team .setup-primary-line{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:6px!important;min-width:0!important;
+ margin:0 0 7px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>span,
+body.setup-mode #patientSetup .signalment-age .dob-question-row>span,
+body.setup-mode #patientSetup .setup-team .setup-primary-line>span:first-child{
+ display:block!important;flex:0 1 auto!important;min-width:0!important;
+ color:#3f4246!important;-webkit-text-fill-color:#3f4246!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:11px!important;
+ font-weight:600!important;line-height:1.25!important;opacity:1!important;
+ visibility:visible!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-toggle,
+body.setup-mode #patientSetup .signalment-age .dob-question-row .dob-toggle,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
+ display:inline-flex!important;align-items:stretch!important;justify-content:stretch!important;
+ box-sizing:border-box!important;width:100px!important;min-width:100px!important;
+ max-width:100px!important;height:32px!important;min-height:32px!important;
+ flex:0 0 100px!important;gap:0!important;padding:2px!important;
+ border:1px solid #cca9ef!important;border-radius:999px!important;
+ overflow:hidden!important;background:#f6edff!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-toggle button,
+body.setup-mode #patientSetup .signalment-age .dob-question-row .dob-toggle button,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;
+ min-width:0!important;max-width:50%!important;height:26px!important;min-height:26px!important;
+ margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#72479d!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:11px!important;
+ font-weight:650!important;line-height:1!important;box-shadow:none!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-toggle button.active,
+body.setup-mode #patientSetup .signalment-age .dob-question-row .dob-toggle button.active,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle button.active{
+ background:linear-gradient(110deg,#e8dcfa 0%,#d9dcfa 48%,#cce8fb 100%)!important;
+ color:#4f477f!important;box-shadow:0 1px 3px rgba(112,90,176,.16)!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading{
+ gap:4px!important;min-height:32px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
+ font-size:11px!important;letter-spacing:-.15px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ width:100%!important;min-width:0!important;margin-top:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control input{
+ display:block!important;width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .dob-toggle-wrap{
+ display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-team .setup-primary-line{min-height:32px!important}
+
+</style>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
