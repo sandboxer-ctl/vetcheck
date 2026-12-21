@@ -1305,7 +1305,7 @@ body.setup-mode #patientSetup .setup-intro .setup-kicker{
  color:#8c73c7!important;letter-spacing:.14em!important
 }
 body.setup-mode #patientSetup .setup-intro .setup-title{
- background:linear-gradient(95deg,#668bd2 0%,#4d9fd3 52%,#69b9ad 100%);
+ background:linear-gradient(105deg,#9a83cf 0%,#c3afe6 48%,#9278c9 100%)!important;
  -webkit-background-clip:text;background-clip:text;color:transparent!important
 }
 body.setup-mode #patientSetup details.setup-card{
@@ -1552,16 +1552,27 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 
 <style id="fetchvet-brand-lockup-v1">
 .cageside-logo .brand-name{display:flex!important;align-items:baseline!important;gap:0!important;font-family:"Cooper Black",Georgia,serif!important;letter-spacing:-1.15px!important;line-height:1!important}
-.cageside-logo .brand-fetch{color:#69b5e6!important;font-weight:900!important}
-.cageside-logo .brand-vet{color:#17191c!important;font-weight:400!important}
-#homePage .home-brand .brand-fetch,.treatments-brand .brand-fetch{color:#69b5e6!important;font-weight:900!important}
-#homePage .home-brand .brand-vet,.treatments-brand .brand-vet{color:#17191c!important;font-weight:400!important}
+.cageside-logo .brand-fetch,#homePage .home-brand .brand-fetch,.treatments-brand .brand-fetch{
+ background:linear-gradient(105deg,#9a83cf 0%,#c3afe6 48%,#9278c9 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;font-weight:900!important;
+}
+.cageside-logo .brand-vet,#homePage .home-brand .brand-vet,.treatments-brand .brand-vet{color:#17191c!important;font-weight:400!important}
+body.setup-mode #patientSetup .setup-intro .setup-title{
+ background:linear-gradient(105deg,#9a83cf 0%,#c3afe6 48%,#9278c9 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+</style>
+<style id="fetchvet-lavender-restore-v1">
+:root{--blue:#b8a5df}
+.cageside-toolbar .cageside-logo .brand-fetch{
+ background:linear-gradient(105deg,#9a83cf 0%,#c3afe6 48%,#9278c9 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
 </style>
 </head>
 <body>
-
-
-
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
  <div class="cageside-logo setup-logo" aria-label="fetchvet veterinary patient care"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">veterinary patient care, on the go</span></div>
  <div class="cageside-tools">
@@ -1574,7 +1585,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 <nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 
 <section id="patientSetup" aria-labelledby="setupHeading">
- <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Admit New Patient</h1></div>
+ <div class="setup-intro"><h1 class="setup-title" id="setupHeading">New Patient Admission</h1></div>
  <form id="patientSetupForm">
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
