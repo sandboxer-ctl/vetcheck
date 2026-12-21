@@ -10007,7 +10007,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    };
    const phoneRow=()=>{
     const row=make('div',{class:'family-repeat-row family-phone-row'});
-    const input=make('input',{type:'tel',name:'familyPhone[]',placeholder:'###-###-####','aria-label':'phone number','inputmode':'numeric','maxlength':'12'});
+    const input=make('input',{type:'tel',name:'familyPhone[]',placeholder:'555-555-1234','aria-label':'phone number','inputmode':'numeric','maxlength':'12'});
     input.autocomplete='tel';
     row.append(input);return row;
    };
