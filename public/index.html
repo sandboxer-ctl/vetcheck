@@ -2106,24 +2106,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> Select all belongings</label>
     </div>
    </details>
-   <details class="status-subsection" open>
-    <summary>Ready for Discharge?</summary>
-    <div class="status-subsection-body">
-     <div class="setup-role-toggle discharge-toggle" role="group" aria-label="Ready for discharge">
-      <button type="button" data-discharge="no" class="active" aria-pressed="true">No</button>
-      <button type="button" data-discharge="yes" aria-pressed="false">Yes</button>
-     </div>
-     <input type="hidden" name="readyForDischarge" value="no">
-     <div class="discharge-fields" hidden>
-      <label class="setup-field">Schedule Pickup Time<input type="time" name="dischargePickupTime" step="900"></label>
-      <div class="discharge-checklist">
-       <label><input type="checkbox" name="dischargeMedsFilled"> Medications filled</label>
-       <label><input type="checkbox" name="dischargePrinted"> Discharge instructions printed</label>
-       <label><input type="checkbox" name="dischargeEmailed"> Discharge instructions emailed</label>
-      </div>
-     </div>
-    </div>
-   </details>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
@@ -7518,13 +7500,6 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   // Location is shown beside Code Status; preserve the existing Other-location field.
   const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
   location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
-  // Discharge workflow.
-  const dischargeValue=form.elements.namedItem('readyForDischarge'),dischargeFields=root.querySelector('.discharge-fields');
-  root.querySelectorAll('[data-discharge]').forEach(b=>b.addEventListener('click',()=>{
-   const yes=b.dataset.discharge==='yes';if(dischargeValue)dischargeValue.value=yes?'yes':'no';
-   root.querySelectorAll('[data-discharge]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});
-   if(dischargeFields)dischargeFields.hidden=!yes;
-  }));
   // Belongings multi-select, select-all, and custom Other text.
   const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
   if(belongings){
