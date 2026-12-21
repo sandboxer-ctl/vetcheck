@@ -10274,6 +10274,21 @@ body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field
 }
 @media(max-width:360px){body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
 </style>
+
+<style id="fetchvet-location-dropdown-visibility-fix">
+/* Keep Location as a visible select, without the redundant accordion header. */
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field>summary,
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field>summary::after{
+ display:none!important;content:none!important;
+}
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field[open]>.status-subsection-body{
+ display:flex!important;flex-direction:column!important;gap:10px!important;padding:0!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select,
+body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select select{
+ display:block!important;width:100%!important;max-width:none!important;min-height:46px!important;box-sizing:border-box!important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
