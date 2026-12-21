@@ -8131,6 +8131,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(!root.querySelector('.patient-color-accordion')){
   const colorSection=document.createElement('details');
   colorSection.className='signalment-group-accordion patient-color-accordion';
+  colorSection.open=true;
   colorSection.dataset.group='color-markings';
   const colorSummary=document.createElement('summary');
   colorSummary.className='signalment-group-summary';
