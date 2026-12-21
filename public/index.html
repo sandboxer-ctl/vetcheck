@@ -4282,42 +4282,19 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  #patientSetup .vitals-bulk-start .ampm-switch{flex-basis:62px!important;width:62px!important;min-width:62px!important}
 }
 </style>
-<script id="cageside-bloodwork-row-start-sync-v4">
-(()=>{
+<script id="cageside-bloodwork-row-start-sync-v5">
+(()=> {
  const root=document.getElementById('patientSetup');if(!root)return;
- const group=root.querySelector('[data-start-group="diagnostics"]');
- const apply=group?.querySelector('input[type="checkbox"]');
- const rows=()=>[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]')];
- let serial=0;
- const sync=()=>{
-  const shared=apply ? apply.checked : true;
-  rows().forEach(row=>{
-   let field=row.querySelector('.bloodwork-row-start');
-   if(!field)return;
-   if(!field.dataset.customClockReady){
-    const previous=field.querySelector('input[type="time"]')?.value||'';
-    field.remove();
-    field=window.cagesideCreateStartClock?.(row,'bloodworkRow'+(++serial)+'Clock','Bloodwork','bloodworkStartTime');
-    if(!field)return;
-    field.classList.add('bloodwork-row-start','cageside-subsection-start-time');
-    field._value.value=previous;
-    if(previous){const picker=field.querySelector('select');if(picker)picker.value=previous;}
-    field.dataset.customClockReady='1';
-   }
-   const option=row.querySelector('.bloodwork-option-field');
-   if(option&&field.previousElementSibling!==option)option.insertAdjacentElement('afterend',field);
-   // Individual selectors are only shown when Apply to all is unchecked.
-   field.hidden=shared;
-   field.style.setProperty('display',shared?'none':'flex','important');
-  });
- };
- apply?.addEventListener('change',sync);
- root.addEventListener('click',event=>{
-  if(event.target.closest('#addBloodworkOrder'))requestAnimationFrame(sync);
+ // Diagnostics now has subsection-level clocks, matching Vitals. Keep the
+ // legacy per-order time input hidden so it cannot duplicate the subsection clock.
+ root.querySelectorAll('#bloodworkOrderList .bloodwork-row-start').forEach(field=>{
+  field.hidden=true;
+  field.style.setProperty('display','none','important');
  });
  const list=root.querySelector('#bloodworkOrderList');
- if(list)new MutationObserver(sync).observe(list,{childList:true,subtree:true});
- sync();
+ if(list)new MutationObserver(()=>root.querySelectorAll('#bloodworkOrderList .bloodwork-row-start').forEach(field=>{
+  field.hidden=true;field.style.setProperty('display','none','important');
+ })).observe(list,{childList:true,subtree:true});
 })();
 </script>
 </body>
@@ -4566,11 +4543,14 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  }
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  if(diagnostics){
-  const blood=diagnostics.querySelector('#bloodworkOrderList')?.parentElement;
-  const imaging=diagnostics.querySelector('#imagingOrderList')?.parentElement||[...diagnostics.querySelectorAll('.diagnostic-group')].find(x=>/IMAGING/i.test(x.textContent.slice(0,80)));
-  const imagingHost=imaging?.querySelector('.diagnostic-group-title')||imaging;
-  // Bloodwork timing is assigned independently to every bloodwork order row.
+  const groups=[...diagnostics.querySelectorAll(':scope > .diagnostic-group')];
+  const bloodwork=groups.find(x=>/BLOODWORK/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
+  const imaging=groups.find(x=>/IMAGING/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
+  const bloodworkHost=bloodwork?.querySelector('.diagnostic-group-title');
+  const imagingHost=imaging?.querySelector('.diagnostic-group-title');
+  // Unchecking Apply to all exposes one independent clock for each Diagnostics subsection.
   ensureGroup(diagnostics,'diagnostics',[
+   {host:bloodworkHost,name:'diagnosticsBloodworkStartTime',label:'Bloodwork'},
    {host:imagingHost,name:'diagnosticsImagingStartTime',label:'Imaging'}
   ]);
  }
@@ -4614,4 +4594,24 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .cageside-subsection-start-time{margin:8px 0 12px!important;padding:9px!important;border:1px solid rgba(194,199,229,.4)!important;border-radius:10px!important;background:rgba(247,249,255,.8)!important}
 #patientSetup .cageside-subsection-start-time[hidden]{display:none!important}
 @media(max-width:390px){#patientSetup .cageside-section-start-time{gap:7px!important;padding:8px!important}#patientSetup .cageside-start-time-controls{max-width:100%!important}}
+</style>
+
+<style id="cageside-diagnostics-subsection-start-times-v1">
+#patientSetup .diagnostic-group .cageside-subsection-start-time{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;margin:7px 0 2px!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-caption{
+ display:none!important;
+}
+#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-controls{
+ width:100%!important;max-width:none!important;min-height:38px!important;
+ border:1px solid #dfe6ed!important;border-radius:10px!important;
+ background:linear-gradient(110deg,#faf8ff,#f4faff)!important;
+}
+#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-picker{
+ min-height:30px!important;font-size:14px!important;
+}
+#patientSetup .diagnostic-group .cageside-subsection-start-time[hidden]{display:none!important}
 </style>
