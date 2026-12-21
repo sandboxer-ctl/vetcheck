@@ -1950,18 +1950,59 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
-   <details class="status-subsection" open><summary>Code Status</summary>
+   <details class="status-subsection" open>
+    <summary>Code Status</summary>
     <div class="status-subsection-body">
-     <div class="status-code-location-row">
-      <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>Code Status</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status"><button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button><button type="button" data-cpr-status="no" aria-pressed="false">DNR</button></span><label class="cpr-unknown-option" for="cprUnknown"><input type="checkbox" id="cprUnknown" checked>Unknown</label></div><input type="hidden" name="cprStatus" value="unknown"></div>
-      <label class="setup-field setup-admission-select"><span>Location</span><select name="admissionType" aria-label="Location"><option value="" selected disabled>Choose location</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
+     <div class="setup-field setup-cpr-field">
+      <div class="setup-primary-line">
+       <span>Code Status</span>
+       <span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status">
+        <button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button>
+        <button type="button" data-cpr-status="no" aria-pressed="false">DNR</button>
+       </span>
+       <label class="cpr-unknown-option" for="cprUnknown"><input type="checkbox" id="cprUnknown" checked>Unknown</label>
+      </div>
+      <input type="hidden" name="cprStatus" value="unknown">
      </div>
-     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom location<input name="customAdmission" placeholder="Enter location"></label>
     </div>
    </details>
-   <details class="status-subsection" open><summary>Ready for Discharge?</summary>
+   <details class="status-subsection" open>
+    <summary>Location</summary>
     <div class="status-subsection-body">
-     <div class="setup-role-toggle discharge-toggle" role="group" aria-label="Ready for discharge"><button type="button" data-discharge="no" class="active" aria-pressed="true">No</button><button type="button" data-discharge="yes" aria-pressed="false">Yes</button></div>
+     <label class="setup-field setup-admission-select">
+      <span>Location</span>
+      <select name="admissionType" aria-label="Location">
+       <option value="" selected disabled>Choose location</option>
+       <option value="Outpatient">Outpatient (OP)</option>
+       <option value="Hospitalization">Hospitalization (ICU)</option>
+       <option value="Medical Boarding">Medical Boarding (Med Board)</option>
+       <option value="Other">Other</option>
+      </select>
+     </label>
+     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
+      Custom location<input name="customAdmission" placeholder="Enter location">
+     </label>
+    </div>
+   </details>
+   <details class="status-subsection" open>
+    <summary>Belongings</summary>
+    <div class="status-subsection-body">
+     <label class="setup-field">Patient belongings
+      <select name="belongings" multiple size="1" aria-label="Patient belongings">
+       <option value="Collar">Collar</option><option value="Leash">Leash</option><option value="Harness">Harness</option><option value="Medications">Medications</option><option value="Other">Other</option>
+      </select>
+     </label>
+     <label class="setup-field belongings-other-wrap" hidden>Other belongings<input name="belongingsOther" placeholder="Describe other belongings"></label>
+     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> Select all belongings</label>
+    </div>
+   </details>
+   <details class="status-subsection" open>
+    <summary>Ready for Discharge?</summary>
+    <div class="status-subsection-body">
+     <div class="setup-role-toggle discharge-toggle" role="group" aria-label="Ready for discharge">
+      <button type="button" data-discharge="no" class="active" aria-pressed="true">No</button>
+      <button type="button" data-discharge="yes" aria-pressed="false">Yes</button>
+     </div>
      <input type="hidden" name="readyForDischarge" value="no">
      <div class="discharge-fields" hidden>
       <label class="setup-field">Schedule Pickup Time<input type="time" name="dischargePickupTime" step="900"></label>
@@ -1971,17 +2012,6 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
        <label><input type="checkbox" name="dischargeEmailed"> Discharge instructions emailed</label>
       </div>
      </div>
-    </div>
-   </details>
-   <details class="status-subsection" open><summary>Belongings</summary>
-    <div class="status-subsection-body">
-     <label class="setup-field">Patient belongings
-      <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="Collar">Collar</option><option value="Leash">Leash</option><option value="Harness">Harness</option><option value="Medications">Medications</option><option value="Other">Other</option>
-      </select>
-     </label>
-     <label class="setup-field belongings-other-wrap" hidden>Other belongings<input name="belongingsOther" placeholder="Describe other belongings"></label>
-     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> Select all belongings</label>
     </div>
    </details>
   </section>
