@@ -8042,3 +8042,31 @@ body.setup-mode #patientSetup .signalment-age .age-entry-single input{
  box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="fetchvet-age-input-match-weight-width">
+/* The Age text input fills the same usable field width as Current Weight. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"]{
+ width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"]>.signalment-group-body{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .signalment-age{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .estimated-age-fields{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-single{
+ display:block!important;flex:1 1 0!important;width:100%!important;
+ min-width:0!important;max-width:none!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-single input{
+ display:block!important;width:100%!important;min-width:0!important;
+ max-width:none!important;box-sizing:border-box!important;
+}
+</style>
