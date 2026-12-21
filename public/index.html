@@ -1549,10 +1549,6 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 <section id="patientSetup" aria-labelledby="setupHeading">
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">Admit New Patient</h1></div>
  <form id="patientSetupForm">
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
-   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected disabled>Choose One</option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
-   <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
-  </section>
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" aria-label="Weight required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
@@ -1575,6 +1571,10 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
   </div></div></section>
   
 
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
+   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Admission type" required><option value="" selected disabled>Choose One</option><option value="Outpatient">Outpatient</option><option value="Hospitalization">Hospitalization</option><option value="Medical Boarding">Medical Boarding</option><option value="Other">Other</option></select></label>
+   <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
+  </section>
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
    <div class="treatment-subsection">
