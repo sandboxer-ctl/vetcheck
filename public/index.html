@@ -5630,4 +5630,49 @@ body.setup-mode #patientSetup .setup-role-toggle button.active,
 body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
  font-size:12px!important;font-weight:600!important;line-height:1.2!important;
 }
+
+/* FINAL SINGLE SOURCE OF TRUTH: all admission segmented toggles match kg/lb exactly. */
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle,
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-toggle,
+body.setup-mode #patientSetup .setup-primary-line>.setup-role-toggle,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
+ display:inline-flex!important;align-items:stretch!important;justify-content:stretch!important;
+ box-sizing:border-box!important;width:100px!important;min-width:100px!important;max-width:100px!important;
+ height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 100px!important;
+ gap:0!important;padding:2px!important;border:1px solid #c9b4ec!important;
+ border-radius:999px!important;overflow:hidden!important;background:#f5f0fc!important;
+ vertical-align:middle!important;touch-action:manipulation!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle button,
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-toggle button,
+body.setup-mode #patientSetup .setup-primary-line>.setup-role-toggle button,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;margin:0!important;padding:0 5px!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ color:#66577e!important;font-size:11px!important;font-weight:650!important;line-height:1!important;
+ box-shadow:none!important;white-space:nowrap!important;touch-action:manipulation!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle button.active,
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-toggle button.active,
+body.setup-mode #patientSetup .setup-primary-line>.setup-role-toggle button.active,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active{
+ background:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%)!important;
+ color:#51466c!important;border:0!important;box-shadow:0 1px 3px rgba(92,85,140,.16)!important;
+}
+body.setup-mode #patientSetup .weight-heading,
+body.setup-mode #patientSetup .dob-question-row,
+body.setup-mode #patientSetup .setup-primary-line,
+body.setup-mode #patientSetup .setup-cpr-field .setup-primary-line{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;
+}
+body.setup-mode #patientSetup .weight-heading>span,
+body.setup-mode #patientSetup .dob-question-row>span,
+body.setup-mode #patientSetup .setup-primary-line>span:first-child{
+ flex:0 0 auto!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{margin-top:6px!important}
+
 </style>
