@@ -1588,7 +1588,13 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 #patientSetup .ekg-start-time-area .cageside-start-time-apply{margin-top:7px}
 </style>
 
-</head>
+<style id="fetchvet-imaging-cascade-compact">
+#patientSetup .imaging-cascade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;grid-column:1 / -2;min-width:0}
+#patientSetup .imaging-cascade>.setup-field{min-width:0;gap:4px;font-size:11px;white-space:nowrap}
+#patientSetup .imaging-cascade select{min-width:0;width:100%;height:36px;min-height:36px;padding:5px 18px 5px 7px;font-size:11px;text-overflow:ellipsis}
+#patientSetup .imaging-cascade [hidden]{display:none!important}
+@media(max-width:420px){#patientSetup .imaging-cascade{gap:4px}#patientSetup .imaging-cascade>.setup-field{font-size:10px}#patientSetup .imaging-cascade select{font-size:10px;padding-left:5px;padding-right:14px}}
+</style></head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
 (()=>{
@@ -1694,9 +1700,9 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <div class="setup-field bloodwork-option-field imaging-cascade">
-        <label class="setup-field">Category<select name="imagingCategory" aria-label="Imaging category"><option value="">Select category</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="Advanced">Advanced</option></select></label>
-        <label class="setup-field imaging-body-wrap" hidden>Body part / modality<select name="imagingBodyPart" aria-label="Imaging body part" disabled><option value="">Select body part</option></select></label>
-        <label class="setup-field imaging-detail-wrap" hidden>Study<select name="imagingDetail" aria-label="Imaging study" disabled><option value="">Select study</option></select></label>
+        <label class="setup-field">Image modality<select name="imagingCategory" aria-label="Image modality"><option value="">Select</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="CT">CT</option><option value="MRI">MRI</option><option value="Scope">Scope</option></select></label>
+        <label class="setup-field imaging-body-wrap" hidden>Body part<select name="imagingBodyPart" aria-label="Body part" disabled><option value="">Select</option></select></label>
+        <label class="setup-field imaging-detail-wrap" hidden>Views / study<select name="imagingDetail" aria-label="Views or study" disabled><option value="">Select</option></select></label>
         <input type="hidden" name="imagingType" value="">
        </div>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
@@ -3352,55 +3358,51 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 (function(){
  const catalog={
   "Radiographs":{
-   "Thorax":["2-view thoracic radiographs","3-view thoracic radiographs","Right lateral thoracic radiograph","Left lateral thoracic radiograph","DV thoracic radiograph","VD thoracic radiograph"],
-   "Abdomen":["2-view abdominal radiographs","3-view abdominal radiographs","Right lateral abdominal radiograph","Left lateral abdominal radiograph","VD abdominal radiograph","GDV series"],
-   "Pelvis and hips":["Pelvic radiographs","Hip radiographs","OFA hip radiographs","Sacroiliac radiographs"],
-   "Forelimbs":["Shoulder radiographs","Humerus radiographs","Elbow radiographs","Radius and ulna radiographs","Carpus and manus radiographs","Forelimb digits radiographs"],
-   "Hindlimbs":["Femur radiographs","Stifle radiographs","Tibia and fibula radiographs","Tarsus and pes radiographs","Hindlimb digits radiographs"],
-   "Spine":["Cervical spine radiographs","Thoracic spine radiographs","Lumbar spine radiographs","Lumbosacral spine radiographs","Complete spinal radiographs"],
-   "Head and neck":["Skull radiographs","Dental radiographs","Nasal cavity radiographs","Pharynx and larynx radiographs"],
-   "Other regions":["Whole-body radiographs","Orthopedic screening radiographs","Other radiographic region"]
+   "Thorax":["2 views","3 views","Right lateral","Left lateral","DV","VD"],
+   "Abdomen":["2 views","3 views","Right lateral","Left lateral","VD","GDV series"],
+   "Pelvis and hips":["Pelvis","Hips","OFA"],
+   "Forelimbs":["Shoulder","Humerus","Elbow","Radius and ulna","Carpus and manus","Digits"],
+   "Hindlimbs":["Femur","Stifle","Tibia and fibula","Tarsus and pes","Digits"],
+   "Spine":["Cervical","Thoracic","Lumbar","Lumbosacral","Complete spine"],
+   "Head and neck":["Skull","Dental","Nasal cavity","Pharynx and larynx"],
+   "Other":["Whole body","Orthopedic screening"]
   },
   "Ultrasound":{
-   "Abdomen":["Complete abdominal ultrasound","AFAST","Urinary tract ultrasound","Reproductive ultrasound","Pregnancy ultrasound"],
-   "Thorax":["Thoracic ultrasound","TFAST","Pleural ultrasound","Lung ultrasound"],
-   "Cardiac":["Complete echocardiogram (Echo)","Focused cardiac ultrasound","Doppler echocardiography","Recheck echocardiogram"],
-   "Musculoskeletal":["Musculoskeletal ultrasound","Tendon and ligament ultrasound","Joint ultrasound"],
-   "Other regions":["Ocular ultrasound","Cervical ultrasound","Ultrasound-guided procedure","Other ultrasound region"]
+   "Abdomen":["Complete abdominal","AFAST","Urinary tract","Reproductive","Pregnancy"],
+   "Thorax":["Thoracic","TFAST","Pleural","Lung"],
+   "Cardiac (Echo)":["Complete echocardiogram","Focused cardiac ultrasound","Doppler echocardiography","Recheck echocardiogram"],
+   "Musculoskeletal":["Musculoskeletal","Tendon and ligament","Joint"],
+   "Other":["Ocular","Cervical","Ultrasound-guided procedure"]
   },
-  "Advanced":{
-   "CT":["Head CT","Thoracic CT","Abdominal CT","Pelvic CT","Spinal CT","Musculoskeletal CT","Whole-body CT","CT angiography"],
-   "MRI":["Brain MRI","Spinal MRI","Musculoskeletal MRI","Joint MRI","Abdominal MRI","Other MRI region"],
-   "Scope":["Upper gastrointestinal endoscopy","Colonoscopy","Bronchoscopy","Rhinoscopy","Cystoscopy","Arthroscopy","Laryngoscopy","Other endoscopic procedure"]
-  }
+  "CT":{"Head":["Head CT"],"Thorax":["Thoracic CT"],"Abdomen":["Abdominal CT"],"Pelvis":["Pelvic CT"],"Spine":["Spinal CT"],"Musculoskeletal":["Musculoskeletal CT"],"Whole body":["Whole-body CT","CT angiography"]},
+  "MRI":{"Brain":["Brain MRI"],"Spine":["Spinal MRI"],"Musculoskeletal":["Musculoskeletal MRI"],"Joints":["Joint MRI"],"Abdomen":["Abdominal MRI"],"Other":["Other MRI region"]},
+  "Scope":{"Upper GI":["Upper GI endoscopy"],"Lower GI":["Colonoscopy"],"Respiratory":["Bronchoscopy","Rhinoscopy","Laryngoscopy"],"Urinary":["Cystoscopy"],"Joints":["Arthroscopy"]}
  };
- function fill(select,items,placeholder){select.replaceChildren(new Option(placeholder,''));items.forEach(item=>select.add(new Option(item,item)));}
- function sync(row){
-  const category=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),bodyWrap=row.querySelector('.imaging-body-wrap'),detailWrap=row.querySelector('.imaging-detail-wrap'),final=row.querySelector('[name="imagingType"]'),customWrap=row.querySelector('.imaging-custom-wrap'),custom=row.querySelector('[name="imagingCustom"]');
-  if(!category||!body||!detail||!final)return;
-  const groups=catalog[category.value]||{};
-  fill(body,Object.keys(groups),'Select body part / modality');body.disabled=!Object.keys(groups).length;body.value='';bodyWrap.hidden=!Object.keys(groups).length;
-  fill(detail,[],'Select study');detail.disabled=true;detailWrap.hidden=true;final.value='';
-  if(customWrap)customWrap.hidden=true;if(custom)custom.required=false;
+ function fill(select,items){select.replaceChildren(new Option('Select',''));items.forEach(item=>select.add(new Option(item,item)));}
+ function reset(row){
+  const body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),final=row.querySelector('[name="imagingType"]');
+  fill(body,[]);body.disabled=true;row.querySelector('.imaging-body-wrap').hidden=true;
+  fill(detail,[]);detail.disabled=true;row.querySelector('.imaging-detail-wrap').hidden=true;final.value='';
  }
- function updateBody(row){
-  const category=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),detailWrap=row.querySelector('.imaging-detail-wrap'),final=row.querySelector('[name="imagingType"]');
-  const studies=catalog[category?.value]?.[body?.value]||[];
-  fill(detail,studies,'Select study');detail.disabled=!studies.length;detailWrap.hidden=!studies.length;final.value='';
+ function syncModality(row){
+  const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]');
+  reset(row);const parts=Object.keys(catalog[modality.value]||{});fill(body,parts);body.disabled=!parts.length;row.querySelector('.imaging-body-wrap').hidden=!parts.length;
  }
- function updateDetail(row){
-  const detail=row.querySelector('[name="imagingDetail"]'),final=row.querySelector('[name="imagingType"]'),customWrap=row.querySelector('.imaging-custom-wrap'),custom=row.querySelector('[name="imagingCustom"]');
-  final.value=detail.value||'';
-  const show=/^Other /.test(detail.value);if(customWrap)customWrap.hidden=!show;if(custom)custom.required=show;
+ function syncBody(row){
+  const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]');
+  const views=catalog[modality.value]?.[body.value]||[];fill(detail,views);detail.disabled=!views.length;row.querySelector('.imaging-detail-wrap').hidden=!views.length;row.querySelector('[name="imagingType"]').value='';
+ }
+ function syncViews(row){
+  const detail=row.querySelector('[name="imagingDetail"]');row.querySelector('[name="imagingType"]').value=detail.value||'';
  }
  document.addEventListener('change',e=>{
   const row=e.target.closest('#imagingOrderList [data-imaging-order]');if(!row)return;
-  if(e.target.matches('[name="imagingCategory"]'))sync(row);
-  if(e.target.matches('[name="imagingBodyPart"]'))updateBody(row);
-  if(e.target.matches('[name="imagingDetail"]'))updateDetail(row);
+  if(e.target.matches('[name="imagingCategory"]'))syncModality(row);
+  if(e.target.matches('[name="imagingBodyPart"]'))syncBody(row);
+  if(e.target.matches('[name="imagingDetail"]'))syncViews(row);
  });
  document.addEventListener('click',e=>{
-  if(e.target.closest('#addImagingOrder')){const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);sync(row);}}
+  if(e.target.closest('#addImagingOrder')){const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);reset(row);}}
   const remove=e.target.closest('#imagingOrderList .imaging-remove');if(remove)remove.closest('[data-imaging-order]')?.remove();
  });
 })();
