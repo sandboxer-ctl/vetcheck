@@ -1441,7 +1441,7 @@ body.setup-mode #patientSetup .patient-belongings-subsection{
   </section>
   
 
-  <section class="setup-card" data-card="patient-status">
+  <section class="setup-card" data-section="status">
    <div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
    <details class="status-subsection current-status-subsection">
     <summary>CURRENT STATUS</summary>
@@ -5916,7 +5916,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    const now=new Date().toLocaleString();
    return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the treatment sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
   };
-  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('[data-card="patient-status"]'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):root.querySelector('.setup-treatments-card');
+  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('[data-section="status"]'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):root.querySelector('.setup-treatments-card');
   const appendEntry=(text,blob,url)=>{
    const card=targetCard();if(!card)throw new Error('The selected patient section could not be found.');
    const label=subsection.value;
@@ -6305,7 +6305,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const team=root.querySelector('.setup-team-accordion');
  if(team){
   const title=team.querySelector('.signalment-group-summary strong');if(title)title.textContent='PATIENT CARE TEAM';
-  const statusCard=root.querySelector('[data-card="patient-status"]');
+  const statusCard=root.querySelector('[data-section="status"]');
   if(statusCard)statusCard.insertAdjacentElement('afterend',team);
   const wrap=team.querySelector('.setup-team-wrap');
   const heading=wrap?.querySelector('.setup-team-heading');if(heading)heading.remove();
@@ -8136,7 +8136,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select option{
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row input{display:block!important;width:100%!important;grid-column:1/-1!important}body.setup-mode #patientSetup .family-contact-subsection-body .family-add-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin-top:8px!important;font-size:22px!important;line-height:1!important}
 </style>
 
-<style id="patient-status-accordion-match">/* Match Patient Status subsection headers to the Patient Information accordion headers. */
+<style id="fetchvet-status-subsection-accordion-style">/* Shared styling for nested status subsections. */
 body.setup-mode #patientSetup .status-subsection{
  border:1px solid #e5ddec!important;border-radius:12px!important;background:rgba(255,255,255,.78)!important;
  margin:0 0 9px!important;overflow:hidden!important;
