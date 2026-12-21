@@ -6023,3 +6023,13 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{
  opacity:.42!important;cursor:not-allowed!important;
 }
 </style>
+
+<style id="weight-unit-toggle-width">
+/* Slightly wider lb/kg controls for easier tapping and clearer spacing. */
+body.setup-mode #patientSetup .weight-heading .setup-role-toggle[aria-label="Weight unit"],
+body.setup-mode #patientSetup .vital-unit-toggle,
+.patient .unit-toggle[aria-label="Weight units"]{
+ width:112px!important;min-width:112px!important;max-width:112px!important;
+ flex:0 0 112px!important;
+}
+</style>
