@@ -5455,4 +5455,39 @@ body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-tog
 body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
  font-size:12px!important;font-weight:600!important;line-height:1.2!important;
 }
+
+/* Restore the intended lavender-to-blue fade across fetchvet accents. */
+:root{
+ --blue:#a99be8!important;
+ --dodgerblue:#789fe8!important;
+ --accent:#8b91e8!important;
+}
+.cageside-toolbar .cageside-logo .brand-fetch,
+#homePage .home-brand span,
+.treatments-brand .brand-fetch,
+.brand-fetch{
+ background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button.active,
+#homePage .home-category-nav button.active,
+#homePage .home-patient,
+#homePage .home-empty,
+#homePage .home-sort,
+#homePage .home-search,
+#patientSetup .dob-toggle button.active,
+#patientSetup .age-unit-toggle button.active,
+#patientSetup .setup-team .setup-role-toggle button.active{
+ background:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%)!important;
+ border-color:#c6c9ed!important;
+}
+#patientSetup .setup-card,
+#patientSetup details.setup-treatments-card>.setup-accordion-head,
+#patientSetup .setup-subsection-head{
+ background:linear-gradient(110deg,rgba(239,228,250,.82) 0%,rgba(229,226,249,.82) 52%,rgba(220,239,250,.82) 100%)!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
+ font-size:12px!important;font-weight:600!important;line-height:1.2!important;
+}
 </style>
