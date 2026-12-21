@@ -2059,9 +2059,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>current weight *</span></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="" aria-label="Weight required" data-unit="kg"></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><label class="age-entry-single"><input name="ageyears" type="number" min="0" max="99" step="1" inputmode="numeric" placeholder="years" aria-label="Age in years"></label><label class="age-entry-single"><input name="agemonths" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="months" aria-label="Age in months"></label></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
-    <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
-    <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
-    <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
+    <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U" selected>Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
+    <label class="setup-field signalment-name"><input name="name" required placeholder="pet name" aria-label="pet name"></label>
+    <label class="setup-field signalment-family"><input name="familyName" placeholder="family name" aria-label="family name"></label>
     <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
     <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select Breed</option></select></div></div>
     
@@ -2326,7 +2326,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">CREATE TREATMENT SHEET</button></div>
  </form>
 </section>
 <section class="patient patient-compact cageside-patient" aria-label="Patient identity">
@@ -5625,7 +5625,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown{display:flex!importan
 body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!important;height:16px!important;min-height:16px!important;accent-color:#9299eb}
 </style>
 
-<script id="admission-sex-state-sync">(()=>{const root=document.getElementById("patientSetup");if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady="1";const field=root.querySelector(".signalment-sex");if(!field)return;const hidden=field.querySelector('input[name="sex"]'),genderButtons=[...field.querySelectorAll("[data-gender]")],status=field.querySelector(".sex-status-select");let gender="";function sync(){const spayed=status.querySelector('option[value="spayed"]'),neutered=status.querySelector('option[value="neutered"]');if(spayed){spayed.disabled=gender==="M";spayed.hidden=gender==="M";}if(neutered){neutered.disabled=gender==="F";neutered.hidden=gender==="F";}if((gender==="F"&&status.value==="neutered")||(gender==="M"&&status.value==="spayed"))status.value="";genderButtons.forEach(button=>{const on=button.dataset.gender===gender;button.classList.toggle("active",on);button.setAttribute("aria-pressed",String(on));});const value=status.value||"U";hidden.value=value==="U"?"U":gender==="F"?(value==="spayed"?"FS":"FI"):(gender==="M"?(value==="neutered"?"MN":"MI"):"U");}genderButtons.forEach(button=>button.addEventListener("click",()=>{gender=button.dataset.gender;sync();}));status.addEventListener("change",sync);sync();})();</script>
+<script id="admission-sex-state-sync">(()=>{const root=document.getElementById("patientSetup");if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady="1";const field=root.querySelector(".signalment-sex");if(!field)return;const hidden=field.querySelector('input[name="sex"]'),genderButtons=[...field.querySelectorAll("[data-gender]")],status=field.querySelector(".sex-status-select");let gender="";if(status&&!status.value)status.value="U";function sync(){const spayed=status.querySelector('option[value="spayed"]'),neutered=status.querySelector('option[value="neutered"]');if(spayed){spayed.disabled=gender==="M";spayed.hidden=gender==="M";}if(neutered){neutered.disabled=gender==="F";neutered.hidden=gender==="F";}if((gender==="F"&&status.value==="neutered")||(gender==="M"&&status.value==="spayed"))status.value="";genderButtons.forEach(button=>{const on=button.dataset.gender===gender;button.classList.toggle("active",on);button.setAttribute("aria-pressed",String(on));});const value=status.value||"U";hidden.value=value==="U"?"U":gender==="F"?(value==="spayed"?"FS":"FI"):(gender==="M"?(value==="neutered"?"MN":"MI"):"U");}genderButtons.forEach(button=>button.addEventListener("click",()=>{gender=button.dataset.gender;sync();}));status.addEventListener("change",sync);sync();})();</script>
 
 <style id="home-page-spacing-and-surface-reset">
 /* Home screen: one spacing system and a quiet, consistent lavender/blue surface palette. */
@@ -8118,20 +8118,20 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const toggle=ageField.querySelector('.age-mode-toggle');
   if(heading&&toggle&&toggle.parentElement!==heading)heading.append(toggle);
  }
- // Patient name: the accordion title identifies the pair; the inputs carry their own prompts.
+ // Patient name: the accordion heading is the only label; keep prompts inside the boxes.
  const identity=byGroup('identity');
  if(identity){
   const name=identity.querySelector('.signalment-name'),family=identity.querySelector('.signalment-family');
-  if(name){[...name.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');const input=name.querySelector('input');input.placeholder='Pet Name';if(!name.querySelector('.name-field-label')){const label=document.createElement('span');label.className='name-field-label';label.textContent='First Name';name.insertBefore(label,input);}}
-  if(family){[...family.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');const input=family.querySelector('input');input.placeholder='Family Name';if(!family.querySelector('.name-field-label')){const label=document.createElement('span');label.className='name-field-label';label.textContent='Last Name';family.insertBefore(label,input);}}
+  if(name){name.querySelector('.name-field-label')?.remove();const input=name.querySelector('input');if(input){input.placeholder='pet name';input.setAttribute('aria-label','pet name');}}
+  if(family){family.querySelector('.name-field-label')?.remove();const input=family.querySelector('input');if(input){input.placeholder='family name';input.setAttribute('aria-label','family name');}}
  }
- // Weight: label the section WEIGHT, put lb/kg first and the amount box second.
+ // Weight is a single kilogram entry. Remove any legacy unit selector if injected.
  const weightGroup=root.querySelector('.signalment-group-accordion[data-group="weight"]');
  const weight=weightGroup?.querySelector('.signalment-weight');
  if(weight){
-  const heading=weight.querySelector('.weight-heading');if(heading)heading.remove();
-  const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
-  if(control&&units){control.prepend(units);}
+  weight.querySelector('.weight-heading')?.remove();weight.querySelector('.weight-unit-row')?.remove();
+  const input=weight.querySelector('input[name="weight"]');
+  if(input){input.dataset.unit='kg';input.placeholder='';input.setAttribute('aria-label','weight in kilograms');}
  }
  // Rename and move the complete Care Team accordion to its own section after Patient Status.
  const team=root.querySelector('.setup-team-accordion');
@@ -8223,16 +8223,14 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    // Restore the dedicated patient-name accordion immediately after Patient ID.
    const patientNameAccordion=makeAdmissionAccordion('identity','PATIENT NAME',[firstNameField,familyField],colorSection);
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',patientNameAccordion);
-   const configurePatientName=(field,labelText,placeholder,aria)=>{
+   const configurePatientName=(field,placeholder,aria)=>{
     [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
+    field.querySelector('.name-field-label')?.remove();
     const input=field.querySelector('input');if(!input)return;
     input.placeholder=placeholder;input.setAttribute('aria-label',aria);
-    let label=field.querySelector('.name-field-label');
-    if(!label){label=document.createElement('span');label.className='name-field-label';field.insertBefore(label,input);}
-    label.textContent=labelText;
    };
-   configurePatientName(firstNameField,'First Name','Pet Name','pet name');
-   configurePatientName(familyField,'Last Name','Family Name','family name');
+   configurePatientName(firstNameField,'pet name','pet name');
+   configurePatientName(familyField,'family name','family name');
    // FAMILY CONTACT remains a separate section after PATIENT NAME.
    const contactFields=[];
    const makeContactField=(labelText,name,placeholder,type='text',rows)=>{
@@ -9256,14 +9254,7 @@ body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects .age-en
 body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects select{width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;}
 </style>
 
-<style id="fetchvet-first-last-name-labels">
-/* Show explicit human-name labels above the pet-name and family-name prompts. */
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .name-field-label{
- display:block!important;flex:0 0 auto!important;margin:0 0 6px!important;
- color:var(--setup-muted,#68736f)!important;font:600 12px/1.25 Arial,Helvetica,sans-serif!important;
- letter-spacing:.01em!important;text-align:left!important;
-}
-</style>
+
 
 <style id="fetchvet-admission-title-small-left-lowercase">
 body.setup-mode #patientSetup .setup-intro{
@@ -11251,4 +11242,39 @@ html body.setup-mode #patientSetup .signalment-weight .setup-weight-control>inpu
   flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
  }
 }
+</style>
+
+<style id="fetchvet-admission-fields-and-brand-final">
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-name,
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-family{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .name-field-label{display:none!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .signalment-age{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:34px!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-age .age-entry-heading>span{display:none!important}
+html body.setup-mode #patientSetup .signalment-age .age-mode-toggle{display:inline-flex!important;position:static!important;flex:0 0 154px!important;width:154px!important;min-width:154px!important;max-width:154px!important;height:34px!important;min-height:34px!important;max-height:34px!important}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],html body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important}
+html body.setup-mode #patientSetup .signalment-age .age-entry-single{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-age .age-entry-single input{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:10px 11px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;font:14px Arial,Helvetica,sans-serif!important;text-align:left!important}
+html body.setup-mode #patientSetup .signalment-age .dob-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important}
+html body.setup-mode #patientSetup .signalment-age .dob-unit-field{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+html body.setup-mode #patientSetup .signalment-age .dob-unit-field input{width:100%!important;min-width:0!important;height:44px!important;box-sizing:border-box!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .signalment-weight{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-weight .weight-heading,html body.setup-mode #patientSetup .signalment-weight .weight-unit-row{display:none!important}
+html body.setup-mode #patientSetup .signalment-weight .setup-weight-control{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input[name="weight"]{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;margin:0!important;padding:10px 11px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;font:14px Arial,Helvetica,sans-serif!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{display:inline-flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:34px!important;min-height:34px!important;max-height:34px!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{display:block!important;width:100%!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:10px 11px!important;box-sizing:border-box!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;color:#31273b!important;font:14px Arial,Helvetica,sans-serif!important;text-align:left!important}
+html body.setup-mode #patientSetup .setup-primary{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;padding:12px 20px!important;border:1px solid #e1d6eb!important;border-radius:10px!important;background:#fff!important;font:700 12px/1.25 Arial,Helvetica,sans-serif!important;letter-spacing:.045em!important;text-transform:uppercase!important;background-image:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;box-shadow:0 2px 6px rgba(126,67,184,.10)!important}
+.species-sound-bubble{display:inline-flex!important;position:relative!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;margin:0 0 0 9px!important;padding:5px 10px!important;min-height:25px!important;border:1.5px solid #cbb5e7!important;border-radius:15px!important;background:#fff!important;color:#71449a!important;font:700 11px/1 "Arial Rounded MT Bold",Arial,sans-serif!important;letter-spacing:.15px!important;white-space:nowrap!important;box-shadow:0 2px 5px rgba(65,35,90,.08)!important}
+.species-sound-bubble::before,.species-sound-bubble::after{content:"";position:absolute;display:block;border:1.4px solid #cbb5e7;border-radius:50%;background:#fff}
+.species-sound-bubble::before{width:6px;height:6px;left:5px;bottom:-6px}.species-sound-bubble::after{width:3px;height:3px;left:1px;bottom:-11px}
+.species-sound-bubble[data-sound="canine"]{background:#eff8ef!important;border-color:#a9c9a9!important;color:#527c52!important}
+.species-sound-bubble[data-sound="feline"]{background:#f8eff7!important;border-color:#d7b7d1!important;color:#95628d!important}
+.species-sound-bubble[data-sound="avian"],.species-sound-bubble[data-sound="exotic"]{background:#fff8e7!important;border-color:#e5d19b!important;color:#9a7a35!important}
+.species-sound-bubble[data-sound="other"]{background:#fff1e8!important;border-color:#e8c1a7!important;color:#a86b47!important}
+.species-sound-bubble[hidden]{display:none!important}
+@media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
 </style>
