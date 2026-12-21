@@ -2095,12 +2095,12 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
-     <label class="setup-field">patient belongings
+     <label class="setup-field">
       <select name="belongings" multiple size="1" aria-label="Patient belongings">
        <option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
       </select>
      </label>
-     <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe other belongings"></label>
+     <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
      <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
     </div>
    </details>
@@ -7497,20 +7497,20 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
   if(belongings){
    const picker=document.createElement('details');picker.className='belongings-picker';
-   const summary=document.createElement('summary');summary.textContent='choose belongings';picker.append(summary);
+   const summary=document.createElement('summary');summary.textContent='Choose Belongings';picker.append(summary);
    const menu=document.createElement('div');menu.className='belongings-picker-menu';
    [...belongings.options].forEach(option=>{
     const label=document.createElement('label');label.className='belongings-option-row';
     const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
     const name=document.createElement('span');name.textContent=option.textContent;
-    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
+    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional Description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
     label.append(check,name,description);menu.append(label);
     check.addEventListener('change',()=>{option.selected=check.checked;description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();});
    });
    if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
    picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
   }
-  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'choose belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
+  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose Belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
   belongings?.addEventListener('change',syncBelongings);
   all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
   syncBelongings();
