@@ -1707,7 +1707,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
     
     
     <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
-    <label class="setup-field signalment-client-id">Client ID<input name="clientId" placeholder="Optional"></label>
+    <label class="setup-field signalment-client-id">Client<input name="clientId" placeholder="Client name or ID"></label>
    </div>
    <div class="setup-team-wrap"><div class="setup-team-heading">CARE TEAM</div><div class="setup-team">
    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
@@ -2283,7 +2283,7 @@ document.addEventListener('click',e=>{
  });
  function populatePatient(){
   const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
-  const age=val('dobKnown')==='yes'?calculateDobAge()||'':(val('ageYears')!==''||val('ageMonths')!=='')?(val('ageYears')!==''?val('ageYears'):'0')+' yr '+(val('ageMonths')!==''?val('ageMonths'):'0')+' mo':'';
+  const age=val('dobKnown')==='yes'?calculateDobAge()||'':[val('ageYears')!==''?val('ageYears')+' yr':'',val('ageMonths')!==''?val('ageMonths')+' mo':''].filter(Boolean).join(' ');
   const weight=Number(val('weight')),unit=form.elements.weight.dataset.unit||'lb',kg=unit==='lb'?weight/2.2046226218:weight;
   document.getElementById('patientName').textContent=[pet,family].filter(Boolean).join(' ');
   document.getElementById('patientAge').textContent=age;document.getElementById('patientSex').textContent=val('sex');
@@ -6565,6 +6565,47 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-toggle{
 }
 </style>
 
+
+<style id="cageside-admission-information-layout-v2">
+/* Admission information order and compact control rows. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;
+ grid-template-columns:repeat(12,minmax(0,1fr))!important;
+ column-gap:10px!important;row-gap:13px!important;align-items:end!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-age{grid-column:1 / -1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading{display:flex!important;justify-content:flex-start!important;min-height:0!important;}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields,
+body.setup-mode #patientSetup .signalment-age .dob-fields{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;flex-wrap:wrap!important;}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
+body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields input{width:92px!important;min-width:92px!important;max-width:92px!important;text-align:center!important;}
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle{align-self:flex-start!important;margin:0!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-name{grid-column:1 / span 6!important;grid-row:2!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-family{grid-column:7 / span 6!important;grid-row:2!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-weight{grid-column:1 / -1!important;grid-row:3!important;display:grid!important;grid-template-columns:minmax(105px,1fr) minmax(100px,1.2fr) auto!important;align-items:center!important;gap:10px!important;}
+body.setup-mode #patientSetup .signalment-weight .weight-heading{margin:0!important;align-self:center!important;}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{min-width:0!important;width:100%!important;}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control input{width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{margin:0!important;display:flex!important;justify-content:flex-end!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-sex{grid-column:1 / -1!important;grid-row:4!important;display:grid!important;grid-template-columns:minmax(55px,.55fr) minmax(100px,1fr) minmax(0,auto)!important;align-items:center!important;gap:10px!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-field-label{margin:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-select{width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-status-row{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-status-label{display:none!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-species{grid-column:1 / -1!important;grid-row:5!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-breed{grid-column:1 / -1!important;grid-row:6!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-id{grid-column:1 / -1!important;grid-row:7!important;}
+body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{grid-column:1 / -1!important;grid-row:8!important;}
+@media(max-width:560px){
+ body.setup-mode #patientSetup .setup-signalment-grid{column-gap:8px!important;row-gap:12px!important;}
+ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-weight{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto!important;gap:7px!important;}
+ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-sex{grid-template-columns:42px minmax(75px,1fr) auto!important;gap:7px!important;}
+ body.setup-mode #patientSetup .signalment-sex .sex-status-row{gap:0!important;}
+ body.setup-mode #patientSetup .signalment-sex .sex-status-toggle{flex:0 0 100px!important;width:100px!important;min-width:100px!important;}
+ body.setup-mode #patientSetup .signalment-weight .setup-role-toggle{flex:0 0 100px!important;width:100px!important;min-width:100px!important;}
+}
+</style>
 </body>
 </html>
 
