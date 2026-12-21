@@ -4359,6 +4359,54 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  })).observe(list,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="fetchvet-purple-page-no-blue-v1">
+:root{--blue:#b8a5df!important;--green:#b8a5df!important}
+.cageside-toolbar.setup-toolbar{
+ background:linear-gradient(112deg,#f0eafb 0%,#d9cbed 48%,#c5b2e4 100%)!important;
+ border-bottom:1px solid #c8b7e2!important;
+ box-shadow:0 3px 14px rgba(113,91,153,.10)!important;
+}
+.cageside-toolbar .cageside-icon{
+ background:rgba(255,255,255,.82)!important;border-color:rgba(145,119,187,.20)!important;color:#8068ad!important;
+}
+.cageside-toolbar .cageside-logo .brand-fetch{
+ background:linear-gradient(105deg,#9278c9 0%,#c3afe6 52%,#9278c9 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+#homePage{
+ background:
+  radial-gradient(ellipse at 92% 0%,rgba(183,158,220,.22),transparent 38%),
+  radial-gradient(ellipse at 0% 12%,rgba(221,207,241,.40),transparent 36%),
+  linear-gradient(180deg,#f7f3fc 0%,#fbf9fd 44%,#f8f7fb 100%)!important;
+ color:#40394b!important;
+}
+#homePage .home-brand{color:#40394b!important}
+#homePage .home-brand span{
+ background:linear-gradient(105deg,#9278c9 0%,#c3afe6 52%,#9278c9 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+#homePage .home-action-icon{
+ background:linear-gradient(145deg,#c5b2e4,#9278c9)!important;
+ box-shadow:0 6px 16px rgba(125,99,169,.16)!important;
+}
+#homePage .home-category-nav{border-bottom-color:rgba(145,119,187,.20)!important}
+#homePage .home-category-nav button.active{
+ background:#eee8f7!important;border-color:#ded3ee!important;color:#745c9e!important;
+}
+button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
+ background:#eee8f7!important;border-color:#d9cbed!important;color:#745c9e!important;
+}
+#patientSetup .setup-add-below{background:#f5f1fa!important;border-color:#ded3ee!important;color:#8068ad!important}
+#patientSetup .setup-accordion-mark{background:#f2edf8!important;color:#8068ad!important}
+#patientSetup .cageside-time-format{background:linear-gradient(120deg,#f3eef9,#eee8f7)!important;border-color:#e1d8ed!important}
+#patientSetup .cageside-time-format button.active{color:#745c9e!important}
+#patientSetup .cageside-start-time-period{background:#f2edf8!important;color:#745c9e!important}
+#patientSetup .cageside-section-start-time,
+#patientSetup .diagnostic-group-title>.cageside-section-start-time{
+ background:linear-gradient(105deg,rgba(245,241,251,.94),rgba(239,233,248,.86) 55%,rgba(248,246,252,.92))!important;
+}
+</style>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
