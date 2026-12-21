@@ -6087,3 +6087,29 @@ body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
 }
 </style>
+
+<style id="signalment-weight-sex-age-order">
+/* Admission order: Current Weight and Sex share the first row; Age sits directly below. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;
+ column-gap:12px!important;row-gap:12px!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-weight{
+ grid-column:1!important;grid-row:1!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex{
+ grid-column:2!important;grid-row:1!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age{
+ grid-column:1 / -1!important;grid-row:2!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex select{
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .estimated-age-fields,
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields{
+ max-width:100%!important;flex-wrap:wrap!important;
+}
+</style>
