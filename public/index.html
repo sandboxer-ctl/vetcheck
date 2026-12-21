@@ -2061,13 +2061,21 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
    <div class="patient-status-final" aria-label="Patient status">
-    <div class="setup-role-toggle patient-status-toggle" role="group" aria-label="Admitted or waiting current status">
-     <button type="button" data-patient-status="admitted" class="active" aria-pressed="true">Admitted</button>
-     <button type="button" data-patient-status="waiting" aria-pressed="false">Waiting</button>
-    </div>
     <span class="patient-status-final-label">CURRENTLY</span>
-    <label class="patient-ready-discharge"><input type="checkbox" name="readyForDischarge" value="yes"> <span>Ready for Discharge?</span></label>
-    <input type="hidden" name="patientStatus" value="admitted">
+    <label class="patient-status-select-wrap">
+     <select name="patientStatus" aria-label="Current patient status">
+      <option value="admitted" selected>Admitted</option>
+      <option value="waiting">Waiting</option>
+      <option value="discharged">Discharged</option>
+     </select>
+    </label>
+    <label class="patient-waiting-reason-wrap" hidden>
+     <select name="waitingReason" aria-label="Waiting reason">
+      <option value="" selected disabled>Select reason</option>
+      <option value="admission">For admission</option>
+      <option value="discharge">For discharge</option>
+     </select>
+    </label>
    </div>
    <details class="status-subsection">
     <summary>Code Status</summary>
@@ -10231,41 +10239,18 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(primaryDvmSection.details);
   }
 
-  const patientStatusToggle=root.querySelector('.patient-status-toggle');
-  if(patientStatusToggle&&!patientStatusToggle.dataset.bound){
-   patientStatusToggle.dataset.bound='1';
-   const statusInput=root.querySelector('input[name="patientStatus"]');
-   const readyForDischarge=root.querySelector('input[name="readyForDischarge"]');
-   const admittedButton=patientStatusToggle.querySelector('[data-patient-status="admitted"]');
-   const waitingButton=patientStatusToggle.querySelector('[data-patient-status="waiting"]');
-   const setPatientStatus=value=>{
-    if(statusInput)statusInput.value=value;
-    patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(item=>{
-     const active=item.dataset.patientStatus===value;
-     item.classList.toggle('active',active);
-     item.setAttribute('aria-pressed',String(active));
-    });
+  const patientStatusSelect=root.querySelector('select[name="patientStatus"]');
+  const waitingReasonWrap=root.querySelector('.patient-waiting-reason-wrap');
+  const waitingReasonSelect=root.querySelector('select[name="waitingReason"]');
+  if(patientStatusSelect&&!patientStatusSelect.dataset.bound){
+   patientStatusSelect.dataset.bound='1';
+   const syncWaitingReason=()=>{
+    const isWaiting=patientStatusSelect.value==='waiting';
+    if(waitingReasonWrap)waitingReasonWrap.hidden=!isWaiting;
+    if(!isWaiting&&waitingReasonSelect)waitingReasonSelect.value='';
    };
-   patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(button=>button.addEventListener('click',()=>{
-    if(button===admittedButton&&readyForDischarge?.checked)return;
-    setPatientStatus(button.dataset.patientStatus);
-   }));
-   const syncDischargeStatus=()=>{
-    const discharge=!!readyForDischarge?.checked;
-    if(admittedButton)admittedButton.disabled=discharge;
-    if(waitingButton)waitingButton.textContent='Waiting';
-    if(discharge)setPatientStatus('waiting');
-   };
-   // Delegate the checkbox change from the form root so it keeps working if
-   // the patient-status row is refreshed or its input is replaced.
-   if(!root.dataset.dischargeChangeBound){
-    root.dataset.dischargeChangeBound='1';
-    root.addEventListener('change',event=>{
-     if(event.target?.matches('input[name="readyForDischarge"]'))syncDischargeStatus();
-    });
-   }
-   readyForDischarge?.addEventListener('change',syncDischargeStatus);
-   syncDischargeStatus();
+   patientStatusSelect.addEventListener('change',syncWaitingReason);
+   syncWaitingReason();
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
@@ -10382,18 +10367,13 @@ body.setup-mode #patientSetup select[name="admissionType"] option{
 }
 </style>
 
-<style id="patient-status-final-toggle">
-/* Match the kg/lb control: compact segmented toggle on the left, descriptor on the right. */
-body.setup-mode #patientSetup .patient-status-final{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
-body.setup-mode #patientSetup .patient-status-final .patient-status-toggle{order:0!important;display:inline-flex!important;align-items:stretch!important;justify-content:stretch!important;box-sizing:border-box!important;width:100px!important;min-width:100px!important;max-width:100px!important;height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 100px!important;gap:0!important;padding:2px!important;border:1px solid #c9b4ec!important;border-radius:999px!important;overflow:hidden!important;background:#f5f0fc!important;vertical-align:middle!important}
-body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;height:26px!important;min-height:26px!important;margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#66577e!important;font:inherit!important;font-size:11px!important;font-weight:650!important;line-height:1!important}
-body.setup-mode #patientSetup .patient-status-final .patient-status-toggle button.active{background:linear-gradient(110deg,#e0cff8 0%,#d9defa 52%,#cce8fb 100%)!important;color:#51466c!important;font-weight:800!important}
-body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:1!important;display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
-</style>
-<style id="patient-ready-discharge-style">
-body.setup-mode #patientSetup .patient-ready-discharge{order:2!important;position:relative!important;z-index:10!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;flex:0 0 auto!important;margin:0!important;color:#51466c!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
-body.setup-mode #patientSetup .patient-ready-discharge input{position:relative!important;z-index:11!important;display:inline-block!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;accent-color:#7f55a9!important;pointer-events:auto!important;cursor:pointer!important}
-body.setup-mode #patientSetup .patient-status-toggle button:disabled{opacity:.38!important;cursor:not-allowed!important;filter:grayscale(.25)!important}
+<style id="patient-status-dropdown-style">
+body.setup-mode #patientSetup .patient-status-final{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:9px!important;margin:14px 0 2px;padding:0;border:0;background:transparent}
+body.setup-mode #patientSetup .patient-status-final-label{display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:750!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
+body.setup-mode #patientSetup .patient-status-select-wrap,
+body.setup-mode #patientSetup .patient-waiting-reason-wrap{display:inline-flex!important;flex:0 1 170px!important;min-width:0!important;margin:0!important}
+body.setup-mode #patientSetup .patient-status-final select{display:block!important;width:100%!important;min-width:0!important;min-height:40px!important;box-sizing:border-box!important;border:1px solid #d7c9e8!important;border-radius:11px!important;padding:0 34px 0 12px!important;background:linear-gradient(110deg,#fff 0%,#faf7ff 100%)!important;color:#51466c!important;font:inherit!important;font-size:13px!important;font-weight:650!important}
+body.setup-mode #patientSetup .patient-waiting-reason-wrap[hidden]{display:none!important}
 </style>
 </body>
 </html>
