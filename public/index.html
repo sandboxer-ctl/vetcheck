@@ -10139,7 +10139,13 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const refreshContactEntries=()=>{
     const entries=[...contactList.querySelectorAll('.family-contact-entry')];
     entries.forEach((entry,index)=>{
-     entry.querySelector('.family-contact-entry-title').textContent='Contact '+(index+1);
+     const heading=entry.querySelector('.family-contact-entry-title');
+     if(heading){
+      const label='Contact '+(index+1);
+      const textNode=[...heading.childNodes].find(node=>node.nodeType===3);
+      if(textNode)textNode.nodeValue=label;
+      else heading.insertBefore(document.createTextNode(label),heading.firstChild);
+     }
      const remove=entry.querySelector('.family-remove-contact-button');
      if(remove)remove.hidden=entries.length===1;
     });
