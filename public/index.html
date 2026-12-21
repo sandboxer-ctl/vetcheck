@@ -10005,22 +10005,41 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const body=make('div',{class:'family-contact-subsection-body'});
     body.append(content);details.append(body);return details;
    };
-   const addRepeat=(caption,name,type,placeholder,autocomplete)=>{
+   const repeatGroup=(caption,buildRow)=>{
     const group=make('div',{class:'family-member-repeat'});
     const list=make('div',{class:'family-repeat-list'});
-    const addRow=()=>{
-     const row=make('div',{class:'family-repeat-row'});
-     const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
-     input.autocomplete=autocomplete||'off';
-     row.append(input);list.append(row);
-    };
+    const addRow=()=>{const row=buildRow();list.append(row);};
     addRow();
     const add=make('button',{type:'button',class:'family-add-button','aria-label':'Add another '+caption},'+');
     add.addEventListener('click',addRow);
     group.append(list,add);return group;
    };
-   const phoneGroup=addRepeat('Phone','familyPhone[]','tel','Phone Number','tel');
-   const emailGroup=addRepeat('Email','familyEmail[]','email','Email','email');
+   const phoneGroup=repeatGroup('Phone',()=>{
+    const row=make('div',{class:'family-repeat-row family-phone-row'});
+    const input=make('input',{type:'tel',name:'familyPhone[]',placeholder:'###-###-####','aria-label':'phone number','inputmode':'numeric','maxlength':'12'});
+    input.autocomplete='tel';
+    input.addEventListener('input',()=>{
+     const digits=input.value.replace(/\\D/g,'').slice(0,10);
+     input.value=digits.length>6?digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6):digits.length>3?digits.slice(0,3)+'-'+digits.slice(3):digits;
+    });
+    row.append(input);return row;
+   });
+   const emailDomains=['gmail.com','yahoo.com','outlook.com','icloud.com','hotmail.com','aol.com','comcast.net',' other'];
+   const emailGroup=repeatGroup('Email',()=>{
+    const row=make('div',{class:'family-repeat-row family-email-row'});
+    const local=make('input',{type:'text',name:'familyEmailLocal[]',placeholder:'Email address','aria-label':'email address','autocomplete':'off'});
+    const at=make('span',{class:'family-email-at'},'@');
+    const domain=make('select',{name:'familyEmailDomain[]','aria-label':'email domain'});
+    ['gmail.com','yahoo.com','outlook.com','icloud.com','hotmail.com','aol.com','comcast.net','Other'].forEach(value=>domain.add(new Option(value,value)));
+    const custom=make('input',{type:'text',name:'familyEmailCustom[]',placeholder:'custom domain','aria-label':'custom email domain','autocomplete':'off'});
+    custom.hidden=true;custom.disabled=true;
+    domain.addEventListener('change',()=>{
+     const other=domain.value==='Other';
+     custom.hidden=!other;custom.disabled=!other;
+     if(!other)custom.value='';
+    });
+    row.append(local,at,domain,custom);return row;
+   });
    grid.append(subsection('Phone',phoneGroup),subsection('Email',emailGroup));
 
    const addressGroup=make('div',{class:'family-contact-address-fields'});
@@ -10377,4 +10396,15 @@ body.setup-mode #patientSetup .family-add-contact-button{display:flex!important;
 <style id="fetchvet-family-remove-contact">
 body.setup-mode #patientSetup .family-remove-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:10px 0 0;padding:6px 12px;border:1px solid #e5dce9;border-radius:9px;background:#fff;color:#765f82;font:600 12px Arial,Helvetica,sans-serif;cursor:pointer}
 body.setup-mode #patientSetup .family-remove-contact-button[hidden]{display:none!important}
+</style>
+
+<style id="fetchvet-family-phone-email-format">
+body.setup-mode #patientSetup .family-phone-row{grid-template-columns:minmax(0,1fr)!important}
+body.setup-mode #patientSetup .family-phone-row input{text-align:left!important;letter-spacing:.4px!important}
+body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(105px,.9fr)!important;gap:5px!important}
+body.setup-mode #patientSetup .family-email-row .family-email-at{align-self:center;color:#625271;font:700 15px Arial,sans-serif}
+body.setup-mode #patientSetup .family-email-row input,
+body.setup-mode #patientSetup .family-email-row select{min-width:0!important;width:100%!important}
+body.setup-mode #patientSetup .family-email-row input[hidden]{display:none!important}
+@media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
 </style>
