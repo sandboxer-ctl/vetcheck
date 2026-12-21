@@ -6402,5 +6402,51 @@ body.setup-mode #patientSetup textarea:focus{
 }
 </style>
 
+
+<style id="admission-weight-estimate-unknown-final">
+/* Keep lb/kg below the weight input; align both optional checkboxes on one baseline. */
+body.setup-mode #patientSetup .signalment-weight,
+body.setup-mode #patientSetup .signalment-sex{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-height:20px!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:block!important;width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle{
+ display:flex!important;width:112px!important;min-width:112px!important;max-width:112px!important;
+ flex:0 0 112px!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-estimate-option,
+body.setup-mode #patientSetup .signalment-sex .sex-unknown{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:6px!important;min-height:20px!important;height:20px!important;
+ margin-top:auto!important;margin-bottom:0!important;padding:0!important;
+ font-size:12px!important;line-height:20px!important;color:#555!important;
+ white-space:nowrap!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-estimate-option input,
+body.setup-mode #patientSetup .signalment-sex .sex-unknown input{
+ display:inline-block!important;appearance:auto!important;-webkit-appearance:checkbox!important;
+ width:16px!important;min-width:16px!important;max-width:16px!important;
+ height:16px!important;min-height:16px!important;max-height:16px!important;
+ flex:0 0 16px!important;margin:0!important;padding:0!important;
+ accent-color:#9299eb!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-unknown{align-self:flex-start!important}
+</style>
+
 </body>
 </html>
