@@ -4906,6 +4906,20 @@ body{background:
 #patientSetup .fetchvet-static-clock .cageside-start-time-controls{max-width:none!important}
 #patientSetup .fetchvet-static-clock .cageside-start-time-field{flex:1 1 180px!important;min-width:0!important}
 
+/* Match individual diagnostic time selectors to the compact Vitals option. */
+#patientSetup .bloodwork-order .cageside-individual-start-time,
+#patientSetup .imaging-order .cageside-individual-start-time{
+ width:max-content!important;max-width:100%!important;flex:0 0 auto!important;
+}
+#patientSetup .bloodwork-order .cageside-individual-start-time .cageside-start-time-controls,
+#patientSetup .imaging-order .cageside-individual-start-time .cageside-start-time-controls{
+ display:flex!important;grid-template-columns:none!important;
+ width:190px!important;max-width:190px!important;min-width:0!important;
+}
+#patientSetup .bloodwork-order .cageside-individual-start-time .cageside-start-time-picker,
+#patientSetup .imaging-order .cageside-individual-start-time .cageside-start-time-picker{
+ flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
+}
 /* Home-page color stays clipped to each component's own outline. */
 #homePage,#homePage *{box-sizing:border-box!important}
 #homePage .home-patient,#homePage .home-empty,#homePage .home-sort,#homePage .home-search,#homePage .home-action-icon,#homePage .home-category-nav button{
