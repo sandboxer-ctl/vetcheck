@@ -1662,6 +1662,26 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 #patientSetup .imaging-cascade select option{white-space:normal}
 #patientSetup .imaging-cascade [hidden]{display:none!important}
 @media(max-width:420px){#patientSetup .imaging-cascade{gap:6px}#patientSetup .imaging-cascade>.setup-field{font-size:11px}#patientSetup .imaging-cascade select{height:38px;min-height:38px;font-size:12px;padding-left:9px;padding-right:28px}}
+</style><style id="fetchvet-age-unit-labels-below-inputs">
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
+ display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+ justify-content:flex-start!important;gap:12px!important;min-height:0!important;
+ flex-wrap:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-field{
+ display:flex!important;flex:0 0 92px!important;flex-direction:column!important;
+ align-items:stretch!important;gap:5px!important;width:92px!important;min-width:0!important;
+ margin:0!important;padding:0!important;font-size:12px!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-field input{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ flex:none!important;box-sizing:border-box!important;text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-field span{
+ display:block!important;width:100%!important;text-align:center!important;
+ font-size:12px!important;line-height:1.2!important;color:#625271!important;
+ white-space:nowrap!important;
+}
 </style></head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -1698,7 +1718,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Enter weight" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
+    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><label class="age-unit-field"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>Years</span></label><label class="age-unit-field"><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>Months</span></label></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label">Status<select class="sex-status-select" aria-label="Reproductive status"><option value="U" selected>Unknown</option><option value="fixed">Fixed</option><option value="intact">Intact</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">Pet Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
