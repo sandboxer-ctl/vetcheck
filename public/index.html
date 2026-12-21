@@ -8171,10 +8171,6 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
     if(input){
      input.placeholder='client name or id number';
      input.setAttribute('aria-label','client name or id number');
-     if(!clientField.querySelector('.patient-client-field-label')){
-      const label=document.createElement('span');label.className='patient-client-field-label';label.textContent='client';
-      clientField.insertBefore(label,input);
-     }
     }
    }
    makeAdmissionAccordion('client-family','CLIENT/FAMILY CONTACT',[familyField,clientField]);
