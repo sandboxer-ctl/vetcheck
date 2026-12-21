@@ -8123,39 +8123,17 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const color=document.createElement('label');color.className='setup-field patient-color-field';
   color.innerHTML='<select name="coatColor" aria-label="Coat color" required><option value="" selected disabled>select color</option></select>';
   colorBody.append(colorTitle,color);
-  const specialMarkingsWrap=document.createElement('label');
-  specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
-  specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>special markings?</span>';
-  const specialMarkingsCheck=specialMarkingsWrap.querySelector('input');
-  let specialMarkingsComment=null;
-  specialMarkingsCheck.addEventListener('change',()=>{
-   if(specialMarkingsCheck.checked){
-    if(!specialMarkingsComment){
-     specialMarkingsComment=document.createElement('div');
-     specialMarkingsComment.className='setup-field patient-markings-description';
-     const comment=document.createElement('textarea');
-     comment.name='specialMarkingsDescription';
-     comment.rows=2;
-     comment.placeholder='Description';
-     comment.setAttribute('aria-label','special markings comment');
-     specialMarkingsComment.append(comment);
-    }
-    specialMarkingsWrap.insertAdjacentElement('afterend',specialMarkingsComment);
-   }else if(specialMarkingsComment){
-    specialMarkingsComment.remove();
-    specialMarkingsComment.querySelector('textarea').value='';
-   }
-  });
-  colorBody.append(specialMarkingsWrap);
   colorSection.append(colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
   colorSection.style.gridColumn='1 / -1';colorSection.style.gridRow='7';
   const patientIdField=root.querySelector('.signalment-id');
-  if(patientIdField){patientIdField.style.display='grid';patientIdField.style.gridColumn='1 / -1';patientIdField.style.gridRow='8';colorSection.insertAdjacentElement('afterend',patientIdField);}
+  if(patientIdField)patientIdField.remove();
+  const clientField=root.querySelector('.signalment-client-id');
+  if(clientField)clientField.remove();
   const clientAccordion=root.querySelector('.signalment-group-accordion[data-group="client"]');
-  if(clientAccordion){clientAccordion.style.gridColumn='1 / -1';clientAccordion.style.gridRow='9';}
+  if(clientAccordion)clientAccordion.remove();
   }
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
