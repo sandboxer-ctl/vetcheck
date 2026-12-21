@@ -1571,6 +1571,31 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  -webkit-text-fill-color:transparent!important;color:transparent!important;
 }
 </style>
+<style id="cageside-diagnostics-vitals-clock-parity">
+#patientSetup .diagnostic-group-title{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;flex-wrap:wrap!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time{
+ display:flex!important;flex:1 1 100%!important;align-items:flex-end!important;
+ justify-content:space-between!important;gap:10px!important;width:100%!important;
+ margin:8px 0 10px!important;padding:10px!important;
+ border:1px solid rgba(194,199,229,.5)!important;border-radius:12px!important;
+ background:linear-gradient(105deg,rgba(245,241,255,.82),rgba(239,235,252,.72) 55%,rgba(248,246,255,.78))!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-field{
+ flex:1 1 auto!important;min-width:0!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-controls{
+ width:100%!important;max-width:230px!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-apply{
+ padding-bottom:8px!important;
+}
+@media(max-width:390px){
+ #patientSetup .diagnostic-group-title>.cageside-section-start-time{gap:7px!important;padding:8px!important}
+}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -4596,8 +4621,12 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  // Diagnostics: independent Apply to all clocks for Bloodwork and Imaging.
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  const configureRows=(host,key,list,selector,label)=>{
-  if(!host||host.querySelector('[data-start-group="'+key+'"]'))return;
-  const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
+  if(!host||!list)return;
+  // Reuse only a fully initialized group. Remove stale placeholder groups left by older builds.
+  let group=host.querySelector(':scope > [data-start-group="'+key+'"]');
+  if(group&&!group.querySelector('.cageside-start-time-field')){group.remove();group=null;}
+  if(group)return;
+  group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
   const master=addClock(group,key+'SectionStartTime',label);
   const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
   const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
@@ -4774,70 +4803,5 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  }
 }
 </style>
-<script id="cageside-heading-clock-rescue-v1">
-(()=>{
- const boot=()=>{
-  const root=document.getElementById('patientSetup'),form=document.getElementById('patientSetupForm');
-  if(!root||!form)return;
-  const title=(section)=>section?.querySelector(':scope > .treatment-subhead');
-  const getSection=(label)=>[...form.querySelectorAll('.treatment-subsection')].find(x=>x.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()===label);
-  const ensure=(host,key,label)=>{
-   if(!host)return;
-   let group=form.querySelector('[data-start-group="'+key+'"]');
-   if(!group){
-    group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
-    const clockHost=document.createElement('div');clockHost.className='cageside-clock-host';group.append(clockHost);
-    if(window.cagesideCreateStartClock)window.cagesideCreateStartClock(clockHost,key+'RescueClock',label,key+'StartTime');
-    else{
-     const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷ Start time';
-     const input=document.createElement('input');input.type='time';input.step='900';input.name=key+'StartTime';
-     clockHost.append(caption,input);
-    }
-    const applyLabel=document.createElement('label');applyLabel.className='cageside-start-time-apply';
-    const check=document.createElement('input');check.type='checkbox';check.checked=true;check.name=key+'ApplyStartTimeToAll';
-    applyLabel.append(check,document.createTextNode('Apply to all'));group.append(applyLabel);
-   }
-   if(group.parentElement!==host)host.append(group);
-   group.style.setProperty('display','flex','important');
-   group.style.setProperty('visibility','visible','important');
-  };
-  const diagnostic=getSection('DIAGNOSTICS');
-  if(diagnostic){
-   const groups=diagnostic.querySelectorAll('.diagnostic-group');
-   ensure(groups[0]?.querySelector('.diagnostic-group-title'),'bloodwork','Bloodwork');
-   ensure(groups[1]?.querySelector('.diagnostic-group-title'),'imaging','Imaging');
-  }
-  const fluid=getSection('FLUID ORDERS');if(fluid)ensure(title(fluid),'fluidorders','Fluid Orders');
-  const meds=getSection('MEDICATIONS');if(meds)ensure(title(meds),'medications','Medications');
-  const other=[...form.querySelectorAll('.treatment-subsection')].find(x=>x.classList.contains('treatment-other-section'));if(other)ensure(title(other),'other','Other');
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
- const root=document.getElementById('patientSetup');
- if(root){const observer=new MutationObserver(()=>boot());observer.observe(root,{childList:true,subtree:true});}
-})();
-</script>
-<style id="cageside-heading-clock-rescue-style">
-#patientSetup .diagnostic-group-title,#patientSetup .treatment-subhead{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- flex-wrap:wrap!important;gap:8px!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time,
-#patientSetup .treatment-subhead>.cageside-section-start-time{
- display:flex!important;flex:1 1 230px!important;align-items:center!important;
- justify-content:space-between!important;gap:8px!important;width:100%!important;
- margin:5px 0 2px!important;padding:6px 8px!important;
- border:1px solid #d8e8f5!important;border-radius:10px!important;
- background:linear-gradient(105deg,#e5f1ff 0%,#edf7ff 65%,#eff9fa 100%)!important;
-}
-#patientSetup .cageside-section-start-time .cageside-clock-host{display:flex!important;flex:1 1 120px!important;min-width:0!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-field{flex:1 1 120px!important;min-width:0!important;gap:2px!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-caption{font-size:10px!important;white-space:nowrap!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-controls{max-width:none!important;min-height:34px!important;padding:2px 5px!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-picker{height:28px!important;min-height:28px!important;font-size:13px!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-apply{padding:0!important;font-size:10px!important}
-#patientSetup .cageside-section-start-time .cageside-start-time-apply input{width:17px!important;height:17px!important}
-@media(min-width:600px){
- #patientSetup .diagnostic-group-title>.cageside-section-start-time,
- #patientSetup .treatment-subhead>.cageside-section-start-time{flex:0 1 280px!important;width:auto!important;margin:0 0 0 auto!important}
-}
-</style>
+
+
