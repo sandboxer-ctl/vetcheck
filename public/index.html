@@ -7319,6 +7319,8 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
    if(mix()){
     const vals=species.value==='Canine'?['Toy','Mini','Small','Medium','Large','XLarge']:species.value==='Feline'?['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']:[];
     breed.innerHTML='<option value="">Select</option>'+vals.map(v=>'<option>'+v+'</option>').join('');
+   }else{
+    [...breed.options].forEach(option=>{const value=option.value.toLowerCase();if(!value)return;if(species.value==='Canine'&&(/mix|mixed breed|all-american|shelter|unknown|not listed/.test(value)))option.remove();if(species.value==='Feline'&&(/domestic|mixed breed|unknown|not listed/.test(value)))option.remove();});
    }
   };
   root.querySelectorAll('[data-breed-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshBreedMode,0)));
