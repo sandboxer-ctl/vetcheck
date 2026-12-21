@@ -10224,6 +10224,11 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const otherName=make('input',{type:'text',name:'additionalMembers',placeholder:'e.g. Specialist(s)','aria-label':'Other team members',class:'team-entry'});
    otherSection.content.append(field('',otherName));
    team.append(otherSection.details);
+
+   const primaryDvmSection=subsection('PRIMARY DVM');
+   const primaryDvm=make('input',{type:'text',name:'primaryDVM',placeholder:'Clinic Name or DVM Name','aria-label':'Primary DVM',class:'team-entry'});
+   primaryDvmSection.content.append(field('',primaryDvm));
+   team.append(primaryDvmSection.details);
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
