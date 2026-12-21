@@ -2150,7 +2150,11 @@ document.addEventListener('click',e=>{
 
  refreshBreeds();
  speciesSelect.addEventListener('change',refreshBreeds);
- [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
+ // Optional custom-unit control: this legacy field is not present in the current admission form.
+ [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>{
+  const unitControl=form.elements.namedItem(u),customControl=form.elements.namedItem(c);
+  if(unitControl&&customControl)unitControl.addEventListener('change',()=>customControl.hidden=unitControl.value!=='other');
+ });
  // Bind directly to the two unit buttons after the admission form is available.
  const weightInput=form.elements.namedItem('weight');
  form.querySelectorAll('[data-setup-weight]').forEach(button=>{
