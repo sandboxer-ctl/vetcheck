@@ -3282,6 +3282,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const fields=[...root.querySelectorAll('input[type="time"][name^="vital"][name$="StartTime"],input[type="time"][name="vitalsBulkStartTime"]')];
+ let clockMode='12h';
  const makeSwitch=(initial,values,cls,label,onChange)=>{
   const box=document.createElement('span');box.className=cls;box.setAttribute('role','group');box.setAttribute('aria-label',label);
   let current=initial;const buttons={};
@@ -3289,22 +3290,28 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   function sync(){Object.entries(buttons).forEach(([value,btn])=>{btn.classList.toggle('active',value===current);btn.setAttribute('aria-pressed',String(value===current));});}
   return {box,get:()=>current,set:value=>{current=value;sync();}};
  };
+ const formatSwitch=makeSwitch(clockMode,['12h','24h'],'time-format-switch','Time format',next=>{clockMode=next;fields.forEach(input=>input._vitalTime?.refresh());});
+ const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
+ const formatLabel=document.createElement('span');formatLabel.textContent='TIME FORMAT';
+ formatRow.append(formatLabel,formatSwitch.box);
+ const vitals=root.querySelector('.diagnostic-vitals');
+ const bulkWrap=root.querySelector('.vitals-bulk-start');
+ if(vitals&&bulkWrap)vitals.insertBefore(formatRow,bulkWrap);
  const wrap=(input)=>{
   const box=document.createElement('span');box.className='vital-time-control';
   const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label','Start time');
-  let mode='12h',period='AM';
-  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(mode==='24h'?h:(h%12)+(period==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=mode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const populate=()=>{const previous=current24();text.replaceChildren(new Option('Select time',''));const start=mode==='24h'?0:1,end=mode==='24h'?23:12;for(let h=start;h<=end;h++){for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}}setFrom24(previous);};
-  if(input.value){const [h,m]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
+  let period='AM';
+  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(clockMode==='24h'?h:(h%12)+(period==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+  const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=clockMode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+  const populate=()=>{const previous=current24();text.replaceChildren(new Option('Select time',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(previous);};
+  if(input.value){const [h]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
   const ampm=makeSwitch(period,['AM','PM'],'ampm-switch','AM or PM',()=>sync());
-  const format=makeSwitch(mode,['12h','24h'],'time-format-switch','12 or 24 hour time',next=>{mode=next;populate();ampm.box.hidden=mode==='24h';sync();});
   const initial=input.value||'';input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
-  box.append(text,ampm.box,format.box,input);input.parentNode.insertBefore(box,input);
-  populate();if(initial)setFrom24(initial);ampm.box.hidden=mode==='24h';
-  function sync(){const value=current24();if(!value){input.value='';return;}input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
+  box.append(text,ampm.box,input);input.parentNode.insertBefore(box,input);
+  populate();if(initial)setFrom24(initial);ampm.box.hidden=clockMode==='24h';
+  function sync(){const value=current24();ampm.box.hidden=clockMode==='24h';if(!value){input.value='';return;}input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
   text.addEventListener('change',sync);
-  input._vitalTime={text,period:ampm,format,get value(){return input.value;},set:value=>{setFrom24(value);ampm.set(period);sync();}};
+  input._vitalTime={text,period:ampm,get value(){return input.value;},refresh:()=>{const value=input.value;populate();if(value)setFrom24(value);ampm.set(period);ampm.box.hidden=clockMode==='24h';},set:value=>{setFrom24(value);ampm.set(period);sync();}};
  };
  fields.forEach(wrap);
  fields.filter(x=>x.name!=='vitalsBulkStartTime').forEach(input=>{const row=input.closest('.vital-measure'),label=input.closest('.vital-start-time');if(row&&label)row.append(label);});
@@ -3822,7 +3829,76 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .ampm-switch[hidden]{display:none!important}
 #patientSetup .vital-time-text{flex:0 0 124px!important;width:124px!important;min-width:124px!important;max-width:124px!important}
 </style>
-</body>
+
+<style id="cageside-unified-subsection-style">
+#patientSetup details.setup-card,
+#patientSetup details.setup-subsection-accordion,
+#patientSetup details.diagnostic-vitals-accordion,
+#patientSetup details.diagnostic-group-accordion,
+#patientSetup details.fluid-order-block,
+#patientSetup details.bp-settings-accordion{
+ display:block!important;overflow:hidden!important;min-width:0!important;
+ border:1px solid #e5eaf0!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#fff 0%,#fcfdff 68%,#fbfaff 100%)!important;
+ box-shadow:0 2px 9px rgba(76,102,128,.045)!important;
+ margin:0 0 10px!important;padding:0!important;
+}
+#patientSetup details.setup-subsection-accordion,
+#patientSetup details.diagnostic-vitals-accordion,
+#patientSetup details.diagnostic-group-accordion,
+#patientSetup details.fluid-order-block,
+#patientSetup details.bp-settings-accordion{margin:7px 0!important}
+#patientSetup details>summary.setup-accordion-head,
+#patientSetup details>summary.setup-subsection-head,
+#patientSetup details>summary.setup-nested-summary,
+#patientSetup details>summary.fluid-order-summary{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:12px!important;width:100%!important;
+ min-height:48px!important;margin:0!important;padding:12px 14px!important;
+ border:0!important;background:linear-gradient(105deg,rgba(239,233,255,.55),rgba(231,244,255,.52) 55%,rgba(233,249,242,.42))!important;
+ color:#40576b!important;cursor:pointer!important;list-style:none!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+#patientSetup details>summary.setup-accordion-head strong,
+#patientSetup details>summary.setup-subsection-head strong,
+#patientSetup details>summary.setup-nested-summary strong,
+#patientSetup details>summary.fluid-order-summary strong{
+ color:#40576b!important;font:700 11px/1.25 Arial,sans-serif!important;letter-spacing:.075em!important;
+}
+#patientSetup details>summary .setup-accordion-mark,
+#patientSetup details>summary .setup-nested-mark,
+#patientSetup details>summary:after{
+ flex:0 0 25px!important;width:25px!important;height:25px!important;
+ display:grid!important;place-items:center!important;border-radius:50%!important;
+ background:linear-gradient(135deg,#eee7ff,#e3f3ff 55%,#e1f7ef)!important;
+ color:#786bb1!important;font:400 18px/1 Arial,sans-serif!important;
+}
+#patientSetup details:not([open])>.setup-accordion-body,
+#patientSetup details:not([open])>.setup-subsection-body,
+#patientSetup details:not([open])>.setup-nested-body,
+#patientSetup details:not([open])>.fluid-order-body{display:none!important}
+#patientSetup details>.setup-accordion-body,
+#patientSetup details>.setup-subsection-body,
+#patientSetup details>.setup-nested-body,
+#patientSetup details>.fluid-order-body{
+ box-sizing:border-box!important;min-width:0!important;padding:12px!important;
+ border-top:1px solid #edf0f5!important;background:#fff!important;
+}
+#patientSetup .vitals-format-row{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;margin:0 0 9px!important;padding:8px 10px!important;
+ border:1px solid #e5eaf0!important;border-radius:10px!important;
+ background:linear-gradient(105deg,#f7f4ff,#f2f8ff 58%,#f2fbf6)!important;
+}
+#patientSetup .vitals-format-row>span:first-child{
+ color:#718092!important;font:700 10px Arial,sans-serif!important;letter-spacing:.07em!important;
+}
+#patientSetup .time-format-switch{display:inline-flex!important;gap:3px!important;padding:3px!important;border:1px solid #dce5ec!important;border-radius:9px!important;background:#fff!important}
+#patientSetup .time-format-switch-option{min-width:42px!important;height:29px!important;padding:3px 7px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#718292!important;font:700 11px Arial,sans-serif!important}
+#patientSetup .time-format-switch-option.active{background:linear-gradient(120deg,#eee7ff,#e4f2ff)!important;color:#456d92!important}
+#patientSetup .vital-time-control{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
+#patientSetup .ampm-switch[hidden]{display:none!important}
+</style></body>
 </html>
 
 /* All unselected dropdown prompts stay muted until a real choice is made. */
