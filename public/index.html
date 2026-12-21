@@ -8395,6 +8395,32 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  }
 })();
 </script>
+<script id="fetchvet-final-admission-order-fix">
+(()=>{
+ const apply=()=>{
+  const root=document.getElementById('patientSetup');
+  const grid=root?.querySelector('.setup-signalment-grid');
+  if(!grid)return;
+  const order=['patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'];
+  order.forEach(name=>{
+   const section=grid.querySelector(':scope > .signalment-group-accordion[data-group="'+name+'"]');
+   if(section)grid.append(section);
+  });
+  grid.style.setProperty('display','flex','important');
+  grid.style.setProperty('flex-direction','column','important');
+  grid.style.setProperty('align-items','stretch','important');
+  grid.style.setProperty('gap','9px','important');
+  [...grid.children].forEach(section=>{
+   section.style.setProperty('order','0','important');
+   section.style.setProperty('width','100%','important');
+   section.style.setProperty('grid-column','auto','important');
+   section.style.setProperty('grid-row','auto','important');
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});
+ else apply();
+})();
+</script>
 <style id="patient-admission-layout-refresh-style">
 /* Horizontal, distinct section gradients: Patient Info, Status, Care Team, Care Plan. */
 body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head{
