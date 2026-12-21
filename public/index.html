@@ -8105,7 +8105,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   let type=breedField.querySelector('.breed-type-toggle');
   if(!type){
    type=document.createElement('div');type.className='breed-type-toggle';
-   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">purebred</button>';
+   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
    type.classList.add('setup-role-toggle');
    const breedRow=breedField.querySelector('.breed-control-row');
    if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
@@ -10289,4 +10289,9 @@ body.setup-mode #patientSetup .patient-special-markings-option,
 body.setup-mode #patientSetup .patient-special-markings-option span {
   text-transform: none !important;
 }
+</style>
+
+<style id="fetchvet-breed-toggle-capitalization">
+body.setup-mode #patientSetup [data-breed-type="mix"],
+body.setup-mode #patientSetup [data-breed-type="purebred"] { text-transform: none !important; }
 </style>
