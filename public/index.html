@@ -5139,12 +5139,20 @@ body.setup-mode #patientSetup .fluid-order-summary{
 #homePage .home-action-icon{border:1px solid #d4e6e2!important;background:linear-gradient(135deg,#e6f2fb 0%,#e2f1e8 100%)!important;color:#397e83!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
 #homePage .home-category-nav button.active{border:1px solid #c9e2f8!important;background:linear-gradient(135deg,#e5f1ff 0%,#e1f5ff 100%)!important;color:#347bb0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)!important}
 
-/* cool blue gradient for the actual dashboard cards */
-body:not(.setup-mode) .summary>.metric,
-body:not(.setup-mode) .panel,
-body:not(.setup-mode) .patient.cageside-patient{
- background:linear-gradient(120deg,#eaf5ff 0%,#dceeff 52%,#d8f3ff 100%)!important;
- border:1px solid #b9dafa!important;
- box-shadow:0 6px 18px rgba(65,145,220,.13),inset 0 1px 0 rgba(255,255,255,.85)!important;
+/* Main patient-admission page: visible cool-blue gradient cards.
+   These are the .setup-card elements shown while body.setup-mode is active. */
+body.setup-mode #patientSetup form>.setup-card{
+ background:linear-gradient(125deg,#e8f4ff 0%,#dceeff 52%,#d8f1ff 100%)!important;
+ border:1px solid #b7d8f3!important;
+ border-radius:16px!important;
+ box-shadow:0 6px 18px rgba(65,145,220,.12),inset 0 1px 0 rgba(255,255,255,.88)!important;
+}
+body.setup-mode #patientSetup form>.setup-card>.setup-card-head{
+ background:linear-gradient(110deg,#dceeff 0%,#d8edff 58%,#dff5ff 100%)!important;
+ border-bottom:1px solid rgba(137,184,222,.28)!important;
+}
+body.setup-mode #patientSetup form>.setup-card .setup-subsection-head,
+body.setup-mode #patientSetup form>.setup-card .treatment-subhead{
+ background:linear-gradient(110deg,#e0efff 0%,#dceeff 58%,#e0f5ff 100%)!important;
 }
 </style>
