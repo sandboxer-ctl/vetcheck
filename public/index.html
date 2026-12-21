@@ -4920,6 +4920,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   const group=list?.closest('.diagnostic-group');
   const title=group?.querySelector(':scope > .diagnostic-group-title');
   if(!list||!group||!title)return;
+  group.querySelectorAll(':scope > .cageside-section-start-time').forEach(node=>node.remove());
   let panel=title.querySelector(':scope > .fetchvet-diagnostic-clock');
   if(!panel){
    panel=document.createElement('div');panel.className='fetchvet-diagnostic-clock';
