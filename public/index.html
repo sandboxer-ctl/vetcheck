@@ -1693,56 +1693,12 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      </div>
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <label class="setup-field bloodwork-option-field">Option<select name="imagingType" aria-label="Imaging option">
-        <optgroup label="Radiographs · Thorax">
-         <option>Thoracic radiographs - 2 view</option><option>Thoracic radiographs - 3 view</option><option>Thoracic radiographs - right lateral</option><option>Thoracic radiographs - left lateral</option><option>Thoracic radiographs - DV</option><option>Thoracic radiographs - VD</option>
-        </optgroup>
-        <optgroup label="Radiographs · Abdomen">
-         <option>Abdominal radiographs - 2 view</option><option>Abdominal radiographs - 3 view</option><option>Abdominal radiographs - right lateral</option><option>Abdominal radiographs - left lateral</option><option>Abdominal radiographs - VD</option><option>Abdominal radiographs - GDV series</option>
-        </optgroup>
-        <optgroup label="Radiographs · Pelvis and hips">
-         <option>Pelvic radiographs</option><option>Hip radiographs</option><option>OFA hip radiographs</option><option>Sacroiliac radiographs</option>
-        </optgroup>
-        <optgroup label="Radiographs · Forelimbs">
-         <option>Shoulder radiographs</option><option>Humerus radiographs</option><option>Elbow radiographs</option><option>Radius and ulna radiographs</option><option>Carpus and manus radiographs</option><option>Digits radiographs - forelimb</option>
-        </optgroup>
-        <optgroup label="Radiographs · Hindlimbs">
-         <option>Femur radiographs</option><option>Stifle radiographs</option><option>Tibia and fibula radiographs</option><option>Tarsus and pes radiographs</option><option>Digits radiographs - hindlimb</option>
-        </optgroup>
-        <optgroup label="Radiographs · Spine">
-         <option>Cervical spine radiographs</option><option>Thoracic spine radiographs</option><option>Lumbar spine radiographs</option><option>Lumbosacral spine radiographs</option><option>Complete spinal radiographs</option>
-        </optgroup>
-        <optgroup label="Radiographs · Head and neck">
-         <option>Skull radiographs</option><option>Dental radiographs</option><option>Nasal cavity radiographs</option><option>Pharynx and larynx radiographs</option>
-        </optgroup>
-        <optgroup label="Radiographs · Other regions">
-         <option>Whole-body radiographs</option><option>Orthopedic screening radiographs</option><option>Other radiographic region</option>
-        </optgroup>
-        <optgroup label="Ultrasound · Abdomen">
-         <option>Complete abdominal ultrasound</option><option>Focused abdominal ultrasound (AFAST)</option><option>Urinary tract ultrasound</option><option>Reproductive ultrasound</option><option>Pregnancy ultrasound</option>
-        </optgroup>
-        <optgroup label="Ultrasound · Thorax">
-         <option>Thoracic ultrasound</option><option>Focused thoracic ultrasound (TFAST)</option><option>Pleural ultrasound</option><option>Lung ultrasound</option>
-        </optgroup>
-        <optgroup label="Ultrasound · Cardiac (Echo)">
-         <option>Complete echocardiogram</option><option>Focused cardiac ultrasound</option><option>Doppler echocardiography</option><option>Recheck echocardiogram</option>
-        </optgroup>
-        <optgroup label="Ultrasound · Musculoskeletal">
-         <option>Musculoskeletal ultrasound</option><option>Tendon and ligament ultrasound</option><option>Joint ultrasound</option>
-        </optgroup>
-        <optgroup label="Ultrasound · Other">
-         <option>Ocular ultrasound</option><option>Cervical ultrasound</option><option>Ultrasound-guided procedure</option><option>Other ultrasound region</option>
-        </optgroup>
-        <optgroup label="Advanced · CT">
-         <option>Head CT</option><option>Thoracic CT</option><option>Abdominal CT</option><option>Pelvic CT</option><option>Spinal CT</option><option>Musculoskeletal CT</option><option>Whole-body CT</option><option>CT angiography</option>
-        </optgroup>
-        <optgroup label="Advanced · MRI">
-         <option>Brain MRI</option><option>Spinal MRI</option><option>Musculoskeletal MRI</option><option>Joint MRI</option><option>Abdominal MRI</option><option>Other MRI region</option>
-        </optgroup>
-        <optgroup label="Advanced · Scope">
-         <option>Upper gastrointestinal endoscopy</option><option>Colonoscopy</option><option>Bronchoscopy</option><option>Rhinoscopy</option><option>Cystoscopy</option><option>Arthroscopy</option><option>Laryngoscopy</option><option>Other endoscopic procedure</option>
-        </optgroup>
-       </select></label>
+       <div class="setup-field bloodwork-option-field imaging-cascade">
+        <label class="setup-field">Category<select name="imagingCategory" aria-label="Imaging category"><option value="">Select category</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="Advanced">Advanced</option></select></label>
+        <label class="setup-field imaging-body-wrap" hidden>Body part / modality<select name="imagingBodyPart" aria-label="Imaging body part" disabled><option value="">Select body part</option></select></label>
+        <label class="setup-field imaging-detail-wrap" hidden>Study<select name="imagingDetail" aria-label="Imaging study" disabled><option value="">Select study</option></select></label>
+        <input type="hidden" name="imagingType" value="">
+       </div>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
        <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
@@ -3394,8 +3350,55 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </style>
 <script id="imaging-order-behavior">
 (function(){
- function sync(row){const sel=row.querySelector('select[name="imagingType"]'),wrap=row.querySelector('.imaging-custom-wrap'),input=row.querySelector('input[name="imagingCustom"]');if(!sel||!wrap)return;const show=sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
- document.addEventListener('change',e=>{if(e.target.matches('#imagingOrderList select[name="imagingType"]'))sync(e.target.closest('[data-imaging-order]'));});
+ const catalog={
+  "Radiographs":{
+   "Thorax":["2-view thoracic radiographs","3-view thoracic radiographs","Right lateral thoracic radiograph","Left lateral thoracic radiograph","DV thoracic radiograph","VD thoracic radiograph"],
+   "Abdomen":["2-view abdominal radiographs","3-view abdominal radiographs","Right lateral abdominal radiograph","Left lateral abdominal radiograph","VD abdominal radiograph","GDV series"],
+   "Pelvis and hips":["Pelvic radiographs","Hip radiographs","OFA hip radiographs","Sacroiliac radiographs"],
+   "Forelimbs":["Shoulder radiographs","Humerus radiographs","Elbow radiographs","Radius and ulna radiographs","Carpus and manus radiographs","Forelimb digits radiographs"],
+   "Hindlimbs":["Femur radiographs","Stifle radiographs","Tibia and fibula radiographs","Tarsus and pes radiographs","Hindlimb digits radiographs"],
+   "Spine":["Cervical spine radiographs","Thoracic spine radiographs","Lumbar spine radiographs","Lumbosacral spine radiographs","Complete spinal radiographs"],
+   "Head and neck":["Skull radiographs","Dental radiographs","Nasal cavity radiographs","Pharynx and larynx radiographs"],
+   "Other regions":["Whole-body radiographs","Orthopedic screening radiographs","Other radiographic region"]
+  },
+  "Ultrasound":{
+   "Abdomen":["Complete abdominal ultrasound","AFAST","Urinary tract ultrasound","Reproductive ultrasound","Pregnancy ultrasound"],
+   "Thorax":["Thoracic ultrasound","TFAST","Pleural ultrasound","Lung ultrasound"],
+   "Cardiac":["Complete echocardiogram (Echo)","Focused cardiac ultrasound","Doppler echocardiography","Recheck echocardiogram"],
+   "Musculoskeletal":["Musculoskeletal ultrasound","Tendon and ligament ultrasound","Joint ultrasound"],
+   "Other regions":["Ocular ultrasound","Cervical ultrasound","Ultrasound-guided procedure","Other ultrasound region"]
+  },
+  "Advanced":{
+   "CT":["Head CT","Thoracic CT","Abdominal CT","Pelvic CT","Spinal CT","Musculoskeletal CT","Whole-body CT","CT angiography"],
+   "MRI":["Brain MRI","Spinal MRI","Musculoskeletal MRI","Joint MRI","Abdominal MRI","Other MRI region"],
+   "Scope":["Upper gastrointestinal endoscopy","Colonoscopy","Bronchoscopy","Rhinoscopy","Cystoscopy","Arthroscopy","Laryngoscopy","Other endoscopic procedure"]
+  }
+ };
+ function fill(select,items,placeholder){select.replaceChildren(new Option(placeholder,''));items.forEach(item=>select.add(new Option(item,item)));}
+ function sync(row){
+  const category=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),bodyWrap=row.querySelector('.imaging-body-wrap'),detailWrap=row.querySelector('.imaging-detail-wrap'),final=row.querySelector('[name="imagingType"]'),customWrap=row.querySelector('.imaging-custom-wrap'),custom=row.querySelector('[name="imagingCustom"]');
+  if(!category||!body||!detail||!final)return;
+  const groups=catalog[category.value]||{};
+  fill(body,Object.keys(groups),'Select body part / modality');body.disabled=!Object.keys(groups).length;body.value='';bodyWrap.hidden=!Object.keys(groups).length;
+  fill(detail,[],'Select study');detail.disabled=true;detailWrap.hidden=true;final.value='';
+  if(customWrap)customWrap.hidden=true;if(custom)custom.required=false;
+ }
+ function updateBody(row){
+  const category=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),detailWrap=row.querySelector('.imaging-detail-wrap'),final=row.querySelector('[name="imagingType"]');
+  const studies=catalog[category?.value]?.[body?.value]||[];
+  fill(detail,studies,'Select study');detail.disabled=!studies.length;detailWrap.hidden=!studies.length;final.value='';
+ }
+ function updateDetail(row){
+  const detail=row.querySelector('[name="imagingDetail"]'),final=row.querySelector('[name="imagingType"]'),customWrap=row.querySelector('.imaging-custom-wrap'),custom=row.querySelector('[name="imagingCustom"]');
+  final.value=detail.value||'';
+  const show=/^Other /.test(detail.value);if(customWrap)customWrap.hidden=!show;if(custom)custom.required=show;
+ }
+ document.addEventListener('change',e=>{
+  const row=e.target.closest('#imagingOrderList [data-imaging-order]');if(!row)return;
+  if(e.target.matches('[name="imagingCategory"]'))sync(row);
+  if(e.target.matches('[name="imagingBodyPart"]'))updateBody(row);
+  if(e.target.matches('[name="imagingDetail"]'))updateDetail(row);
+ });
  document.addEventListener('click',e=>{
   if(e.target.closest('#addImagingOrder')){const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);sync(row);}}
   const remove=e.target.closest('#imagingOrderList .imaging-remove');if(remove)remove.closest('[data-imaging-order]')?.remove();
