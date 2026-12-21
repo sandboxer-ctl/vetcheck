@@ -9978,7 +9978,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   updateColors();
   species?.addEventListener('change',updateColors);
 
-  // Rebuild FAMILY CONTACT with separate repeatable phone/email rows and full contacts.
+  // FAMILY CONTACT: primary flag, client name, repeatable phone/email, and postal address.
   const family=$('[data-group="family-contact"]');
   const familyBody=family?.querySelector('.signalment-group-body');
   if(familyBody&&!familyBody.dataset.refreshed){
@@ -9986,87 +9986,54 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const grid=make('div',{class:'family-contact-grid'});
    const field=(caption,name,placeholder,type='text',autocomplete='')=>{
     const wrap=make('label',{class:'family-contact-field'});
-    const title=make('span',{},caption);const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
+    const title=make('span',{},caption);
+    const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
     if(autocomplete)input.autocomplete=autocomplete;
     wrap.append(title,input);return wrap;
    };
-   const first=field('First Name','clientFirstName','First Name','text','given-name');
-   const last=field('Last Name','clientLastName','Last Name','text','family-name');
-   first.style.gridColumn='1';last.style.gridColumn='2';
-   grid.append(first,last);
    const primary=make('label',{class:'family-primary-row'});
-   const primaryRadio=make('input',{type:'radio',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
-   primaryRadio.checked=true;primary.append(primaryRadio,make('span',{},'Primary Contact'));grid.append(primary);
+   const primaryCheck=make('input',{type:'checkbox',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
+   primary.append(primaryCheck,make('span',{},'Primary Contact?'));
+   grid.append(primary);
+   const first=field('First Name','clientFirstName','Client Name','text','given-name');
+   const last=field('Last Name','clientLastName','Family Name','text','family-name');
+   first.style.gridColumn='1';last.style.gridColumn='2';grid.append(first,last);
 
-   const phoneList=make('div',{class:'family-repeat-list family-phone-list'});
-   const emailList=make('div',{class:'family-repeat-list family-email-list'});
-   const addRepeat=(list,caption,name,type,placeholder,auto)=>{
-    const addRow=(value='')=>{
+   const addRepeat=(caption,name,type,placeholder,autocomplete)=>{
+    const group=make('div',{class:'family-member-repeat'});
+    const list=make('div',{class:'family-repeat-list'});
+    const addRow=()=>{
      const row=make('div',{class:'family-repeat-row'});
-     const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});input.autocomplete=auto||'off';input.value=value;
+     const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
+     input.autocomplete=autocomplete||'off';
      const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
      remove.addEventListener('click',()=>{if(list.children.length>1)row.remove();else input.value='';});
      row.append(input,remove);list.append(row);
     };
     addRow();
-    const add=make('button',{type:'button',class:'family-add-button'},'+ Add '+caption);
-    add.addEventListener('click',()=>addRow());
-    const group=make('div');group.append(make('span',{class:'family-repeat-heading'},caption),list,add);return group;
+    const add=make('button',{type:'button',class:'family-add-button'},'+ Add Another');
+    add.addEventListener('click',addRow);
+    group.append(make('span',{class:'family-repeat-heading'},caption),list,add);
+    return group;
    };
-   const phoneGroup=addRepeat(phoneList,'Phone Number','familyPhone[]','tel','Phone Number','tel');
-   const emailGroup=addRepeat(emailList,'Email','familyEmail[]','email','Email','email');
+   const phoneGroup=addRepeat('Phone','familyPhone[]','tel','Phone Number','tel');
+   const emailGroup=addRepeat('Email','familyEmail[]','email','Email','email');
    grid.append(phoneGroup,emailGroup);
-   const street=field('Street Address','familyStreet','Street Address','text','street-address');street.classList.add('family-street');
-   const apt=field('Apartment Number','familyApartment','Apartment Number','text','address-line2');
+
+   const streetNumber=field('Street Number','familyStreetNumber','Street Number','text','address-line1');
+   const streetAddress=field('Street Address','familyStreet','Street Address','text','street-address');
+   streetNumber.classList.add('family-street-number');
+   streetAddress.classList.add('family-street');
+   grid.append(streetNumber,streetAddress);
    const city=field('City','familyCity','City','text','address-level2');
-   const state=make('label',{class:'family-contact-field'});state.append(make('span',{},'State'));
-   const stateSelect=make('select',{name:'familyState','aria-label':'state'});stateSelect.add(new Option('Select State',''));
-   const states='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
-   states.forEach(code=>stateSelect.add(new Option(code,code)));state.append(stateSelect);
-   const zip=field('ZIP Code','familyZip','ZIP Code','text','postal-code');zip.querySelector('input').inputMode='numeric';zip.querySelector('input').maxLength=10;
+   const state=make('label',{class:'family-contact-field'});
+   state.append(make('span',{},'ST'));
+   const stateInput=make('input',{type:'text',name:'familyState',placeholder:'ST','aria-label':'state','autocomplete':'address-level1'});
+   stateInput.maxLength=2;stateInput.autocapitalize='characters';state.append(stateInput);
+   const zip=field('ZIP','familyZip','ZIP','text','postal-code');
+   zip.querySelector('input').inputMode='numeric';zip.querySelector('input').maxLength=10;
    const bottom=make('div',{class:'family-address-bottom'});bottom.append(city,state,zip);
-   grid.append(street,apt,bottom);
-   const familyAdd=make('button',{type:'button',class:'family-add-button'},'+ Add Family Member');
-   const members=make('div',{class:'family-repeat-list'});
-   familyAdd.addEventListener('click',()=>{
-    const card=make('div',{class:'family-member-card'});
-    const row=make('div',{class:'family-contact-grid'});
-    const memberFirst=field('First Name','additionalFamilyFirstName[]','First Name');
-    const memberLast=field('Last Name','additionalFamilyLastName[]','Last Name');
-    row.append(memberFirst,memberLast);
-    const memberPrimary=make('label',{class:'family-primary-row'});
-    const radio=make('input',{type:'radio',name:'primaryFamilyContact','aria-label':'Primary contact'});radio.value='member-'+(members.children.length+1);
-    memberPrimary.append(radio,make('span',{},'Primary Contact'));row.append(memberPrimary);
-    const memberRepeat=(caption,name,type,placeholder,autocomplete)=>{
-     const group=make('div',{class:'family-member-repeat'});
-     const list=make('div',{class:'family-repeat-list'});
-     const addRow=()=>{
-      const line=make('div',{class:'family-repeat-row'});
-      const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});input.autocomplete=autocomplete||'off';
-      const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
-      remove.addEventListener('click',()=>{if(list.children.length>1)line.remove();else input.value='';});
-      line.append(input,remove);list.append(line);
-     };
-     addRow();
-     const add=make('button',{type:'button',class:'family-add-button'},'+ Add '+caption);
-     add.addEventListener('click',addRow);
-     group.append(make('span',{class:'family-repeat-heading'},caption),list,add);return group;
-    };
-    const memberPhone=memberRepeat('Phone Number','additionalFamilyPhone[]','tel','Phone Number','tel');
-    const memberEmail=memberRepeat('Email','additionalFamilyEmail[]','email','Email','email');
-    const memberStreet=field('Street Address','additionalFamilyStreet[]','Street Address','text','street-address');
-    const memberApt=field('Apartment Number','additionalFamilyApartment[]','Apartment Number','text','address-line2');
-    const memberCity=field('City','additionalFamilyCity[]','City','text','address-level2');
-    const memberState=field('State','additionalFamilyState[]','State');
-    const memberZip=field('ZIP Code','additionalFamilyZip[]','ZIP Code','text','postal-code');
-    const addr=make('div',{class:'family-address-bottom'});addr.append(memberCity,memberState,memberZip);
-    memberStreet.classList.add('family-street');
-    row.append(memberPhone,memberEmail,memberStreet,memberApt,addr);
-    const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove family member'},'Remove');
-    remove.addEventListener('click',()=>card.remove());
-    card.append(row,remove);members.append(card);
-   });
-   grid.append(familyAdd,members);
+   grid.append(bottom);
    familyBody.append(grid);
   }
 
