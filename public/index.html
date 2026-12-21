@@ -6838,3 +6838,54 @@ body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head p{
  color:#625b70!important;
 }
 </style>
+
+<style id="admission-subsection-controls-right-fit">
+/* Keep each subsection's choice/unit toggle at the far right without overflow. */
+body.setup-mode #patientSetup .signalment-group-body,
+body.setup-mode #patientSetup .signalment-group-body *{box-sizing:border-box!important;}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading>span{
+ flex:0 0 auto!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggle{
+ flex:0 0 142px!important;width:142px!important;min-width:142px!important;
+ max-width:142px!important;margin-left:auto!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-weight{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(72px,1fr) minmax(0,100px)!important;
+ align-items:center!important;gap:7px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle{
+ justify-self:end!important;margin-left:auto!important;
+ width:100px!important;min-width:100px!important;max-width:100px!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+ align-items:center!important;gap:7px!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex .sex-status-row{
+ grid-column:1 / -1!important;display:flex!important;
+ justify-content:space-between!important;align-items:center!important;
+ width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-body>.signalment-sex .sex-status-toggle{
+ margin-left:auto!important;flex:0 0 100px!important;width:100px!important;
+ min-width:100px!important;max-width:100px!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary .setup-accordion-mark{
+ margin-left:auto!important;flex:0 0 auto!important;
+}
+@media(max-width:380px){
+ body.setup-mode #patientSetup .signalment-group-body{padding:10px!important;}
+ body.setup-mode #patientSetup .signalment-group-body>.signalment-weight{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) 100px!important;gap:5px!important;
+ }
+ body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggle{
+  flex-basis:132px!important;width:132px!important;min-width:132px!important;max-width:132px!important;
+ }
+}
+</style>
