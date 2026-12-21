@@ -8169,27 +8169,29 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    if(input){input.placeholder='patient id';input.setAttribute('aria-label','patient id');}
    patientIdAccordion=makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField],colorSection);
   }
+  const identityAccordion=root.querySelector('.signalment-group-accordion[data-group="identity"]');
+  if(patientIdAccordion&&identityAccordion){
+   identityAccordion.parentNode.insertBefore(patientIdAccordion,identityAccordion);
+  }
   if(firstNameField&&familyField){
-   const familyAccordion=makeAdmissionAccordion('family-contact','FAMILY CONTACT',[firstNameField,familyField],colorSection);
-   const familyBody=familyAccordion.querySelector('.signalment-group-body');
-   const configureName=(field,labelText,placeholder,aria)=>{
-    if(!field)return;
-    [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
-    const input=field.querySelector('input');
-    if(!input)return;
-    input.placeholder=placeholder;input.setAttribute('aria-label',aria);
-    let label=field.querySelector('.name-field-label');
-    if(!label){label=document.createElement('span');label.className='name-field-label';field.insertBefore(label,input);}
-    label.textContent=labelText;
+   // Keep the patient's own name fields in PATIENT NAME. FAMILY CONTACT gets separate client details.
+   const contactFields=[];
+   const makeContactField=(labelText,name,placeholder,type='text',rows)=>{
+    const label=document.createElement('label');label.className='setup-field family-contact-field';
+    const caption=document.createElement('span');caption.textContent=labelText;
+    const input=type==='textarea'?document.createElement('textarea'):document.createElement('input');
+    if(type==='textarea'){input.rows=rows||2;input.name=name;input.placeholder=placeholder;}
+    else{input.type=type;input.name=name;input.placeholder=placeholder;}
+    input.setAttribute('aria-label',labelText.toLowerCase());
+    label.append(caption,input);contactFields.push(label);return label;
    };
-   configureName(firstNameField,'First Name','Client Name','client name');
-   configureName(familyField,'Last Name','Family Name','family name');
-   const contactGrid=document.createElement('div');contactGrid.className='family-contact-fields';
-   contactGrid.innerHTML=
-    '<input name="familyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="phone number" aria-label="phone number">'+
-    '<input name="familyEmail" type="email" inputmode="email" autocomplete="email" placeholder="email" aria-label="email">'+
-    '<textarea name="familyAddress" rows="2" autocomplete="street-address" placeholder="address" aria-label="address"></textarea>';
-   familyBody.append(contactGrid);
+   const clientFirst=makeContactField('First Name','clientFirstName','client name');
+   const clientLast=makeContactField('Last Name','clientLastName','family name');
+   const phone=makeContactField('Phone Number','familyPhone','phone number','tel');
+   const email=makeContactField('Email','familyEmail','email','email');
+   const address=makeContactField('Address','familyAddress','address','textarea',2);
+   const familyAccordion=makeAdmissionAccordion('family-contact','FAMILY CONTACT',contactFields,colorSection);
+   const familyBody=familyAccordion.querySelector('.signalment-group-body');
    const members=document.createElement('div');members.className='family-members-list';
    const addMember=document.createElement('button');addMember.type='button';addMember.className='family-member-add';addMember.textContent='+ add family member';
    addMember.addEventListener('click',()=>{
@@ -8200,18 +8202,17 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    });
    familyBody.append(members,addMember);
    const style=document.createElement('style');style.textContent=
-    '#patientSetup .family-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}'+
-    '#patientSetup .family-contact-fields input,#patientSetup .family-contact-fields textarea,#patientSetup .family-member-row input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px 11px;border:1px solid #e2d8eb;border-radius:9px;font:16px Arial,sans-serif;background:#fff}'+
-    '#patientSetup .family-contact-fields textarea{grid-column:1/-1;resize:vertical}'+
+    '#patientSetup .family-contact-field{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%;font:12px Arial,sans-serif;color:#625271}'+
+    '#patientSetup .family-contact-field input,#patientSetup .family-contact-field textarea,#patientSetup .family-member-row input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 11px;border:1px solid #e2d8eb;border-radius:9px;font:16px Arial,sans-serif;background:#fff}'+
+    '#patientSetup .family-contact-field textarea{resize:vertical}'+
+    '#patientSetup .family-contact-field:nth-child(5){grid-column:1/-1}'+
     '#patientSetup .family-members-list{display:grid;gap:8px;margin-top:10px}'+
     '#patientSetup .family-member-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:7px;align-items:center}'+
     '#patientSetup .family-member-add{margin-top:10px;min-height:38px;padding:8px 12px;border:1px solid #d9c9e8;border-radius:9px;background:#f5effa;color:#5b4670;font:600 13px Arial,sans-serif}'+
     '#patientSetup .family-member-remove{height:34px;border:1px solid #e2d8eb;border-radius:8px;background:#fff;color:#765d89;font-size:18px}';
    familyBody.append(style);
-   // Keep Patient ID directly above FAMILY CONTACT; COLOR remains immediately after BREED.
+   // Keep FAMILY CONTACT immediately after PATIENT ID; patient name remains its own accordion.
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',familyAccordion);
-   const emptyIdentity=root.querySelector('.signalment-group-accordion[data-group="identity"]');
-   if(emptyIdentity&&!emptyIdentity.querySelector('.signalment-group-body .setup-field'))emptyIdentity.remove();
   }
 
   }
