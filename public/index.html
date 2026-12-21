@@ -1953,7 +1953,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
    <details class="status-subsection" open><summary>Code Status</summary>
     <div class="status-subsection-body">
      <div class="status-code-location-row">
-      <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>Code Status</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status"><button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button><button type="button" data-cpr-status="no" aria-pressed="false">DNR</button><button type="button" data-cpr-status="unknown" aria-pressed="true">Unknown</button></span></div><input type="hidden" name="cprStatus" value="unknown"><input type="checkbox" id="cprUnknown" checked hidden></div>
+      <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>Code Status</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status"><button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button><button type="button" data-cpr-status="no" aria-pressed="false">DNR</button></span><label class="cpr-unknown-option" for="cprUnknown"><input type="checkbox" id="cprUnknown" checked>Unknown</label></div><input type="hidden" name="cprStatus" value="unknown"></div>
       <label class="setup-field setup-admission-select"><span>Location</span><select name="admissionType" aria-label="Location"><option value="" selected disabled>Choose location</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
      </div>
      <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom location<input name="customAdmission" placeholder="Enter location"></label>
@@ -8961,4 +8961,12 @@ body.setup-mode #patientSetup details.signalment-group-accordion[open]>.signalme
 body.setup-mode #patientSetup details.setup-team-accordion[open]>.signalment-group-summary .setup-accordion-mark:before{content:"−"!important}
 body.setup-mode #patientSetup details.signalment-group-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before,
 body.setup-mode #patientSetup details.setup-team-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before{content:"+"!important}
+</style>
+
+<style id="fetchvet-code-status-unknown-checkbox">
+body.setup-mode #patientSetup .setup-cpr-field .setup-primary-line{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{display:inline-flex!important;align-items:center!important;gap:4px!important}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0!important;padding:5px 8px!important;font:600 12px/1.2 Arial,Helvetica,sans-serif!important;color:#625271!important;white-space:nowrap!important}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option input{display:inline-block!important;width:16px!important;height:16px!important;min-height:16px!important;margin:0!important;accent-color:#9876c7!important}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{opacity:.42!important;cursor:not-allowed!important}
 </style>
