@@ -6613,9 +6613,9 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  if(!grid||grid.dataset.groupsMinimized==='1')return;
  grid.dataset.groupsMinimized='1';
  const groups=[
-  {title:'AGE',nodes:['.signalment-age'],area:'age'},
   {title:'PATIENT NAME',nodes:['.signalment-name','.signalment-family'],area:'identity'},
-  {title:'CURRENT WT',nodes:['.signalment-weight'],area:'weight'},
+  {title:'AGE',nodes:['.signalment-age'],area:'age'},
+  {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
   {title:'SEX',nodes:['.signalment-sex'],area:'sex'},
   {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
   {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
@@ -6987,7 +6987,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const weightGroup=root.querySelector('.signalment-group-accordion[data-group="weight"]');
  const weight=weightGroup?.querySelector('.signalment-weight');
  if(weight){
-  const heading=weight.querySelector('.weight-heading');if(heading)heading.textContent='Current Wt';
+  const heading=weight.querySelector('.weight-heading');if(heading)heading.textContent='CURRENT WEIGHT';
   const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
   if(control&&units){control.prepend(units);}
  }
