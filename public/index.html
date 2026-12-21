@@ -8165,6 +8165,11 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
+  colorSection.style.gridColumn='1 / -1';colorSection.style.gridRow='7';
+  const patientIdField=root.querySelector('.signalment-id');
+  if(patientIdField){patientIdField.style.display='grid';patientIdField.style.gridColumn='1 / -1';patientIdField.style.gridRow='8';colorSection.insertAdjacentElement('afterend',patientIdField);}
+  const clientAccordion=root.querySelector('.signalment-group-accordion[data-group="client"]');
+  if(clientAccordion){clientAccordion.style.gridColumn='1 / -1';clientAccordion.style.gridRow='9';}
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
    Feline:['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']
