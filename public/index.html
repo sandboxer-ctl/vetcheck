@@ -2151,25 +2151,31 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  speciesSelect.addEventListener('change',refreshBreeds);
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
- // Delegated unit switch: reliable on mobile and converts the entered value.
- document.addEventListener('click',event=>{
-  const button=event.target.closest('#patientSetup [data-setup-weight]');
-  if(!button)return;
-  event.preventDefault();
-  const input=form.elements.weight;
-  const nextUnit=button.dataset.setupWeight;
-  const currentUnit=input.dataset.unit||'lb';
-  const value=Number(input.value);
-  if(input.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
-   input.value=String(Number((nextUnit==='kg'?value/2.2046226218:value*2.2046226218).toFixed(3)));
-  }
-  input.dataset.unit=nextUnit;
-  document.querySelectorAll('#patientSetup [data-setup-weight]').forEach(option=>{
-   const active=option===button;
-   option.classList.toggle('active',active);
-   option.setAttribute('aria-pressed',String(active));
-  });
- },true);
+ // Bind directly to the two unit buttons after the admission form is available.
+ const weightInput=form.elements.namedItem('weight');
+ form.querySelectorAll('[data-setup-weight]').forEach(button=>{
+  button.type='button';
+  button.style.pointerEvents='auto';
+  button.addEventListener('click',event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   const nextUnit=button.dataset.setupWeight;
+   const currentUnit=weightInput.dataset.unit||'lb';
+   const value=Number(weightInput.value);
+   if(weightInput.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
+    const converted=nextUnit==='kg'?value/2.2046226218:value*2.2046226218;
+    weightInput.value=String(Number(converted.toFixed(3)));
+    weightInput.dispatchEvent(new Event('input',{bubbles:true}));
+    weightInput.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   weightInput.dataset.unit=nextUnit;
+   form.querySelectorAll('[data-setup-weight]').forEach(option=>{
+    const active=option===button;
+    option.classList.toggle('active',active);
+    option.setAttribute('aria-pressed',String(active));
+   });
+  },{capture:true});
+ });
  function populatePatient(){
   const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
   const age=[yrs!==''?yrs+'yr':'',mos!==''?mos+'mo':''].filter(Boolean).join(' ');
@@ -5172,5 +5178,18 @@ body.setup-mode #patientSetup form>.setup-card>.setup-card-head{
 body.setup-mode #patientSetup form>.setup-card .setup-subsection-head,
 body.setup-mode #patientSetup form>.setup-card .treatment-subhead{
  background:linear-gradient(110deg,#e0efff 0%,#dceeff 58%,#e0f5ff 100%)!important;
+}
+
+/* Final weight-unit control: clickable on touch and visibly blue when selected. */
+body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setup-segment{
+ position:relative!important;z-index:3!important;pointer-events:auto!important;
+}
+body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setup-segment button{
+ position:relative!important;z-index:4!important;pointer-events:auto!important;
+ touch-action:manipulation!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setup-segment button.active{
+ background:#dcecff!important;color:#245b9b!important;
+ box-shadow:0 1px 4px rgba(36,91,155,.18)!important;
 }
 </style>
