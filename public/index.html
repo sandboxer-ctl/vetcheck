@@ -1697,7 +1697,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  <form id="patientSetupForm">
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div></div>
+    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Enter weight" aria-label="Weight required" data-unit="kg"></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label">Status<select class="sex-status-select" aria-label="Reproductive status"><option value="U" selected>Unknown</option><option value="fixed">Fixed</option><option value="intact">Intact</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">Pet Name *<input name="name" required placeholder="First Name"></label>
@@ -6841,6 +6841,63 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .
  width:0!important;
  min-width:0!important;
  box-sizing:border-box!important;
+}
+</style>
+
+<style id="fetchvet-weight-input-and-compact-admission-header">
+/* Weight: unit segmented control first, entry field immediately to its right. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .signalment-weight{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-unit-row{
+ display:flex!important;flex:0 0 auto!important;width:auto!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-unit-row .setup-role-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;
+ max-width:104px!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control>input{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+ height:40px!important;min-height:40px!important;box-sizing:border-box!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;padding:9px 11px!important;
+ background:#fff!important;color:#31273b!important;font:14px Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .setup-intro{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:10px!important;flex-wrap:wrap!important;text-align:left!important;
+}
+body.setup-mode #patientSetup .setup-intro .setup-title{
+ flex:0 1 auto!important;width:auto!important;margin:0!important;
+ font-size:17px!important;line-height:1.2!important;font-weight:700!important;
+ text-align:left!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format{
+ display:inline-flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;max-width:104px!important;height:34px!important;
+ min-height:34px!important;max-height:34px!important;box-sizing:border-box!important;
+ align-items:center!important;justify-content:stretch!important;gap:2px!important;
+ margin:0!important;padding:3px!important;border:1px solid #c9c2e8!important;
+ border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
+ display:flex!important;flex:1 1 0!important;width:0!important;min-width:0!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ align-items:center!important;justify-content:center!important;margin:0!important;padding:0 2px!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ color:#766b87!important;font:650 10px/1 Arial,Helvetica,sans-serif!important;
+ box-shadow:none!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
 </style>
 </body>
