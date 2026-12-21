@@ -4760,6 +4760,44 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 }
 </style>
 
+<script id="fetchvet-default-all-start-times-to-phone-now">
+(()=>{
+ const form=document.getElementById('patientSetupForm');
+ if(!form||form.dataset.phoneNowDefaults)return;
+ form.dataset.phoneNowDefaults='1';
+ const phoneNow=()=>{
+  const d=new Date();
+  let minutes=d.getHours()*60+d.getMinutes();
+  minutes=Math.round(minutes/15)*15;
+  if(minutes>=1440)minutes=0;
+  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+ };
+ const fill=el=>{
+  if(!el||el.disabled)return;
+  const now=phoneNow();
+  if(el._vitalTime){if(!el._vitalTime.value)el._vitalTime.set(now);return;}
+  if(el.matches('select.cageside-start-time-picker')){
+   const field=el.closest('.cageside-start-time-field');
+   const hidden=field?._value;
+   if(!el.value&&!hidden?.value){
+    el.value=now;
+    field?._setPeriod?.(Number(now.slice(0,2))>=12?'PM':'AM');
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   return;
+  }
+  if((el.matches('input[type="time"],input[data-key="startTime"]'))&&!el.value)el.value=now;
+ };
+ const fillAll=scope=>{
+  scope.querySelectorAll?.('input[type="time"],input[data-key="startTime"],.vital-time-value,select.cageside-start-time-picker').forEach(fill);
+ };
+ fillAll(form);
+ form.addEventListener('focusin',event=>fill(event.target));
+ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+  if(node.nodeType===1){fill(node);fillAll(node);}
+ }))).observe(form,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
