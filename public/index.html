@@ -4608,39 +4608,29 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  }
  // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
- if(fluidSection){
-  fluidSection.querySelectorAll('.fluid-kind-section').forEach((kind,index)=>{
-   const heading=kind.querySelector('.fluid-kind-heading');
-   const title=heading?.querySelector('strong')?.textContent.trim().toUpperCase()||('Fluid'+index);
-   const list=kind.querySelector('.fluid-order-list');
-   const prefix=title.toLowerCase();
-   // Configure against the actual order list while keeping the clock directly under its IVF/CRI/SQ heading.
-   if(list){
-    const key='fluid'+title.toLowerCase();
-    if(!heading.querySelector('[data-start-group="'+key+'"]')){
-     const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
-     const master=addClock(group,key+'SectionStartTime',title);
-     const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-     const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-     applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);heading.insertAdjacentElement('afterend',group);
-     let index=0;
-     const attach=row=>{
-      if(!row||row.classList.contains('fluid-order-seed')||row.dataset[key]==='1')return;
-      const backing=row.querySelector('input[name="'+prefix+'StartTime"]');if(!backing)return;
-      row.dataset[key]='1';
-      const field=addClock(row,key+'Order'+(++index)+'StartTime',title,backing.name);
-      if(!field)return;field.classList.add('cageside-individual-start-time');
-      backing.closest('label')?.setAttribute('hidden','');
-      const set=value=>{field._value.value=value||'';const p=field.querySelector('select');if(p)p.value=value||'';backing.value=value||'';};
-      field._set=set;field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
-      if(apply.checked&&master?._value?.value)set(master._value.value);
-     };
-     const sync=()=>{list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach);list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);});};
-     apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
-     new MutationObserver(sync).observe(list,{childList:true,subtree:true});sync();
-    }
-   }
-  });
+ if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
+  const head=fluidSection.querySelector(':scope > .treatment-subhead');
+  const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup='fluidorders';
+  const master=addClock(group,'fluidordersSectionStartTime','Fluid Orders');
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='fluidordersApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.insertAdjacentElement('afterend',group);
+  const lists=[...fluidSection.querySelectorAll('.fluid-order-list')];let index=0;
+  const attach=row=>{
+   if(!row||row.classList.contains('fluid-order-seed')||row.dataset.fluidordersClock==='1')return;
+   const kind=row.classList.contains('ivf-order')?'ivf':row.classList.contains('cri-order')?'cri':'sq';
+   const backing=row.querySelector('input[name="'+kind+'StartTime"]');if(!backing)return;
+   row.dataset.fluidordersClock='1';
+   const field=addClock(row,'fluidordersOrder'+(++index)+'StartTime','Fluid '+kind.toUpperCase(),backing.name);
+   if(!field)return;field.classList.add('cageside-individual-start-time');
+   backing.closest('label')?.setAttribute('hidden','');
+   const set=value=>{field._value.value=value||'';const p=field.querySelector('select');if(p)p.value=value||'';backing.value=value||'';};
+   field._set=set;field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
+   if(apply.checked&&master?._value?.value)set(master._value.value);
+  };
+  const sync=()=>{lists.forEach(list=>list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach));lists.forEach(list=>list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);}));};
+  apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
+  const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
  }
  const medicationSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='MEDICATIONS');
  if(medicationSection){
