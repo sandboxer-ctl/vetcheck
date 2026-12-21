@@ -2768,7 +2768,7 @@ document.addEventListener('click',e=>{
   let display;
   if(name==='year'&&amount%1===0.5){
    const whole=Math.floor(amount);
-   display=(whole?whole+' and a half':'half')+' '+(whole===1?'year':'years')+' old';
+   display=whole?whole+' and a half years old':'half a year old';
   }else if(name==='year'&&amount%1===0){
    display=amount+' '+(amount===1?'year':'years')+' old';
   }else{
@@ -11022,5 +11022,122 @@ html body.setup-mode #patientSetup .signalment-weight input[name="weight"]{
  border:1px solid #d9cfe9!important;border-radius:10px!important;background:#fff!important;
  color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important;
  appearance:none!important;-webkit-appearance:none!important;
+}
+</style>
+
+<style id="fetchvet-care-plan-accordion-spacing-final">
+/* Patient care plan: use one consistent inset card rhythm for every level. */
+body.setup-mode #patientSetup .setup-treatments-card{
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ padding:0 0 22px!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:16px!important;width:100%!important;max-width:100%!important;
+ padding:16px 18px 22px!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection.setup-subsection-accordion{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;margin:0!important;padding:0!important;
+ border:1px solid rgba(174,153,195,.48)!important;border-radius:14px!important;
+ background:linear-gradient(125deg,#fbf9fd 0%,#fff 58%,#f8fbff 100%)!important;
+ overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-height:68px!important;box-sizing:border-box!important;
+ margin:0!important;padding:18px 20px!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(105deg,rgba(240,225,255,.76),rgba(240,224,255,.82) 55%,rgba(241,231,250,.68))!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-body{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;padding:16px 16px 18px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .treatment-work-inner,
+body.setup-mode #patientSetup .setup-treatments-card .treatment-other-inner{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card details.treatment-inner-accordion{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+ border:1px solid rgba(174,153,195,.38)!important;border-radius:12px!important;
+ background:rgba(255,255,255,.82)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card details.treatment-inner-accordion>.setup-subsection-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-height:58px!important;box-sizing:border-box!important;
+ margin:0!important;padding:15px 16px!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(105deg,rgba(244,236,251,.82),rgba(239,244,252,.82))!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card details.treatment-inner-accordion>.setup-subsection-body{
+ display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;padding:14px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .diagnostic-group-accordion{
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ margin:0 0 12px!important;border-radius:11px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .fetchvet-diagnostic-category{
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ margin:0 0 12px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .fluid-kind-section,
+body.setup-mode #patientSetup .setup-treatments-card .fluid-order-list,
+body.setup-mode #patientSetup .setup-treatments-card .fluid-order-block{
+ width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .setup-grid,
+body.setup-mode #patientSetup .setup-treatments-card .vitals-grid{
+ width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+@media(max-width:600px){
+ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body{
+  padding:12px 12px 18px!important;gap:12px!important;
+ }
+ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-head{
+  min-height:62px!important;padding:16px 16px!important;
+ }
+ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection>.setup-subsection-body{
+  padding:12px!important;
+ }
+ body.setup-mode #patientSetup .setup-treatments-card details.treatment-inner-accordion>.setup-subsection-head{
+  min-height:54px!important;padding:13px 14px!important;
+ }
+ body.setup-mode #patientSetup .setup-treatments-card details.treatment-inner-accordion>.setup-subsection-body{
+  padding:12px!important;
+ }
+}
+/* Reproductive status: the M/F segmented toggle and status field share one aligned row. */
+body.setup-mode #patientSetup .signalment-sex{
+ display:grid!important;grid-template-columns:minmax(0,112px) minmax(0,1fr)!important;
+ align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ display:flex!important;width:112px!important;min-width:112px!important;max-width:112px!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ box-sizing:border-box!important;align-items:center!important;gap:2px!important;padding:3px!important;
+ border:1px solid #d9cfe9!important;border-radius:999px!important;background:rgba(248,245,253,.96)!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button{
+ flex:1 1 0!important;width:0!important;min-width:0!important;height:36px!important;
+ min-height:36px!important;margin:0!important;padding:0 3px!important;border:0!important;
+ border-radius:999px!important;background:transparent!important;color:#766b87!important;
+ font:650 10px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:44px!important;min-height:44px!important;box-sizing:border-box!important;
+ padding:0 24px 0 10px!important;border:1px solid #d9cfe9!important;border-radius:10px!important;
+ background:#fff!important;color:#51466c!important;font:13px Arial,Helvetica,sans-serif!important;
 }
 </style>
