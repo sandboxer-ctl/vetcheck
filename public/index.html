@@ -1939,8 +1939,8 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
     <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Reproductive Status</option><option value="U">Unknown</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">First Name *<input name="name" required placeholder="Pet first name"></label>
     <label class="setup-field signalment-family">Last Name<input name="familyName" placeholder="Pet last name"></label>
-    <div class="setup-field signalment-species"><span class="species-field-label">Species</span><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
-    <div class="setup-field signalment-breed"><span class="breed-field-label">Breed</span><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="">Select</option></select></div></div>
+    <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
+    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="">Select</option></select></div></div>
     
     
     <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
@@ -8954,4 +8954,11 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  color:#51466c!important;font-weight:750!important;
  box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
+</style>
+
+<style id="fetchvet-admission-accordion-plus-minus-final">
+body.setup-mode #patientSetup details.signalment-group-accordion[open]>.signalment-group-summary .setup-accordion-mark:before,
+body.setup-mode #patientSetup details.setup-team-accordion[open]>.signalment-group-summary .setup-accordion-mark:before{content:"−"!important}
+body.setup-mode #patientSetup details.signalment-group-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before,
+body.setup-mode #patientSetup details.setup-team-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before{content:"+"!important}
 </style>
