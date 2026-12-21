@@ -1699,7 +1699,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
-    <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><select class="sex-gender-select" aria-label="Sex" required><option value="">Choose</option><option value="F">Female</option><option value="M">Male</option></select><div class="sex-status-row"><span class="sex-status-label">Spayed / Neutered?</span><div class="setup-role-toggle sex-status-toggle" role="group" aria-label="Spayed or neutered"><button type="button" data-sex-status="no" aria-pressed="true" class="active">No</button><button type="button" data-sex-status="yes" aria-pressed="false">Yes</button></div><label class="sex-unknown"><input type="checkbox" data-sex-unknown> Unknown</label></div><input type="hidden" name="sex" required></div>
+    <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><select class="sex-gender-select" aria-label="Sex" required><option value="">Choose</option><option value="M">Male</option><option value="F">Female</option></select><div class="sex-status-row"><span class="sex-status-label">Status</span><div class="setup-role-toggle sex-status-toggle" role="group" aria-label="Reproductive status"><button type="button" data-sex-status="fixed" aria-pressed="false">Fixed</button><button type="button" data-sex-status="intact" aria-pressed="true" class="active">Intact</button></div></div><input type="hidden" name="sex" required></div>
     <label class="setup-field signalment-name">Patient Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
     <label class="setup-field signalment-species">Species<select name="species"><option value="">Select</option><option>Avian</option><option>Canine</option><option>Exotic</option><option>Feline</option><option>Other</option></select></label>
@@ -5146,8 +5146,6 @@ body.setup-mode #patientSetup .signalment-weight .weight-heading>span{font-size:
 body.setup-mode #patientSetup .signalment-weight .weight-heading .setup-role-toggle{width:112px!important;min-width:112px!important;max-width:112px!important;flex:0 0 112px!important}
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control{display:block!important;width:100%!important}
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-body.setup-mode #patientSetup .signalment-weight .weight-estimate-option{display:flex!important;align-items:center!important;gap:6px!important;min-height:20px!important;margin:0!important;font-size:12px!important;color:#555!important}
-body.setup-mode #patientSetup .signalment-weight .weight-estimate-option input{width:16px!important;height:16px!important;min-height:16px!important;margin:0!important;accent-color:#9299eb}
 body.setup-mode #patientSetup .signalment-sex{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-sex .sex-field-label{font-size:13px!important;font-weight:600!important;color:#3f4246!important}
 body.setup-mode #patientSetup .signalment-sex .sex-gender-select{width:100%!important;min-height:44px!important}
@@ -5159,7 +5157,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 </style>
 
 <script id="admission-sex-state-sync">
-(()=>{const root=document.getElementById('patientSetup');if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady='1';const field=root.querySelector('.signalment-sex');if(!field)return;const gender=field.querySelector('.sex-gender-select'),hidden=field.querySelector('input[name="sex"]'),unknown=field.querySelector('[data-sex-unknown]'),buttons=[...field.querySelectorAll('[data-sex-status]')];let status='no';function sync(){const g=gender.value;if(!g){hidden.value='';return;}hidden.value=unknown.checked?(g+'_UNKNOWN'):(g==='F'?(status==='yes'?'FS':'FI'):(status==='yes'?'MN':'MI'));}buttons.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.sexStatus;unknown.checked=false;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});sync();}));gender.addEventListener('change',sync);unknown.addEventListener('change',()=>{if(unknown.checked){buttons.forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});}else{status='no';buttons.forEach(x=>{const on=x.dataset.sexStatus==='no';x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});}sync();});sync();})();
+(()=>{const root=document.getElementById('patientSetup');if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady='1';const field=root.querySelector('.signalment-sex');if(!field)return;const gender=field.querySelector('.sex-gender-select'),hidden=field.querySelector('input[name="sex"]'),buttons=[...field.querySelectorAll('[data-sex-status]')];let status='intact';function sync(){const g=gender.value;if(!g){hidden.value='';return;}hidden.value=g==='F'?(status==='fixed'?'FS':'FI'):(status==='fixed'?'MN':'MI');}buttons.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.sexStatus;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});sync();}));gender.addEventListener('change',sync);sync();})();
 </script>
 
 <style id="home-page-spacing-and-surface-reset">
@@ -6431,23 +6429,20 @@ body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-to
  display:flex!important;width:112px!important;min-width:112px!important;max-width:112px!important;
  flex:0 0 112px!important;box-sizing:border-box!important;
 }
-body.setup-mode #patientSetup .signalment-weight .weight-estimate-option,
-body.setup-mode #patientSetup .signalment-sex .sex-unknown{
+body.setup-mode #patientSetup .signalment-sex .sex-status-label{
  display:flex!important;align-items:center!important;justify-content:flex-start!important;
  gap:6px!important;min-height:20px!important;height:20px!important;
  margin-top:auto!important;margin-bottom:0!important;padding:0!important;
  font-size:12px!important;line-height:20px!important;color:#555!important;
  white-space:nowrap!important;box-sizing:border-box!important;
 }
-body.setup-mode #patientSetup .signalment-weight .weight-estimate-option input,
-body.setup-mode #patientSetup .signalment-sex .sex-unknown input{
+body.setup-mode #patientSetup .signalment-sex .sex-status-toggle button{
  display:inline-block!important;appearance:auto!important;-webkit-appearance:checkbox!important;
  width:16px!important;min-width:16px!important;max-width:16px!important;
  height:16px!important;min-height:16px!important;max-height:16px!important;
  flex:0 0 16px!important;margin:0!important;padding:0!important;
  accent-color:#9299eb!important;box-sizing:border-box!important;
 }
-body.setup-mode #patientSetup .signalment-sex .sex-unknown{align-self:flex-start!important}
 </style>
 
 
@@ -6557,7 +6552,7 @@ body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-to
 </style>
 
 
-<style id="sex-unknown-inline-with-status">
+<style id="sex-fixed-intact-toggle-layout">
 body.setup-mode #patientSetup .signalment-sex .sex-status-row{
  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
  justify-content:flex-start!important;gap:8px!important;width:100%!important;
@@ -6566,19 +6561,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-label{
  flex:0 0 auto!important;white-space:nowrap!important;
 }
 body.setup-mode #patientSetup .signalment-sex .sex-status-toggle{
- flex:0 0 100px!important;width:100px!important;min-width:100px!important;
-}
-body.setup-mode #patientSetup .signalment-sex .sex-status-row .sex-unknown{
- display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
- gap:5px!important;height:20px!important;min-height:20px!important;
- margin:0!important;padding:0!important;white-space:nowrap!important;
- font-size:12px!important;line-height:20px!important;color:#555!important;
-}
-body.setup-mode #patientSetup .signalment-sex .sex-status-row .sex-unknown input{
- display:inline-block!important;appearance:auto!important;-webkit-appearance:checkbox!important;
- width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
- max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;
- margin:0!important;padding:0!important;accent-color:#9299eb!important;
+ flex:0 0 112px!important;width:112px!important;min-width:112px!important;
 }
 </style>
 
