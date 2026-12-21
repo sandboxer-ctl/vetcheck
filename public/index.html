@@ -2075,20 +2075,23 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </div>
     </div>
    </details>
-   <div class="location-field">
-    <label class="setup-field setup-admission-select">
-     <select name="admissionType" aria-label="location">
-      <option value="" selected disabled>Select Location</option>
-      <option value="Outpatient">Outpatient (OP)</option>
-      <option value="Hospitalization">Hospitalization (ICU)</option>
-      <option value="Medical Boarding">Medical Boarding (Med Board)</option>
-      <option value="Other">Other</option>
-     </select>
-    </label>
-    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
-     Custom location<input name="customAdmission" placeholder="Enter location">
-    </label>
-   </div>
+   <details class="status-subsection location-field">
+    <summary>Location</summary>
+    <div class="status-subsection-body">
+     <label class="setup-field setup-admission-select">
+      <select name="admissionType" aria-label="location">
+       <option value="" selected disabled>Select Location</option>
+       <option value="Outpatient">Outpatient (OP)</option>
+       <option value="Hospitalization">Hospitalization (ICU)</option>
+       <option value="Medical Boarding">Medical Boarding (Med Board)</option>
+       <option value="Other">Other</option>
+      </select>
+     </label>
+     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
+      Custom location<input name="customAdmission" placeholder="Enter location">
+     </label>
+    </div>
+   </details>
    <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
@@ -10273,11 +10276,7 @@ body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field
 </style>
 
 <style id="fetchvet-location-dropdown-visibility-fix">
-/* Location is a native select, not an accordion. It opens only when tapped. */
-body.setup-mode #patientSetup .setup-admission-card .location-field{
- display:block!important;width:100%!important;grid-column:1 / -1!important;
- margin:0 0 9px!important;padding:0!important;
-}
+/* Match Location to Code Status: collapsed status subsection with a native select inside. */
 body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select,
 body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select select{
  display:block!important;width:100%!important;max-width:none!important;min-height:46px!important;box-sizing:border-box!important;
