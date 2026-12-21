@@ -8410,3 +8410,18 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  letter-spacing:0!important;text-indent:0!important;
 }
 </style>
+
+<style id="fetchvet-remove-identity-divider-line">
+/* Keep the Patient Name accordion header visually connected to the name fields. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-summary{
+ border:0!important;border-bottom:0!important;box-shadow:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ border:0!important;border-top:0!important;box-shadow:none!important;
+ padding-top:4px!important;margin-top:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body:before,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body:after{
+ content:none!important;display:none!important;border:0!important;
+}
+</style>
