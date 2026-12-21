@@ -4551,7 +4551,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  }
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  if(diagnostics){
-  const groups=[...diagnostics.querySelectorAll(':scope > .diagnostic-group, :scope > .diagnostic-group-accordion')];
+  const groups=[...diagnostics.querySelectorAll('.diagnostic-group, .diagnostic-group-accordion')].filter(group=>group.closest('.treatment-subsection')===diagnostics);
   const headerOf=group=>group?.querySelector(':scope > .diagnostic-group-title, :scope > summary');
   const bloodwork=groups.find(x=>/BLOODWORK/i.test(headerOf(x)?.textContent||''));
   const imaging=groups.find(x=>/IMAGING/i.test(headerOf(x)?.textContent||''));
