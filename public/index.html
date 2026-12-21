@@ -9911,6 +9911,7 @@ body.setup-mode #patientSetup .family-address-bottom .family-contact-field{min-w
 body.setup-mode #patientSetup .family-primary-row{display:flex!important;align-items:center!important;gap:7px!important;font:600 12px Arial,Helvetica,sans-serif!important;color:#51466c!important}
 body.setup-mode #patientSetup .family-primary-row input{width:17px!important;height:17px!important;min-height:17px!important;accent-color:#a99be9!important}
 body.setup-mode #patientSetup .family-repeat-list{display:grid!important;gap:8px!important}
+body.setup-mode #patientSetup .family-repeat-heading{display:block!important;margin:0 0 5px!important;color:#625271!important;font:600 12px Arial,Helvetica,sans-serif!important}
 body.setup-mode #patientSetup .family-repeat-row{display:grid!important;grid-template-columns:minmax(0,1fr) 34px!important;gap:7px!important;align-items:center!important}
 body.setup-mode #patientSetup .family-repeat-row input{width:100%!important;min-width:0!important}
 body.setup-mode #patientSetup .family-add-button{min-height:36px!important;padding:7px 11px!important;border:1px solid #d9c9e8!important;border-radius:9px!important;background:#f5effa!important;color:#5b4670!important;font:600 12px Arial,Helvetica,sans-serif!important}
@@ -10012,7 +10013,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     addRow();
     const add=make('button',{type:'button',class:'family-add-button'},'+ Add '+caption);
     add.addEventListener('click',()=>addRow());
-    const group=make('div');group.append(list,add);return group;
+    const group=make('div');group.append(make('span',{class:'family-repeat-heading'},caption),list,add);return group;
    };
    const phoneGroup=addRepeat(phoneList,'Phone Number','familyPhone[]','tel','Phone Number','tel');
    const emailGroup=addRepeat(emailList,'Email','familyEmail[]','email','Email','email');
@@ -10038,8 +10039,23 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const memberPrimary=make('label',{class:'family-primary-row'});
     const radio=make('input',{type:'radio',name:'primaryFamilyContact','aria-label':'Primary contact'});radio.value='member-'+(members.children.length+1);
     memberPrimary.append(radio,make('span',{},'Primary Contact'));row.append(memberPrimary);
-    const memberPhone=field('Phone Number','additionalFamilyPhone[]','Phone Number','tel','tel');
-    const memberEmail=field('Email','additionalFamilyEmail[]','Email','email','email');
+    const memberRepeat=(caption,name,type,placeholder,autocomplete)=>{
+     const group=make('div',{class:'family-member-repeat'});
+     const list=make('div',{class:'family-repeat-list'});
+     const addRow=()=>{
+      const line=make('div',{class:'family-repeat-row'});
+      const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});input.autocomplete=autocomplete||'off';
+      const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
+      remove.addEventListener('click',()=>{if(list.children.length>1)line.remove();else input.value='';});
+      line.append(input,remove);list.append(line);
+     };
+     addRow();
+     const add=make('button',{type:'button',class:'family-add-button'},'+ Add '+caption);
+     add.addEventListener('click',addRow);
+     group.append(make('span',{class:'family-repeat-heading'},caption),list,add);return group;
+    };
+    const memberPhone=memberRepeat('Phone Number','additionalFamilyPhone[]','tel','Phone Number','tel');
+    const memberEmail=memberRepeat('Email','additionalFamilyEmail[]','email','Email','email');
     const memberStreet=field('Street Address','additionalFamilyStreet[]','Street Address','text','street-address');
     const memberApt=field('Apartment Number','additionalFamilyApartment[]','Apartment Number','text','address-line2');
     const memberCity=field('City','additionalFamilyCity[]','City','text','address-level2');
