@@ -4128,5 +4128,65 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .vitals-bulk-start .setup-field{max-width:none!important;width:100%!important;min-width:0!important}
 #patientSetup .vitals-bulk-start button{width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;align-self:end!important;margin:0!important;padding:4px 8px!important}
 </style>
+
+<style id="cageside-fluid-orders-cleanup-v3">
+/* Keep the Fluid Orders card consistent with the other patient setup cards. */
+#patientSetup .fluid-order-block{
+  border:1px solid #dfe7ef!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 1px 3px rgba(44,67,88,.045)!important;
+}
+#patientSetup .fluid-kind-crossout{display:none!important}
+#patientSetup .fluid-kind-heading{gap:10px!important}
+#patientSetup .fluid-kind-heading .fluid-add-order{margin-left:auto!important}
+#patientSetup .fluid-start-time-field input[type="time"]{
+  width:100%!important;min-width:0!important;min-height:46px!important;
+  padding:8px 11px!important;border:1px solid #dce5ec!important;
+  border-radius:10px!important;background:#f8fafc!important;
+  color:#253746!important;font-size:16px!important;font-weight:650!important;
+  -webkit-appearance:auto!important;appearance:auto!important;
+}
+#patientSetup .fluid-start-time-label{font-size:12px!important;color:#536b7d!important}
+#patientSetup .fluid-clock-mark{font-size:21px!important;width:22px!important;height:22px!important}
+#patientSetup .vitals-bulk-start .setup-field::before,
+#patientSetup .vital-start-time::before{
+  content:"◷";display:inline-grid;place-items:center;
+  width:20px;height:20px;margin-right:5px;border-radius:7px;
+  background:linear-gradient(135deg,#eee7ff,#e4f2ff 55%,#e1f7ef);
+  color:#6874a1;font-size:19px;line-height:1;vertical-align:middle;
+}
+#patientSetup .vitals-bulk-start .setup-field{
+  display:grid!important;grid-template-columns:1fr!important;gap:5px!important;
+}
+#patientSetup .vitals-bulk-start .setup-field::before{grid-row:1;grid-column:1}
+#patientSetup .vitals-bulk-start .setup-field input[type="time"]{
+  grid-row:2;grid-column:1;width:100%!important;min-height:46px!important;
+  font-size:16px!important;font-weight:650!important;
+}
+#patientSetup .vitals-bulk-start .setup-field[hidden]{display:none!important}
+#patientSetup .vital-start-time::before{margin:0 0 3px 0}
+#patientSetup .vital-start-time input[type="time"]{
+  width:100%!important;min-width:0!important;min-height:44px!important;
+  font-size:16px!important;font-weight:650!important;
+}
+</style>
+<script id="cageside-vitals-shared-clock-visibility-v3">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ const apply=root.querySelector('#applyVitalsStartTime');
+ const bulk=root.querySelector('[name="vitalsBulkStartTime"]');
+ const bulkLabel=bulk?.closest('label.setup-field');
+ const sync=()=>{
+   const shared=!!apply?.checked;
+   if(bulkLabel){bulkLabel.hidden=!shared;bulkLabel.style.display=shared?'grid':'none';}
+   root.querySelectorAll('.vital-measure>.vital-start-time').forEach(label=>{
+     label.hidden=shared;label.style.display=shared?'none':'flex';
+   });
+ };
+ apply?.addEventListener('change',sync);
+ sync();
+})();
+</script>
 </body>
 </html>
