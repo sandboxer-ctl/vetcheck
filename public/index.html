@@ -8512,3 +8512,32 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="fetchvet-sex-mf-compact-final">
+/* Compact Male/Female choice: M/F, sized to a small segmented selector. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex{
+ grid-template-columns:64px minmax(0,1fr)!important;
+ grid-template-rows:auto 30px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
+ flex:0 0 64px!important;width:64px!important;min-width:64px!important;max-width:64px!important;
+ height:30px!important;min-height:30px!important;max-height:30px!important;
+ padding:2px!important;gap:2px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button{
+ height:24px!important;min-height:24px!important;max-height:24px!important;
+ font:700 11px/1 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
+ height:30px!important;min-height:30px!important;max-height:30px!important;
+}
+</style>
+<script id="fetchvet-sex-labels-mf">
+(()=>{const root=document.querySelector('#patientSetup');if(!root)return;
+const toggle=root.querySelector('.signalment-sex .sex-gender-toggle');if(!toggle)return;
+const male=toggle.querySelector('[data-gender="M"]'),female=toggle.querySelector('[data-gender="F"]');
+if(male)male.textContent='M';if(female)female.textContent='F';
+})();
+</script>
