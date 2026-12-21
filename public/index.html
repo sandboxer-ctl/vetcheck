@@ -9991,12 +9991,14 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     if(autocomplete)input.autocomplete=autocomplete;
     wrap.append(title,input);return wrap;
    };
+   const primaryClientRow=make('div',{class:'family-primary-client-row'});
    const primary=make('label',{class:'family-primary-row'});
    const primaryCheck=make('input',{type:'checkbox',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
    primary.append(primaryCheck,make('span',{},'Primary Contact?'));
-   grid.append(primary);
    const clientId=field('Client ID','clientId','optional','text','');
-   clientId.style.gridColumn='1 / -1';grid.append(clientId);
+   clientId.classList.add('family-client-id-field');
+   primaryClientRow.append(primary,clientId);
+   grid.append(primaryClientRow);
    const first=field('First Name','clientFirstName','Client Name','text','given-name');
    const last=field('Last Name','clientLastName','Family Name','text','family-name');
    first.style.gridColumn='1';last.style.gridColumn='2';grid.append(first,last);
@@ -10255,6 +10257,23 @@ body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
  letter-spacing:.045em!important;text-transform:uppercase!important;
 }
 body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
+</style>
+
+<style id="family-primary-client-id-layout">
+body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{
+ grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(120px,180px)!important;
+ align-items:end!important;gap:12px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .family-primary-client-row>.family-primary-row{
+ grid-column:auto!important;align-self:center!important;min-width:0!important;margin:0!important;padding:0 0 12px!important;
+}
+body.setup-mode #patientSetup .family-primary-client-row>.family-client-id-field{
+ grid-column:auto!important;width:100%!important;min-width:0!important;max-width:180px!important;
+}
+body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field input{
+ width:100%!important;min-width:0!important;
+}
+@media(max-width:360px){body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{grid-template-columns:minmax(0,1fr) minmax(105px,140px)!important;gap:8px!important}}
 </style>
 </body>
 </html>
