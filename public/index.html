@@ -2553,7 +2553,14 @@ document.addEventListener('click',e=>{
 
  speciesSelect.selectedIndex=0;
  refreshBreeds();
- speciesSelect.addEventListener('change',refreshBreeds);
+ function applySpeciesColorway(){
+  const value=String(speciesSelect.value||'').toLowerCase();
+  const palette=value==='canine'?'canine':value==='feline'?'feline':value?'other':'';
+  if(palette)document.documentElement.dataset.patientSpecies=palette;
+  else delete document.documentElement.dataset.patientSpecies;
+ }
+ speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
+ applySpeciesColorway();
  // Optional custom-unit control: this legacy field is not present in the current admission form.
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>{
   const unitControl=form.elements.namedItem(u),customControl=form.elements.namedItem(c);
@@ -9416,4 +9423,64 @@ body.setup-mode #patientSetup .patient-markings-description textarea{
  background:#fff;color:#51466c;font:14px Arial,Helvetica,sans-serif;resize:vertical;
 }
 body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important;}
+</style>
+
+
+<style id="fetchvet-species-colorways-v1">
+/* Species colorways: change visual accents only; preserve clinical status colors and form geometry. */
+html[data-patient-species="canine"]{
+ --species-accent:#4f9889;--species-accent-dark:#347568;
+ --species-soft:#dcefe9;--species-mid:#b9ddd3;--species-pale:#f3faf7;
+ --species-line:#c9e3da;--species-ink:#365d53;
+}
+html[data-patient-species="feline"]{
+ --species-accent:#a86f92;--species-accent-dark:#85516f;
+ --species-soft:#f1dfeb;--species-mid:#e5c5d9;--species-pale:#fcf6fa;
+ --species-line:#ead3e0;--species-ink:#65485a;
+}
+html[data-patient-species="other"]{
+ --species-accent:#b1874e;--species-accent-dark:#8d6835;
+ --species-soft:#f4e9d5;--species-mid:#ead6b4;--species-pale:#fcf9f2;
+ --species-line:#eadbbf;--species-ink:#665236;
+}
+html[data-patient-species] body,
+html[data-patient-species] #homePage,
+html[data-patient-species] #patientSetup,
+html[data-patient-species] main.shell{background-color:var(--species-pale)!important}
+html[data-patient-species] .cageside-toolbar.setup-toolbar{
+ background:linear-gradient(105deg,var(--species-soft) 0%,var(--species-mid) 100%)!important;
+ border-bottom-color:var(--species-line)!important;
+}
+html[data-patient-species] body.setup-mode #patientSetup .setup-role-toggle button.active,
+html[data-patient-species] body.setup-mode #patientSetup .sex-gender-toggle>button.active,
+html[data-patient-species] body.setup-mode #patientSetup .dob-toggle button.active,
+html[data-patient-species] body.setup-mode #patientSetup .age-unit-toggle button.active,
+html[data-patient-species] body.setup-mode #patientSetup .breed-type-toggle button.active,
+html[data-patient-species] #homePage .home-category-nav button.active{
+ background:linear-gradient(110deg,var(--species-soft) 0%,var(--species-mid) 100%)!important;
+ color:var(--species-ink)!important;
+ box-shadow:0 1px 3px rgba(55,65,60,.13),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+html[data-patient-species] body.setup-mode #patientSetup .setup-role-toggle,
+html[data-patient-species] body.setup-mode #patientSetup .sex-gender-toggle{
+ border-color:var(--species-line)!important;
+}
+html[data-patient-species] body.setup-mode #patientSetup .patient-special-markings-option input{
+ accent-color:var(--species-accent)!important;
+}
+html[data-patient-species] body.setup-mode #patientSetup .patient-markings-description textarea:focus,
+html[data-patient-species] body.setup-mode #patientSetup input:focus,
+html[data-patient-species] body.setup-mode #patientSetup select:focus,
+html[data-patient-species] body.setup-mode #patientSetup textarea:focus{
+ border-color:var(--species-accent)!important;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--species-accent) 16%,transparent)!important;
+ outline:none!important;
+}
+html[data-patient-species] .brand-fetch,
+html[data-patient-species] .cageside-toolbar .cageside-logo .brand-fetch,
+html[data-patient-species] #homePage .home-brand .brand-fetch{
+ background:linear-gradient(105deg,var(--species-accent-dark),var(--species-accent),var(--species-mid))!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;
+}
 </style>
