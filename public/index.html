@@ -2058,7 +2058,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>current weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><label class="age-entry-single"><select name="ageyears" aria-label="Estimated age"><option value="" selected disabled>select age</option><option value="unit:wk">weeks</option><option value="unit:mo">months</option><option value="unit:yr">years</option></select></label><input type="hidden" name="ageUnit" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
+    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><label class="age-entry-single"><select name="ageyears" aria-label="Estimated age"><option value="" selected disabled>select age</option><option value="unit:wk">weeks</option><option value="unit:mo">months</option><option value="unit:yr">years</option></select></label><input type="hidden" name="ageUnit" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
@@ -8114,18 +8114,13 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const byGroup=name=>root.querySelector('.signalment-group-accordion[data-group="'+name+'"] .signalment-group-body');
- // Place DOB/Estimate toggle on the left, with the selected age fields on its right.
- const age=byGroup('age'),ageField=age?.querySelector('.signalment-age');
+ // Keep DOB/estimate in its own heading. Moving it into the input row
+ // detached it from the final layout rules and caused the control to disappear.
+ const ageField=root.querySelector('.signalment-age');
  if(ageField){
   const heading=ageField.querySelector('.age-entry-heading');
-  const toggle=heading?.querySelector('.age-mode-toggle');
-  const est=ageField.querySelector('.estimated-age-fields');
-  const dob=ageField.querySelector('.dob-fields');
-  if(heading&&toggle&&est&&dob){
-   heading.querySelector('span')?.remove();
-   const row=document.createElement('div');row.className='age-entry-row';
-   row.append(toggle,est,dob);heading.replaceWith(row);
-  }
+  const toggle=ageField.querySelector('.age-mode-toggle');
+  if(heading&&toggle&&toggle.parentElement!==heading)heading.append(toggle);
  }
  // Patient name: the accordion title identifies the pair; the inputs carry their own prompts.
  const identity=byGroup('identity');
@@ -10477,6 +10472,54 @@ html body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-ro
 }
 </style>
 
+<style id="signalment-toggle-structure-final">
+/* Keep the admission controls in their real field structure. */
+body.setup-mode #patientSetup .signalment-age .age-entry-heading{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle{
+ display:inline-flex!important;position:static!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ align-items:center!important;justify-content:stretch!important;gap:2px!important;
+ box-sizing:border-box!important;padding:3px!important;border:1px solid #d9cfe9!important;
+ border-radius:999px!important;background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle button,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle button{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ align-items:center!important;justify-content:center!important;margin:0!important;padding:0 4px!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ color:#766b87!important;font:650 11px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle button.active,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ display:flex!important;flex:0 0 104px!important;align-items:center!important;
+ justify-content:flex-start!important;width:104px!important;min-width:104px!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
+ display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+}
+@media(max-width:390px){
+ body.setup-mode #patientSetup .signalment-age .age-entry-heading{gap:6px!important;}
+ body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+ body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle,
+ body.setup-mode #patientSetup .signalment-weight .weight-unit-row{flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;}
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
