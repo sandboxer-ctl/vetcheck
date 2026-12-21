@@ -10077,15 +10077,30 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
      row.hidden=!!selected&&check!==selected;
     });
    };
+   const refreshContactEntries=()=>{
+    const entries=[...contactList.querySelectorAll('.family-contact-entry')];
+    entries.forEach((entry,index)=>{
+     entry.querySelector('.family-contact-entry-title').textContent='Contact '+(index+1);
+     const remove=entry.querySelector('.family-remove-contact-button');
+     if(remove)remove.hidden=entries.length===1;
+    });
+   };
    const addContact=(source)=>{
     const card=source?source.cloneNode(true):grid;
     if(source)card.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=false;});
     const index=contactCount++;
     const heading=make('div',{class:'family-contact-entry-title'},'Contact '+(index+1));
     const entry=make('section',{class:'family-contact-entry'});
-    entry.append(heading,card);
+    const remove=make('button',{type:'button',class:'family-remove-contact-button','aria-label':'Remove contact '+(index+1)},'Remove contact');
+    remove.addEventListener('click',()=>{
+     entry.remove();
+     refreshContactEntries();
+     updatePrimaryVisibility();
+    });
+    entry.append(heading,card,remove);
     contactList.append(entry);
     bindContact(card,index);
+    refreshContactEntries();
     updatePrimaryVisibility();
    };
    addContact(null);
@@ -10357,4 +10372,9 @@ body.setup-mode #patientSetup .family-contact-entry{min-width:0;width:100%;paddi
 body.setup-mode #patientSetup .family-contact-entry-title{font:600 13px Arial,Helvetica,sans-serif;color:#675579;margin:0 0 8px}
 body.setup-mode #patientSetup .family-primary-row[hidden]{display:none!important}
 body.setup-mode #patientSetup .family-add-contact-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:10px auto 0!important;font-size:22px!important;line-height:1!important}
+</style>
+
+<style id="fetchvet-family-remove-contact">
+body.setup-mode #patientSetup .family-remove-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:10px 0 0;padding:6px 12px;border:1px solid #e5dce9;border-radius:9px;background:#fff;color:#765f82;font:600 12px Arial,Helvetica,sans-serif;cursor:pointer}
+body.setup-mode #patientSetup .family-remove-contact-button[hidden]{display:none!important}
 </style>
