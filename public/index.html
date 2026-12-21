@@ -10368,11 +10368,11 @@ body.setup-mode #patientSetup select[name="admissionType"] option{
 </style>
 
 <style id="patient-status-final-toggle">
-/* Match the shared segmented toggles used throughout patient setup. */
-body.setup-mode #patientSetup .patient-status-final{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
-body.setup-mode #patientSetup .patient-status-final-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c}
-body.setup-mode #patientSetup .patient-status-toggle{display:inline-flex!important;width:auto!important;max-width:none!important;gap:0!important;margin-left:0!important;border:1px solid #e3dce9!important;border-radius:7px!important;overflow:hidden!important;vertical-align:middle}
-body.setup-mode #patientSetup .patient-status-toggle button{flex:0 0 auto!important;min-width:100px!important;height:32px!important;min-height:32px!important;padding:4px 12px!important;border:0!important;border-radius:0!important;white-space:nowrap!important;background:#f6f5f7!important;color:#756882!important;font:inherit!important;font-size:12px!important}
+/* Keep the Current Status label beside the shared pill-style segmented toggle. */
+body.setup-mode #patientSetup .patient-status-final{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
+body.setup-mode #patientSetup .patient-status-final-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c;white-space:nowrap}
+body.setup-mode #patientSetup .patient-status-toggle{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:none!important;gap:2px!important;margin:0!important;padding:2px!important;border:1px solid #e3d6ef!important;border-radius:999px!important;background:#f9f5fc!important;overflow:hidden!important;vertical-align:middle}
+body.setup-mode #patientSetup .patient-status-toggle button{flex:0 0 auto!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:4px 11px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#78628d!important;font:inherit!important;font-size:11px!important;font-weight:650!important}
 body.setup-mode #patientSetup .patient-status-toggle button.active{background:linear-gradient(105deg,#e8dcfa 0%,#d9dcfa 48%,#cce8fb 100%)!important;border-color:#c4c9ef!important;color:#51466c!important;font-weight:800!important}
 </style>
 </body>
