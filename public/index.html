@@ -11410,13 +11410,16 @@ html body.setup-mode #patientSetup .setup-primary{display:inline-flex!important;
 @media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
 </style>
 <style id="fetchvet-patient-status-header-height-final">
-/* Keep the Patient Status band slim while extending it to the full card width. */
-html body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion{
- width:calc(100% + 28px)!important;margin:0 -14px 9px!important;
+/* The admission form applies 14px side margins to direct children; override that
+   higher-specificity rule so the Patient Status gradient reaches the card edges. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion{
+ display:block!important;box-sizing:border-box!important;
+ width:calc(100% + 28px)!important;max-width:none!important;min-width:0!important;
+ margin:0 -14px 9px!important;
 }
-html body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion>summary{
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion>summary{
  display:flex!important;box-sizing:border-box!important;
  width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;
- padding:0 14px!important;align-items:center!important;
+ margin:0!important;padding:0 14px!important;align-items:center!important;
 }
 </style>
