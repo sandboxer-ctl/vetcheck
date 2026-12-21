@@ -4866,3 +4866,100 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 </style>
 
 
+
+<!-- fetchvet-diagnostics-clock-and-aura-fix-v1 -->
+<style id="fetchvet-aura-gradient-restored-v2">
+:root{--blue:#b9a4df!important;--green:#c8b4e8!important}
+#homePage{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(221,194,241,.48),transparent 38%),
+  radial-gradient(ellipse at 96% 12%,rgba(246,205,224,.34),transparent 36%),
+  radial-gradient(ellipse at 50% 100%,rgba(215,202,240,.36),transparent 42%),
+  linear-gradient(135deg,#fbf7ff 0%,#f5effb 36%,#fff7fa 68%,#f8f4ff 100%)!important;
+}
+.cageside-toolbar.setup-toolbar{
+ background:linear-gradient(110deg,#e8dcf7 0%,#f3dfee 48%,#e4d8f5 100%)!important;
+ border-bottom:1px solid #ddcde9!important;
+ box-shadow:0 4px 18px rgba(139,112,170,.12)!important;
+}
+#patientSetup details.setup-treatments-card>.setup-accordion-head,
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
+ background:linear-gradient(105deg,rgba(232,220,247,.88),rgba(247,224,239,.84) 56%,rgba(229,220,247,.88))!important;
+}
+#patientSetup details.setup-subsection-accordion{
+ background:linear-gradient(130deg,#fcf9ff 0%,#fff8fc 54%,#faf7ff 100%)!important;
+}
+#patientSetup .diagnostic-group-title>.fetchvet-diagnostic-clock{
+ display:flex!important;flex:1 1 100%!important;align-items:flex-end!important;
+ justify-content:space-between!important;gap:10px!important;width:100%!important;
+ margin:8px 0 10px!important;padding:10px!important;
+ border:1px solid #e1d4ee!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#f5effc,#fff3f8 55%,#f3edfb)!important;
+}
+#patientSetup .fetchvet-diagnostic-clock .setup-field{flex:1 1 auto!important;min-width:0!important}
+#patientSetup .fetchvet-diagnostic-clock input[type=time],
+#patientSetup .fetchvet-order-clock input[type=time]{
+ width:100%!important;min-height:42px!important;padding:8px 10px!important;
+ border:1px solid #d9cce9!important;border-radius:9px!important;background:#fff!important;
+ color:#493d5c!important;font:inherit!important;
+}
+#patientSetup .fetchvet-diagnostic-apply{display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;font-size:12px!important;font-weight:700!important;color:#70588f!important}
+#patientSetup .fetchvet-order-clock{grid-column:1/-1!important;display:block!important;margin-top:6px!important}
+#patientSetup .fetchvet-order-clock[hidden]{display:none!important}
+</style>
+<script id="fetchvet-diagnostics-clock-rescue-v1">
+(()=>{
+ const root=document.getElementById('patientSetup');
+ if(!root)return;
+ const specs=[
+  {key:'bloodwork',listId:'bloodworkOrderList',field:'bloodworkStartTime',row:'[data-bloodwork-order]',title:'BLOODWORK'},
+  {key:'imaging',listId:'imagingOrderList',field:'imagingStartTime',row:'[data-imaging-order]',title:'IMAGING'}
+ ];
+ const build=spec=>{
+  const list=root.querySelector('#'+spec.listId);
+  const group=list?.closest('.diagnostic-group');
+  const title=group?.querySelector(':scope > .diagnostic-group-title');
+  if(!list||!group||!title)return;
+  let panel=title.querySelector(':scope > .fetchvet-diagnostic-clock');
+  if(!panel){
+   panel=document.createElement('div');panel.className='fetchvet-diagnostic-clock';
+   panel.dataset.clockFor=spec.key;
+   const field=document.createElement('label');field.className='setup-field';
+   field.textContent='◷  Start time';
+   const master=document.createElement('input');master.type='time';master.step='900';master.lang='en-US';master.name=spec.key+'SharedStartTime';
+   field.append(master);
+   const applyLabel=document.createElement('label');applyLabel.className='fetchvet-diagnostic-apply';
+   const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=spec.key+'ApplyStartTimeToAll';
+   applyLabel.append(apply,document.createTextNode('Apply to all'));
+   panel.append(field,applyLabel);title.append(panel);
+   const sync=()=>{
+    list.querySelectorAll(spec.row).forEach(row=>{
+     const backing=row.querySelector('input[name="'+spec.field+'"]');
+     if(!backing)return;
+     let own=row.querySelector(':scope > .fetchvet-order-clock');
+     if(!own){
+      own=document.createElement('label');own.className='setup-field fetchvet-order-clock';
+      own.textContent='◷  Start time';
+      own.append(backing);row.append(own);
+     }
+     if(apply.checked){
+      own.hidden=true;
+      if(master.value){backing.value=master.value;backing.dispatchEvent(new Event('change',{bubbles:true}));}
+     }else own.hidden=false;
+    });
+   };
+   master.addEventListener('change',sync);
+   apply.addEventListener('change',sync);
+   panel._sync=sync;
+  }
+  panel._sync?.();
+ };
+ specs.forEach(build);
+ const observer=new MutationObserver(()=>specs.forEach(build));
+ const diagnostics=root.querySelector('.treatment-subsection:has(#bloodworkOrderList)');
+ if(diagnostics)observer.observe(diagnostics,{childList:true,subtree:true});
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#addBloodworkOrder,#addImagingOrder'))requestAnimationFrame(()=>specs.forEach(build));
+ });
+})();
+</script>
