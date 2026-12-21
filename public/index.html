@@ -2664,7 +2664,7 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').trim().toLowerCase();
-  const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeal!',other:'uh oh!'};
+  const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeak!',other:'uh oh!'};
   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
    let bubble=brand.querySelector('.species-sound-bubble');
    if(!bubble){bubble=document.createElement('span');bubble.className='species-sound-bubble';bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');brand.appendChild(bubble);}
