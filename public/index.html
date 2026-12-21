@@ -7038,9 +7038,9 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
   {title:'REPRODUCTIVE STATUS',nodes:['.signalment-sex'],area:'sex'},
   {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
   {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
-  {title:'PATIENT ID',nodes:['.signalment-id'],area:'patient-id'},
-  {title:'CLIENT',nodes:['.signalment-client-id'],area:'client'}
+    {title:'CLIENT',nodes:['.signalment-client-id'],area:'client'}
  ];
+ const patientIdField=grid.querySelector(':scope > .signalment-id');
  groups.forEach(group=>{
   const nodes=group.nodes.map(selector=>grid.querySelector(':scope > '+selector)).filter(Boolean);
   if(!nodes.length)return;
@@ -7058,6 +7058,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
   if(group.area==='weight'){details.open=false;}
   grid.append(details);
  });
+ if(patientIdField)grid.append(patientIdField);
  const team=document.querySelector('#patientSetup .setup-team-wrap');
  if(team&&!team.closest('details')){
   const details=document.createElement('details');details.className='setup-team-accordion';
