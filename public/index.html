@@ -8139,7 +8139,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   colorSummary.append(colorTitle,colorMark);
   const colorBody=document.createElement('div');colorBody.className='signalment-group-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<select name="coatColor" aria-label="Coat color"><option value="" selected disabled>Select color</option><option>Black</option><option>White</option><option>Brown</option><option>Chocolate</option><option>Tan</option><option>Fawn</option><option>Cream</option><option>Gray</option><option>Blue</option><option>Silver</option><option>Red</option><option>Orange</option><option>Ginger</option><option>Yellow</option><option>Gold</option><option>Brindle</option><option>Merle</option><option>Calico</option><option>Tortoiseshell</option><option>Other</option></select>';
+  color.innerHTML='<select name="coatColor" aria-label="Coat color" required><option value="" selected disabled>Select color</option><option>Black</option><option>White</option><option>Brown</option><option>Chocolate</option><option>Tan</option><option>Fawn</option><option>Cream</option><option>Gray</option><option>Blue</option><option>Silver</option><option>Red</option><option>Orange</option><option>Ginger</option><option>Yellow</option><option>Gold</option><option>Brindle</option><option>Merle</option><option>Calico</option><option>Tortoiseshell</option><option>Other</option></select>';
   colorBody.append(color);
   const specialMarkingsWrap=document.createElement('label');
   specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
