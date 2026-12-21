@@ -1978,7 +1978,7 @@ html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]
  text-align:left!important;text-align-last:left!important;white-space:nowrap!important;
 }
 </style>
-\n<style id="fetchvet-species-brand-toys-v1">\n.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy,.treatments-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;font-size:17px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(1px)!important;min-width:19px!important}\n.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}\n@media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{font-size:16px!important;margin-left:6px!important}}\n</style>\n</head>
+\n<style id="fetchvet-species-brand-toys-v1">\n.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy,.treatments-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;width:25px!important;height:25px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(2px)!important;min-width:25px!important;color:#9a79b8!important}\n.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}\n@media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{width:23px!important;height:23px!important;min-width:23px!important;margin-left:6px!important}}\n.species-brand-toy svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}\n</style>\n</head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
 (()=>{
@@ -2643,11 +2643,16 @@ document.addEventListener('click',e=>{
   const palette=value==='canine'?'canine':value==='feline'?'feline':value?'other':'';
   if(palette)document.documentElement.dataset.patientSpecies=palette;
   else delete document.documentElement.dataset.patientSpecies;
-  const toys={canine:{symbol:'🎾',label:'tennis ball'},feline:{symbol:'🦴',label:'fish-bone toy'},avian:{symbol:'🦜',label:'parakeet'},exotic:{symbol:'🐹',label:'calico guinea pig'}};
+  const toys={
+   canine:{label:'tennis ball',art:'<svg viewBox="0 0 32 32" role="presentation"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 7.8c5.8 2.2 8.8 7.3 8.6 16.3M24.6 7.8c-5.8 2.2-8.8 7.3-8.6 16.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'},
+   feline:{label:'fish-bone toy',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M7 16c-3-4-5-4-5-1 0 1 1 2 2 2-1 1-2 2-2 3 0 3 3 3 6-1l19 0 5 4v-6l-5-6-5 4H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 15-3-5m9 5-3-5m9 5-3-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'},
+   avian:{label:'little parakeet',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M18 5c6-2 11 3 10 9-1 5-5 8-10 8-4 0-7-3-7-7 0-5 3-9 7-10Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m25 9 7 3-7 3M13 15 6 12l2 8 5-1M17 22l-3 6m8-6 2 6m-10-2h5m3 0h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1" fill="currentColor"/></svg>'},
+   exotic:{label:'calico guinea pig',art:'<svg viewBox="0 0 36 32" role="presentation"><path d="M7 13 5 5l9 4c4-2 10-1 13 2l5-4-1 10c1 7-5 11-13 11S4 23 5 17l2-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12c2-3 6-3 8-1l-2 5-7 1m14-5c2-2 5-1 7 1l-3 4-6-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="19" r="1" fill="currentColor"/><circle cx="25" cy="19" r="1" fill="currentColor"/><path d="M17 23q2 2 4 0m-2-1v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'}
+  };
   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
    let toy=brand.querySelector('.species-brand-toy');
    if(!toy){toy=document.createElement('span');toy.className='species-brand-toy';toy.setAttribute('aria-hidden','true');brand.appendChild(toy);}
-   const item=toys[value];toy.textContent=item?item.symbol:'' ;toy.title=item?item.label:'FetchVet';toy.hidden=!item;
+   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.hidden=!item;
   });
  }
  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
