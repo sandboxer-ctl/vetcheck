@@ -9995,6 +9995,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const primaryCheck=make('input',{type:'checkbox',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
    primary.append(primaryCheck,make('span',{},'Primary Contact?'));
    grid.append(primary);
+   const clientId=field('Client ID','clientId','optional','text','');
+   clientId.style.gridColumn='1 / -1';grid.append(clientId);
    const first=field('First Name','clientFirstName','Client Name','text','given-name');
    const last=field('Last Name','clientLastName','Family Name','text','family-name');
    first.style.gridColumn='1';last.style.gridColumn='2';grid.append(first,last);
@@ -10064,7 +10066,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const state=make('label',{class:'family-contact-field'});
    state.append(make('span',{},'State'));
    const stateInput=make('select',{name:'familyState','aria-label':'state','autocomplete':'address-level1'});
-   const statePlaceholder=new Option('Select','');stateInput.add(statePlaceholder);
+   const statePlaceholder=new Option('Select','');statePlaceholder.dataset.keepCapitalization='true';stateInput.add(statePlaceholder);
    [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']].forEach(([abbr,name])=>stateInput.add(new Option(name,abbr)));
    state.append(stateInput);
    const zip=field('ZIP','familyZip','ZIP','text','postal-code');
