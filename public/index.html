@@ -4391,25 +4391,31 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷  Start time';caption.htmlFor=name+'Picker';
   const controls=document.createElement('div');controls.className='cageside-start-time-controls';
   const picker=document.createElement('select');picker.id=name+'Picker';picker.className='cageside-start-time-picker';picker.setAttribute('aria-label',label+' start time');
-  const period=document.createElement('button');period.type='button';period.className='cageside-start-time-period';period.textContent='AM';period.setAttribute('aria-label','Switch AM or PM');
+  const period=document.createElement('div');period.className='cageside-start-time-period';period.setAttribute('role','group');period.setAttribute('aria-label','AM or PM');
+  const am=document.createElement('button');am.type='button';am.textContent='AM';am.dataset.period='AM';
+  const pm=document.createElement('button');pm.type='button';pm.textContent='PM';pm.dataset.period='PM';
+  period.append(am,pm);
+  const setPeriod=(next)=>{period.dataset.value=next;[am,pm].forEach(button=>{const active=button.dataset.period===next;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});};
   const value=document.createElement('input');value.type='hidden';value.name=fieldName;
   const refresh=()=>{
    const old=value.value;picker.replaceChildren(new Option('Select',''));
    timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
-   if(old){picker.value=old.slice(0,2)+':'+old.slice(3);period.textContent=Number(old.slice(0,2))>=12?'PM':'AM';}
+   if(old){picker.value=old.slice(0,2)+':'+old.slice(3);setPeriod(Number(old.slice(0,2))>=12?'PM':'AM');}
    period.hidden=mode==='24h';
   };
   const sync=()=>{
    if(!picker.value){value.value='';return;}
    let [h,m]=picker.value.split(':').map(Number);
-   if(mode==='12h'){h=(h%12)+(period.textContent==='PM'?12:0);}
+   if(mode==='12h'){h=(h%12)+(period.dataset.value==='PM'?12:0);}
    value.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
    value.dispatchEvent(new Event('change',{bubbles:true}));
   };
   picker.addEventListener('change',sync);
-  period.addEventListener('click',()=>{period.textContent=period.textContent==='AM'?'PM':'AM';sync();});
+  am.addEventListener('click',()=>{setPeriod('AM');sync();});
+  pm.addEventListener('click',()=>{setPeriod('PM');sync();});
+  setPeriod('AM');
   controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
-  field._refresh=refresh;field._value=value;return field;
+  field._refresh=refresh;field._value=value;field._setPeriod=setPeriod;return field;
  };
  window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
  const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
@@ -4496,7 +4502,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
      const picker=individual?.querySelector('select');
      if(picker){const h=Number(master._value.value.slice(0,2));picker.value=mode==='24h'?master._value.value:String(h%12||12).padStart(2,'0')+master._value.value.slice(2);}
      const period=individual?.querySelector('.cageside-start-time-period');
-     if(period)period.textContent=Number(master._value.value.slice(0,2))>=12?'PM':'AM';
+     if(period)individual?._setPeriod?.(Number(master._value.value.slice(0,2))>=12?'PM':'AM');
     }
    });
   };
@@ -4631,8 +4637,18 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  box-sizing:border-box!important;
 }
 #patientSetup .fetchvet-static-clock .cageside-start-time-period{
- flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;
- min-height:34px!important;padding:4px!important;font-size:12px!important;box-sizing:border-box!important;
+ display:inline-flex!important;flex:0 0 76px!important;width:76px!important;min-width:76px!important;max-width:76px!important;
+ height:34px!important;align-items:center!important;justify-content:center!important;gap:0!important;
+ padding:2px!important;border:1px solid #d8e2f2!important;border-radius:9px!important;
+ background:#fff!important;box-sizing:border-box!important;
+}
+#patientSetup .fetchvet-static-clock .cageside-start-time-period button{
+ flex:1 1 50%!important;width:50%!important;min-width:0!important;height:27px!important;
+ padding:0 3px!important;border:0!important;border-radius:6px!important;background:transparent!important;
+ color:#65748a!important;font-size:11px!important;font-weight:600!important;line-height:1!important;
+}
+#patientSetup .fetchvet-static-clock .cageside-start-time-period button.active{
+ background:linear-gradient(120deg,#dceeff,#e8e4ff)!important;color:#365f9e!important;
 }
 #patientSetup .fetchvet-static-clock .cageside-start-time-apply{
  display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;gap:5px!important;
@@ -4652,7 +4668,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 #patientSetup .imaging-order .cageside-start-time-controls{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 @media(max-width:430px){
  #patientSetup .fetchvet-static-clock{padding:7px 8px!important}
- #patientSetup .fetchvet-static-clock .cageside-start-time-picker{flex-basis:104px!important;width:104px!important;max-width:104px!important}
+ #patientSetup .fetchvet-static-clock .cageside-start-time-picker{flex-basis:92px!important;width:92px!important;max-width:92px!important}
  #patientSetup .fetchvet-static-clock .cageside-start-time-apply{font-size:10px!important;gap:4px!important}
 }
 </style>
