@@ -2049,7 +2049,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
-    <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
+    <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
     <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select breed</option></select></div></div>
     
     
@@ -8357,9 +8357,10 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    let options=selectedSpecies==='Canine'?dogColors:selectedSpecies==='Feline'?catColors:otherColors;
    if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=dogBreedColors[selectedBreed];
    if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=catBreedColors[selectedBreed];
-   coatColorSelect.replaceChildren(new Option('select color',''));
-   options.forEach(value=>coatColorSelect.add(new Option(value,value)));
-   if([...coatColorSelect.options].some(option=>option.value===previous))coatColorSelect.value=previous;
+   coatColorSelect.replaceChildren(new Option('Select Color',''));
+   coatColorSelect.add(new Option('Unknown','Unknown'));
+   options.filter(value=>value!=='Unknown').forEach(value=>coatColorSelect.add(new Option(value,value)));
+   coatColorSelect.value=previous&&[...coatColorSelect.options].some(option=>option.value===previous)?previous:'Unknown';
   }
   species.addEventListener('change',refreshCoatColors);
   breed.addEventListener('change',refreshCoatColors);
@@ -10263,4 +10264,11 @@ body.setup-mode #patientSetup select[name="ageYears"],
 body.setup-mode #patientSetup select[name="ageYears"] option:first-child {
   text-transform: none !important;
 }
+</style>
+
+<style id="fetchvet-species-color-prompt-capitals">
+body.setup-mode #patientSetup select[name="species"],
+body.setup-mode #patientSetup select[name="species"] option,
+body.setup-mode #patientSetup select[name="coatColor"],
+body.setup-mode #patientSetup select[name="coatColor"] option { text-transform:none!important; -webkit-text-transform:none!important; }
 </style>
