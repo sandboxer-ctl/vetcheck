@@ -1634,7 +1634,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  <form id="patientSetupForm">
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button></div></div></div>
+    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Weight *</span><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button></div></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div></div>
     <div class="setup-field signalment-age"><div class="dob-question-row"><span>Known DOB? *</span><div class="setup-role-toggle dob-toggle" role="group" aria-label="Known date of birth"><button type="button" data-dob-known="yes" aria-pressed="false">Yes</button><button type="button" class="active" data-dob-known="no" aria-pressed="true">No</button><span class="dob-age-result" aria-live="polite"></span></div></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><input type="hidden" name="dobKnown" value="no"></div>
     <label class="setup-field signalment-sex">Sex *<select name="sex" required><option value="">Select</option><option value="FI">Female Intact (FI)</option><option value="FS">Female Spayed (FS)</option><option value="MI">Male Intact (MI)</option><option value="MN">Male Neutered (MN)</option></select></label>
     <label class="setup-field signalment-name">Patient Name *<input name="name" required placeholder="First Name"></label>
@@ -5277,6 +5277,14 @@ body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setu
  color:#244d69!important;
  box-shadow:none!important;
 }
+
+/* Place unit pills on the Weight label line, not beside the numeric input. */
+body.setup-mode #patientSetup .signalment-weight .weight-heading{
+ display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:5px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading>span{margin:0!important;line-height:1.2!important}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{display:block!important;width:100%!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
 
 /* Match kg/lb pills exactly to the Primary LVT/Assistant control. */
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control .setup-role-toggle{
