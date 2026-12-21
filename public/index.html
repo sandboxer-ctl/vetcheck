@@ -10005,7 +10005,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const body=make('div',{class:'family-contact-subsection-body'});
     body.append(content);details.append(body);return details;
    };
-   const addRepeatRemove=(row)=>{
+   const addRepeatRemove=(row,parent=row)=>{
     const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove this phone number or email'},'×');
     remove.addEventListener('click',()=>{
      const list=row.parentElement;
@@ -10013,7 +10013,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
      if(list.children.length>1)row.remove();
      else row.querySelectorAll('input').forEach(input=>input.value='');
     });
-    row.append(remove);
+    parent.append(remove);
    };
    const phoneRow=()=>{
     const row=make('div',{class:'family-repeat-row family-phone-row'});
@@ -10037,8 +10037,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
      if(!other)custom.value='';
     });
     fields.append(local,at,domain,custom);
-    row.append(fields);addRepeatRemove(row);
-    fields.append(row.querySelector('.family-remove-button'));
+    row.append(fields);
+    addRepeatRemove(row,fields);
     return row;
    };
    const repeatGroup=(caption,rowBuilder)=>{
