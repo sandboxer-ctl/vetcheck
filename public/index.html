@@ -6151,27 +6151,27 @@ body.setup-mode #patientSetup .setup-accordion-body .setup-grid,
 body.setup-mode #patientSetup .setup-subsection-body{
  max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
 }
-/* Signalment: Weight and Sex share row one; Age occupies row two. */
+/* Signalment order: patient name first, then weight/sex, then age. */
 body.setup-mode #patientSetup .setup-signalment-grid{
  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
  grid-template-areas:none!important;column-gap:8px!important;row-gap:10px!important;
  width:100%!important;max-width:100%!important;min-width:0!important;
  box-sizing:border-box!important;align-items:end!important;
 }
-body.setup-mode #patientSetup .setup-signalment-grid>.signalment-weight{
- grid-column:1 / span 6!important;grid-row:1!important;
-}
-body.setup-mode #patientSetup .setup-signalment-grid>.signalment-sex{
- grid-column:7 / span 6!important;grid-row:1!important;
-}
-body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
- grid-column:1 / -1!important;grid-row:2!important;
-}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-name{
- grid-column:1 / span 5!important;grid-row:3!important;
+ grid-column:1 / span 5!important;grid-row:1!important;
 }
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-family{
- grid-column:6 / span 7!important;grid-row:3!important;
+ grid-column:6 / span 7!important;grid-row:1!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-weight{
+ grid-column:1 / span 6!important;grid-row:2!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-sex{
+ grid-column:7 / span 6!important;grid-row:2!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
+ grid-column:1 / -1!important;grid-row:3!important;
 }
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-species{
  grid-column:1 / span 5!important;grid-row:4!important;
