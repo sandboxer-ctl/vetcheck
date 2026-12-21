@@ -9999,16 +9999,19 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const last=field('Last Name','clientLastName','Family Name','text','family-name');
    first.style.gridColumn='1';last.style.gridColumn='2';grid.append(first,last);
 
-   const addRepeat=(caption,name,type,placeholder,autocomplete)=>{
+   const addRepeat=(caption,name,type,placeholder,autocomplete,allowRemove=true)=>{
     const group=make('div',{class:'family-member-repeat'});
     const list=make('div',{class:'family-repeat-list'});
     const addRow=()=>{
      const row=make('div',{class:'family-repeat-row'});
      const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
      input.autocomplete=autocomplete||'off';
-     const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
-     remove.addEventListener('click',()=>{if(list.children.length>1)row.remove();else input.value='';});
-     row.append(input,remove);list.append(row);
+     if(allowRemove){
+      const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
+      remove.addEventListener('click',()=>{if(list.children.length>1)row.remove();else input.value='';});
+      row.append(input,remove);
+     }else row.append(input);
+     list.append(row);
     };
     addRow();
     const add=make('button',{type:'button',class:'family-add-button'},'+ Add Another');
@@ -10017,7 +10020,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     return group;
    };
    const phoneGroup=addRepeat('Phone','familyPhone[]','tel','Phone Number','tel');
-   const emailGroup=addRepeat('Email','familyEmail[]','email','Email','email');
+   phoneGroup.classList.add('family-phone-list');
+   const emailGroup=addRepeat('Email','familyEmail[]','email','Email','email',false);
    grid.append(phoneGroup,emailGroup);
 
    const streetNumber=field('Street Number','familyStreetNumber','Street Number','text','address-line1');
