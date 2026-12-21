@@ -1576,7 +1576,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
   
 
   <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>TREATMENTS</h2><p>Orders, schedules, fluids, diagnostics, and care notes.</p></div></div>
+   <div class="setup-card-head"><div><h2>PATIENT CARE</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>VITALS</strong></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
@@ -1671,8 +1671,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
-    </div>
-   </div>
+  
 
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>MEDICATIONS</strong></div>
@@ -4313,3 +4312,26 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .setup-intro .vitals-format-row>span:first-child{display:none!important}
 #patientSetup .fluid-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style>
+
+<script id="cageside-nested-section-accordions-v1">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ root.querySelectorAll('.treatment-work-inner > .treatment-subsection,.treatment-other-inner > .treatment-subsection').forEach(section=>{
+  if(section.tagName==='DETAILS')return;
+  const head=section.querySelector(':scope > .treatment-subhead');if(!head)return;
+  const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
+  const details=document.createElement('details');details.className='setup-subsection-accordion treatment-inner-accordion';details.open=false;
+  const summary=document.createElement('summary');summary.className='setup-subsection-head';
+  const label=document.createElement('strong');label.textContent=title;
+  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.textContent='+';
+  summary.append(label,mark);
+  const body=document.createElement('div');body.className='setup-subsection-body';
+  [...section.children].forEach(child=>{if(child!==head)body.append(child)});
+  details.append(summary,body);section.replaceWith(details);
+ });
+ root.querySelectorAll('details.treatment-inner-accordion').forEach(details=>{
+  const mark=details.querySelector('.setup-accordion-mark');
+  details.addEventListener('toggle',()=>{if(mark)mark.textContent=details.open?'−':'+'});
+ });
+})();
+</script>
