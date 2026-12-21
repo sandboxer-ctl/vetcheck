@@ -1897,19 +1897,25 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
 (()=>{
+ const marker=/^(?:(?:\\+n)|(?:\\\\+n)|(?:\\r?\\n)|(?:\\/n)|(?:n\\/)){2,}$/i;
  const clean=()=>{
   const body=document.body,toolbar=body?.querySelector(':scope > .cageside-toolbar');
   if(!body)return;
+  const strip=root=>{
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   const remove=[];let node;
+   while((node=walker.nextNode()))if(marker.test((node.nodeValue||'').trim()))remove.push(node);
+   remove.forEach(node=>node.remove());
+  };
   for(const node of [...body.childNodes]){
    if(node===toolbar)break;
-   const value=(node.nodeType===3?node.nodeValue:node.nodeType===1?node.textContent:'').trim();
-   if(/^(?:\/n|\\n){2,}$/i.test(value)||/^n(?:\/n){2,}$/i.test(value))node.remove();
+   if(node.nodeType===3&&marker.test((node.nodeValue||'').trim()))node.remove();
+   else if(node.nodeType===1)strip(node);
   }
+  if(toolbar)strip(toolbar);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
- const observer=new MutationObserver(clean);
- const start=()=>{if(document.body)observer.observe(document.body,{childList:true});};
- start();
+ new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
