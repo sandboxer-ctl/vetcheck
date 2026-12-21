@@ -6120,3 +6120,93 @@ body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields
  max-width:100%!important;flex-wrap:wrap!important;
 }
 </style>
+
+<style id="cageside-card-width-and-signalment-layout">
+/* Make Patient Information and Patient Care Plan use the exact same card width. */
+body.setup-mode #patientSetup,
+body.setup-mode #patientSetupForm{
+ width:100%!important;max-width:980px!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetupForm>.setup-card,
+body.setup-mode #patientSetupForm>details.setup-card,
+body.setup-mode #patientSetup .setup-patient-info-card,
+body.setup-mode #patientSetup .setup-admission-card,
+body.setup-mode #patientSetup .setup-treatments-card{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;box-sizing:border-box!important;
+ margin-left:0!important;margin-right:0!important;
+}
+body.setup-mode #patientSetup details.setup-card>.setup-accordion-body{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-card-head,
+body.setup-mode #patientSetup summary.setup-accordion-head{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-accordion-body>*,
+body.setup-mode #patientSetup .setup-accordion-body .setup-grid,
+body.setup-mode #patientSetup .setup-subsection-body{
+ max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+/* Signalment: Weight and Sex share row one; Age occupies row two. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+ grid-template-areas:none!important;column-gap:8px!important;row-gap:10px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;align-items:end!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-weight{
+ grid-column:1 / span 6!important;grid-row:1!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-sex{
+ grid-column:7 / span 6!important;grid-row:1!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
+ grid-column:1 / -1!important;grid-row:2!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-name{
+ grid-column:1 / span 5!important;grid-row:3!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-family{
+ grid-column:6 / span 7!important;grid-row:3!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-species{
+ grid-column:1 / span 5!important;grid-row:4!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-breed{
+ grid-column:6 / span 7!important;grid-row:4!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{
+ grid-column:1 / span 6!important;grid-row:5!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{
+ grid-column:7 / span 6!important;grid-row:5!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.setup-field{
+ min-width:0!important;width:auto!important;max-width:100%!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid input,
+body.setup-mode #patientSetup .setup-signalment-grid select{
+ min-width:0!important;max-width:100%!important;width:100%!important;
+ box-sizing:border-box!important;
+}
+/* Keep custom "Other" inputs in the option area, clear of the remove control. */
+body.setup-mode #patientSetup .bloodwork-order .bloodwork-custom-wrap,
+body.setup-mode #patientSetup .bloodwork-order .imaging-custom-wrap{
+ grid-column:1 / span 2!important;grid-row:auto!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;margin:0!important;
+}
+body.setup-mode #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden],
+body.setup-mode #patientSetup .bloodwork-order .imaging-custom-wrap[hidden]{
+ display:none!important;
+}
+@media(max-width:420px){
+ body.setup-mode #patientSetup{padding-left:10px!important;padding-right:10px!important}
+ body.setup-mode #patientSetup .setup-card{width:100%!important}
+}
+</style>
