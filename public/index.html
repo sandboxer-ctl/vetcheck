@@ -8228,7 +8228,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const admissionGrid=root.querySelector('.setup-signalment-grid');
   if(admissionGrid){
    const orderedGroups=[
-    'patient-id','identity','age','weight','species','breed','color-markings','family-contact','sex'
+    'patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'
    ];
    orderedGroups.forEach(group=>{
     const section=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="'+group+'"]');
