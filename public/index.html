@@ -10295,6 +10295,15 @@ body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admis
  display:block!important;width:100%!important;max-width:none!important;min-height:46px!important;box-sizing:border-box!important;
 }
 </style>
+
+<style id="fetchvet-location-title-case">
+/* Keep Location's placeholder and option labels in title case despite the global lowercase select rule. */
+body.setup-mode #patientSetup select[name="admissionType"],
+body.setup-mode #patientSetup select[name="admissionType"] option{
+ text-transform:capitalize!important;
+ -webkit-text-transform:capitalize!important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
