@@ -7463,7 +7463,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   if(!root||!form||root.dataset.admissionRefinementsReady)return;
   root.dataset.admissionRefinementsReady='1';
   const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
-  if(species){const options=[['','select species'],['Canine','canine'],['Feline','feline'],['Avian','avian'],['Exotic','exotic'],['Other','other']];species.replaceChildren(...options.map(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;if(!value){option.disabled=true;option.selected=true;}return option;}));species.value='';}
+  if(species){const options=[['','Select Species'],['Canine','canine'],['Feline','feline'],['Avian','avian'],['Exotic','exotic'],['Other','other']];species.replaceChildren(...options.map(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;if(!value){option.disabled=true;option.selected=true;}return option;}));species.value='';}
   // Weight: whole number + visible decimal point + one decimal digit.
   const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
   if(weight&&control&&!control.querySelector('.weight-parts')){
