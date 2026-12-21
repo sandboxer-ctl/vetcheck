@@ -4679,6 +4679,27 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  }
  // Keep all existing order-level start times visible and selectable.
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
+ // Move section-level start-time boxes below the section content.
+ form.querySelectorAll('.cageside-section-start-time').forEach(group=>{
+  const section=group.closest('.treatment-subsection');
+  if(section)section.append(group);
+ });
+ // Place diagnostic shared start-time boxes after the diagnostic order list.
+ form.querySelectorAll('.fetchvet-static-clock').forEach(clock=>{
+  const panel=clock.closest('.diagnostic-group');
+  if(panel)panel.append(clock);
+ });
+ // On submit, fill any remaining untouched start time with the device's current time.
+ form.addEventListener('submit',()=>{
+  const d=new Date();let minutes=Math.round((d.getHours()*60+d.getMinutes())/15)*15;
+  if(minutes>=1440)minutes=0;
+  const now=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+  form.querySelectorAll('input[type="time"],input[data-key="startTime"]').forEach(el=>{if(!el.value)el.value=now;});
+  form.querySelectorAll('.cageside-start-time-field').forEach(field=>{
+   const hidden=field._value,picker=field.querySelector('select');
+   if(hidden&&!hidden.value&&picker){picker.value=now;field._setPeriod?.(Number(now.slice(0,2))>=12?'PM':'AM');picker.dispatchEvent(new Event('change',{bubbles:true}));}
+  });
+ },true);
  const intro=root.querySelector('.setup-intro');
  if(intro){
   let toggle=intro.querySelector('.cageside-time-format');
