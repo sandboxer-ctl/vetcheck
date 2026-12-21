@@ -7055,7 +7055,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
   const body=document.createElement('div');body.className='signalment-group-body';
   nodes.forEach(node=>body.append(node));
   details.append(summary,body);
-  if(group.area==='weight'){details.open=false;}
+  if(group.area==='weight'){details.open=false;}else if(group.area==='species'||group.area==='breed'){details.open=true;}
   grid.append(details);
  });
  if(patientIdField)grid.append(patientIdField);
@@ -9759,3 +9759,23 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 </script>
 </body>
 </html>
+
+<style id="fetchvet-species-breed-color-select-repair">
+/* Keep Species, Breed and Color controls visibly available in admission order. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="species"],
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="breed"],
+body.setup-mode #patientSetup .patient-color-accordion{display:block!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="species"]:not([open])>.signalment-group-body,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="breed"]:not([open])>.signalment-group-body,
+body.setup-mode #patientSetup .patient-color-accordion:not([open])>.signalment-group-body{display:block!important;}
+body.setup-mode #patientSetup .signalment-species,
+body.setup-mode #patientSetup .signalment-breed{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-species .species-control-row,
+body.setup-mode #patientSetup .signalment-breed .breed-control-row{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+body.setup-mode #patientSetup .signalment-species select[name="species"],
+body.setup-mode #patientSetup .signalment-breed select[name="breed"],
+body.setup-mode #patientSetup .patient-color-field select[name="coatColor"]{display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:0 12px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background-color:#fff!important;color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important;text-align:left!important;text-align-last:left!important;opacity:1!important;visibility:visible!important;}
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;}
+body.setup-mode #patientSetup .patient-color-accordion{margin-top:0!important;}
+body.setup-mode #patientSetup .patient-color-field{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+</style>
