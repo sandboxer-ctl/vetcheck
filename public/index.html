@@ -2151,7 +2151,25 @@ document.addEventListener('click',e=>{
  refreshBreeds();
  speciesSelect.addEventListener('change',refreshBreeds);
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>form.elements[u].addEventListener('change',()=>form.elements[c].hidden=form.elements[u].value!=='other'));
- document.querySelectorAll('[data-setup-weight]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-setup-weight]').forEach(x=>x.classList.toggle('active',x===b));form.elements.weight.dataset.unit=b.dataset.setupWeight;}));
+ // Delegated unit switch: reliable on mobile and converts the entered value.
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('#patientSetup [data-setup-weight]');
+  if(!button)return;
+  event.preventDefault();
+  const input=form.elements.weight;
+  const nextUnit=button.dataset.setupWeight;
+  const currentUnit=input.dataset.unit||'lb';
+  const value=Number(input.value);
+  if(input.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
+   input.value=String(Number((nextUnit==='kg'?value/2.2046226218:value*2.2046226218).toFixed(3)));
+  }
+  input.dataset.unit=nextUnit;
+  document.querySelectorAll('#patientSetup [data-setup-weight]').forEach(option=>{
+   const active=option===button;
+   option.classList.toggle('active',active);
+   option.setAttribute('aria-pressed',String(active));
+  });
+ },true);
  function populatePatient(){
   const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
   const age=[yrs!==''?yrs+'yr':'',mos!==''?mos+'mo':''].filter(Boolean).join(' ');
