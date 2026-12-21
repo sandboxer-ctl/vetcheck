@@ -1934,7 +1934,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
     <label class="setup-field signalment-name">Pet Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
     <div class="setup-field signalment-species"><span class="species-field-label">Species</span><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Avian</option><option>Canine</option><option>Exotic</option><option>Feline</option><option>Other</option></select></div></div>
-    <label class="setup-field signalment-breed">Breed<select name="breed"><option value="">Select</option></select></label>
+    <div class="setup-field signalment-breed"><span class="breed-field-label">Breed</span><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="">Select</option></select></div></div>
     
     
     <label class="setup-field signalment-id">Patient ID<input name="record" placeholder="Optional"></label>
@@ -7455,13 +7455,13 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const breedField=root.querySelector('.signalment-breed');
  const species=speciesField?.querySelector('select[name="species"]');
  const breed=breedField?.querySelector('select[name="breed"]');
- if(species&&breed&&!speciesField.querySelector('.breed-type-toggle')){
+ if(species&&breed&&!breedField.querySelector('.breed-type-toggle')){
   const type=document.createElement('div');type.className='breed-type-toggle';
   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
   type.classList.add('setup-role-toggle');
-  const speciesRow=speciesField.querySelector('.species-control-row');
-  if(speciesRow)speciesRow.insertBefore(type,speciesRow.querySelector('select[name="species"]'));
-  else speciesField.append(type);
+  const breedRow=breedField.querySelector('.breed-control-row');
+  if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
+  else breedField.append(type);
   const color=document.createElement('label');color.className='setup-field patient-color-field';
   color.innerHTML='<span>Color</span><input name="coatColor" placeholder="Color or markings (optional)">';
   breedField.insertAdjacentElement('afterend',color);
@@ -7958,6 +7958,53 @@ body.setup-mode #patientSetup .signalment-species .species-control-row select{
 }
 @media(max-width:360px){
  body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
+  flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
+ }
+}
+</style>
+
+
+<style id="fetchvet-breed-toggle-belongs-to-breed">
+/* Species is only the species selector. Mix/Purebred belongs to Breed. */
+body.setup-mode #patientSetup .signalment-species{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:7px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-species .species-field-label{
+ display:block!important;width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-species .species-control-row{
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-species .species-control-row select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-breed{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:7px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-field-label{
+ display:block!important;width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:8px!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;max-width:104px!important;align-self:center!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
+ display:block!important;flex:1 1 0!important;width:0!important;
+ min-width:0!important;max-width:none!important;box-sizing:border-box!important;
+ min-height:40px!important;
+}
+@media(max-width:360px){
+ body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{
   flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
  }
 }
