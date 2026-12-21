@@ -10035,7 +10035,6 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const list=make('div',{class:'family-repeat-list'});
     list.append(rowBuilder());
     const add=make('button',{type:'button',class:'family-add-button','aria-label':'Add another '+caption},'+');
-    add.addEventListener('click',()=>list.append(rowBuilder()));
     group.append(list,add);return group;
    };
    const phoneGroup=repeatGroup('Phone',phoneRow);
