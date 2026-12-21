@@ -2182,7 +2182,7 @@ document.addEventListener('click',e=>{
  });
  function populatePatient(){
   const pet=val('name'),family=val('familyName'),yrs=form.elements.ageYears.value,mos=form.elements.ageMonths.value;
-  const age=val('dobKnown')==='yes'?calculateDobAge()||'':[val('ageYears')!==''?val('ageYears')+' yr':'',val('ageMonths')!==''?val('ageMonths')+' mo':''].filter(Boolean).join(' ');
+  const age=val('dobKnown')==='yes'?calculateDobAge()||'':(val('ageYears')!==''||val('ageMonths')!=='')?(val('ageYears')!==''?val('ageYears'):'0')+' yr '+(val('ageMonths')!==''?val('ageMonths'):'0')+' mo':'';
   const weight=Number(val('weight')),unit=form.elements.weight.dataset.unit||'lb',kg=unit==='lb'?weight/2.2046226218:weight;
   document.getElementById('patientName').textContent=[pet,family].filter(Boolean).join(' ');
   document.getElementById('patientAge').textContent=age;document.getElementById('patientSex').textContent=val('sex');
