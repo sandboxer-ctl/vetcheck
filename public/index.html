@@ -10118,8 +10118,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     else if(el.children.length===0)el.textContent=cap(el.textContent);
    });
   };
-  normalize(root);
-  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)normalize(n);}))).observe(root,{childList:true,subtree:true});
+  normalize(document);
+  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)normalize(n);}))).observe(document.body,{childList:true,subtree:true});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
