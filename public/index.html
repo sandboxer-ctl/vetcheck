@@ -8138,12 +8138,43 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
   colorSection.style.gridColumn='1 / -1';colorSection.style.gridRow='7';
+  const makeAdmissionAccordion=(group,title,fields)=>{
+   const details=document.createElement('details');
+   details.className='signalment-group-accordion patient-extra-accordion';
+   details.dataset.group=group;
+   const summary=document.createElement('summary');
+   summary.className='signalment-group-summary';
+   const label=document.createElement('strong');label.textContent=title;
+   const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+   summary.append(label,mark);
+   const body=document.createElement('div');body.className='signalment-group-body';
+   fields.filter(Boolean).forEach(field=>body.append(field));
+   details.append(summary,body);details.open=false;
+   colorSection.insertAdjacentElement('afterend',details);
+   return details;
+  };
   const patientIdField=root.querySelector('.signalment-id');
-  if(patientIdField)patientIdField.remove();
   const clientField=root.querySelector('.signalment-client-id');
-  if(clientField)clientField.remove();
-  const clientAccordion=root.querySelector('.signalment-group-accordion[data-group="client"]');
-  if(clientAccordion)clientAccordion.remove();
+  const familyField=root.querySelector('.signalment-family');
+  if(patientIdField){
+   const input=patientIdField.querySelector('input');
+   if(input){input.placeholder='optional';input.setAttribute('aria-label','patient id');}
+   makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField]);
+  }
+  if(familyField||clientField){
+   if(clientField){
+    let input=clientField.querySelector('input');
+    if(input){
+     input.placeholder='client name or id number';
+     input.setAttribute('aria-label','client name or id number');
+     if(!clientField.querySelector('.patient-client-field-label')){
+      const label=document.createElement('span');label.className='patient-client-field-label';label.textContent='client';
+      clientField.insertBefore(label,input);
+     }
+    }
+   }
+   makeAdmissionAccordion('client-family','CLIENT/FAMILY',[familyField,clientField]);
+  }
   }
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
@@ -9751,6 +9782,41 @@ body.setup-mode #patientSetup .patient-color-field{
 </style>
 </body>
 </html>
+<style id="fetchvet-patient-id-client-family-sections">
+body.setup-mode #patientSetup .setup-signalment-grid>.patient-extra-accordion{
+ display:block!important;grid-column:1 / -1!important;width:100%!important;min-width:0!important;
+ margin:0!important;border:1px solid #e5ddec!important;border-radius:12px!important;
+ background:rgba(255,255,255,.78)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-group-summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:44px!important;padding:10px 12px!important;box-sizing:border-box!important;
+ list-style:none!important;cursor:pointer!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;
+}
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-group-summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .patient-extra-accordion:not([open])>.signalment-group-body{display:none!important}
+body.setup-mode #patientSetup .patient-extra-accordion>.signalment-group-body{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ padding:12px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-id,
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-family,
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-client-id{
+ display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;
+ grid-column:auto!important;margin:0!important;
+}
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-id input,
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-family input,
+body.setup-mode #patientSetup .patient-extra-accordion .signalment-client-id input{
+ width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .patient-extra-accordion .patient-client-field-label{
+ color:#625271!important;font:600 12px Arial,Helvetica,sans-serif!important;
+}
+</style>
+
 <style id="fetchvet-color-accordion-final">
 /* COLOR is a closed-by-default collapsible group containing coat color and optional markings. */
 body.setup-mode #patientSetup details.patient-color-accordion{
