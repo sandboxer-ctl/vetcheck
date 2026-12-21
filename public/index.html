@@ -1613,7 +1613,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
      <div class="diagnostic-group-title">IMAGING</div>
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <label class="setup-field">Imaging<select name="imagingType" multiple size="1" aria-label="Select one or more imaging studies"><option>2 View Chest Rads (2VTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>Met Check (Right Lat Chest)</option><option>2V Extremity - Front Right</option><option>2V Extremity - Front Left</option><option>2V Extremity - Right Hind</option><option>2V Extremity - Left Hind</option><option>3 View Abdomen (3VAXR)</option><option>GDV Check (Right Lat Abd)</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - VD</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - Left Lateral</option><option>1 View Chest - VD</option><option>Other</option></select></label>
+       <label class="setup-field">Imaging<select name="imagingType" multiple size="1" aria-label="Select one or more imaging studies"><option>2 View Chest Rads (2VTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>Met Check (Right Lat Chest)</option><option>2V Extremity - Right Front (RF)</option><option>2V Extremity - Left Front (LF)</option><option>2V Extremity - Right Hind (RR)</option><option>2V Extremity - Left Hind (LR)</option><option>3 View Abdomen (3VAXR)</option><option>GDV Check (Right Lat Abd)</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - VD</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - Left Lateral</option><option>1 View Chest - VD</option><option>Other</option></select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field">Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
@@ -4332,3 +4332,44 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  });
 })();
 </script>
+
+<script id="cageside-diagnostic-multiselect-dropdowns-v1">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ const enhance=select=>{
+  if(!select||select.dataset.dropdownReady)return;select.dataset.dropdownReady='1';
+  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';
+  const summary=document.createElement('summary');summary.className='diagnostic-multi-trigger';
+  const text=document.createElement('span');text.className='diagnostic-multi-summary';
+  const chevron=document.createElement('span');chevron.className='diagnostic-multi-chevron';chevron.textContent='⌄';summary.append(text,chevron);
+  const panel=document.createElement('div');panel.className='diagnostic-multi-options';
+  [...select.options].forEach((option,index)=>{
+   const label=document.createElement('label');label.className='diagnostic-multi-option';
+   const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
+   checkbox.addEventListener('change',()=>{option.selected=checkbox.checked;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();});
+   const name=document.createElement('span');name.textContent=option.textContent;label.append(checkbox,name);panel.append(label);
+  });
+  const refresh=()=>{const chosen=[...select.selectedOptions].map(o=>o.textContent);text.textContent=chosen.length?chosen.join(', '):select.name==='bloodworkType'?'Select bloodwork':'Select imaging';};
+  select.classList.add('diagnostic-multi-native');select.before(details);details.append(summary,panel);details.after(select);refresh();
+ };
+ const scan=scope=>scope.querySelectorAll('select[multiple][name="bloodworkType"],select[multiple][name="imagingType"]').forEach(enhance);
+ scan(root);
+ document.addEventListener('click',event=>{
+  if(event.target.closest('#addBloodworkOrder')){const row=root.querySelector('#bloodworkOrderList [data-bloodwork-order]:last-child');if(row)scan(row);}
+  if(event.target.closest('#addImagingOrder')){const row=root.querySelector('#imagingOrderList [data-imaging-order]:last-child');if(row)scan(row);}
+ });
+})();
+</script>
+<style id="cageside-diagnostic-multiselect-dropdown-style">
+#patientSetup .diagnostic-multi-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+#patientSetup .diagnostic-multi-dropdown{position:relative;min-width:0;width:100%}
+#patientSetup .diagnostic-multi-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:10px 12px;border:1px solid #dce4eb;border-radius:10px;background:#fff;color:#536579;font:500 13px Arial,sans-serif;list-style:none;cursor:pointer}
+#patientSetup .diagnostic-multi-trigger::-webkit-details-marker{display:none}
+#patientSetup .diagnostic-multi-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#patientSetup .diagnostic-multi-chevron{font-size:18px;color:#8494a6;flex:0 0 auto}
+#patientSetup .diagnostic-multi-dropdown[open] .diagnostic-multi-trigger{border-color:#b8cce0;border-radius:10px 10px 0 0}
+#patientSetup .diagnostic-multi-options{position:relative;z-index:5;max-height:220px;overflow:auto;border:1px solid #dce4eb;border-top:0;border-radius:0 0 10px 10px;background:#fff;box-shadow:0 7px 16px rgba(57,76,106,.10)}
+#patientSetup .diagnostic-multi-option{display:flex;align-items:center;gap:9px;min-height:39px;padding:7px 11px;border-top:1px solid #f0f3f6;color:#536579;font-size:12px}
+#patientSetup .diagnostic-multi-option input{width:17px;height:17px;accent-color:#8b91c8;flex:0 0 auto}
+#patientSetup .bloodwork-order .diagnostic-multi-dropdown{grid-column:1 / -2}
+</style>
