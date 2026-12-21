@@ -7414,11 +7414,22 @@ body.setup-mode #patientSetup .setup-admission-card .status-subsection{
  margin:0 0 10px!important;overflow:hidden!important;
 }
 body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
  list-style:none!important;cursor:pointer!important;padding:12px 14px!important;
  font:700 13px Arial,Helvetica,sans-serif!important;color:#51466c!important;
  background:linear-gradient(105deg,#f0eafb 0%,#e6e8fa 55%,#e1eff9 100%)!important;
 }
 body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::after,
+body.setup-mode #patientSetup .belongings-picker>summary::after{
+ content:"+";display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;
+ border:1px solid #b9acd2!important;background:linear-gradient(135deg,#fff,#eee8fa)!important;
+ color:#51466c!important;font:700 17px/1 Arial,Helvetica,sans-serif!important;margin-left:10px!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection[open]>summary::after,
+body.setup-mode #patientSetup .belongings-picker[open]>summary::after{content:"−"}
+body.setup-mode #patientSetup .belongings-picker>summary{justify-content:space-between!important;padding-right:12px!important}
 body.setup-mode #patientSetup .status-subsection-body{padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important}
 body.setup-mode #patientSetup .status-code-location-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;align-items:end!important}
 body.setup-mode #patientSetup .status-code-location-row .setup-cpr-field{min-width:0!important;margin:0!important}
@@ -7503,7 +7514,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
   if(belongings){
    const picker=document.createElement('details');picker.className='belongings-picker';
-   const summary=document.createElement('summary');summary.textContent='Choose belongings';picker.append(summary);
+   const summary=document.createElement('summary');summary.textContent='choose belongings';picker.append(summary);
    const menu=document.createElement('div');menu.className='belongings-picker-menu';
    [...belongings.options].forEach(option=>{
     const label=document.createElement('label');label.className='belongings-option-row';
@@ -7516,7 +7527,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
    if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
    picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
   }
-  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
+  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'choose belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
   belongings?.addEventListener('change',syncBelongings);
   all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
   syncBelongings();
