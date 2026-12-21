@@ -11410,16 +11410,24 @@ html body.setup-mode #patientSetup .setup-primary{display:inline-flex!important;
 @media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
 </style>
 <style id="fetchvet-patient-status-header-height-final">
-/* The admission form applies 14px side margins to direct children; override that
-   higher-specificity rule so the Patient Status gradient reaches the card edges. */
+/* Keep the full-width outer accordion while matching the nested status headers. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion{
  display:block!important;box-sizing:border-box!important;
  width:calc(100% + 28px)!important;max-width:none!important;min-width:0!important;
  margin:0 -14px 9px!important;
 }
 html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion>summary{
- display:flex!important;box-sizing:border-box!important;
- width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;
- margin:0!important;padding:0 14px!important;align-items:center!important;
+ display:flex!important;box-sizing:border-box!important;width:100%!important;
+ height:auto!important;min-height:48px!important;max-height:none!important;
+ margin:0!important;padding:12px 14px!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;text-align:left!important;
+ font:700 13px Arial,Helvetica,sans-serif!important;color:#51466c!important;
 }
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion>summary:after{
+ content:"+"!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;
+ border:1px solid #b9acd2!important;background:linear-gradient(135deg,#fff,#eee8fa)!important;
+ color:#51466c!important;font:700 17px/1 Arial,Helvetica,sans-serif!important;margin-left:10px!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .patient-status-accordion[open]>summary:after{content:"−"!important}
 </style>
