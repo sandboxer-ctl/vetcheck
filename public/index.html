@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-name" content="fetch•vet"><meta name="apple-mobile-web-app-title" content="cageside.">
-<title>fetch•vet · Veterinary Patient Care</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-name" content="fetchvet"><meta name="apple-mobile-web-app-title" content="fetchvet">
+<title>fetchvet · Veterinary Patient Care</title>
 <style>
 :root{--blue:#a9d5f2;--ink:#343a40;--muted:#77808b;--line:#dfe4e9;--bg:#f7f8fa;--white:#fff;--green:#4f8fc7;--amber:#a66a13;--red:#b64c4c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:1320px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.app-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px;margin:0 0 14px}.nav-item{border:0;background:transparent;padding:9px 12px;border-radius:7px;color:#65707b;font-size:12px;font-weight:650}.nav-item.active{background:#edf3ff;color:#326bd4}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#9aa2ab;padding:0 9px 0 5px;font-weight:750}.brand{font-size:25px;font-weight:780;letter-spacing:-1.2px}.brand span{color:var(--blue)}.top-actions{display:flex;gap:8px;align-items:center}.muted,.meta{color:var(--muted)}button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:#29485e;font-weight:650}.patient{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;align-items:center}.patient-compact{justify-content:flex-start;gap:28px}.weight-edit{display:grid;gap:3px;color:var(--muted);font-size:10px;font-weight:700}.weight-edit span{display:flex;align-items:center;gap:5px}.weight-edit strong{font-size:16px;color:var(--ink);font-weight:700}.weight-edit b{font-size:11px;color:var(--muted)}.patient h1{font-size:25px;line-height:1.1;margin:0 0 5px;letter-spacing:-.7px}.signal{color:var(--muted)}.status{border-radius:24px;padding:5px 10px;background:#edf3ff;color:#326bd4;font-size:11px;font-weight:750;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:11px}.metric{padding:10px 12px}.metric label{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.metric strong{font-size:19px}.unit{font-size:11px;color:var(--muted);font-weight:500}.panel{padding:14px;margin-bottom:12px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.panel h2{font-size:15px;margin:0}.section-note{font-size:11px;color:var(--muted)}.time-format-control{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}.time-format-control select{border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff;color:var(--ink);font:inherit}.sheet .section-time-row td{background:#f3f5f7!important;color:#56606a!important;font-size:10px;font-weight:750;text-align:center;padding:6px 7px;white-space:nowrap}.sheet .section-time-row td:first-child{background:#f3f5f7!important;color:#56606a!important;text-align:left;font-size:10px;position:sticky;left:0;z-index:2}.sticky-timebar{position:sticky;top:0;z-index:50;overflow:hidden;background:#f3f5f7;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:0 2px 5px rgba(25,35,45,.06)}.screen-fixed{position:fixed!important;z-index:1000!important;margin:0!important;border-radius:0!important;box-shadow:0 2px 8px rgba(25,35,45,.12)!important}.patient-pin{display:none;position:fixed;z-index:1002;background:#fff;border:1px solid var(--line);border-bottom:0;padding:7px 12px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 5px rgba(25,35,45,.08);font-size:12px}.patient-pin strong{font-size:15px}.patient-pin .pin-signal{color:var(--muted);font-size:11px}.patient-pin .pin-status{font-size:9px;font-weight:800;color:#326bd4;background:#edf3ff;border-radius:20px;padding:4px 7px;white-space:nowrap}
@@ -1549,13 +1549,21 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 #patientSetup .fluid-kind-section .fluid-order-block:last-child{margin-bottom:0!important}
 #patientSetup .fluid-order-seed{display:none!important}
 </style>
+
+<style id="fetchvet-brand-lockup-v1">
+.cageside-logo .brand-name{display:flex!important;align-items:baseline!important;gap:0!important;font-family:"Cooper Black",Georgia,serif!important;letter-spacing:-1.15px!important;line-height:1!important}
+.cageside-logo .brand-fetch{color:#69b5e6!important;font-weight:900!important}
+.cageside-logo .brand-vet{color:#17191c!important;font-weight:400!important}
+#homePage .home-brand .brand-fetch,.treatments-brand .brand-fetch{color:#69b5e6!important;font-weight:900!important}
+#homePage .home-brand .brand-vet,.treatments-brand .brand-vet{color:#17191c!important;font-weight:400!important}
+</style>
 </head>
 <body>
 
 
 
-<header class="cageside-toolbar setup-toolbar" aria-label="fetch•vet toolbar">
- <div class="cageside-logo setup-logo" aria-label="fetch•vet veterinary patient care"><span class="brand-name">fetch•vet</span><span class="brand-subtitle">veterinary patient care, on the go</span></div>
+<header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
+ <div class="cageside-logo setup-logo" aria-label="fetchvet veterinary patient care"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">veterinary patient care, on the go</span></div>
  <div class="cageside-tools">
   <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
@@ -1811,7 +1819,7 @@ function buildHandoff(){
  const tasks=[...document.querySelectorAll('.todo-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const nurseNotes=[...document.querySelectorAll('.note-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const orders=rows.filter(r=>r.classList.contains('med-row')).map(r=>r.cells[0]?.innerText.replace(/\n/g,' · ')).filter(Boolean);
- handoff='fetch•vet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent treatments and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
+ handoff='fetchvet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent treatments and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
  $('#handoff').innerHTML='<div class="entry"><div><strong>Shift SOAP draft</strong><small>'+handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')+'</small></div></div>';
 }$('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
 
@@ -4543,7 +4551,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  }
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  if(diagnostics){
-  const groups=[...diagnostics.querySelectorAll(':scope > .diagnostic-group')];
+  const groups=[...diagnostics.querySelectorAll(':scope > .diagnostic-group, :scope > .diagnostic-group-accordion')];
   const bloodwork=groups.find(x=>/BLOODWORK/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
   const imaging=groups.find(x=>/IMAGING/i.test(x.querySelector('.diagnostic-group-title')?.textContent||''));
   const bloodworkHost=bloodwork?.querySelector('.diagnostic-group-title');
