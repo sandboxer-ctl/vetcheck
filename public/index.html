@@ -7032,7 +7032,6 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  if(!grid||grid.dataset.groupsMinimized==='1')return;
  grid.dataset.groupsMinimized='1';
  const groups=[
-  {title:'FAMILY CONTACT',nodes:['.signalment-name','.signalment-family'],area:'identity'},
   {title:'AGE',nodes:['.signalment-age'],area:'age'},
   {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
   {title:'REPRODUCTIVE STATUS',nodes:['.signalment-sex'],area:'sex'},
@@ -8164,6 +8163,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    return details;
   };
   const patientIdField=root.querySelector('.signalment-id');
+  const firstNameField=root.querySelector('.signalment-name');
   const familyField=root.querySelector('.signalment-family');
   if(patientIdField){
    const input=patientIdField.querySelector('input');
@@ -8171,7 +8171,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField]);
   }
   if(familyField){
-   makeAdmissionAccordion('family-contact','FAMILY CONTACT',[familyField]);
+   makeAdmissionAccordion('family-contact','FAMILY CONTACT',[firstNameField,familyField]);
   }
 
   }
