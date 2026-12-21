@@ -4285,15 +4285,19 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 <script id="cageside-bloodwork-row-start-sync-v1">
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
- const apply=root.querySelector('[data-start-group="diagnostics"] input[type="checkbox"]');
- const master=root.querySelector('[data-start-group="diagnostics"] input[name="diagnosticsBloodworkStartTime"]');
+ const group=root.querySelector('[data-start-group="diagnostics"]');
+ const apply=group?.querySelector('input[type="checkbox"]');
+ const master=group?.querySelector('input[name="diagnosticsBloodworkStartTime"]');
  const rows=()=>[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]')];
  const sync=()=>{
-  const shared=!!apply?.checked;
+  // If the shared Apply to all control is unavailable, default to shared mode.
+  const shared=apply ? apply.checked : true;
   rows().forEach(row=>{
    const wrap=row.querySelector('.bloodwork-row-start');
    const input=wrap?.querySelector('input[type="time"]');
-   if(wrap)wrap.hidden=shared;
+   if(!wrap)return;
+   wrap.hidden=shared;
+   wrap.style.setProperty('display',shared?'none':'flex','important');
    if(shared&&master?.value&&input)input.value=master.value;
   });
  };
@@ -4302,9 +4306,8 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  root.addEventListener('click',event=>{
   if(event.target.closest('#addBloodworkOrder'))requestAnimationFrame(sync);
  });
- root.addEventListener('change',event=>{
-  if(event.target.matches('#bloodworkOrderList input[type="time"]')&&!apply?.checked)return;
- });
+ const list=root.querySelector('#bloodworkOrderList');
+ if(list)new MutationObserver(sync).observe(list,{childList:true,subtree:true});
  sync();
 })();
 </script>
