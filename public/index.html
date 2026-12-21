@@ -4608,7 +4608,10 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
    const group=list?.closest('.diagnostic-group');
    const title=group?.querySelector('.diagnostic-group-title');
    if(!list||!group||!title)return;
-   group.querySelectorAll(':scope > [data-fetchvet-clock-for="'+spec.key+'"]').forEach(n=>n.remove());
+   group.querySelectorAll(':scope > [data-start-group="'+spec.key+'"],:scope > [data-fetchvet-clock-for="'+spec.key+'"]').forEach(n=>n.remove());
+   list.querySelectorAll('.cageside-individual-start-time').forEach(n=>n.remove());
+   list.querySelectorAll('input[name="'+spec.field+'"]').forEach(input=>{const label=input.closest('label');if(label){label.hidden=true;label.style.removeProperty('display');}});
+   list.querySelectorAll(spec.row).forEach(row=>{delete row.dataset['clock_'+spec.key];});
    const panel=document.createElement('div');panel.className='fetchvet-clock-panel';panel.dataset.fetchvetClockFor=spec.key;
    const masterWrap=document.createElement('label');masterWrap.className='fetchvet-clock-master';masterWrap.append(document.createTextNode('◷  Start time'));
    const master=document.createElement('input');master.type='time';master.step='900';master.name=spec.key+'SharedStartTime';master.setAttribute('aria-label',spec.key+' shared start time');masterWrap.append(master);
