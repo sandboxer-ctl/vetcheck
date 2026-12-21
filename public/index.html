@@ -5424,4 +5424,16 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  -webkit-text-fill-color:#3f4246!important;
  background:none!important;
 }
+
+/* Slightly smaller unit and DOB segmented controls; keep LVT/Assistant unchanged. */
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle,
+body.setup-mode #patientSetup .dob-toggle{
+ width:100px!important;height:32px!important;min-height:32px!important;
+ flex:0 0 100px!important;padding:2px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle button,
+body.setup-mode #patientSetup .dob-toggle button{
+ height:26px!important;min-height:26px!important;font-size:11px!important;
+ padding:0 5px!important;
+}
 </style>
