@@ -1998,6 +1998,11 @@ html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]
 @media(prefers-reduced-motion:reduce){.species-sound-bubble,.species-sound-bubble.sound-pop{animation:none!important}}
 @media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
 </style>
+<style id="fetchvet-belongings-option-descriptions">
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row{display:grid!important;grid-template-columns:16px minmax(72px,auto) minmax(0,1fr)!important;align-items:center!important;gap:9px!important;width:100%!important}
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description{width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;padding:6px 9px!important;border:1px solid #ded5e9!important;border-radius:8px!important;background:#fff!important;font-size:12px!important}
+body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -7526,7 +7531,14 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
    const picker=document.createElement('details');picker.className='belongings-picker';
    const summary=document.createElement('summary');summary.textContent='Choose belongings';picker.append(summary);
    const menu=document.createElement('div');menu.className='belongings-picker-menu';
-   [...belongings.options].forEach(option=>{const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;label.append(check,document.createTextNode(option.textContent));menu.append(label);check.addEventListener('change',()=>{option.selected=check.checked;syncBelongings();});});
+   [...belongings.options].forEach(option=>{
+    const label=document.createElement('label');label.className='belongings-option-row';
+    const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
+    const name=document.createElement('span');name.textContent=option.textContent;
+    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
+    label.append(check,name,description);menu.append(label);
+    check.addEventListener('change',()=>{option.selected=check.checked;description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();});
+   });
    if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
    picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
   }
