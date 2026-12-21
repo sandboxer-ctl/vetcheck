@@ -1694,31 +1694,28 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <label class="setup-field bloodwork-option-field">Option<select name="imagingType" aria-label="Imaging option">
-        <optgroup label="Chest">
-         <option>1 View Chest - Left Lateral</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - VD</option><option>2 View Chest Rads (2VTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>Met Check (Right Lat Chest)</option>
+        <optgroup label="Radiography (X-ray)">
+         <option>Thoracic radiographs</option><option>Abdominal radiographs</option><option>Thoracic and abdominal radiographs</option><option>Pelvic radiographs</option><option>Hip radiographs</option><option>Shoulder radiographs</option><option>Humerus radiographs</option><option>Elbow radiographs</option><option>Radius and ulna radiographs</option><option>Carpus and manus radiographs</option><option>Femur radiographs</option><option>Stifle radiographs</option><option>Tibia and fibula radiographs</option><option>Tarsus and pes radiographs</option><option>Cervical spine radiographs</option><option>Thoracic spine radiographs</option><option>Lumbar spine radiographs</option><option>Lumbosacral spine radiographs</option><option>Complete spinal radiographs</option><option>Skull radiographs</option><option>Dental radiographs</option><option>Nasal cavity radiographs</option><option>Whole-body radiographs</option><option>Orthopedic screening radiographs</option>
         </optgroup>
-        <optgroup label="Abdomen">
-         <option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - VD</option><option>3 View Abdomen (3VAXR)</option><option>GDV Check (Right Lat Abd)</option>
+        <optgroup label="Ultrasonography">
+         <option>Abdominal ultrasonography</option><option>Thoracic ultrasonography</option><option>Focused abdominal ultrasound (AFAST)</option><option>Focused thoracic ultrasound (TFAST)</option><option>Musculoskeletal ultrasonography</option><option>Reproductive ultrasonography</option><option>Ocular ultrasonography</option><option>Urinary tract ultrasonography</option>
         </optgroup>
-        <optgroup label="Extremities">
-         <option>2V Extremity - Left Front (LF)</option><option>2V Extremity - Right Front (RF)</option><option>2V Extremity - Left Hind (LR)</option><option>2V Extremity - Right Hind (RR)</option><option>Other extremity radiographs</option>
+        <optgroup label="Echocardiography">
+         <option>Complete echocardiogram</option><option>Focused cardiac ultrasound</option><option>Doppler echocardiography</option>
         </optgroup>
-        <optgroup label="Spine">
-         <option>Cervical spine</option><option>Thoracic spine</option><option>Lumbar spine</option><option>Lumbosacral spine</option><option>Full spine</option>
+        <optgroup label="Computed Tomography (CT)">
+         <option>Head CT</option><option>Thoracic CT</option><option>Abdominal CT</option><option>Pelvic CT</option><option>Spinal CT</option><option>Musculoskeletal CT</option><option>Whole-body CT</option><option>CT angiography</option>
         </optgroup>
-        <optgroup label="Pelvis and Hips">
-         <option>Pelvis</option><option>Hip radiographs</option><option>OFA hip study</option>
+        <optgroup label="Magnetic Resonance Imaging (MRI)">
+         <option>Brain MRI</option><option>Spinal MRI</option><option>Musculoskeletal MRI</option><option>Joint MRI</option><option>Abdominal MRI</option><option>Other MRI region</option>
         </optgroup>
-        <optgroup label="Skull and Dental">
-         <option>Skull radiographs</option><option>Dental radiographs</option>
+        <optgroup label="Fluoroscopy">
+         <option>Dynamic swallowing study</option><option>Upper gastrointestinal fluoroscopy</option><option>Lower urinary tract fluoroscopy</option><option>Other fluoroscopic study</option>
         </optgroup>
-        <optgroup label="Cardiac">
-         <option>Echo</option>
+        <optgroup label="Nuclear Medicine">
+         <option>Bone scintigraphy</option><option>Thyroid scintigraphy</option><option>Renal scintigraphy</option><option>Other nuclear imaging study</option>
         </optgroup>
-        <optgroup label="Ultrasound">
-         <option>Abdominal ultrasound</option><option>Thoracic ultrasound</option><option>Focused abdominal ultrasound (AFAST)</option><option>Focused thoracic ultrasound (TFAST)</option><option>Musculoskeletal ultrasound</option>
-        </optgroup>
-        <option>Other</option>
+        <option>Other diagnostic imaging</option>
        </select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
@@ -4461,6 +4458,10 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   period.append(am,pm);
   const setPeriod=(next)=>{period.dataset.value=next;[am,pm].forEach(button=>{const active=button.dataset.period===next;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});};
   const value=document.createElement('input');value.type='hidden';value.name=fieldName;
+  const now=new Date();
+  now.setMinutes(Math.round(now.getMinutes()/15)*15,0,0);
+  const initialTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  value.value=initialTime;
   const refresh=()=>{
    const old=value.value;picker.replaceChildren(new Option('Select',''));
    timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
@@ -4478,7 +4479,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   am.addEventListener('click',()=>{setPeriod('AM');sync();});
   pm.addEventListener('click',()=>{setPeriod('PM');sync();});
   setPeriod('AM');
-  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
+  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();picker.value=initialTime;setPeriod(now.getHours()>=12?'PM':'AM');sync();
   field._refresh=refresh;field._value=value;field._setPeriod=setPeriod;return field;
  };
  window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
