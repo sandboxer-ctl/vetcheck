@@ -1633,7 +1633,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
       <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>mEq</option><option>mmol</option><option>mg</option><option>g</option><option>mL</option><option>%</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
-      <label class="setup-field">Start time<input name="ivfStartTime" type="time" step="900" lang="en-US"></label>
+      <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="ivfStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
@@ -1646,8 +1646,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
        <label class="setup-field">Type<select name="sqType"><option value="None">Select</option><option>LRS</option><option>Norm-R</option><option>P-Lyte</option><option>0.9% NaCl</option><option>Plasma-Lyte A</option><option value="Other">Other</option></select></label>
        <label class="setup-field" id="customSQWrap" hidden>Custom type<input name="customSQ" placeholder="Enter fluid type"></label>
        <label class="setup-field">Volume<div class="setup-fluid-rate"><input name="sqVolume" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Volume"><span>mL</span></div></label>
-       <label class="setup-field">Site<select name="sqSite"><option value="">Select</option><option>Left shoulder</option><option>Right shoulder</option><option>Left flank</option><option>Right flank</option><option>Other</option></select></label>
-       <label class="setup-field">Start time<input name="sqStartTime" type="time" step="900" lang="en-US"></label>
+       <label class="setup-field">Site<select name="sqSite"><option value="">Select</option><option value="RF">Right Front (RF)</option><option value="LF">Left Front (LF)</option><option value="RR">Right Hind (RR)</option><option value="LR">Left Hind (LR)</option><option>Other</option></select></label>
+       <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="sqStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
        <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="sqEvery" type="number" min="0" max="999" placeholder="—"><select name="sqUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
        <label class="setup-field">Notes<input name="sqNotes" placeholder="Optional notes"></label>
       </div>
@@ -1661,7 +1661,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option>Dexmedetomidine</option><option value="Other">Other</option></select></label>
       <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label><label class="setup-field">Dose<input name="criDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Dose"></label><label class="setup-field">Dose units<input name="criDoseUnits" placeholder="e.g. mcg/kg/min"></label>
-      <label class="setup-field">Start time<input name="criStartTime" type="time" step="900" lang="en-US"></label>
+      <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="criStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option><option value="continuous">continuous</option></select></div></label>
      </div>
     </div></div>
@@ -3958,9 +3958,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .fluid-kind-crossout{display:grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;padding:0!important;border:1px solid #e0e6ec!important;border-radius:50%!important;background:#f5f7f9!important;color:#788695!important;font:400 18px/1 Arial,sans-serif!important}
 #patientSetup .fluid-kind-crossed>.fluid-order-list{opacity:.4!important;text-decoration:line-through!important}
 #patientSetup .fluid-kind-crossed>.fluid-kind-heading>strong{text-decoration:line-through!important;opacity:.5!important}
-</style></body>
-</html>
-
+</style>
+<style id="cageside-fluid-time-and-site-cleanup">
+#patientSetup .fluid-start-time-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;min-width:0!important}
+#patientSetup .fluid-start-time-label{display:flex!important;align-items:center!important;gap:6px!important;color:#64788a!important;font:700 11px/1.3 Arial,sans-serif!important}
+#patientSetup .fluid-clock-mark{display:inline-grid!important;place-items:center!important;width:20px!important;height:20px!important;border-radius:7px!important;background:linear-gradient(135deg,#eee7ff,#e4f2ff 55%,#e1f7ef)!important;color:#6874a1!important;font:20px/1 Arial,sans-serif!important}
+#patientSetup .fluid-start-time-field input[type="time"]{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;min-height:44px!important;padding:8px 10px!important;border:1px solid #d9e2ea!important;border-radius:9px!important;background:#fff!important;color:#30485b!important;-webkit-appearance:auto!important;appearance:auto!important;font:14px Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
+#patientSetup .fluid-start-time-field input[type="time"]::-webkit-calendar-picker-indicator{display:block!important;opacity:.85!important}
+</style>
+<style id="cageside-dropdown-placeholder-colors-cleanup">
 /* All unselected dropdown prompts stay muted until a real choice is made. */
 body.setup-mode #patientSetup select:has(option:checked[value=""]),
 body.setup-mode #patientSetup select:has(option:checked[value="None"]){
@@ -3973,7 +3979,7 @@ body.setup-mode #patientSetup select option[value="None"]{
 body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([value="None"])){
   color:#27313b!important;
 }
-
+</style>
 <style>
 #patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none}
 #patientSetup .setup-accordion-head::-webkit-details-marker,#patientSetup .setup-subsection-head::-webkit-details-marker{display:none}
@@ -4122,3 +4128,5 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .vitals-bulk-start .setup-field{max-width:none!important;width:100%!important;min-width:0!important}
 #patientSetup .vitals-bulk-start button{width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;align-self:end!important;margin:0!important;padding:4px 8px!important}
 </style>
+</body>
+</html>
