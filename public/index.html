@@ -1083,8 +1083,8 @@ body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treat
 .treatment-card summary::-webkit-details-marker{display:none}
 .treatment-card summary strong{font-size:13px;color:#47315c}
 .treatment-card summary small{display:block;margin-top:3px;color:#968aa3;font-size:11px;font-weight:400}
-.treatment-card summary:after{content:"";width:8px;height:8px;border-right:2px solid #8d78a2;border-bottom:2px solid #8d78a2;transform:rotate(45deg);transition:transform .15s}
-.treatment-card[open] summary:after{transform:rotate(225deg)}
+.treatment-card summary:after{content:"+";display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ece5f2,#ebe2f3 55%,#ece1f7);color:#6f4d91;font:400 18px/1 Arial,sans-serif}
+.treatment-card[open] summary:after{content:"−"}
 .treatment-body{padding:0 15px 16px;border-top:1px solid #f3f0f5}
 .treatment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
 .treatment-field{display:grid;gap:5px;min-width:0;color:#796889;font-size:11px;font-weight:650}
