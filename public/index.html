@@ -2094,16 +2094,18 @@ html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongin
   
 
   <section class="setup-card setup-admission-card">
+   <details class="patient-status-accordion">
+    <summary>PATIENT STATUS</summary>
+    <div class="patient-status-accordion-body">
    <details class="status-subsection current-status-subsection">
     <summary>CURRENT STATUS</summary>
     <div class="status-subsection-body">
      <label class="setup-field">
       <span>current status</span>
       <select name="patientStatus" aria-label="Current patient status" required>
-       <option value="" selected disabled>select patient status</option>
+       <option value="in_progress" selected>in progress</option>
        <option value="waiting_for_treatment">waiting for treatment</option>
        <option value="needs_to_be_admitted">needs to be admitted</option>
-        <option value="in_progress">in progress</option>
        <option value="ready_for_discharge">ready for discharge</option>
       </select>
      </label>
@@ -2145,12 +2147,14 @@ html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongin
      </label>
     </div>
    </details>
+    </div>
+   </details>
    <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
      <label class="setup-field">
       <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
+       <option value="None" selected>none</option><option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
       </select>
      </label>
      <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
@@ -7532,6 +7536,15 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
  body.setup-mode #patientSetup .status-code-location-row .cpr-toggle{width:100%!important}
 }
 </style>
+<style id="fetchvet-patient-status-accordion">
+body.setup-mode #patientSetup .patient-status-accordion{display:block!important;width:100%!important;margin:0 0 9px!important;border:1px solid #e5dced!important;border-radius:12px!important;overflow:hidden!important;background:#fff!important}
+body.setup-mode #patientSetup .patient-status-accordion>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;padding:12px 14px!important;cursor:pointer!important;list-style:none!important;font:700 12px Arial,sans-serif!important;color:#51466c!important}
+body.setup-mode #patientSetup .patient-status-accordion>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .patient-status-accordion>summary:after{content:'+';font-size:18px;font-weight:400}
+body.setup-mode #patientSetup .patient-status-accordion[open]>summary:after{content:'−'}
+body.setup-mode #patientSetup .patient-status-accordion-body{display:flex!important;flex-direction:column!important;gap:8px!important;padding:0 10px 10px!important}
+body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{margin:0!important;width:100%!important}
+</style>
 <script id="fetchvet-patient-admission-final-refinements">
 (()=>{
  const init=()=>{
@@ -7582,15 +7595,45 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
     const name=document.createElement('span');name.textContent=option.textContent;
     const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional Description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
     label.append(check,name,description);menu.append(label);
-    check.addEventListener('change',()=>{option.selected=check.checked;description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();});
+    check.addEventListener('change',()=>{
+     if(option.value==='None'){
+      if(check.checked)[...belongings.options].forEach(o=>o.selected=o.value==='None');
+      else option.selected=false;
+     }else{
+      option.selected=check.checked;
+      if(check.checked&&noneOption)noneOption.selected=false;
+     }
+     description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();
+    });
    });
    if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
    picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
   }
-  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose Belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
+  const noneOption=belongings?[...belongings.options].find(o=>o.value==='None'):null;
+  const syncBelongings=()=>{
+   if(!belongings)return;
+   const selected=[...belongings.selectedOptions],noneSelected=!!noneOption?.selected;
+   const regular=[...belongings.options].filter(o=>o.value!=='None');
+   if(all)all.checked=!noneSelected&&regular.every(o=>o.selected);
+   if(other)other.hidden=!selected.some(o=>o.value==='Other');
+   const summary=root.querySelector('.belongings-picker>summary');
+   if(summary)summary.textContent=noneSelected?'none':selected.map(o=>o.textContent).join(', ')||'Choose Belongings';
+   root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{
+    const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;
+   });
+  };
   belongings?.addEventListener('change',syncBelongings);
-  all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
+  all?.addEventListener('change',()=>{
+   if(!belongings)return;
+   if(all.checked){belongings.options.length&&[...belongings.options].forEach(o=>o.selected=o.value!=='None');}
+   else [...belongings.options].forEach(o=>o.selected=false);
+   syncBelongings();
+  });
   syncBelongings();
+  // Keep the PATIENT NAME inputs directly beneath their accordion heading.
+  const nameStyle=document.createElement('style');
+  nameStyle.textContent='body.setup-mode #patientSetup .patient-extra-accordion[data-group="identity"] .signalment-group-body{padding-top:0!important;margin-top:0!important;gap:8px!important}body.setup-mode #patientSetup .patient-extra-accordion[data-group="identity"] .signalment-name,body.setup-mode #patientSetup .patient-extra-accordion[data-group="identity"] .signalment-family{margin-top:0!important;margin-bottom:0!important;padding-top:0!important}body.setup-mode #patientSetup .patient-extra-accordion[data-group="identity"] .signalment-name input,body.setup-mode #patientSetup .patient-extra-accordion[data-group="identity"] .signalment-family input{margin-top:0!important}';
+  document.head.append(nameStyle);
   // Always show one blank order when Bloodwork or Imaging is first opened.
   const seed=(listId,templateId,selector)=>{
    const list=root.querySelector('#'+listId),template=root.querySelector('#'+templateId);
