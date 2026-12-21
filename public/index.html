@@ -9952,13 +9952,13 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    breed.addEventListener('change',()=>{if(!breed.value)breed.value='Other';});
   }
 
-  // Female + Unknown is the default reproductive state.
+  // Leave reproductive gender unselected; retain Unknown as the reproductive status default.
   const sexField=$('.signalment-sex');
   if(sexField){
-   const female=$('[data-gender="F"]',sexField);
    const status=$('.sex-status-select',sexField);
-   if(status){status.value='U';status.dispatchEvent(new Event('change',{bubbles:true}));}
-   if(female)female.click();
+   const hidden=$('input[name="sex"]',sexField);
+   sexField.querySelectorAll('[data-gender]').forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false');});
+   if(hidden)hidden.value='';
    if(status){status.value='U';status.dispatchEvent(new Event('change',{bubbles:true}));}
   }
 
