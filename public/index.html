@@ -1573,16 +1573,17 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 </style>
 <style id="fetchvet-ekg-frequency-style">
 #patientSetup .ekg-order{margin-top:10px!important}
-#patientSetup .ekg-frequency-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+#patientSetup .ekg-frequency-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#patientSetup .ekg-continuous-toggle{display:flex;align-items:center;gap:9px;min-height:40px;color:#536579;font-size:14px;font-weight:650}
+#patientSetup .ekg-continuous-toggle input{width:18px;height:18px;margin:0;accent-color:#668fe0}
 #patientSetup .ekg-frequency-row .setup-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#536579;font-size:13px;font-weight:650}
-#patientSetup .ekg-frequency-row select{width:100%;min-height:46px;padding:9px 12px;border:1px solid #dce4eb;border-radius:10px;background:#fff;color:#273847;font:600 15px Arial,sans-serif}
 #patientSetup .ekg-frequency-row .setup-q{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:8px;width:100%;min-height:46px}
 #patientSetup .ekg-frequency-row .setup-q input{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #dce4eb;border-radius:10px;background:#fff;color:#273847;font:600 15px Arial,sans-serif}
 #patientSetup .ekg-hour-unit{color:#65748a;font-size:13px}
-@media(max-width:390px){#patientSetup .ekg-frequency-row{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script id="fetchvet-ekg-frequency-toggle">
-(()=>{const root=document.getElementById('patientSetup');if(!root)return;const mode=root.querySelector('#ekgMode'),interval=root.querySelector('#ekgIntervalField');if(!mode||!interval)return;const sync=()=>{interval.hidden=mode.value==='continuous';const input=interval.querySelector('input');if(input)input.disabled=mode.value==='continuous';};mode.addEventListener('change',sync);sync();})();
+(()=>{const root=document.getElementById('patientSetup');if(!root)return;const continuous=root.querySelector('#ekgContinuousTelemetry'),interval=root.querySelector('#ekgIntervalField');if(!continuous||!interval)return;const sync=()=>{interval.hidden=continuous.checked;const input=interval.querySelector('input');if(input)input.disabled=continuous.checked;};continuous.addEventListener('change',sync);sync();})();
 </script>
 </head>
 <body>
@@ -1700,12 +1701,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
     <div class="diagnostic-group ekg-order">
      <div class="diagnostic-group-title">EKG</div>
      <div class="ekg-frequency-row">
-      <label class="setup-field ekg-mode-field">Monitoring
-       <select name="ekgMode" id="ekgMode">
-        <option value="continuous" selected>Continuous Telemetry</option>
-        <option value="scheduled">Scheduled EKG</option>
-       </select>
-      </label>
+      <label class="ekg-continuous-toggle"><input type="checkbox" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" checked><span>Continuous Telemetry</span></label>
       <label class="setup-field ekg-interval-field" id="ekgIntervalField" hidden>Frequency
        <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="#"><span class="ekg-hour-unit">hr</span></div>
       </label>
