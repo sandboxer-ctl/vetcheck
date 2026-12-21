@@ -9922,6 +9922,9 @@ body.setup-mode #patientSetup .family-primary-row{display:flex!important;align-i
 body.setup-mode #patientSetup .family-primary-row input{width:17px!important;height:17px!important;min-height:17px!important;accent-color:#a99be9!important}
 body.setup-mode #patientSetup .family-repeat-list{display:grid!important;gap:8px!important}
 body.setup-mode #patientSetup .family-repeat-heading{display:block!important;margin:0 0 5px!important;color:#625271!important;font:600 12px Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .family-contact-entry-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+body.setup-mode #patientSetup .family-contact-entry-title .family-primary-row{display:inline-flex!important;align-items:center!important;gap:6px!important;grid-column:auto!important;margin:0!important;white-space:nowrap!important}
+body.setup-mode #patientSetup .family-contact-entry-title .family-primary-row[hidden]{display:none!important}
 body.setup-mode #patientSetup .family-repeat-row{display:grid!important;grid-template-columns:minmax(0,1fr) 34px!important;gap:7px!important;align-items:center!important}
 body.setup-mode #patientSetup .family-repeat-row input{width:100%!important;min-width:0!important}
 body.setup-mode #patientSetup .family-add-button{min-height:36px!important;padding:7px 11px!important;border:1px solid #d9c9e8!important;border-radius:9px!important;background:#f5effa!important;color:#5b4670!important;font:600 12px Arial,Helvetica,sans-serif!important}
@@ -10147,6 +10150,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const index=contactCount++;
     const heading=make('div',{class:'family-contact-entry-title'},'Contact '+(index+1));
     const entry=make('section',{class:'family-contact-entry'});
+    const primaryRow=card.querySelector('.family-primary-row');
+    if(primaryRow)heading.append(primaryRow);
     const remove=make('button',{type:'button',class:'family-remove-contact-button','aria-label':'Remove contact '+(index+1)},'Remove contact');
     remove.addEventListener('click',()=>{
      entry.remove();
@@ -10155,7 +10160,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     });
     entry.append(heading,card,remove);
     contactList.append(entry);
-    bindContact(card,index);
+    bindContact(entry,index);
     refreshContactEntries();
     updatePrimaryVisibility();
    };
