@@ -2652,7 +2652,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
    let toy=brand.querySelector('.species-brand-toy');
    if(!toy){toy=document.createElement('span');toy.className='species-brand-toy';toy.setAttribute('aria-hidden','true');brand.appendChild(toy);}
-   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.style.color=({canine:'#4f9889',feline:'#a86f92',avian:'#d6b84f',exotic:'#d6b84f',other:'#e6a36e'})[value]||'#9a79b8';toy.hidden=!item;
+   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.style.color=({canine:'#568fc9',feline:'#a86f92',avian:'#c9a94f',exotic:'#c9a94f',other:'#c9a94f'})[value]||'#9a79b8';toy.hidden=!item;
   });
  }
  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
