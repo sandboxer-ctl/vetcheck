@@ -1769,12 +1769,12 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <div class="setup-field bloodwork-option-field imaging-cascade">
-        <label class="setup-field">Image modality<select name="imagingCategory" aria-label="Image modality"><option value="">Select</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="CT">CT</option><option value="MRI">MRI</option><option value="Scope">Scope</option></select></label>
+        <label class="setup-field">Image modality<select name="imagingCategory" aria-label="Image modality"><option value="">Select</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="CT">CT</option><option value="MRI">MRI</option><option value="Scope">Scope</option><option value="Other">Other</option></select></label>
         <label class="setup-field imaging-body-wrap" hidden>Body part<select name="imagingBodyPart" aria-label="Body part" disabled><option value="">Select</option></select></label>
         <label class="setup-field imaging-detail-wrap" hidden>Views / study<select name="imagingDetail" aria-label="Views or study" disabled><option value="">Select</option></select></label>
         <input type="hidden" name="imagingType" value="">
        </div>
-       <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
+       <label class="setup-field imaging-custom-wrap" hidden>Custom type<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
        <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
@@ -3465,7 +3465,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </style>
 <script id="bloodwork-other-option-behavior">
 (function(){
- function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.multiple?[...sel.selectedOptions].some(option=>option.value==='Other'):sel.value==='Other';wrap.hidden=!show;if(input)input.required=show;}
+ function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.multiple?[...sel.selectedOptions].some(option=>option.value==='Other'):sel.value==='Other';wrap.hidden=!show;if(input){input.required=show;if(!show)input.value='';}}
  document.addEventListener('change',e=>{if(e.target.matches('#bloodworkOrderList select[name="bloodworkType"]'))sync(e.target.closest('[data-bloodwork-order]'));});
  document.addEventListener('click',e=>{
   if(e.target.closest('#addBloodworkOrder')){const t=document.getElementById('bloodworkOrderTemplate'),list=document.getElementById('bloodworkOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);sync(row);}}
@@ -3527,7 +3527,13 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  }
  function syncModality(row){
   const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]');
-  reset(row);const parts=Object.keys(catalog[modality.value]||{});fill(body,parts);body.disabled=!parts.length;row.querySelector('.imaging-body-wrap').hidden=!parts.length;
+  const customWrap=row.querySelector('.imaging-custom-wrap'),customInput=row.querySelector('[name="imagingCustom"]');
+  reset(row);
+  const isOther=modality.value==='Other';
+  customWrap.hidden=!isOther;
+  if(customInput){customInput.required=isOther;if(!isOther)customInput.value='';}
+  const parts=Object.keys(catalog[modality.value]||{});fill(body,parts);body.disabled=!parts.length;row.querySelector('.imaging-body-wrap').hidden=!parts.length;
+  if(isOther)row.querySelector('[name="imagingType"]').value='Other';
  }
  function syncBody(row){
   const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]');
@@ -3541,6 +3547,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   if(e.target.matches('[name="imagingCategory"]'))syncModality(row);
   if(e.target.matches('[name="imagingBodyPart"]'))syncBody(row);
   if(e.target.matches('[name="imagingDetail"]'))syncViews(row);
+  if(e.target.matches('[name="imagingCustom"]'))row.querySelector('[name="imagingType"]').value=e.target.value.trim();
  });
  document.addEventListener('click',e=>{
   if(e.target.closest('#addImagingOrder')){const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);reset(row);}}
