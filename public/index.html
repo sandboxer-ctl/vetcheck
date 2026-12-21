@@ -5199,11 +5199,23 @@ body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setu
  box-shadow:none!important;
 }
 
-/* Give Client ID more horizontal room than Patient ID. */
-body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{
- grid-column:1 / span 5!important;
+/* Keep the admission grid on a 12-column track so Client ID is
+   genuinely wider than Patient ID on narrow iPhone screens too. */
+body.setup-mode #patientSetup .setup-signalment-grid{
+ display:grid!important;
+ grid-template-columns:repeat(12,minmax(0,1fr))!important;
+ column-gap:8px!important;
 }
-body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{
- grid-column:6 / span 7!important;
-}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-weight{grid-column:1 / span 6!important;grid-row:1!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{grid-column:7 / span 6!important;grid-row:1!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-name{grid-column:1 / span 5!important;grid-row:3!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-family{grid-column:6 / span 7!important;grid-row:3!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-species{grid-column:1 / span 5!important;grid-row:4!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-breed{grid-column:6 / span 7!important;grid-row:4!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{grid-column:1 / span 5!important;grid-row:5!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-column:6 / span 7!important;grid-row:5!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.setup-field{min-width:0!important;width:100%!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.setup-field input,
+body.setup-mode #patientSetup .setup-signalment-grid>.setup-field select{width:100%!important;min-width:0!important;box-sizing:border-box!important}
 </style>
