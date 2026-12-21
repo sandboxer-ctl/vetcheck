@@ -3300,6 +3300,110 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  syncMode();
 })();
 </script>
+
+<!-- Reliable collapsible controls for all patient setup sections -->
+<script id="reliable-setup-accordions">
+(function(){
+ const form=document.getElementById('patientSetupForm');
+ if(!form)return;
+ const makeMark=()=>{const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');return mark;};
+ function convert(node,title,kind,headNode){
+  if(!node||node.tagName==='DETAILS')return node;
+  const summary=document.createElement('summary');
+  summary.className=kind==='card'?'setup-card-head setup-accordion-head':kind==='subsection'?'treatment-subhead setup-subsection-head':'setup-nested-summary';
+  const label=document.createElement('strong');label.textContent=title;
+  summary.append(label,makeMark());
+  const body=document.createElement('div');
+  body.className=kind==='card'?'setup-accordion-body':kind==='subsection'?'setup-subsection-body':'setup-nested-body';
+  [...node.children].forEach(child=>{if(child!==headNode)body.append(child);});
+  const details=document.createElement('details');
+  details.className=(node.className||'')+(kind==='card'?' setup-card':kind==='subsection'?' setup-subsection-accordion':'');
+  details.open=false;
+  details.append(summary,body);
+  node.replaceWith(details);
+  return details;
+ }
+ // Main patient-information cards.
+ [...form.querySelectorAll(':scope > .setup-card')].forEach(card=>{
+  const head=card.querySelector(':scope > .setup-card-head');
+  if(head)convert(card,head.querySelector('h2')?.textContent?.trim()||'PATIENT INFORMATION','card',head);
+ });
+ // Treatment sections, including Diagnostics, Fluid Orders, Medications, DVM To Do and Nurse Notes.
+ const treatment=form.querySelector(':scope > .setup-treatments-card');
+ if(treatment){
+  [...treatment.querySelectorAll(':scope > .treatment-subsection')].forEach(section=>{
+   const head=section.querySelector(':scope > .treatment-subhead');
+   if(head)convert(section,head.querySelector('strong')?.textContent?.trim()||'SECTION','subsection',head);
+  });
+ }
+ // Vitals and diagnostic subsections.
+ form.querySelectorAll('.diagnostic-vitals').forEach(node=>{
+  if(node.tagName!=='DETAILS')convert(node,'VITALS','nested',node.querySelector(':scope > .diagnostic-group-title, :scope > .setup-field-label'));
+ });
+ form.querySelectorAll('.diagnostic-group').forEach(node=>{
+  if(node.tagName!=='DETAILS'){
+   const h=node.querySelector(':scope > .diagnostic-group-title');
+   convert(node,h?.textContent?.trim()||'DIAGNOSTICS','nested',h);
+  }
+ });
+ // Every IVF/CRI order can independently expand and collapse.
+ form.querySelectorAll('.fluid-order-block').forEach(node=>{
+  if(node.tagName==='DETAILS')return;
+  const h=node.querySelector(':scope > .fluid-order-title');
+  if(h)convert(node,h.textContent.trim(),'nested',h);
+ });
+ // BP settings remain a separate nested accordion.
+ form.querySelectorAll('.bp-details').forEach(node=>{
+  if(node.closest('details.bp-settings-accordion'))return;
+  const details=document.createElement('details');details.className='bp-settings-accordion';details.open=false;
+  const summary=document.createElement('summary');summary.className='setup-nested-summary';
+  const label=document.createElement('strong');label.textContent='BP SETTINGS';summary.append(label,makeMark());
+  const body=document.createElement('div');body.className='setup-nested-body bp-settings-body';
+  node.replaceWith(details);details.append(summary,body);body.append(node);
+ });
+})();
+</script>
+<style id="reliable-setup-accordion-visibility">
+#patientSetup details.setup-card,
+#patientSetup details.setup-subsection-accordion,
+#patientSetup details.diagnostic-vitals-accordion,
+#patientSetup details.diagnostic-group-accordion,
+#patientSetup details.fluid-order-block,
+#patientSetup details.bp-settings-accordion{
+ display:block!important;min-width:0!important;overflow:hidden!important;
+}
+#patientSetup summary.setup-accordion-head,
+#patientSetup summary.setup-subsection-head,
+#patientSetup summary.setup-nested-summary,
+#patientSetup summary.fluid-order-summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;width:100%!important;min-height:48px!important;
+ margin:0!important;padding:12px 14px!important;box-sizing:border-box!important;
+ cursor:pointer!important;list-style:none!important;user-select:none!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+#patientSetup summary::-webkit-details-marker{display:none!important}
+#patientSetup summary.setup-accordion-head:after,
+#patientSetup summary.setup-subsection-head:after,
+#patientSetup summary.setup-nested-summary:after,
+#patientSetup summary.fluid-order-summary:after{
+ content:"+";display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;
+ border-radius:50%;background:linear-gradient(135deg,#eee7ff,#e3f3ff 55%,#e1f7ef);
+ color:#786bb1;font:400 18px/1 Arial,sans-serif;
+}
+#patientSetup details[open]>summary.setup-accordion-head:after,
+#patientSetup details[open]>summary.setup-subsection-head:after,
+#patientSetup details[open]>summary.setup-nested-summary:after,
+#patientSetup details[open]>summary.fluid-order-summary:after{content:"−"}
+#patientSetup details:not([open])>.setup-accordion-body,
+#patientSetup details:not([open])>.setup-subsection-body,
+#patientSetup details:not([open])>.setup-nested-body,
+#patientSetup details:not([open])>.fluid-order-body{display:none!important}
+#patientSetup .setup-accordion-body,
+#patientSetup .setup-subsection-body,
+#patientSetup .setup-nested-body,
+#patientSetup .fluid-order-body{min-width:0!important}
+</style>
 </body>
 </html>
 
