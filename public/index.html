@@ -10005,16 +10005,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     const body=make('div',{class:'family-contact-subsection-body'});
     body.append(content);details.append(body);return details;
    };
-   const repeatGroup=(caption,buildRow)=>{
-    const group=make('div',{class:'family-member-repeat'});
-    const list=make('div',{class:'family-repeat-list'});
-    const addRow=()=>{const row=buildRow();list.append(row);};
-    addRow();
-    const add=make('button',{type:'button',class:'family-add-button','aria-label':'Add another '+caption},'+');
-    add.addEventListener('click',addRow);
-    group.append(list,add);return group;
-   };
-   const phoneGroup=repeatGroup('Phone',()=>{
+   const phoneRow=()=>{
     const row=make('div',{class:'family-repeat-row family-phone-row'});
     const input=make('input',{type:'tel',name:'familyPhone[]',placeholder:'###-###-####','aria-label':'phone number','inputmode':'numeric','maxlength':'12'});
     input.autocomplete='tel';
@@ -10023,23 +10014,32 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
      input.value=digits.length>6?digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6):digits.length>3?digits.slice(0,3)+'-'+digits.slice(3):digits;
     });
     row.append(input);return row;
-   });
-   const emailDomains=['gmail.com','yahoo.com','outlook.com','icloud.com','hotmail.com','aol.com','comcast.net',' other'];
-   const emailGroup=repeatGroup('Email',()=>{
+   };
+   const emailRow=()=>{
     const row=make('div',{class:'family-repeat-row family-email-row'});
-    const local=make('input',{type:'text',name:'familyEmailLocal[]',placeholder:'Email address','aria-label':'email address','autocomplete':'off'});
+    const local=make('input',{type:'text',name:'familyEmailLocal[]',placeholder:'','aria-label':'email address','autocomplete':'off'});
     const at=make('span',{class:'family-email-at'},'@');
     const domain=make('select',{name:'familyEmailDomain[]','aria-label':'email domain'});
     ['gmail.com','yahoo.com','outlook.com','icloud.com','hotmail.com','aol.com','comcast.net','Other'].forEach(value=>domain.add(new Option(value,value)));
     const custom=make('input',{type:'text',name:'familyEmailCustom[]',placeholder:'custom domain','aria-label':'custom email domain','autocomplete':'off'});
-    custom.hidden=true;custom.disabled=true;
+    custom.className='family-email-custom';custom.hidden=true;custom.disabled=true;
     domain.addEventListener('change',()=>{
      const other=domain.value==='Other';
      custom.hidden=!other;custom.disabled=!other;
      if(!other)custom.value='';
     });
     row.append(local,at,domain,custom);return row;
-   });
+   };
+   const repeatGroup=(caption,rowBuilder)=>{
+    const group=make('div',{class:'family-member-repeat'});
+    const list=make('div',{class:'family-repeat-list'});
+    list.append(rowBuilder());
+    const add=make('button',{type:'button',class:'family-add-button','aria-label':'Add another '+caption},'+');
+    add.addEventListener('click',()=>list.append(rowBuilder()));
+    group.append(list,add);return group;
+   };
+   const phoneGroup=repeatGroup('Phone',phoneRow);
+   const emailGroup=repeatGroup('Email',emailRow);
    grid.append(subsection('Phone',phoneGroup),subsection('Email',emailGroup));
 
    const addressGroup=make('div',{class:'family-contact-address-fields'});
@@ -10078,15 +10078,12 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
       input.value='';
      }
     });
-    contact.querySelectorAll('.family-add-button').forEach(button=>{
-     button.addEventListener('click',()=>{
-      const list=button.parentElement.querySelector('.family-repeat-list');
-      const row=list?.querySelector('.family-repeat-row');
-      if(!row)return;
-      const copy=row.cloneNode(true);
-      copy.querySelectorAll('input').forEach(input=>input.value='');
-      list.append(copy);
-     });
+    contact.querySelectorAll('.family-member-repeat').forEach(group=>{
+     const button=group.querySelector(':scope > .family-add-button');
+     const list=group.querySelector('.family-repeat-list');
+     const isPhone=!!group.querySelector('.family-phone-row');
+     const isEmail=!!group.querySelector('.family-email-row');
+     if(button&&list)button.addEventListener('click',()=>list.append(isPhone?phoneRow():isEmail?emailRow():null));
     });
    };
    const updatePrimaryVisibility=()=>{
@@ -10406,5 +10403,13 @@ body.setup-mode #patientSetup .family-email-row .family-email-at{align-self:cent
 body.setup-mode #patientSetup .family-email-row input,
 body.setup-mode #patientSetup .family-email-row select{min-width:0!important;width:100%!important}
 body.setup-mode #patientSetup .family-email-row input[hidden]{display:none!important}
+@media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
+</style>
+
+<style id="fetchvet-family-phone-email-format-fix">
+body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(105px,.9fr)!important;gap:5px!important}
+body.setup-mode #patientSetup .family-email-row .family-email-at{align-self:center;color:#625271;font:700 15px Arial,sans-serif}
+body.setup-mode #patientSetup .family-email-row .family-email-custom{grid-column:1/-1!important}
+body.setup-mode #patientSetup .family-email-row .family-email-custom[hidden]{display:none!important}
 @media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
 </style>
