@@ -8228,12 +8228,23 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const admissionGrid=root.querySelector('.setup-signalment-grid');
   if(admissionGrid){
    const orderedGroups=[
-    'patient-id','identity','age','weight','species','breed','color-markings','family-contact',
-    'sex'
+    'patient-id','identity','age','weight','species','breed','color-markings','family-contact','sex'
    ];
    orderedGroups.forEach(group=>{
     const section=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="'+group+'"]');
     if(section)admissionGrid.append(section);
+   });
+   // Use a single vertical flow so legacy grid-row/grid-area rules cannot override DOM order.
+   admissionGrid.style.setProperty('display','flex','important');
+   admissionGrid.style.setProperty('flex-direction','column','important');
+   admissionGrid.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+   admissionGrid.style.setProperty('gap','9px','important');
+   admissionGrid.style.setProperty('align-items','stretch','important');
+   [...admissionGrid.children].forEach(section=>{
+    section.style.setProperty('order','0','important');
+    section.style.setProperty('width','100%','important');
+    section.style.setProperty('grid-column','auto','important');
+    section.style.setProperty('grid-row','auto','important');
    });
   }
   }
