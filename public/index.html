@@ -2066,9 +2066,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      <button type="button" data-patient-status="waiting" aria-pressed="false">Waiting</button>
     </div>
     <span class="patient-status-final-label">CURRENTLY</span>
+    <label class="patient-ready-discharge"><input type="checkbox" name="readyForDischarge" value="yes"> <span>Ready for Discharge?</span></label>
     <input type="hidden" name="patientStatus" value="admitted">
    </div>
-   <label class="patient-ready-discharge"><input type="checkbox" name="readyForDischarge" value="yes"> <span>Ready for Discharge?</span></label>
    <details class="status-subsection">
     <summary>Code Status</summary>
     <div class="status-subsection-body">
@@ -8524,12 +8524,14 @@ body.setup-mode #patientSetup .setup-intro{
 }
 body.setup-mode #patientSetup .setup-intro .cageside-time-format{display:none!important}
 body.setup-mode #patientSetup .setup-treatments-card:not([open])>.setup-accordion-head .cageside-time-format{display:none!important}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-head,
+body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head{position:relative!important}
 body.setup-mode #patientSetup .setup-treatments-card[open]>.setup-accordion-head .cageside-time-format,
 body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head .cageside-time-format{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
- position:static!important;inset:auto!important;flex:0 0 auto!important;width:auto!important;
- min-width:0!important;margin:0 0 0 auto!important;align-self:center!important;
- z-index:5!important;pointer-events:auto!important;
+ position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;
+ align-self:center!important;z-index:5!important;pointer-events:auto!important;
 }
 body.setup-mode #patientSetup .setup-treatments-card .cageside-time-format button{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
@@ -8562,6 +8564,8 @@ body.setup-mode #patientSetup .setup-treatments-card .cageside-time-format butto
   draw();
  }
  if(toggle.parentElement!==head)head.append(toggle);
+ let mark=head.querySelector(':scope > .setup-accordion-mark');
+ if(!mark){mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');head.append(mark);}
 })();
 </script>
 
@@ -10246,11 +10250,14 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     if(button===admittedButton&&readyForDischarge?.checked)return;
     setPatientStatus(button.dataset.patientStatus);
    }));
-   readyForDischarge?.addEventListener('change',()=>{
-    if(admittedButton)admittedButton.disabled=readyForDischarge.checked;
-    if(waitingButton)waitingButton.textContent=readyForDischarge.checked?'Waiting (for discharge!)':'Waiting';
-    if(readyForDischarge.checked)setPatientStatus('waiting');
-   });
+   const syncDischargeStatus=()=>{
+    const discharge=!!readyForDischarge?.checked;
+    if(admittedButton)admittedButton.disabled=discharge;
+    if(waitingButton)waitingButton.textContent=discharge?'Waiting (for discharge!)':'Waiting';
+    if(discharge)setPatientStatus('waiting');
+   };
+   readyForDischarge?.addEventListener('change',syncDischargeStatus);
+   syncDischargeStatus();
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
@@ -10376,7 +10383,7 @@ body.setup-mode #patientSetup .patient-status-final .patient-status-toggle butto
 body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:1!important;display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
 </style>
 <style id="patient-ready-discharge-style">
-body.setup-mode #patientSetup .patient-ready-discharge{display:flex!important;align-items:center!important;gap:7px!important;width:max-content!important;margin:9px 0 2px!important;color:#51466c!important;font-size:12px!important;font-weight:650!important;cursor:pointer!important}
+body.setup-mode #patientSetup .patient-ready-discharge{display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;flex:0 0 auto!important;margin:0!important;color:#51466c!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important}
 body.setup-mode #patientSetup .patient-ready-discharge input{width:16px!important;height:16px!important;margin:0!important;accent-color:#7f55a9!important}
 body.setup-mode #patientSetup .patient-status-toggle button:disabled{opacity:.38!important;cursor:not-allowed!important;filter:grayscale(.25)!important}
 </style>
