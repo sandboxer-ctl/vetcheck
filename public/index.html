@@ -10079,6 +10079,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    };
    const addContact=(source)=>{
     const card=source?source.cloneNode(true):grid;
+    if(source)card.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=false;});
     const index=contactCount++;
     const heading=make('div',{class:'family-contact-entry-title'},'Contact '+(index+1));
     const entry=make('section',{class:'family-contact-entry'});
