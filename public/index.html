@@ -4550,18 +4550,46 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   ensureGroup(vitalsSection,'vitals',specs);
  }
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
- if(diagnostics){
-  const groups=[...diagnostics.querySelectorAll('.diagnostic-group, .diagnostic-group-accordion')].filter(group=>group.closest('.treatment-subsection')===diagnostics);
-  const headerOf=group=>group?.querySelector(':scope > .diagnostic-group-title, :scope > summary');
-  const bloodwork=groups.find(x=>/BLOODWORK/i.test(headerOf(x)?.textContent||''));
-  const imaging=groups.find(x=>/IMAGING/i.test(headerOf(x)?.textContent||''));
-  const bloodworkHost=headerOf(bloodwork);
-  const imagingHost=headerOf(imaging);
-  // Unchecking Apply to all exposes one independent clock for each Diagnostics subsection.
-  ensureGroup(diagnostics,'diagnostics',[
-   {host:bloodworkHost,name:'diagnosticsBloodworkStartTime',label:'Bloodwork'},
-   {host:imagingHost,name:'diagnosticsImagingStartTime',label:'Imaging'}
-  ]);
+ if(diagnostics&&!diagnostics.querySelector('[data-start-group="diagnostics"]')){
+  // Diagnostics mirrors Vitals: one shared clock, or one clock beneath every individual order.
+  ensureGroup(diagnostics,'diagnostics',[]);
+  const group=diagnostics.querySelector('[data-start-group="diagnostics"]');
+  const apply=group?.querySelector('input[type="checkbox"]');
+  const master=group?.querySelector('.cageside-start-time-field');
+  const lists=[form.querySelector('#bloodworkOrderList'),form.querySelector('#imagingOrderList')].filter(Boolean);
+  let rowClockIndex=0;
+  const attachRowClock=row=>{
+   if(!row||row.dataset.individualStartClock==='1')return;
+   row.dataset.individualStartClock='1';
+   const isImaging=row.matches('[data-imaging-order]');
+   const field=addClock(row,'diagnosticsOrder'+(++rowClockIndex)+'StartTime',isImaging?'Imaging order':'Bloodwork order',isImaging?'imagingStartTime':'bloodworkStartTime');
+   if(!field)return;
+   field.classList.add('cageside-diagnostic-order-clock');
+   field.hidden=!!apply?.checked;
+   const legacy=row.querySelector('.bloodwork-row-start, input[name="imagingStartTime"]')?.closest('label');
+   if(legacy)legacy.hidden=true;
+   if(apply?.checked&&master?._value?.value){
+    field._value.value=master._value.value;
+    const picker=field.querySelector('select');if(picker)picker.value=master._value.value;
+   }
+  };
+  const syncRows=()=>{
+   lists.forEach(list=>list.querySelectorAll('[data-bloodwork-order],[data-imaging-order]').forEach(attachRowClock));
+   lists.forEach(list=>list.querySelectorAll('.cageside-diagnostic-order-clock').forEach(field=>{
+    field.hidden=!!apply?.checked;
+    if(apply?.checked&&master?._value?.value){
+     field._value.value=master._value.value;
+     const picker=field.querySelector('select');if(picker)picker.value=master._value.value;
+    }
+   }));
+  };
+  apply?.addEventListener('change',syncRows);
+  master?._value?.addEventListener('change',()=>{
+   if(apply?.checked)syncRows();
+  });
+  syncRows();
+  const observer=new MutationObserver(syncRows);
+  lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));
  }
  const treatment=[...form.querySelectorAll('.treatment-subsection')].find(x=>x.classList.contains('treatment-work-section'));
  if(treatment){
@@ -4605,6 +4633,16 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 @media(max-width:390px){#patientSetup .cageside-section-start-time{gap:7px!important;padding:8px!important}#patientSetup .cageside-start-time-controls{max-width:100%!important}}
 </style>
 
+<style id="cageside-diagnostics-individual-order-clock-style">
+#patientSetup .bloodwork-order .cageside-diagnostic-order-clock{
+ grid-column:1 / -1!important;width:100%!important;min-width:0!important;
+ margin:2px 0 0!important;padding:8px 0 0!important;
+ border:0!important;border-top:1px solid #e8edf4!important;
+ background:transparent!important;
+}
+#patientSetup .bloodwork-order .cageside-diagnostic-order-clock[hidden]{display:none!important}
+#patientSetup .bloodwork-order .cageside-diagnostic-order-clock .cageside-start-time-controls{width:100%!important;max-width:100%!important}
+</style>
 <style id="cageside-diagnostics-subsection-start-times-v1">
 #patientSetup .diagnostic-group .cageside-subsection-start-time{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
