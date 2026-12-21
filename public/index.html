@@ -10064,7 +10064,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const state=make('label',{class:'family-contact-field'});
    state.append(make('span',{},'State'));
    const stateInput=make('select',{name:'familyState','aria-label':'state','autocomplete':'address-level1'});
-   stateInput.add(new Option('select state',''));
+   const statePlaceholder=new Option('select state','');statePlaceholder.dataset.keepLowercase='true';stateInput.add(statePlaceholder);
    [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']].forEach(([abbr,name])=>stateInput.add(new Option(name,abbr)));
    state.append(stateInput);
    const zip=field('ZIP','familyZip','ZIP','text','postal-code');
@@ -10192,7 +10192,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   const cap=value=>{const v=String(value||'');return v? v.charAt(0).toUpperCase()+v.slice(1):v;};
   const normalize=scope=>{
    scope.querySelectorAll('select option, .status-subsection>summary, .signalment-group-summary strong, .setup-field>span, .family-contact-field>span, input[placeholder], textarea[placeholder]').forEach(el=>{
-    if(el.tagName==='OPTION')el.textContent=cap(el.textContent);
+    if(el.tagName==='OPTION')el.textContent=el.dataset.keepLowercase==='true'?el.textContent.toLowerCase():cap(el.textContent);
     else if(el.hasAttribute('placeholder'))el.setAttribute('placeholder',cap(el.getAttribute('placeholder')));
     else if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;
     else if(el.children.length===0)el.textContent=cap(el.textContent);
@@ -10463,7 +10463,7 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-lis
 </style>
 <style id="fetchvet-email-domain-inline-fix">
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields{
- display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(100px,.9fr) 28px!important;align-items:center!important;gap:5px!important;flex:1 1 0!important;min-width:0!important;width:0!important;max-width:100%!important
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(100px,.9fr) 28px!important;align-items:center!important;gap:5px!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;max-width:100%!important
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields .family-email-custom:not([hidden]){
  display:block!important;grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;box-sizing:border-box!important
