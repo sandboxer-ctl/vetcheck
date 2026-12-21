@@ -7464,7 +7464,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   if(!root||!form||root.dataset.admissionRefinementsReady)return;
   root.dataset.admissionRefinementsReady='1';
   const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
-  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];const placeholder=[...species.options].find(o=>!o.value);const ordered=order.map(v=>[...species.options].find(o=>o.value===v)).filter(Boolean);species.replaceChildren(...(placeholder?[placeholder]:[]),...ordered);species.value='';}
+  if(species){const options=[['','select species'],['Canine','canine'],['Feline','feline'],['Avian','avian'],['Exotic','exotic'],['Other','other']];species.replaceChildren(...options.map(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;if(!value){option.disabled=true;option.selected=true;}return option;}));species.value='';}
   // The Mix/Purebred switch owns the list. Keep the requested domestic names readable.
   const mix=()=>root.querySelector('[data-breed-type="mix"]')?.classList.contains('active');
   const refreshBreedMode=()=>{
