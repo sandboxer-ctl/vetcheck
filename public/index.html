@@ -1955,7 +1955,7 @@ document.addEventListener('click',e=>{
    el.addEventListener('input',paint);paint();
   });
   const field=n=>block.querySelector('[name="'+n+'"]');
-  const pairs=type==='ivf'?[['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap']]:[['criType','customCRIWrap']];
+  const pairs=type==='ivf'?[['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap']]:type==='sq'?[['sqType','customSQWrap']]:[['criType','customCRIWrap']];
   pairs.forEach(([name,id])=>{const el=field(name),wrap=block.querySelector('#'+id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
   if(type==='ivf'){
    const select=field('ivfAdditive'),amount=block.querySelector('#ivfAdditiveAmountWrap'),unit=block.querySelector('#ivfAdditiveUnitWrap'),custom=block.querySelector('#customIVFAdditiveWrap'),customUnit=block.querySelector('#customIVFAdditiveUnitWrap');
@@ -1987,6 +1987,12 @@ document.addEventListener('click',e=>{
  document.getElementById('addIVFOrder').addEventListener('click',()=>addFluidBlock('ivf'));
  document.getElementById('addCRIOrder').addEventListener('click',()=>addFluidBlock('cri'));
  document.getElementById('addSQOrder').addEventListener('click',()=>addFluidBlock('sq'));
+ document.querySelectorAll('#patientSetup .fluid-kind-section').forEach(section=>{
+  const heading=section.querySelector(':scope > .fluid-kind-heading');if(!heading||heading.querySelector('.fluid-kind-crossout'))return;
+  const btn=document.createElement('button');btn.type='button';btn.className='fluid-kind-crossout';btn.textContent='×';btn.setAttribute('aria-label','Cross out this fluid category');btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{const crossed=section.classList.toggle('fluid-kind-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.textContent=crossed?'↶':'×';btn.setAttribute('aria-label',crossed?'Restore fluid category':'Cross out this fluid category');});
+  heading.appendChild(btn);
+ });
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
@@ -3945,6 +3951,13 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  background:#eaf0f4!important;color:#54738a!important;border-color:#cbd8e2!important;
 }
 #patientSetup .fluid-order-title{display:flex!important;align-items:center!important;gap:8px!important}
+</style>
+<style id="fluid-category-crossout">
+#patientSetup .fluid-kind-heading{display:flex!important;align-items:center!important;gap:7px!important}
+#patientSetup .fluid-kind-heading .fluid-add-order{margin-left:auto!important}
+#patientSetup .fluid-kind-crossout{display:grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;padding:0!important;border:1px solid #e0e6ec!important;border-radius:50%!important;background:#f5f7f9!important;color:#788695!important;font:400 18px/1 Arial,sans-serif!important}
+#patientSetup .fluid-kind-crossed>.fluid-order-list{opacity:.4!important;text-decoration:line-through!important}
+#patientSetup .fluid-kind-crossed>.fluid-kind-heading>strong{text-decoration:line-through!important;opacity:.5!important}
 </style></body>
 </html>
 
