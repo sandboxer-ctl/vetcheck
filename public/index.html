@@ -1718,7 +1718,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
-   <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>CPR *</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="CPR status"><button type="button" data-cpr-status="yes" aria-pressed="false">Yes</button><button type="button" data-cpr-status="no" aria-pressed="false">No</button><button type="button" class="active" data-cpr-status="unknown" aria-pressed="true">Unknown</button></span></div><input type="hidden" name="cprStatus" value="unknown"></div>
+   <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>CPR *</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="CPR status"><button type="button" data-cpr-status="yes" aria-pressed="false">Yes</button><button type="button" data-cpr-status="no" aria-pressed="false">No</button></span><label class="cpr-unknown-option"><input type="checkbox" id="cprUnknown" checked><span>Unknown</span></label></div><input type="hidden" name="cprStatus" value="unknown"></div>
    <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Location" required><option value="" selected disabled>Location *</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
@@ -2194,17 +2194,30 @@ document.addEventListener('click',e=>{
   btn.addEventListener('click',()=>{const crossed=section.classList.toggle('fluid-kind-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.textContent=crossed?'↶':'×';btn.setAttribute('aria-label',crossed?'Restore fluid category':'Cross out this fluid category');});
   heading.appendChild(btn);
  });
- // CPR status uses the same segmented control as the patient setup toggles.
+ // CPR: Unknown is a separate checkbox, checked by default.
+ // Uncheck Unknown to enable Yes/No; choosing either answer clears Unknown.
  const cprButtons=[...form.querySelectorAll('[data-cpr-status]')];
  const cprValue=form.elements.namedItem('cprStatus');
- cprButtons.forEach(button=>button.addEventListener('click',()=>{
-  cprValue.value=button.dataset.cprStatus;
+ const cprUnknown=form.querySelector('#cprUnknown');
+ function syncCprStatus(){
+  const unknown=cprUnknown.checked;
   cprButtons.forEach(option=>{
-   const active=option===button;
-   option.classList.toggle('active',active);
-   option.setAttribute('aria-pressed',String(active));
+   option.disabled=unknown;
+   option.classList.toggle('active',!unknown&&option.dataset.cprStatus===cprValue.value);
+   option.setAttribute('aria-pressed',String(!unknown&&option.dataset.cprStatus===cprValue.value));
   });
+  cprValue.value=unknown?'unknown':(cprValue.value==='yes'||cprValue.value==='no'?cprValue.value:'');
+ }
+ cprUnknown.addEventListener('change',()=>{
+  if(!cprUnknown.checked&&cprValue.value==='unknown')cprValue.value='';
+  syncCprStatus();
+ });
+ cprButtons.forEach(button=>button.addEventListener('click',()=>{
+  if(cprUnknown.checked)return;
+  cprValue.value=button.dataset.cprStatus;
+  syncCprStatus();
  }));
+ syncCprStatus();
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  // Make the complete segmented control a hit target, including its outer
  // padding/border. Taps on either half select that half; button taps retain
@@ -5983,18 +5996,28 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active{
 
 
 <style id="cageside-cpr-three-choice-layout">
-/* Three equal, always-clickable CPR options; Unknown is the initial selection. */
+/* CPR remains a two-button toggle; Unknown is a separate checkbox. */
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- width:156px!important;min-width:156px!important;max-width:156px!important;
+ width:100px!important;min-width:100px!important;max-width:100px!important;
  height:32px!important;min-height:32px!important;max-height:32px!important;
- flex:0 0 156px!important;gap:2px!important;padding:2px!important;
- overflow:visible!important;pointer-events:auto!important;
+ flex:0 0 100px!important;pointer-events:auto!important;
 }
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
- display:flex!important;flex:1 1 0!important;width:calc((100% - 4px)/3)!important;
- min-width:0!important;max-width:none!important;height:26px!important;min-height:26px!important;
- padding:0 2px!important;font-size:10px!important;pointer-events:auto!important;
- position:relative!important;z-index:1!important;
+ flex:1 1 50%!important;width:50%!important;max-width:50%!important;
+ min-width:0!important;padding:0 4px!important;font-size:11px!important;
+}
+body.setup-mode #patientSetup .cpr-unknown-option{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ gap:5px!important;margin:0 0 0 2px!important;padding:0!important;
+ font-size:12px!important;font-weight:600!important;white-space:nowrap!important;
+ color:#3f4246!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .cpr-unknown-option input{
+ appearance:auto!important;-webkit-appearance:checkbox!important;
+ width:16px!important;height:16px!important;min-height:16px!important;
+ margin:0!important;padding:0!important;accent-color:#a99be9!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{
+ opacity:.42!important;cursor:not-allowed!important;
 }
 </style>
