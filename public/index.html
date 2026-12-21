@@ -10006,7 +10006,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    primary.append(primaryCheck,make('span',{},'Primary Contact?'));
    const clientId=field('Client ID','clientId','optional','text','');
    clientId.classList.add('family-client-id-field');
-   primaryClientRow.append(primary,clientId);
+   primaryClientRow.append(clientId,primary);
    grid.append(primaryClientRow);
    const first=field('First Name','clientFirstName','Client Name','text','given-name');
    const last=field('Last Name','clientLastName','Family Name','text','family-name');
@@ -10328,7 +10328,7 @@ body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{
  align-items:end!important;gap:10px!important;width:100%!important;min-width:0!important;
 }
 body.setup-mode #patientSetup .family-primary-client-row>.family-primary-row{
- grid-column:auto!important;align-self:center!important;min-width:0!important;margin:0!important;padding:0 0 12px!important;
+ grid-column:auto!important;justify-self:end!important;align-self:center!important;min-width:0!important;margin:0!important;padding:0 0 12px!important;white-space:nowrap!important;
 }
 body.setup-mode #patientSetup .family-primary-client-row>.family-client-id-field{
  grid-column:auto!important;width:100%!important;min-width:0!important;max-width:none!important;
