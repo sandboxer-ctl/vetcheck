@@ -7094,3 +7094,48 @@ body.setup-mode #patientSetup .setup-team{display:grid!important;grid-template-c
  body.setup-mode #patientSetup .age-entry-row .dob-fields input{width:31px!important;}
 }
 </style>
+
+<style id="patient-admission-toggle-parity-final">
+/* One canonical segmented control: lb/kg, DOB/Estimate, Male/Female and Mix/Purebred. */
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle,
+body.setup-mode #patientSetup .age-mode-toggle,
+body.setup-mode #patientSetup .sex-gender-toggle,
+body.setup-mode #patientSetup .breed-type-toggle{
+ display:inline-flex!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ box-sizing:border-box!important;align-items:center!important;justify-content:stretch!important;
+ gap:2px!important;margin:0!important;padding:3px!important;
+ border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+ box-shadow:inset 0 1px 2px rgba(90,76,125,.06)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle button,
+body.setup-mode #patientSetup .age-mode-toggle button,
+body.setup-mode #patientSetup .sex-gender-toggle button,
+body.setup-mode #patientSetup .breed-type-toggle button{
+ display:flex!important;flex:1 1 50%!important;
+ width:50%!important;min-width:0!important;max-width:50%!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0 4px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#766b87!important;
+ font:650 11px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;
+ box-shadow:none!important;
+}
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle button.active,
+body.setup-mode #patientSetup .age-mode-toggle button.active,
+body.setup-mode #patientSetup .sex-gender-toggle button.active,
+body.setup-mode #patientSetup .breed-type-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+body.setup-mode #patientSetup .age-entry-row .age-mode-toggle,
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle,
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:0!important;}
+</style>
