@@ -4450,6 +4450,23 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   });
   sync();
  };
+ // Vitals: mirror the proven Diagnostics shared clock and Apply to all interaction.
+ const vitalsSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='VITALS');
+ if(vitalsSection&&!vitalsSection.querySelector('[data-start-group="vitals"]')){
+  vitalsSection.querySelector('.vitals-bulk-start')?.remove();
+  vitalsSection.querySelectorAll('.vital-start-time').forEach(label=>{
+   label.querySelector('.vital-time-control')?.remove();
+   label.remove();
+  });
+  const measures=[...vitalsSection.querySelectorAll('.vital-measure')];
+  const specs=measures.map((measure,index)=>{
+   const title=measure.querySelector(':scope > .vital-title-line');
+   const raw=(measure.querySelector('.vital-name')?.textContent||('Vital'+index)).trim().split(/\\s+/)[0];
+   const name=raw.replace(/[^a-z0-9]/gi,'')||('Vital'+index);
+   return {host:title||measure,name:'vitals'+name+'StartTime',label:raw};
+  });
+  ensureGroup(vitalsSection,'vitals',specs);
+ }
  const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
  if(diagnostics){
   const blood=diagnostics.querySelector('#bloodworkOrderList')?.parentElement;
