@@ -2060,6 +2060,14 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
+   <div class="patient-status-final" aria-label="Patient status">
+    <span class="patient-status-final-label">CURRENT STATUS</span>
+    <div class="setup-role-toggle patient-status-toggle" role="group" aria-label="Admitted or waiting current status">
+     <button type="button" data-patient-status="admitted" class="active" aria-pressed="true">Admitted</button>
+     <button type="button" data-patient-status="waiting" aria-pressed="false">Waiting</button>
+    </div>
+    <input type="hidden" name="patientStatus" value="admitted">
+   </div>
    <details class="status-subsection">
     <summary>Code Status</summary>
     <div class="status-subsection-body">
@@ -2104,14 +2112,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
     </div>
    </details>
-   <div class="patient-status-final" aria-label="Patient status">
-    <span class="patient-status-final-label">CURRENT STATUS</span>
-    <div class="setup-role-toggle patient-status-toggle" role="group" aria-label="Admitted or waiting current status">
-     <button type="button" data-patient-status="admitted" class="active" aria-pressed="true">Admitted</button>
-     <button type="button" data-patient-status="waiting" aria-pressed="false">Waiting</button>
-    </div>
-    <input type="hidden" name="patientStatus" value="admitted">
-   </div>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
