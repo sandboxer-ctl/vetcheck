@@ -5278,6 +5278,20 @@ body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setu
  box-shadow:none!important;
 }
 
+/* Match kg/lb pills exactly to the Primary LVT/Assistant control. */
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control .setup-role-toggle{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:1px!important;
+ padding:1px!important;border:1px solid #c7d9e6!important;border-radius:999px!important;background:#f7fbfe!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control .setup-role-toggle button{
+ min-width:0!important;min-height:23px!important;height:23px!important;padding:2px 7px!important;
+ border:0!important;border-radius:999px!important;font-size:10px!important;line-height:1!important;
+ font-weight:650!important;box-shadow:none!important;background:transparent!important;color:#536779!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control .setup-role-toggle button.active{
+ background:#dfe7f1!important;color:#244d69!important;
+}
+
 /* Keep the admission grid on a 12-column track so Client ID is
    genuinely wider than Patient ID on narrow iPhone screens too. */
 body.setup-mode #patientSetup .setup-signalment-grid{
