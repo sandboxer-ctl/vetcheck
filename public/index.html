@@ -8145,8 +8145,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
   colorSection.style.gridColumn='1 / -1';colorSection.style.gridRow='7';
-  let admissionSectionAnchor=colorSection;
-  const makeAdmissionAccordion=(group,title,fields)=>{
+  const makeAdmissionAccordion=(group,title,fields,anchor)=>{
    const details=document.createElement('details');
    details.className='signalment-group-accordion patient-extra-accordion';
    details.dataset.group=group;
@@ -8158,20 +8157,61 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    const body=document.createElement('div');body.className='signalment-group-body';
    fields.filter(Boolean).forEach(field=>body.append(field));
    details.append(summary,body);details.open=false;
-   admissionSectionAnchor.insertAdjacentElement('afterend',details);
-   admissionSectionAnchor=details;
+   (anchor||colorSection).insertAdjacentElement('beforebegin',details);
    return details;
   };
   const patientIdField=root.querySelector('.signalment-id');
   const firstNameField=root.querySelector('.signalment-name');
   const familyField=root.querySelector('.signalment-family');
+  let patientIdAccordion=null;
   if(patientIdField){
    const input=patientIdField.querySelector('input');
-   if(input){input.placeholder='optional';input.setAttribute('aria-label','patient id');}
-   makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField]);
+   if(input){input.placeholder='patient id';input.setAttribute('aria-label','patient id');}
+   patientIdAccordion=makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField],colorSection);
   }
-  if(familyField){
-   makeAdmissionAccordion('family-contact','FAMILY CONTACT',[firstNameField,familyField]);
+  if(firstNameField&&familyField){
+   const familyAccordion=makeAdmissionAccordion('family-contact','FAMILY CONTACT',[firstNameField,familyField],colorSection);
+   const familyBody=familyAccordion.querySelector('.signalment-group-body');
+   const configureName=(field,labelText,placeholder,aria)=>{
+    if(!field)return;
+    [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
+    const input=field.querySelector('input');
+    if(!input)return;
+    input.placeholder=placeholder;input.setAttribute('aria-label',aria);
+    let label=field.querySelector('.name-field-label');
+    if(!label){label=document.createElement('span');label.className='name-field-label';field.insertBefore(label,input);}
+    label.textContent=labelText;
+   };
+   configureName(firstNameField,'First Name','Client Name','client name');
+   configureName(familyField,'Last Name','Family Name','family name');
+   const contactGrid=document.createElement('div');contactGrid.className='family-contact-fields';
+   contactGrid.innerHTML=
+    '<input name="familyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="phone number" aria-label="phone number">'+
+    '<input name="familyEmail" type="email" inputmode="email" autocomplete="email" placeholder="email" aria-label="email">'+
+    '<textarea name="familyAddress" rows="2" autocomplete="street-address" placeholder="address" aria-label="address"></textarea>';
+   familyBody.append(contactGrid);
+   const members=document.createElement('div');members.className='family-members-list';
+   const addMember=document.createElement('button');addMember.type='button';addMember.className='family-member-add';addMember.textContent='+ add family member';
+   addMember.addEventListener('click',()=>{
+    const row=document.createElement('div');row.className='family-member-row';
+    row.innerHTML='<input type="text" name="additionalFamilyName[]" placeholder="name" aria-label="family member name"><input type="text" name="additionalFamilyRelation[]" placeholder="relation" aria-label="relationship">';
+    const remove=document.createElement('button');remove.type='button';remove.className='family-member-remove';remove.textContent='−';remove.setAttribute('aria-label','remove family member');
+    remove.addEventListener('click',()=>row.remove());row.append(remove);members.append(row);
+   });
+   familyBody.append(members,addMember);
+   const style=document.createElement('style');style.textContent=
+    '#patientSetup .family-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}'+
+    '#patientSetup .family-contact-fields input,#patientSetup .family-contact-fields textarea,#patientSetup .family-member-row input{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px 11px;border:1px solid #e2d8eb;border-radius:9px;font:16px Arial,sans-serif;background:#fff}'+
+    '#patientSetup .family-contact-fields textarea{grid-column:1/-1;resize:vertical}'+
+    '#patientSetup .family-members-list{display:grid;gap:8px;margin-top:10px}'+
+    '#patientSetup .family-member-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:7px;align-items:center}'+
+    '#patientSetup .family-member-add{margin-top:10px;min-height:38px;padding:8px 12px;border:1px solid #d9c9e8;border-radius:9px;background:#f5effa;color:#5b4670;font:600 13px Arial,sans-serif}'+
+    '#patientSetup .family-member-remove{height:34px;border:1px solid #e2d8eb;border-radius:8px;background:#fff;color:#765d89;font-size:18px}';
+   familyBody.append(style);
+   // Keep Patient ID directly above FAMILY CONTACT; COLOR remains immediately after BREED.
+   if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',familyAccordion);
+   const emptyIdentity=root.querySelector('.signalment-group-accordion[data-group="identity"]');
+   if(emptyIdentity&&!emptyIdentity.querySelector('.signalment-group-body .setup-field'))emptyIdentity.remove();
   }
 
   }
