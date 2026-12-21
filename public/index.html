@@ -7979,7 +7979,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const specialMarkingsComment=document.createElement('label');
   specialMarkingsComment.className='setup-field patient-markings-description';
   specialMarkingsComment.hidden=true;
-  specialMarkingsComment.innerHTML='<span>Special markings</span><textarea name="specialMarkingsDescription" rows="2" placeholder="Add a comment"></textarea>';
+  specialMarkingsComment.innerHTML='<textarea aria-label="Special markings comment" name="specialMarkingsDescription" rows="2" placeholder="Add a comment"></textarea>';
   const specialMarkingsCheck=specialMarkingsWrap.querySelector('input');
   const specialMarkingsInput=specialMarkingsComment.querySelector('textarea');
   specialMarkingsCheck.addEventListener('change',()=>{
