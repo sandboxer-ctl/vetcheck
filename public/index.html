@@ -7972,18 +7972,21 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const colorBody=document.createElement('div');colorBody.className='signalment-group-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
   color.innerHTML='<select name="coatColor" aria-label="Coat color"><option value="" selected disabled>Select color</option><option>Black</option><option>White</option><option>Brown</option><option>Chocolate</option><option>Tan</option><option>Fawn</option><option>Cream</option><option>Gray</option><option>Blue</option><option>Silver</option><option>Red</option><option>Orange</option><option>Ginger</option><option>Yellow</option><option>Gold</option><option>Brindle</option><option>Merle</option><option>Calico</option><option>Tortoiseshell</option><option>Other</option></select>';
-  const makeMarkingOption=(name,labelText,fieldName,fieldLabel,placeholder)=>{
-   const wrap=document.createElement('label');wrap.className='patient-markings-check';
-   wrap.innerHTML='<input type="checkbox" name="'+name+'"><span>'+labelText+'</span>';
-   const detail=document.createElement('label');detail.className='setup-field patient-markings-description';detail.hidden=true;
-   detail.innerHTML='<span>'+fieldLabel+'</span><input name="'+fieldName+'" placeholder="'+placeholder+'">';
-   const check=wrap.querySelector('input'),input=detail.querySelector('input');
-   check.addEventListener('change',()=>{detail.hidden=!check.checked;if(!check.checked)input.value='';});
-   colorBody.append(wrap,detail);
-  };
   colorBody.append(color);
-  makeMarkingOption('hasSpecialMarkings','Special markings?','specialMarkingsDescription','Special markings description','Describe special markings');
-  makeMarkingOption('hasMarkings','Markings?','coatMarkings','Markings description','Describe markings');
+  const specialMarkingsWrap=document.createElement('label');
+  specialMarkingsWrap.className='cpr-unknown-option patient-special-markings-option';
+  specialMarkingsWrap.innerHTML='<input type="checkbox" name="hasSpecialMarkings"><span>Special markings?</span>';
+  const specialMarkingsComment=document.createElement('label');
+  specialMarkingsComment.className='setup-field patient-markings-description';
+  specialMarkingsComment.hidden=true;
+  specialMarkingsComment.innerHTML='<span>Special markings</span><textarea name="specialMarkingsDescription" rows="2" placeholder="Add a comment"></textarea>';
+  const specialMarkingsCheck=specialMarkingsWrap.querySelector('input');
+  const specialMarkingsInput=specialMarkingsComment.querySelector('textarea');
+  specialMarkingsCheck.addEventListener('change',()=>{
+   specialMarkingsComment.hidden=!specialMarkingsCheck.checked;
+   if(!specialMarkingsCheck.checked)specialMarkingsInput.value='';
+  });
+  colorBody.append(specialMarkingsWrap,specialMarkingsComment);
   colorSection.append(colorSummary,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
@@ -9383,4 +9386,24 @@ html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]
   flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
  }
 }
+</style>
+
+<style id="fetchvet-special-markings-control">
+body.setup-mode #patientSetup .patient-special-markings-option{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;
+ margin:12px 0 0 2px!important;padding:0!important;
+ font-size:12px!important;font-weight:600!important;white-space:nowrap!important;
+ color:#3f4246!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .patient-special-markings-option input{
+ appearance:auto!important;-webkit-appearance:checkbox!important;
+ width:16px!important;height:16px!important;min-height:16px!important;
+ margin:0!important;padding:0!important;accent-color:#a99be9!important;
+}
+body.setup-mode #patientSetup .patient-markings-description textarea{
+ display:block;width:100%;min-height:58px;box-sizing:border-box;
+ padding:9px 11px;border:1px solid #e1d6eb;border-radius:9px;
+ background:#fff;color:#51466c;font:14px Arial,Helvetica,sans-serif;resize:vertical;
+}
+body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important;}
 </style>
