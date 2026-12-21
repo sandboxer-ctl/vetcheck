@@ -8224,6 +8224,18 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',familyAccordion);
   }
 
+  // Enforce the requested admission-section order without changing section contents.
+  const admissionGrid=root.querySelector('.setup-signalment-grid');
+  if(admissionGrid){
+   const orderedGroups=[
+    'patient-id','identity','age','weight','species','breed','color-markings','family-contact',
+    'sex'
+   ];
+   orderedGroups.forEach(group=>{
+    const section=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="'+group+'"]');
+    if(section)admissionGrid.append(section);
+   });
+  }
   }
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
