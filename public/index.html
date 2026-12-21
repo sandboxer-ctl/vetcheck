@@ -1699,7 +1699,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
-    <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><select class="sex-gender-select" aria-label="Sex" required><option value="">Choose</option><option value="M">Male</option><option value="F">Female</option></select><div class="sex-status-row"><span class="sex-status-label">Status</span><div class="setup-role-toggle sex-status-toggle" role="group" aria-label="Reproductive status"><button type="button" data-sex-status="fixed" aria-pressed="false">Fixed</button><button type="button" data-sex-status="intact" aria-pressed="true" class="active">Intact</button></div><label class="sex-unknown-option"><input type="checkbox" class="sex-unknown-checkbox"> Unknown</label></div><input type="hidden" name="sex" required></div>
+    <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label">Status<select class="sex-status-select" aria-label="Reproductive status"><option value="U" selected>Unknown</option><option value="fixed">Fixed</option><option value="intact">Intact</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">Pet Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
     <label class="setup-field signalment-species">Species<select name="species"><option value="">Select</option><option>Avian</option><option>Canine</option><option>Exotic</option><option>Feline</option><option>Other</option></select></label>
@@ -5157,7 +5157,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 </style>
 
 <script id="admission-sex-state-sync">
-(()=>{const root=document.getElementById('patientSetup');if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady='1';const field=root.querySelector('.signalment-sex');if(!field)return;const gender=field.querySelector('.sex-gender-select'),hidden=field.querySelector('input[name="sex"]'),buttons=[...field.querySelectorAll('[data-sex-status]')],unknown=field.querySelector('.sex-unknown-checkbox');let status='intact';function sync(){const isUnknown=!!unknown?.checked;gender.disabled=isUnknown;buttons.forEach(b=>{b.disabled=isUnknown;});if(isUnknown){gender.value='';hidden.value='U';}else{const g=gender.value;hidden.value=!g?'':g==='F'?(status==='fixed'?'FS':'FI'):(status==='fixed'?'MN':'MI');}}buttons.forEach(b=>b.addEventListener('click',()=>{if(unknown?.checked)return;status=b.dataset.sexStatus;buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});sync();}));gender.addEventListener('change',sync);unknown?.addEventListener('change',sync);sync();})();
+(()=>{const root=document.getElementById('patientSetup');if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady='1';const field=root.querySelector('.signalment-sex');if(!field)return;const hidden=field.querySelector('input[name="sex"]'),genderButtons=[...field.querySelectorAll('[data-gender]')],status=field.querySelector('.sex-status-select');let gender='';function sync(){genderButtons.forEach(b=>{const on=b.dataset.gender===gender;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});const st=status.value;hidden.value=st==='U'?'U':!gender?'':gender==='F'?(st==='fixed'?'FS':'FI'):(st==='fixed'?'MN':'MI');}genderButtons.forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.gender;sync();}));status.addEventListener('change',sync);sync();})();
 </script>
 
 <style id="home-page-spacing-and-surface-reset">
@@ -6924,5 +6924,135 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown-checkbox{
 body.setup-mode #patientSetup .signalment-sex .sex-status-toggle button:disabled,
 body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  opacity:.38!important;cursor:not-allowed!important;filter:grayscale(.25)!important;
+}
+</style>
+<script id="patient-admission-layout-refresh-2026">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ const byGroup=name=>root.querySelector('.signalment-group-accordion[data-group="'+name+'"] .signalment-group-body');
+ // Age: mode switch at left, selected entry fields at right; remove redundant Age label.
+ const age=byGroup('age'),ageField=age?.querySelector('.signalment-age');
+ if(ageField){
+  const heading=ageField.querySelector('.age-entry-heading'),toggle=heading?.querySelector('.age-mode-toggle');
+  const est=ageField.querySelector('.estimated-age-fields'),dob=ageField.querySelector('.dob-fields');
+  if(heading&&toggle&&est&&dob){
+   heading.querySelector('span')?.remove();
+   const row=document.createElement('div');row.className='age-entry-row';
+   row.append(toggle,est,dob);heading.replaceWith(row);
+  }
+ }
+ // Patient name: the accordion title identifies the pair; the inputs carry their own prompts.
+ const identity=byGroup('identity');
+ if(identity){
+  const name=identity.querySelector('.signalment-name'),family=identity.querySelector('.signalment-family');
+  if(name){[...name.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');name.querySelector('input').placeholder='Pet Name';}
+  if(family){[...family.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');family.querySelector('input').placeholder='Family Name';}
+ }
+ // Weight: label the section WEIGHT, put lb/kg first and the amount box second.
+ const weightGroup=root.querySelector('.signalment-group-accordion[data-group="weight"]');
+ const weight=weightGroup?.querySelector('.signalment-weight');
+ if(weight){
+  const heading=weight.querySelector('.weight-heading');if(heading)heading.textContent='Current Wt';
+  const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
+  if(control&&units){control.prepend(units);}
+ }
+ // Rename and move the complete Care Team accordion to its own section after Patient Status.
+ const team=root.querySelector('.setup-team-accordion');
+ if(team){
+  const title=team.querySelector('.signalment-group-summary strong');if(title)title.textContent='PATIENT CARE TEAM';
+  const statusCard=root.querySelector('.setup-admission-card');
+  if(statusCard)statusCard.insertAdjacentElement('afterend',team);
+  const wrap=team.querySelector('.setup-team-wrap');
+  const heading=wrap?.querySelector('.setup-team-heading');if(heading)heading.remove();
+  const teamGrid=wrap?.querySelector('.setup-team');
+  if(teamGrid){teamGrid.style.display='grid';teamGrid.style.gridTemplateColumns='minmax(0,1fr)';}
+ }
+ // Species mix/purebred selector and color entry.
+ const speciesField=root.querySelector('.signalment-species');
+ const breedField=root.querySelector('.signalment-breed');
+ const species=speciesField?.querySelector('select[name="species"]');
+ const breed=breedField?.querySelector('select[name="breed"]');
+ if(species&&breed&&!speciesField.querySelector('.breed-type-toggle')){
+  const type=document.createElement('div');type.className='breed-type-toggle';
+  type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
+  speciesField.append(type);
+  const color=document.createElement('label');color.className='setup-field patient-color-field';
+  color.innerHTML='<span>Color</span><input name="coatColor" placeholder="Color or markings (optional)">';
+  breedField.insertAdjacentElement('afterend',color);
+  const mixOptions={
+   Canine:['Toy Mix','Mini Mix','Small Mix','Medium Mix','Large Mix','XLarge Mix'],
+   Feline:['DSH','DMH','DLH']
+  };
+  const setMix=()=>{
+   const options=mixOptions[species.value]||[];
+   breed.innerHTML='<option value="">Select</option>';
+   options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;breed.appendChild(o);});
+  };
+  const setPure=()=>{species.dispatchEvent(new Event('change',{bubbles:true}));};
+  const buttons=[...type.querySelectorAll('button')];
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    const isMix=b.dataset.breedType==='mix';
+    buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+    if(isMix)setMix();else setPure();
+  }));
+  species.addEventListener('change',()=>{if(type.querySelector('[data-breed-type="mix"].active'))setMix();});
+  setMix();
+ }
+})();
+</script>
+<style id="patient-admission-layout-refresh-style">
+/* Horizontal, distinct section gradients: Patient Info, Status, Care Team, Care Plan. */
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head{
+ background:linear-gradient(to right,#eee3fb 0%,#e5e4fb 52%,#e0edfc 100%)!important;border-color:#d5c9ee!important;
+}
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head{
+ background:linear-gradient(to right,#dff2f0 0%,#dceff7 52%,#e2eafa 100%)!important;border-color:#c6e1e4!important;
+}
+body.setup-mode #patientSetup .setup-team-accordion>.signalment-group-summary{
+ background:linear-gradient(to right,#fcebdc 0%,#f8e5e9 52%,#eee5f8 100%)!important;border-color:#ecd5d9!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head{
+ background:linear-gradient(to right,#e4eafa 0%,#e4e9f8 52%,#e6f3f2 100%)!important;border-color:#d0dbea!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head h2,
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head h2,
+body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head h2,
+body.setup-mode #patientSetup .setup-team-accordion>.signalment-group-summary strong{color:#3f4246!important;}
+/* Compact controls with no horizontal overflow on phone. */
+body.setup-mode #patientSetup .age-entry-row{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .age-entry-row .age-mode-toggle{flex:0 0 142px!important;width:142px!important;min-width:142px!important;}
+body.setup-mode #patientSetup .age-entry-row .estimated-age-fields,
+body.setup-mode #patientSetup .age-entry-row .dob-fields{display:flex!important;align-items:center!important;gap:4px!important;flex:1 1 auto!important;min-width:0!important;}
+body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input{width:42px!important;min-width:0!important;padding:7px 3px!important;}
+body.setup-mode #patientSetup .age-entry-row .dob-fields input{width:38px!important;min-width:0!important;padding:7px 3px!important;}
+body.setup-mode #patientSetup .age-entry-row .dob-fields[hidden],
+body.setup-mode #patientSetup .age-entry-row .estimated-age-fields[hidden]{display:none!important;}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field{font-size:0!important;}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field input{font-size:14px!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-weight .weight-heading{font-size:12px!important;font-weight:650!important;}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{flex:0 0 auto!important;margin:0!important;}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{flex:1 1 auto!important;width:0!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{display:flex!important;gap:4px!important;width:100%!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button{flex:1 1 50%!important;min-width:0!important;height:34px!important;border:1px solid #d5c9ee!important;border-radius:9px!important;background:linear-gradient(to right,#f1e8fb,#e3f1fb)!important;color:#51466c!important;font-weight:700!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button.active{background:linear-gradient(to right,#e9dcfb,#d1e8fb)!important;box-shadow:inset 0 0 0 1px #b7a8df!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{display:flex!important;flex-direction:column!important;gap:4px!important;margin-top:8px!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select{width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-sex .sex-unknown-option,
+body.setup-mode #patientSetup .signalment-sex .sex-status-row{display:none!important;}
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{display:flex!important;gap:4px!important;margin-top:7px!important;}
+body.setup-mode #patientSetup .breed-type-toggle button{flex:1 1 50%!important;min-width:0!important;height:32px!important;border:1px solid #d5c9ee!important;border-radius:9px!important;background:linear-gradient(to right,#f1e8fb,#e3f1fb)!important;color:#51466c!important;font-weight:700!important;}
+body.setup-mode #patientSetup .breed-type-toggle button.active{background:linear-gradient(to right,#e9dcfb,#d1e8fb)!important;}
+body.setup-mode #patientSetup .patient-color-field{grid-column:1 / -1!important;margin-top:8px!important;}
+body.setup-mode #patientSetup .patient-color-field input{width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .setup-team-accordion{margin-top:10px!important;}
+body.setup-mode #patientSetup .setup-team-wrap{margin:0!important;padding:0!important;border:0!important;}
+body.setup-mode #patientSetup .setup-team{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
+@media(max-width:390px){
+ body.setup-mode #patientSetup .age-entry-row{gap:5px!important;}
+ body.setup-mode #patientSetup .age-entry-row .age-mode-toggle{flex-basis:126px!important;width:126px!important;min-width:126px!important;}
+ body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input{width:34px!important;}
+ body.setup-mode #patientSetup .age-entry-row .dob-fields input{width:31px!important;}
 }
 </style>
