@@ -9936,14 +9936,11 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   const $=(selector,scope=root)=>scope.querySelector(selector);
   const make=(tag,attrs={},text='')=>{const el=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else el.setAttribute(k,v)});if(text)el.textContent=text;return el;};
 
-  // Default patient species to feline; keep breed selection species-aware.
+  // Leave species unselected until the user chooses; keep breed selection species-aware.
   const species=$('select[name="species"]');
   const breed=$('select[name="breed"]');
   const type=$('.signalment-breed .breed-type-toggle');
-  if(species){
-   species.value='Feline';
-   species.dispatchEvent(new Event('change',{bubbles:true}));
-  }
+  if(species)species.value='';
   if(breed){
    const addOther=()=>{
     if(![...breed.options].some(o=>o.value==='Other'))breed.add(new Option('Other','Other'));
