@@ -9828,40 +9828,8 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
-<script id="fetchvet-lowercase-all-selections">
-(()=>{
- const preserve=[
-  'CBC','CHEM','LYTES','cPL','fPL','iSTAT','PCV','TS','PLT','PT','PTT',
-  'CT','MRI','LRS','NaCl','KCl','KPhos','Norm-R','Plasma-Lyte A',
-  'mEq','mL','OP','ICU','LF','LR','RF','RR','AM','PM','BP'
- ];
- const normalize=value=>{
-  let out=String(value??'').toLowerCase();
-  preserve.forEach(term=>{
-   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>');
-   out=out.replace(new RegExp('(^|[^a-z0-9])'+escaped.toLowerCase()+'(?=$|[^a-z0-9])','gi'),(m,p)=>p+term);
-  });
-  return out;
- };
- const selectors='select option,[role="option"],.setup-role-toggle button,.sex-gender-toggle button,[data-breed-type],.diagnostic-multi-picker button,.belongings-picker>summary';
- const update=el=>{
-  if(!(el instanceof Element))return;
-  if(el.matches(selectors)){
-   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-   let node;while((node=walker.nextNode())){const next=normalize(node.nodeValue);if(node.nodeValue!==next)node.nodeValue=next;}
-  }
- };
- const scan=root=>{
-  if(root.nodeType===1)update(root);
-  root.querySelectorAll?.(selectors).forEach(update);
- };
- scan(document);
- new MutationObserver(records=>records.forEach(record=>{
-  if(record.type==='characterData')update(record.target.parentElement);
-  record.addedNodes?.forEach(node=>scan(node));
- })).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
-})();
-</script>
+<script id="fetchvet-lowercase-all-selections-disabled">/* Capitalization is restored by the admission text-normalization script below. */</script>
+
 
 
 <style id="fetchvet-sex-toggle-repair-2026">
@@ -9917,6 +9885,229 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important}
 }
 </style>
+
+<style id="fetchvet-admission-contact-team-refresh">
+/* Match the nested Patient Status subsections to the established accordion headers. */
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:44px!important;padding:10px 12px!important;box-sizing:border-box!important;
+ list-style:none!important;cursor:pointer!important;border:1px solid #e5ddec!important;
+ border-radius:10px!important;background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;font:700 12px Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection{margin:0 0 9px!important}
+body.setup-mode #patientSetup .family-contact-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;min-width:0!important}
+body.setup-mode #patientSetup .family-contact-grid .family-contact-field{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;width:100%!important;margin:0!important;color:#625271!important;font:600 12px Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .family-contact-grid input,
+body.setup-mode #patientSetup .family-contact-grid select{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:9px 10px!important;border:1px solid #e2d8eb!important;border-radius:9px!important;background:#fff!important;color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .family-contact-grid .family-street,
+body.setup-mode #patientSetup .family-contact-grid .family-address-bottom,
+body.setup-mode #patientSetup .family-contact-grid .family-phone-list,
+body.setup-mode #patientSetup .family-contact-grid .family-email-list,
+body.setup-mode #patientSetup .family-contact-grid .family-primary-row{grid-column:1/-1!important}
+body.setup-mode #patientSetup .family-address-bottom{display:grid!important;grid-template-columns:minmax(0,1fr) 76px 88px!important;gap:8px!important}
+body.setup-mode #patientSetup .family-address-bottom .family-contact-field{min-width:0!important}
+body.setup-mode #patientSetup .family-primary-row{display:flex!important;align-items:center!important;gap:7px!important;font:600 12px Arial,Helvetica,sans-serif!important;color:#51466c!important}
+body.setup-mode #patientSetup .family-primary-row input{width:17px!important;height:17px!important;min-height:17px!important;accent-color:#a99be9!important}
+body.setup-mode #patientSetup .family-repeat-list{display:grid!important;gap:8px!important}
+body.setup-mode #patientSetup .family-repeat-row{display:grid!important;grid-template-columns:minmax(0,1fr) 34px!important;gap:7px!important;align-items:center!important}
+body.setup-mode #patientSetup .family-repeat-row input{width:100%!important;min-width:0!important}
+body.setup-mode #patientSetup .family-add-button{min-height:36px!important;padding:7px 11px!important;border:1px solid #d9c9e8!important;border-radius:9px!important;background:#f5effa!important;color:#5b4670!important;font:600 12px Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .family-remove-button{height:34px!important;border:1px solid #e2d8eb!important;border-radius:8px!important;background:#fff!important;color:#765d89!important;font-size:18px!important}
+body.setup-mode #patientSetup .setup-team .team-select,
+body.setup-mode #patientSetup .setup-team .team-entry{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:9px 11px!important;border:1px solid #e2d8eb!important;border-radius:9px!important;background:#fff!important;color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important}
+body.setup-mode #patientSetup .setup-team .team-role-row{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:9px!important;width:100%!important}
+body.setup-mode #patientSetup .setup-team .team-role-row .setup-role-toggle{display:inline-flex!important;flex:0 0 auto!important}
+body.setup-mode #patientSetup .setup-team .team-role-row input{width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important}
+body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden],
+body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:none!important}
+@media(max-width:390px){
+ body.setup-mode #patientSetup .family-address-bottom{grid-template-columns:minmax(0,1fr) 66px 78px!important;gap:5px!important}
+ body.setup-mode #patientSetup .family-contact-grid{column-gap:7px!important}
+}
+</style>
+<script id="fetchvet-admission-defaults-and-family-team-refresh">
+(()=>{
+ const init=()=>{
+  const root=document.getElementById('patientSetup');if(!root||root.dataset.day1Refresh==='1')return;
+  root.dataset.day1Refresh='1';
+  const $=(selector,scope=root)=>scope.querySelector(selector);
+  const make=(tag,attrs={},text='')=>{const el=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else el.setAttribute(k,v)});if(text)el.textContent=text;return el;};
+
+  // Default patient species to feline; keep breed selection species-aware.
+  const species=$('select[name="species"]');
+  const breed=$('select[name="breed"]');
+  const type=$('.signalment-breed .breed-type-toggle');
+  if(species){
+   species.value='Feline';
+   species.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  if(breed){
+   const addOther=()=>{
+    if(![...breed.options].some(o=>o.value==='Other'))breed.add(new Option('Other','Other'));
+    breed.value='Other';
+   };
+   addOther();
+   species?.addEventListener('change',()=>setTimeout(addOther,0));
+   type?.addEventListener('click',()=>setTimeout(addOther,0));
+   breed.addEventListener('change',()=>{if(!breed.value)breed.value='Other';});
+  }
+
+  // Female + Unknown is the default reproductive state.
+  const sexField=$('.signalment-sex');
+  if(sexField){
+   const female=$('[data-gender="F"]',sexField);
+   const status=$('.sex-status-select',sexField);
+   if(status){status.value='U';status.dispatchEvent(new Event('change',{bubbles:true}));}
+   if(female)female.click();
+   if(status){status.value='U';status.dispatchEvent(new Event('change',{bubbles:true}));}
+  }
+
+  // Species-wide coat descriptors: intentionally independent of breed.
+  const color=$('select[name="coatColor"]');
+  const dogColors=['Unknown','Black','White','Brown','Chocolate','Liver','Tan','Fawn','Cream','Gold','Yellow','Red','Apricot','Sable','Gray','Blue','Silver','Brindle','Reverse Brindle','Merle','Blue Merle','Red Merle','Chocolate Merle','Cryptic Merle','Dapple','Roan','Blue Roan','Red Roan','Ticked','Speckled','Agouti','Wolf Sable','Tricolor','Black and Tan','Black and White','Piebald','Parti-color','Harlequin','Mantle','Brindle and White','Masked','Saddle','Other'];
+  const catColors=['Unknown','Black','White','Blue (Gray)','Brown','Chocolate','Cinnamon','Lilac','Fawn','Red (Orange)','Cream','Silver','Golden','Seal','Smoke','Shaded','Solid','Tabby','Brown Tabby','Silver Tabby','Blue Tabby','Red Tabby','Cream Tabby','Classic Tabby','Mackerel Tabby','Spotted Tabby','Ticked Tabby','Tortie','Tortoiseshell','Blue-Cream','Calico','Dilute Calico','Torbie','Bicolor','Van','Colorpoint','Lynx Point','Tortie Point','Other'];
+  const otherColors=['Unknown','Black','White','Brown','Gray','Cream','Tan','Red','Orange','Yellow','Other'];
+  const updateColors=()=>{
+   if(!color)return;
+   const list=species?.value==='Canine'?dogColors:species?.value==='Feline'?catColors:otherColors;
+   color.replaceChildren(new Option('Select Color',''));
+   list.forEach(v=>color.add(new Option(v,v)));
+   color.value='Unknown';
+  };
+  updateColors();
+  species?.addEventListener('change',updateColors);
+
+  // Rebuild FAMILY CONTACT with separate repeatable phone/email rows and full contacts.
+  const family=$('[data-group="family-contact"]');
+  const familyBody=family?.querySelector('.signalment-group-body');
+  if(familyBody&&!familyBody.dataset.refreshed){
+   familyBody.dataset.refreshed='1';familyBody.replaceChildren();
+   const grid=make('div',{class:'family-contact-grid'});
+   const field=(caption,name,placeholder,type='text',autocomplete='')=>{
+    const wrap=make('label',{class:'family-contact-field'});
+    const title=make('span',{},caption);const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});
+    if(autocomplete)input.autocomplete=autocomplete;
+    wrap.append(title,input);return wrap;
+   };
+   const first=field('First Name','clientFirstName','First Name','text','given-name');
+   const last=field('Last Name','clientLastName','Last Name','text','family-name');
+   first.style.gridColumn='1';last.style.gridColumn='2';
+   grid.append(first,last);
+   const primary=make('label',{class:'family-primary-row'});
+   const primaryRadio=make('input',{type:'radio',name:'primaryFamilyContact',value:'primary','aria-label':'Primary contact'});
+   primaryRadio.checked=true;primary.append(primaryRadio,make('span',{},'Primary Contact'));grid.append(primary);
+
+   const phoneList=make('div',{class:'family-repeat-list family-phone-list'});
+   const emailList=make('div',{class:'family-repeat-list family-email-list'});
+   const addRepeat=(list,caption,name,type,placeholder,auto)=>{
+    const addRow=(value='')=>{
+     const row=make('div',{class:'family-repeat-row'});
+     const input=make('input',{type,name,placeholder,'aria-label':caption.toLowerCase()});input.autocomplete=auto||'off';input.value=value;
+     const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove '+caption},'−');
+     remove.addEventListener('click',()=>{if(list.children.length>1)row.remove();else input.value='';});
+     row.append(input,remove);list.append(row);
+    };
+    addRow();
+    const add=make('button',{type:'button',class:'family-add-button'},'+ Add '+caption);
+    add.addEventListener('click',()=>addRow());
+    const group=make('div');group.append(list,add);return group;
+   };
+   const phoneGroup=addRepeat(phoneList,'Phone Number','familyPhone[]','tel','Phone Number','tel');
+   const emailGroup=addRepeat(emailList,'Email','familyEmail[]','email','Email','email');
+   grid.append(phoneGroup,emailGroup);
+   const street=field('Street Address','familyStreet','Street Address','text','street-address');street.classList.add('family-street');
+   const apt=field('Apartment Number','familyApartment','Apartment Number','text','address-line2');
+   const city=field('City','familyCity','City','text','address-level2');
+   const state=make('label',{class:'family-contact-field'});state.append(make('span',{},'State'));
+   const stateSelect=make('select',{name:'familyState','aria-label':'state'});stateSelect.add(new Option('Select State',''));
+   const states='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
+   states.forEach(code=>stateSelect.add(new Option(code,code)));state.append(stateSelect);
+   const zip=field('ZIP Code','familyZip','ZIP Code','text','postal-code');zip.querySelector('input').inputMode='numeric';zip.querySelector('input').maxLength=10;
+   const bottom=make('div',{class:'family-address-bottom'});bottom.append(city,state,zip);
+   grid.append(street,apt,bottom);
+   const familyAdd=make('button',{type:'button',class:'family-add-button'},'+ Add Family Member');
+   const members=make('div',{class:'family-repeat-list'});
+   familyAdd.addEventListener('click',()=>{
+    const card=make('div',{class:'family-member-card'});
+    const row=make('div',{class:'family-contact-grid'});
+    const memberFirst=field('First Name','additionalFamilyFirstName[]','First Name');
+    const memberLast=field('Last Name','additionalFamilyLastName[]','Last Name');
+    row.append(memberFirst,memberLast);
+    const memberPrimary=make('label',{class:'family-primary-row'});
+    const radio=make('input',{type:'radio',name:'primaryFamilyContact','aria-label':'Primary contact'});radio.value='member-'+(members.children.length+1);
+    memberPrimary.append(radio,make('span',{},'Primary Contact'));row.append(memberPrimary);
+    const memberPhone=field('Phone Number','additionalFamilyPhone[]','Phone Number','tel','tel');
+    const memberEmail=field('Email','additionalFamilyEmail[]','Email','email','email');
+    const memberStreet=field('Street Address','additionalFamilyStreet[]','Street Address','text','street-address');
+    const memberApt=field('Apartment Number','additionalFamilyApartment[]','Apartment Number','text','address-line2');
+    const memberCity=field('City','additionalFamilyCity[]','City','text','address-level2');
+    const memberState=field('State','additionalFamilyState[]','State');
+    const memberZip=field('ZIP Code','additionalFamilyZip[]','ZIP Code','text','postal-code');
+    const addr=make('div',{class:'family-address-bottom'});addr.append(memberCity,memberState,memberZip);
+    memberStreet.classList.add('family-street');
+    row.append(memberPhone,memberEmail,memberStreet,memberApt,addr);
+    const remove=make('button',{type:'button',class:'family-remove-button','aria-label':'Remove family member'},'Remove');
+    remove.addEventListener('click',()=>card.remove());
+    card.append(row,remove);members.append(card);
+   });
+   grid.append(familyAdd,members);
+   familyBody.append(grid);
+  }
+
+  // Care team: only admitting DVM is required. Other roles default to the admitting DVM.
+  const team=$('.setup-team');
+  if(team&&!team.dataset.refreshed){
+   team.dataset.refreshed='1';team.replaceChildren();
+   const wrap=(title,node)=>{const label=make('label',{class:'setup-field'});label.append(make('span',{},title),node);return label;};
+   const admitting=make('input',{type:'text',name:'admittingDVM',placeholder:'Admitting DVM','aria-label':'Admitting DVM',required:'required',class:'team-entry'});
+   team.append(wrap('Admitting DVM',admitting));
+   const assigned=make('select',{name:'assignedDVMMode','aria-label':'Assigned DVM',class:'team-select'});
+   assigned.add(new Option('Same as Admitting DVM','admitting'));assigned.add(new Option('Other DVM','other'));
+   const assignedName=make('input',{type:'text',name:'dvm',placeholder:'Assigned DVM','aria-label':'Assigned DVM',class:'team-entry'});
+   assignedName.value='';assignedName.readOnly=true;assignedName.placeholder='Defaults to Admitting DVM';
+   const assignedField=make('div',{class:'setup-field'});assignedField.append(make('span',{},'Assigned DVM'),assigned,assignedName);
+   assigned.addEventListener('change',()=>{const other=assigned.value==='other';assignedName.readOnly=!other;assignedName.placeholder=other?'Enter Assigned DVM':'Defaults to Admitting DVM';if(!other)assignedName.value='';});
+   admitting.addEventListener('input',()=>{if(assigned.value==='admitting')assignedName.value=admitting.value;});
+   assignedName.value=admitting.value;team.append(assignedField);
+
+   const roleField=make('div',{class:'setup-field'});
+   const line=make('div',{class:'team-role-row'});
+   const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
+   const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
+   const assistant=make('button',{type:'button','data-primary-role':'Assistant',class:'active'},'Assistant');
+   toggle.append(lvt,assistant);
+   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'','aria-label':'Caregiver name',class:'team-entry'});
+   let role='Assistant';
+   [lvt,assistant].forEach(button=>button.addEventListener('click',()=>{role=button.dataset.primaryRole;[lvt,assistant].forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});}));
+   line.append(toggle,caregiver);roleField.append(line);team.append(roleField);
+
+   const otherField=make('label',{class:'setup-field'});otherField.append(make('span',{},'Other'));
+   const otherSelect=make('select',{name:'otherTeamMode','aria-label':'Other team member',class:'team-select'});
+   otherSelect.add(new Option('None','none'));otherSelect.add(new Option('Add Other Team Member','other'));
+   const otherName=make('input',{type:'text',name:'additionalMembers',placeholder:'Other team member','aria-label':'Other team member',class:'team-entry'});
+   otherName.hidden=true;otherName.disabled=true;
+   otherSelect.addEventListener('change',()=>{const show=otherSelect.value==='other';otherName.hidden=!show;otherName.disabled=!show;if(!show)otherName.value='';});
+   otherField.append(otherSelect,otherName);team.append(otherField);
+  }
+
+  // Restore normal capitalization: sentence/section starts use an uppercase first letter.
+  const cap=value=>{const v=String(value||'');return v? v.charAt(0).toUpperCase()+v.slice(1):v;};
+  const normalize=scope=>{
+   scope.querySelectorAll('select option, .status-subsection>summary, .signalment-group-summary strong, .setup-field>span, .family-contact-field>span, input[placeholder], textarea[placeholder]').forEach(el=>{
+    if(el.tagName==='OPTION')el.textContent=cap(el.textContent);
+    else if(el.hasAttribute('placeholder'))el.setAttribute('placeholder',cap(el.getAttribute('placeholder')));
+    else if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;
+    else if(el.children.length===0)el.textContent=cap(el.textContent);
+   });
+  };
+  normalize(root);
+  new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)normalize(n);}))).observe(root,{childList:true,subtree:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
