@@ -9248,3 +9248,17 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  grid-column:2!important;grid-row:1!important;
 }
 </style>
+
+<style id="fetchvet-sex-label-hard-remove">
+/* Remove every inner Sex label source; retain the accordion's section heading. */
+html body.setup-mode #patientSetup .signalment-sex::before,
+html body.setup-mode #patientSetup .signalment-sex::after,
+html body.setup-mode #patientSetup .signalment-sex .sex-field-label,
+html body.setup-mode #patientSetup .signalment-sex .setup-field-label,
+html body.setup-mode #patientSetup .signalment-sex label[for="sex"]{
+ display:none!important;content:none!important;visibility:hidden!important;
+}
+html body.setup-mode #patientSetup .signalment-sex{
+ grid-template-rows:34px!important;
+}
+</style>
