@@ -1988,6 +1988,16 @@ html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]
 @media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{width:23px!important;height:23px!important;min-width:23px!important;margin-left:6px!important}}
 .species-brand-toy svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 </style>
+
+<style id="fetchvet-species-sound-bubbles-v1">
+.species-sound-bubble{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;vertical-align:middle!important;margin:0 0 0 9px!important;padding:5px 10px!important;min-height:25px!important;border:1px solid #d9c7ee!important;border-radius:13px 13px 13px 4px!important;background:#f8f2ff!important;color:#673b91!important;font:700 11px/1 Arial,Helvetica,sans-serif!important;letter-spacing:.15px!important;white-space:nowrap!important;box-shadow:0 2px 7px rgba(65,35,90,.09)!important;transform-origin:left center!important;animation:speciesBubbleFloat 2.8s ease-in-out infinite!important}
+.species-sound-bubble[hidden]{display:none!important}
+.species-sound-bubble.sound-pop{animation:speciesBubblePop .38s cubic-bezier(.2,.8,.2,1),speciesBubbleFloat 2.8s ease-in-out .38s infinite!important}
+@keyframes speciesBubblePop{0%{opacity:0;transform:translateY(5px) scale(.72)}70%{opacity:1;transform:translateY(-2px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes speciesBubbleFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@media(prefers-reduced-motion:reduce){.species-sound-bubble,.species-sound-bubble.sound-pop{animation:none!important}}
+@media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -2649,17 +2659,17 @@ document.addEventListener('click',e=>{
  speciesSelect.selectedIndex=0;
  refreshBreeds();
  function applySpeciesColorway(){
-  const value=String(speciesSelect.value||'').toLowerCase();
-  const toys={
-   canine:{label:'tennis ball',art:'<svg viewBox="0 0 32 32" role="presentation"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 7.8c5.8 2.2 8.8 7.3 8.6 16.3M24.6 7.8c-5.8 2.2-8.8 7.3-8.6 16.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'},
-   feline:{label:'fish-bone toy',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M7 16c-3-4-5-4-5-1 0 1 1 2 2 2-1 1-2 2-2 3 0 3 3 3 6-1l19 0 5 4v-6l-5-6-5 4H7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 15-3-5m9 5-3-5m9 5-3-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'},
-   avian:{label:'little parakeet',art:'<svg viewBox="0 0 34 32" role="presentation"><path d="M18 5c6-2 11 3 10 9-1 5-5 8-10 8-4 0-7-3-7-7 0-5 3-9 7-10Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m25 9 7 3-7 3M13 15 6 12l2 8 5-1M17 22l-3 6m8-6 2 6m-10-2h5m3 0h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1" fill="currentColor"/></svg>'},
-   exotic:{label:'calico guinea pig',art:'<svg viewBox="0 0 36 32" role="presentation"><path d="M7 13 5 5l9 4c4-2 10-1 13 2l5-4-1 10c1 7-5 11-13 11S4 23 5 17l2-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 12c2-3 6-3 8-1l-2 5-7 1m14-5c2-2 5-1 7 1l-3 4-6-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="19" r="1" fill="currentColor"/><circle cx="25" cy="19" r="1" fill="currentColor"/><path d="M17 23q2 2 4 0m-2-1v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'}
-  };
+  const value=String(speciesSelect.value||'').trim().toLowerCase();
+  const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeal!',other:'uh oh!'};
   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
-   let toy=brand.querySelector('.species-brand-toy');
-   if(!toy){toy=document.createElement('span');toy.className='species-brand-toy';toy.setAttribute('aria-hidden','true');brand.appendChild(toy);}
-   const item=toys[value];toy.innerHTML=item?item.art:'';toy.title=item?item.label:'FetchVet';toy.style.color=({canine:'#568fc9',feline:'#a86f92',avian:'#c9a94f',exotic:'#c9a94f',other:'#c9a94f'})[value]||'#9a79b8';toy.hidden=!item;
+   let bubble=brand.querySelector('.species-sound-bubble');
+   if(!bubble){bubble=document.createElement('span');bubble.className='species-sound-bubble';bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');brand.appendChild(bubble);}
+   const sound=sounds[value]||'';
+   bubble.textContent=sound;
+   bubble.hidden=!sound;
+   bubble.dataset.sound=value;
+   bubble.setAttribute('aria-label',sound?('Selected species sound: '+sound):'');
+   if(sound){bubble.classList.remove('sound-pop');void bubble.offsetWidth;bubble.classList.add('sound-pop');}
   });
  }
  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
