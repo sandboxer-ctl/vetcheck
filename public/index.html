@@ -1620,11 +1620,11 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
      <div class="diagnostic-group-title">BLOODWORK</div>
      <div id="bloodworkOrderList" class="bloodwork-order-list"></div>
      <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field">Test<select name="bloodworkType" multiple size="1" aria-label="Select one or more bloodwork tests"><option>PCV/TS</option><option>CBC</option><option>PLT #</option><option>Canine Full (CBC/CHEM17/LYTES)</option><option>Feline Full (CBC/CHEM/LYTES)</option><option>cPL/fPL</option><option>PT</option><option>PTT</option><option>PT/PTT</option><option>iSTAT + PCV/TS</option><option>CHEM 10</option><option>Other</option></select></label>
-       <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
-       <label class="setup-field">Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
-       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><select name="bloodworkUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
+       <label class="setup-field bloodwork-option-field">Option<select name="bloodworkType" aria-label="Bloodwork option"><option value="">Select</option><option>PCV/TS</option><option>CBC</option><option>PLT #</option><option>Canine Full (CBC/CHEM17/LYTES)</option><option>Feline Full (CBC/CHEM/LYTES)</option><option>cPL/fPL</option><option>PT</option><option>PTT</option><option>PT/PTT</option><option>iSTAT + PCV/TS</option><option>CHEM 10</option><option>Other</option></select></label>
        <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
+       <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
+       <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><select name="bloodworkUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
+       <label class="setup-field bloodwork-row-start" hidden>Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
       </div></template>
      <button type="button" class="setup-add" id="addBloodworkOrder">+</button>
     </div>
@@ -4282,6 +4282,32 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  #patientSetup .vitals-bulk-start .ampm-switch{flex-basis:62px!important;width:62px!important;min-width:62px!important}
 }
 </style>
+<script id="cageside-bloodwork-row-start-sync-v1">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ const apply=root.querySelector('[data-start-group="diagnostics"] input[type="checkbox"]');
+ const master=root.querySelector('[data-start-group="diagnostics"] input[name="diagnosticsBloodworkStartTime"]');
+ const rows=()=>[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]')];
+ const sync=()=>{
+  const shared=!!apply?.checked;
+  rows().forEach(row=>{
+   const wrap=row.querySelector('.bloodwork-row-start');
+   const input=wrap?.querySelector('input[type="time"]');
+   if(wrap)wrap.hidden=shared;
+   if(shared&&master?.value&&input)input.value=master.value;
+  });
+ };
+ apply?.addEventListener('change',sync);
+ master?.addEventListener('change',sync);
+ root.addEventListener('click',event=>{
+  if(event.target.closest('#addBloodworkOrder'))requestAnimationFrame(sync);
+ });
+ root.addEventListener('change',event=>{
+  if(event.target.matches('#bloodworkOrderList input[type="time"]')&&!apply?.checked)return;
+ });
+ sync();
+})();
+</script>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
@@ -4395,52 +4421,58 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .bloodwork-order .diagnostic-multi-dropdown{grid-column:1 / -2}
 </style>
 <style id="cageside-bloodwork-vitals-style-v1">
-/* Bloodwork selector: compact label-left / picker-right row, matching Vitals. */
+/* Bloodwork: readable, one test per row, with frequency and optional individual start. */
 #patientSetup .bloodwork-order{
- grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px!important;
- align-items:center!important;
-}
-#patientSetup .bloodwork-order>label.setup-field:first-child{
- grid-column:1/3!important;
  display:grid!important;
- grid-template-columns:minmax(68px,.72fr) minmax(0,1.28fr)!important;
+ grid-template-columns:minmax(0,1fr) 34px!important;
+ gap:9px 10px!important;
  align-items:center!important;
- gap:10px!important;
- margin:0!important;
- min-width:0!important;
- font-size:13px!important;
- font-weight:650!important;
- color:#536579!important;
+ padding:12px!important;
 }
-#patientSetup .bloodwork-order>label.setup-field:first-child .diagnostic-multi-dropdown{
- grid-column:2!important;
- min-width:0!important;
+#patientSetup .bloodwork-order>.bloodwork-option-field{
+ grid-column:1!important;grid-row:1!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;gap:6px!important;
+ margin:0!important;font-size:13px!important;font-weight:650!important;color:#536579!important;
 }
-#patientSetup .bloodwork-order .diagnostic-multi-trigger{
- min-height:42px!important;
- padding:8px 11px!important;
- border-radius:10px!important;
+#patientSetup .bloodwork-order>.bloodwork-option-field select{
+ width:100%!important;min-height:46px!important;padding:9px 12px!important;
+ border:1px solid #dce4eb!important;border-radius:10px!important;
  background:linear-gradient(110deg,#faf8ff,#f4faff)!important;
- color:#536579!important;
- font-size:14px!important;
- font-weight:600!important;
-}
-#patientSetup .bloodwork-order .diagnostic-multi-summary{
- white-space:normal!important;
- overflow-wrap:anywhere!important;
- line-height:1.25!important;
+ color:#273847!important;font:600 15px Arial,sans-serif!important;
 }
 #patientSetup .bloodwork-order>.bloodwork-remove{
- grid-column:3!important;
- grid-row:1!important;
- align-self:center!important;
+ grid-column:2!important;grid-row:1!important;align-self:end!important;
+ width:34px!important;height:44px!important;margin:0!important;
 }
-#patientSetup .bloodwork-order>label.setup-field:nth-of-type(2){grid-column:1!important}
-#patientSetup .bloodwork-order>label.setup-field:nth-of-type(3){grid-column:2!important}
+#patientSetup .bloodwork-order>.bloodwork-frequency-field{
+ grid-column:1!important;grid-row:2!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;gap:5px!important;
+ margin:0!important;font-size:12px!important;font-weight:600!important;color:#748596!important;
+}
+#patientSetup .bloodwork-order .bloodwork-frequency-field .setup-q{
+ display:flex!important;align-items:center!important;gap:8px!important;max-width:220px!important;
+}
+#patientSetup .bloodwork-order .bloodwork-frequency-field .setup-q input{
+ width:64px!important;min-width:64px!important;min-height:40px!important;font-size:15px!important;
+}
+#patientSetup .bloodwork-order .bloodwork-frequency-field .setup-q select{
+ width:82px!important;min-width:82px!important;min-height:40px!important;font-size:14px!important;
+}
+#patientSetup .bloodwork-order>.bloodwork-row-start{
+ grid-column:1/-1!important;grid-row:3!important;min-width:0!important;
+ margin:0!important;max-width:220px!important;font-size:12px!important;font-weight:600!important;color:#748596!important;
+}
+#patientSetup .bloodwork-order>.bloodwork-row-start[hidden],
+#patientSetup .bloodwork-order>.bloodwork-custom-wrap[hidden]{display:none!important}
+#patientSetup .bloodwork-order>.bloodwork-row-start input{
+ width:100%!important;min-height:42px!important;font-size:15px!important;
+}
+#patientSetup .bloodwork-order>.bloodwork-custom-wrap{
+ grid-column:1/-1!important;grid-row:4!important;margin:0!important;
+}
 @media(max-width:390px){
- #patientSetup .bloodwork-order{gap:7px!important;padding:9px!important}
- #patientSetup .bloodwork-order>label.setup-field:first-child{grid-template-columns:minmax(56px,.62fr) minmax(0,1.38fr)!important;gap:7px!important}
- #patientSetup .bloodwork-order .diagnostic-multi-trigger{min-height:42px!important;font-size:13px!important}
+ #patientSetup .bloodwork-order{padding:10px!important;gap:8px!important}
+ #patientSetup .bloodwork-order>.bloodwork-option-field select{font-size:14px!important}
 }
 </style>
 
