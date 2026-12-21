@@ -5349,4 +5349,38 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-species{grid-co
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-breed{grid-column:7 / span 6!important;grid-row:4!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{grid-column:1 / span 5!important;grid-row:5!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-column:6 / span 7!important;grid-row:5!important}
+
+/* Touch-friendly toggles and aligned patient-information rows. */
+body.setup-mode #patientSetup .setup-role-toggle{
+ display:inline-flex!important;align-items:stretch!important;gap:0!important;
+ padding:2px!important;min-height:32px!important;box-sizing:border-box!important;
+ touch-action:manipulation!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:1 1 0!important;min-width:44px!important;min-height:28px!important;
+ padding:5px 12px!important;margin:0!important;cursor:pointer!important;
+ touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
+}
+body.setup-mode #patientSetup .weight-heading,
+body.setup-mode #patientSetup .dob-question-row{
+ display:flex!important;align-items:center!important;min-height:34px!important;
+ gap:8px!important;margin:0 0 6px!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid{align-items:start!important}
+body.setup-mode #patientSetup .setup-signalment-grid>.setup-field{
+ align-self:stretch!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-weight .weight-heading,
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-question-row{
+ min-height:34px!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-weight input,
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex select{
+ min-height:44px!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .estimated-age-fields,
+body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields{
+ min-height:44px!important;align-items:center!important;
+}
 </style>
