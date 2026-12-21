@@ -4368,7 +4368,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
    checkbox.addEventListener('change',()=>{option.selected=checkbox.checked;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();});
    const name=document.createElement('span');name.textContent=option.textContent;label.append(checkbox,name);panel.append(label);
   });
-  const refresh=()=>{const chosen=[...select.selectedOptions].map(o=>o.textContent);text.textContent=chosen.length?chosen.join(', '):select.name==='bloodworkType'?'Select bloodwork':'Select imaging';};
+  const refresh=()=>{const chosen=[...select.selectedOptions].map(o=>o.textContent);text.textContent=chosen.length?chosen.join(', '):'Select';};
   select.classList.add('diagnostic-multi-native');select.before(details);details.append(summary,panel);details.after(select);refresh();
  };
  const scan=scope=>scope.querySelectorAll('select[multiple][name="bloodworkType"],select[multiple][name="imagingType"]').forEach(enhance);
