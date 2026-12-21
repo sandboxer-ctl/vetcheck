@@ -9231,3 +9231,20 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  }
 }
 </style>
+
+<style id="fetchvet-remove-sex-inner-heading">
+/* Use the accordion title as the only Sex label; no duplicate inner "Sex *". */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
+ grid-template-rows:40px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex:before,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-field-label{
+ display:none!important;content:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
+ grid-column:1!important;grid-row:1!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
+ grid-column:2!important;grid-row:1!important;
+}
+</style>
