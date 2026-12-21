@@ -8070,3 +8070,22 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
  max-width:none!important;box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="fetchvet-age-field-match-weight-final">
+/* Keep Age in the same column width as Current Weight; fill that column completely. */
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
+ grid-column:auto!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields,
+body.setup-mode #patientSetup .signalment-age .age-entry-single,
+body.setup-mode #patientSetup .signalment-age .age-entry-single input{
+ display:block!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ flex:1 1 auto!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;
+}
+</style>
