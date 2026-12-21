@@ -5486,14 +5486,16 @@ body.setup-mode #patientSetup .setup-signalment-grid>.setup-field{min-width:0!im
 body.setup-mode #patientSetup .setup-signalment-grid>.setup-field input,
 body.setup-mode #patientSetup .setup-signalment-grid>.setup-field select{width:100%!important;min-width:0!important;box-sizing:border-box!important}
 
-/* Temporary all-blue palette: remove green/teal accents throughout the app. */
+/* Keep LVT / Assistant on the same lavender-to-blue active gradient as every toggle. */
 body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle button.active,
 body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setup-segment button.active,
 #patientSetup .setup-segment button.active,
 #patientSetup .setup-role-toggle button.active,
 .unit-toggle button.active{
- background:#eedcff!important;color:#60249b!important;border-color:#c99ff2!important;
- box-shadow:0 0 0 1px rgba(145,70,220,.12)!important;
+ background:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%)!important;
+ background-image:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%)!important;
+ color:#51466c!important;border-color:#c6c9ed!important;
+ box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
 }
 
 
