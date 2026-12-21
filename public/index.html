@@ -10749,3 +10749,72 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
  font-weight:750!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
 }
 </style>
+
+
+<style id="fetchvet-reference-spacing">
+/* Consistent section rhythm based on the patient-information reference screen. */
+body.setup-mode #patientSetupForm{
+  display:flex!important;flex-direction:column!important;gap:16px!important;
+}
+body.setup-mode #patientSetupForm>.setup-card{
+  margin:0!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-grid{
+  row-gap:16px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion,
+body.setup-mode #patientSetup .status-subsection,
+body.setup-mode #patientSetup .treatment-subsection.setup-subsection-accordion,
+body.setup-mode #patientSetup .diagnostic-vitals-accordion,
+body.setup-mode #patientSetup .diagnostic-group-accordion,
+body.setup-mode #patientSetup .bp-settings-accordion,
+body.setup-mode #patientSetup .fluid-order-block,
+body.setup-mode #patientSetup .fetchvet-diagnostic-category{
+  margin-left:clamp(24px,7%,48px)!important;
+  width:calc(100% - clamp(24px,7%,48px))!important;
+  margin-bottom:16px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion:last-child,
+body.setup-mode #patientSetup .status-subsection:last-child{
+  margin-bottom:0!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card{
+  padding-bottom:28px!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card>.setup-grid{
+  padding-top:8px!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary,
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary,
+body.setup-mode #patientSetup .setup-subsection-head,
+body.setup-mode #patientSetup .setup-nested-summary,
+body.setup-mode #patientSetup .fluid-order-summary{
+  min-height:84px!important;
+  padding:20px 24px!important;
+  box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-body,
+body.setup-mode #patientSetup .status-subsection-body{
+  padding:16px 20px 20px!important;
+}
+@media(max-width:600px){
+  body.setup-mode #patientSetup .signalment-group-accordion,
+  body.setup-mode #patientSetup .status-subsection,
+  body.setup-mode #patientSetup .treatment-subsection.setup-subsection-accordion,
+  body.setup-mode #patientSetup .diagnostic-vitals-accordion,
+  body.setup-mode #patientSetup .diagnostic-group-accordion,
+  body.setup-mode #patientSetup .bp-settings-accordion,
+  body.setup-mode #patientSetup .fluid-order-block,
+  body.setup-mode #patientSetup .fetchvet-diagnostic-category{
+    margin-left:clamp(20px,7%,48px)!important;
+    width:calc(100% - clamp(20px,7%,48px))!important;
+  }
+  body.setup-mode #patientSetup .signalment-group-summary,
+  body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary,
+  body.setup-mode #patientSetup .setup-subsection-head,
+  body.setup-mode #patientSetup .setup-nested-summary,
+  body.setup-mode #patientSetup .fluid-order-summary{
+    min-height:84px!important;padding:20px 24px!important;
+  }
+}
+</style>
