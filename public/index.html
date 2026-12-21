@@ -5198,4 +5198,12 @@ body.setup-mode #patientSetupForm .signalment-weight .setup-weight-control .setu
  color:#244d69!important;
  box-shadow:none!important;
 }
+
+/* Give Client ID more horizontal room than Patient ID. */
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{
+ grid-column:1 / span 5!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{
+ grid-column:6 / span 7!important;
+}
 </style>
