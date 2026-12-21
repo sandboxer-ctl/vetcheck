@@ -7286,6 +7286,12 @@ body.setup-mode #patientSetup .status-code-location-row .cpr-toggle button{flex:
 body.setup-mode #patientSetup .discharge-toggle{display:flex!important;width:132px!important;max-width:100%!important}
 body.setup-mode #patientSetup .discharge-toggle button{flex:1 1 0!important}
 body.setup-mode #patientSetup .discharge-fields{display:flex;flex-direction:column;gap:10px}
+body.setup-mode #patientSetup .belongings-picker{position:relative;width:100%}
+body.setup-mode #patientSetup .belongings-picker>summary{display:flex;align-items:center;min-height:44px;padding:9px 34px 9px 12px;border:1px solid #ded5e9;border-radius:10px;background:#fff;color:#51466c;cursor:pointer}
+body.setup-mode #patientSetup .belongings-picker-menu{display:flex;flex-direction:column;gap:10px;padding:12px;margin-top:5px;border:1px solid #ded5e9;border-radius:10px;background:#fff}
+body.setup-mode #patientSetup .belongings-picker-menu label{display:flex;align-items:center;gap:8px}
+body.setup-mode #patientSetup .belongings-picker-menu input{width:16px!important;height:16px!important;min-height:16px!important}
+body.setup-mode #patientSetup select[name="belongings"]{display:none!important}
 body.setup-mode #patientSetup .discharge-fields[hidden]{display:none!important}
 body.setup-mode #patientSetup .discharge-checklist{display:flex;flex-direction:column;gap:8px}
 body.setup-mode #patientSetup .discharge-checklist label,.belongings-select-all{display:flex;align-items:center;gap:8px;color:#51466c;font-size:12px}
@@ -7303,7 +7309,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   if(!root||!form||root.dataset.admissionRefinementsReady)return;
   root.dataset.admissionRefinementsReady='1';
   const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
-  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];[...species.options].sort((a,b)=>{const x=order.indexOf(a.value),y=order.indexOf(b.value);return (x<0?99:x)-(y<0?99:y)}).forEach(o=>species.appendChild(o));}
+  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];const placeholder=[...species.options].find(o=>!o.value);const ordered=order.map(v=>[...species.options].find(o=>o.value===v)).filter(Boolean);species.replaceChildren(...(placeholder?[placeholder]:[]),...ordered);}
   // The Mix/Purebred switch owns the list. Keep the requested domestic names readable.
   const mix=()=>root.querySelector('[data-breed-type="mix"]')?.classList.contains('active');
   const refreshBreedMode=()=>{
@@ -7329,7 +7335,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
    parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';
    const sync=()=>{if(whole.value!==''&&decimal.value!==''){weight.value=(Number(whole.value)+Number(decimal.value)/100).toFixed(2);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));}else weight.value='';};
    const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Number(weight.value);whole.value=String(Math.min(222,Math.floor(n)));decimal.value=String(Math.round((n-Math.floor(n))*100)).padStart(2,'0');}};
-   whole.addEventListener('change',sync);decimal.addEventListener('change',sync);display();
+   whole.addEventListener('change',sync);decimal.addEventListener('change',sync);weight.addEventListener('change',display);display();
    const style=document.createElement('style');style.textContent='body.setup-mode #patientSetup .weight-parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 auto;min-width:0}body.setup-mode #patientSetup .weight-parts select{width:100%;min-width:0}';document.head.append(style);
   }
   // CPR/DNR/Unknown is a true three-way status control; Unknown clears the CPR/DNR choice.
@@ -7353,7 +7359,15 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   }));
   // Belongings multi-select, select-all, and custom Other text.
   const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
-  const syncBelongings=()=>{if(all)all.checked=belongings&&[...belongings.options].filter(o=>o.value!=='Other').every(o=>o.selected);if(other)other.hidden=!([...belongings.selectedOptions].some(o=>o.value==='Other'));};
+  if(belongings){
+   const picker=document.createElement('details');picker.className='belongings-picker';
+   const summary=document.createElement('summary');summary.textContent='Choose belongings';picker.append(summary);
+   const menu=document.createElement('div');menu.className='belongings-picker-menu';
+   [...belongings.options].forEach(option=>{const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;label.append(check,document.createTextNode(option.textContent));menu.append(label);check.addEventListener('change',()=>{option.selected=check.checked;syncBelongings();});});
+   if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
+   picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
+  }
+  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
   belongings?.addEventListener('change',syncBelongings);
   all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
   syncBelongings();
