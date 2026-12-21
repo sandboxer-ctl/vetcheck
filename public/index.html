@@ -10032,6 +10032,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     custom.className='family-email-custom';custom.hidden=true;custom.disabled=true;
     domain.addEventListener('change',()=>{
      const other=domain.value==='Other';
+     domain.hidden=other;
      custom.hidden=!other;custom.disabled=!other;
      if(!other)custom.value='';
     });
@@ -10474,4 +10475,15 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-address-cl
  display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#806a91!important;font:16px Arial,sans-serif!important;line-height:1!important
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-address-clear-button:active{background:#f1eaf5!important;border-radius:50%!important}
+</style>
+
+<style id="fetchvet-email-domain-inline-fix">
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(100px,.9fr)!important;align-items:center!important;gap:5px!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields .family-email-custom:not([hidden]){
+ display:block!important;grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;box-sizing:border-box!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields select[hidden],
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields input[hidden]{display:none!important}
 </style>
