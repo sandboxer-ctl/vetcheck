@@ -2050,7 +2050,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
     <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
-    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select breed</option></select></div></div>
+    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select Breed</option></select></div></div>
     
     
     <label class="setup-field signalment-id"><input name="record" aria-label="Patient ID" placeholder="optional"></label>
@@ -2640,7 +2640,7 @@ document.addEventListener('click',e=>{
   Exotic:['Bearded Dragon','Chameleon','Ferret','Gecko','Guinea Pig','Hamster','Hedgehog','Rabbit','Rat','Snake','Tortoise','Turtle','Other / Unknown'],
   Other:['Other / Unknown']
  };
- function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="" selected disabled>Select breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
+ function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="" selected disabled>Select Breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
 
  speciesSelect.selectedIndex=0;
  refreshBreeds();
@@ -10276,4 +10276,9 @@ body.setup-mode #patientSetup select[name="coatColor"] option { text-transform:n
 <style id="fetchvet-reproductive-status-prompt-capital">
 body.setup-mode #patientSetup .signalment-sex .sex-status-select,
 body.setup-mode #patientSetup .signalment-sex .sex-status-select option { text-transform:none!important; -webkit-text-transform:none!important; }
+</style>
+
+<style id="fetchvet-breed-prompt-capital">
+body.setup-mode #patientSetup select[name="breed"],
+body.setup-mode #patientSetup select[name="breed"] option { text-transform:none!important; -webkit-text-transform:none!important; }
 </style>
