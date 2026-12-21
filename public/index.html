@@ -2192,13 +2192,17 @@ body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion[op
    </details>
     </div>
    </details>
-   <div class="setup-field belongings-field">
-    <span>belongings</span>
-    <select name="belongings" multiple size="1" aria-label="Patient belongings">
-     <option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option><option value="None" selected>none</option>
-    </select>
-    <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
-   </div>
+   <details class="status-subsection patient-belongings-subsection" data-group="belongings">
+    <summary>BELONGINGS</summary>
+    <div class="status-subsection-body">
+     <div class="setup-field belongings-field">
+      <select name="belongings" multiple size="1" aria-label="Patient belongings">
+       <option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option><option value="None" selected>none</option>
+      </select>
+      <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
+     </div>
+    </div>
+   </details>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
@@ -8388,19 +8392,18 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   // Enforce the requested admission-section order without changing section contents.
   const admissionGrid=root.querySelector('.setup-signalment-grid');
   if(admissionGrid){
-   // Move the actual belongings field (not a nonexistent details wrapper)
-   // into the patient-information stack, immediately before FAMILY CONTACT.
-   const belongingsSelect=root.querySelector('select[name="belongings"]');
-   const belongingsField=belongingsSelect?.closest('.belongings-field');
+   // Move the complete BELONGINGS minimizer, preserving its picker and listeners,
+   // into the patient-information stack immediately before FAMILY CONTACT.
+   const belongingsAccordion=root.querySelector('.patient-belongings-subsection[data-group="belongings"]');
    const orderedGroups=['patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'];
    orderedGroups.forEach(group=>{
     const section=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="'+group+'"]');
     if(section)admissionGrid.append(section);
    });
    const contactAccordion=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="family-contact"]');
-   if(belongingsField){
-    if(contactAccordion)contactAccordion.insertAdjacentElement('beforebegin',belongingsField);
-    else admissionGrid.append(belongingsField);
+   if(belongingsAccordion){
+    if(contactAccordion)contactAccordion.insertAdjacentElement('beforebegin',belongingsAccordion);
+    else admissionGrid.append(belongingsAccordion);
    }
    // Use a single vertical flow so legacy grid-row/grid-area rules cannot override DOM order.
    admissionGrid.style.setProperty('display','flex','important');
@@ -8570,19 +8573,18 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const root=document.getElementById('patientSetup');
   const grid=root?.querySelector('.setup-signalment-grid');
   if(!grid)return;
-  // Move the actual belongings field, preserving its picker and listeners,
+  // Move the complete BELONGINGS minimizer, preserving its picker and listeners,
   // directly above FAMILY CONTACT in the patient-information stack.
-  const belongingsSelect=root.querySelector('select[name="belongings"]');
-  const belongingsField=belongingsSelect?.closest('.belongings-field');
+  const belongingsAccordion=root.querySelector('.patient-belongings-subsection[data-group="belongings"]');
   const order=['patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'];
   order.forEach(name=>{
    const section=grid.querySelector(':scope > .signalment-group-accordion[data-group="'+name+'"]');
    if(section)grid.append(section);
   });
   const contactAccordion=grid.querySelector(':scope > .signalment-group-accordion[data-group="family-contact"]');
-  if(belongingsField){
-   if(contactAccordion)contactAccordion.insertAdjacentElement('beforebegin',belongingsField);
-   else grid.append(belongingsField);
+  if(belongingsAccordion){
+   if(contactAccordion)contactAccordion.insertAdjacentElement('beforebegin',belongingsAccordion);
+   else grid.append(belongingsAccordion);
   }
   grid.style.setProperty('display','flex','important');
   grid.style.setProperty('flex-direction','column','important');
