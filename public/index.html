@@ -2060,7 +2060,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
-   <details class="status-subsection" open>
+   <details class="status-subsection">
     <summary>Code Status</summary>
     <div class="status-subsection-body">
      <div class="setup-field setup-cpr-field">
@@ -2075,7 +2075,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </div>
     </div>
    </details>
-   <details class="status-subsection" open>
+   <details class="status-subsection">
     <summary>location</summary>
     <div class="status-subsection-body">
      <label class="setup-field setup-admission-select">
@@ -2093,7 +2093,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </label>
     </div>
    </details>
-   <details class="status-subsection" open>
+   <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
      <label class="setup-field">patient belongings
@@ -7055,7 +7055,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
   const body=document.createElement('div');body.className='signalment-group-body';
   nodes.forEach(node=>body.append(node));
   details.append(summary,body);
-  if(group.area==='weight'){details.open=false;}else if(group.area==='species'||group.area==='breed'){details.open=true;}
+  details.open=false;
   grid.append(details);
  });
  if(patientIdField)grid.append(patientIdField);
@@ -7644,7 +7644,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
     if(!subsectionBlock&&label==='Treatments')subsectionBlock=card.querySelector('.treatment-work-section');
    }
    if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
-   details=document.createElement('details');details.open=true;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
+   details=document.createElement('details');details.open=false;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
   };
   const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
   const open=(nextMode)=>{
