@@ -10050,6 +10050,14 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    grid.append(subsection('Phone',phoneGroup),subsection('Email',emailGroup));
 
    const addressGroup=make('div',{class:'family-contact-address-fields'});
+   const addressClearRow=make('div',{class:'family-address-clear-row'});
+   const addressClear=make('button',{type:'button',class:'family-remove-button family-address-clear-button','aria-label':'Clear address'},'×');
+   addressClear.addEventListener('click',()=>{
+    addressGroup.querySelectorAll('input').forEach(input=>input.value='');
+    addressGroup.querySelectorAll('select').forEach(select=>select.selectedIndex=0);
+   });
+   addressClearRow.append(addressClear);
+   addressGroup.append(addressClearRow);
    const streetNumber=field('Street Number','familyStreetNumber','Street Number','text','address-line1');
    const apartmentNumber=field('Apartment Number','familyApartmentNumber','Apt / Unit (optional)','text','address-line2');
    const streetAddress=field('Street Address','familyStreet','Street Address','text','street-address');
@@ -10457,4 +10465,13 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-lis
  display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#806a91!important;font:16px Arial,sans-serif!important;line-height:1!important
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-remove-button:active{background:#f1eaf5!important;border-radius:50%!important}
+</style>
+<style id="fetchvet-family-address-clear-x">
+body.setup-mode #patientSetup .family-contact-subsection-body .family-address-clear-row{
+ display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin:0 0 5px!important;padding:0!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-address-clear-button{
+ display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#806a91!important;font:16px Arial,sans-serif!important;line-height:1!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-address-clear-button:active{background:#f1eaf5!important;border-radius:50%!important}
 </style>
