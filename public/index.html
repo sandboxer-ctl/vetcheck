@@ -10256,6 +10256,14 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
     if(waitingButton)waitingButton.textContent='Waiting';
     if(discharge)setPatientStatus('waiting');
    };
+   // Delegate the checkbox change from the form root so it keeps working if
+   // the patient-status row is refreshed or its input is replaced.
+   if(!root.dataset.dischargeChangeBound){
+    root.dataset.dischargeChangeBound='1';
+    root.addEventListener('change',event=>{
+     if(event.target?.matches('input[name="readyForDischarge"]'))syncDischargeStatus();
+    });
+   }
    readyForDischarge?.addEventListener('change',syncDischargeStatus);
    syncDischargeStatus();
   }
@@ -10383,8 +10391,8 @@ body.setup-mode #patientSetup .patient-status-final .patient-status-toggle butto
 body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:1!important;display:inline-block!important;flex:0 0 auto!important;margin:0!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;color:#51466c!important;white-space:nowrap!important}
 </style>
 <style id="patient-ready-discharge-style">
-body.setup-mode #patientSetup .patient-ready-discharge{order:2!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;flex:0 0 auto!important;margin:0!important;color:#51466c!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important}
-body.setup-mode #patientSetup .patient-ready-discharge input{width:16px!important;height:16px!important;margin:0!important;accent-color:#7f55a9!important}
+body.setup-mode #patientSetup .patient-ready-discharge{order:2!important;position:relative!important;z-index:10!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:max-content!important;flex:0 0 auto!important;margin:0!important;color:#51466c!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+body.setup-mode #patientSetup .patient-ready-discharge input{position:relative!important;z-index:11!important;display:inline-block!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;margin:0!important;accent-color:#7f55a9!important;pointer-events:auto!important;cursor:pointer!important}
 body.setup-mode #patientSetup .patient-status-toggle button:disabled{opacity:.38!important;cursor:not-allowed!important;filter:grayscale(.25)!important}
 </style>
 </body>
