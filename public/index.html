@@ -2060,6 +2060,26 @@ body.setup-mode #patientSetup .belongings-picker-menu label{display:flex;align-i
 body.setup-mode #patientSetup select[name="belongings"]{display:none!important}
 body.setup-mode #patientSetup .belongings-select-all{display:flex!important;align-items:center!important;gap:8px!important;color:#51466c!important;font-size:12px!important}
 </style>
+<style id="fetchvet-patient-status-header-color-match">
+/* Match the outer Patient Status accordion to the Patient Information headers. */
+body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion{
+ box-sizing:border-box!important;width:100%!important;margin:0!important;
+ border:1px solid #e5ddec!important;border-radius:12px!important;
+ background:rgba(255,255,255,.82)!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion>summary{
+ box-sizing:border-box!important;display:flex!important;width:100%!important;
+ min-height:46px!important;height:46px!important;align-items:center!important;
+ justify-content:space-between!important;padding:0 14px!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;font:700 11px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.045em!important;text-transform:uppercase!important;
+}
+body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion>summary:after{content:'+';font-size:18px;font-weight:400}
+body.setup-mode #patientSetup .setup-admission-card>.patient-status-accordion[open]>summary:after{content:'−'}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
