@@ -6615,7 +6615,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  const groups=[
   {title:'PATIENT NAME',nodes:['.signalment-name','.signalment-family'],area:'identity'},
   {title:'AGE',nodes:['.signalment-age'],area:'age'},
-  {title:'',nodes:['.signalment-weight'],area:'weight'},
+  {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
   {title:'SEX',nodes:['.signalment-sex'],area:'sex'},
   {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
   {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
@@ -6636,7 +6636,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
   const body=document.createElement('div');body.className='signalment-group-body';
   nodes.forEach(node=>body.append(node));
   details.append(summary,body);
-  if(group.area==='weight'){details.open=true;summary.remove();}
+  if(group.area==='weight'){details.open=true;}
   grid.append(details);
  });
  const team=document.querySelector('#patientSetup .setup-team-wrap');
@@ -6988,7 +6988,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const weightGroup=root.querySelector('.signalment-group-accordion[data-group="weight"]');
  const weight=weightGroup?.querySelector('.signalment-weight');
  if(weight){
-  const heading=weight.querySelector('.weight-heading');if(heading){let label=heading.querySelector('span');if(!label){label=document.createElement('span');heading.prepend(label);}label.textContent='CURRENT WEIGHT';heading.style.display='flex';}
+  const heading=weight.querySelector('.weight-heading');if(heading)heading.remove();
   const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
   if(control&&units){control.prepend(units);}
  }
