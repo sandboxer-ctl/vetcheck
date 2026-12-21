@@ -1921,7 +1921,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
  <div class="cageside-logo setup-logo" aria-label="fetchvet on-the-move patient care planning"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">on-the-move patient care planning</span></div>
  <div class="cageside-tools">
-  <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add treatment" title="Add treatment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add to patient record" title="Add to patient record"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
   <button class="cageside-icon" id="cagesideSheetIcon" aria-label="Generate Shift SOAP" title="Generate Shift SOAP"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></button>
  </div>
@@ -2194,7 +2194,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 <div class="footer">Illustrative patient data · Prototype only · Not for clinical use · Verify all entries against the medical record</div>
 </main>
 <div class="cageside-bottom-actions" aria-label="Actions">
- <button type="button" id="cagesideAddText">＋ Add treatment</button>
+ <button type="button" id="cagesideAddText">＋ Add to record</button>
  <button type="button" id="cagesideMicText">＋ Voice note</button>
  <button type="button" id="cagesideSheetText">▤ Shift SOAP</button>
 </div>
@@ -7500,7 +7500,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(dictate){
     const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!Speech){status.textContent='Live dictation is not supported in this browser. Use your keyboard microphone or record audio.';return;}
-    try{recognition=new Speech();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;dictate.disabled=true;status.textContent='Listening…';recognition.onresult=event=>{let finalText='';for(let i=event.resultIndex;i<event.results.length;i++)finalText+=event.results[i][0].transcript+(event.results[i].isFinal?' ':'');if(finalText)content.value=(content.value+' '+finalText).trim();};recognition.onerror=()=>{status.textContent='Dictation stopped. Review the text before saving.';dictate.disabled=false;};recognition.onend=()=>{dictate.disabled=false;if(status.textContent==='Listening…')status.textContent='Dictation finished.';};recognition.start();}catch(err){status.textContent='Could not start dictation. Check microphone permission.';dictate.disabled=false;}return;
+    try{recognition=new Speech();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;dictate.disabled=true;status.textContent='Listening…';let committed='';recognition.onresult=event=>{let interim='';for(let i=0;i<event.results.length;i++){const phrase=event.results[i][0].transcript;if(event.results[i].isFinal)committed+=phrase+' ';else interim+=phrase;}content.value=(content.dataset.voiceBase||'')+committed+interim;};content.dataset.voiceBase=content.value?content.value+' ':'';recognition.onerror=()=>{status.textContent='Dictation stopped. Review the text before saving.';dictate.disabled=false;};recognition.onend=()=>{content.value=(content.dataset.voiceBase||'')+committed;delete content.dataset.voiceBase;dictate.disabled=false;if(status.textContent==='Listening…')status.textContent='Dictation finished.';};recognition.start();}catch(err){status.textContent='Could not start dictation. Check microphone permission.';dictate.disabled=false;}return;
    }
    const rec=e.target.closest('[data-voice-record]');
    if(rec){
@@ -7510,8 +7510,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(e.target.closest('[data-voice-stop]')){if(recording&&recording.state!=='inactive')recording.stop();return;}
   });
   save.addEventListener('click',()=>{
-   const value=content.value.trim();if(!value){status.textContent='Enter or dictate information before saving.';content.focus();return;}
-   try{appendEntry(value,recordedBlob,recordedUrl);status.textContent='Added to '+category.value+' · '+subsection.value+'.';save.disabled=true;save.textContent='Added';setTimeout(()=>{if(dialog.open)dialog.close();save.disabled=false;},700);}catch(err){status.textContent=err.message||'Could not add this entry.';}
+   const value=content.value.trim();if(!value&&!recordedBlob){status.textContent='Enter, dictate, or record information before saving.';content.focus();return;}
+   try{appendEntry(value||(mode==='voice'?'Audio recording attached.':'Entry added.'),recordedBlob,recordedUrl);recordedUrl='';recordedBlob=null;status.textContent='Added to '+category.value+' · '+subsection.value+'.';save.disabled=true;save.textContent='Added';setTimeout(()=>{if(dialog.open)dialog.close();save.disabled=false;},700);}catch(err){status.textContent=err.message||'Could not add this entry.';}
   });
   // Capture the toolbar actions before the old print / generic-note handlers.
   const bind=(id,handler)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();handler();},true);};
