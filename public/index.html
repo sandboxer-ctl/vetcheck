@@ -10195,7 +10195,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
   const cap=value=>{const v=String(value||'');return v? v.charAt(0).toUpperCase()+v.slice(1):v;};
   const normalize=scope=>{
    scope.querySelectorAll('select option, .status-subsection>summary, .signalment-group-summary strong, .setup-field>span, .family-contact-field>span, input[placeholder], textarea[placeholder]').forEach(el=>{
-    if(el.tagName==='OPTION')el.textContent=el.dataset.keepLowercase==='true'?el.textContent.toLowerCase():cap(el.textContent);
+    if(el.tagName==='OPTION'){if(el.closest('select[name="admissionType"]')&&el.value===''){el.textContent='Select Location';el.style.setProperty('text-transform','none','important');}else el.textContent=el.dataset.keepLowercase==='true'?el.textContent.toLowerCase():cap(el.textContent);}
     else if(el.hasAttribute('placeholder'))el.setAttribute('placeholder',cap(el.getAttribute('placeholder')));
     else if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;
     else if(el.children.length===0)el.textContent=cap(el.textContent);
@@ -10543,4 +10543,8 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-lis
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields select[hidden],
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields input[hidden]{display:none!important}
+</style>
+
+<style id="fetchvet-location-placeholder-case-final">
+body.setup-mode #patientSetup select[name="admissionType"] option[value=""]{text-transform:none!important;-webkit-text-transform:none!important;}
 </style>
