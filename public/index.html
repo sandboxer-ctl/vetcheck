@@ -2555,7 +2555,7 @@ document.addEventListener('click',e=>{
  const ageEstimated=form.elements.namedItem('ageEstimated');
  const setDobMode=known=>{dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=known;ageEstimated.value=known?'no':'yes';ageModeButtons.forEach(button=>{const active=button.dataset.ageMode===(known?'known':'estimate');button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});validateAge();};
  ageModeButtons.forEach(button=>button.addEventListener('click',()=>setDobMode(button.dataset.ageMode==='known')));
- const ageAmountField=form.querySelector('.age-amount-field');const buildEstimatedAgeOptions=()=>{ageYears.innerHTML='<option value="" selected disabled>Select age</option>';ageYears.value='';ageYears.disabled=!ageUnit.value;ageAmountField.hidden=!ageUnit.value;if(!ageUnit.value)return;const max=ageUnit.value==='wk'?4:ageUnit.value==='mo'?11:33,step=ageUnit.value==='wk'?0.5:1;for(let n=0;n<=max+0.001;n+=step){const v=Number(n.toFixed(1)),option=document.createElement('option');option.value=String(v);option.textContent=v+' '+(ageUnit.value==='wk'?'weeks':ageUnit.value==='mo'?'months':(v===1?'year':'years'));ageYears.appendChild(option);}};
+ const ageAmountField=form.querySelector('.age-amount-field');const buildEstimatedAgeOptions=()=>{ageYears.innerHTML='<option value="" selected disabled>Select age</option>';ageYears.value='';ageYears.disabled=!ageUnit.value;ageAmountField.hidden=!ageUnit.value;estimateFields.classList.toggle('age-unit-only',!ageUnit.value);if(!ageUnit.value)return;const max=ageUnit.value==='wk'?4:ageUnit.value==='mo'?11:33,step=ageUnit.value==='wk'?0.5:1;for(let n=0;n<=max+0.001;n+=step){const v=Number(n.toFixed(1)),option=document.createElement('option');option.value=String(v);option.textContent=v+' '+(ageUnit.value==='wk'?'weeks':ageUnit.value==='mo'?'months':(v===1?'year':'years'));ageYears.appendChild(option);}};
  const parseEstimatedAge=()=>{const n=Number(ageYears.value),unit=ageUnit.value;if(ageYears.value===''||!unit||!Number.isFinite(n)||n<0)return{valid:false};return{valid:true,display:n+' '+(unit==='wk'?'wk':unit==='mo'?'mo':'yr')};};
  ageUnit.addEventListener('change',()=>{buildEstimatedAgeOptions();validateAge();});
  buildEstimatedAgeOptions();
@@ -8358,6 +8358,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle>button{
 
 <style id="fetchvet-age-unit-and-value-dropdowns">
 body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;width:100%!important;min-width:0!important;}
+body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects.age-unit-only{grid-template-columns:minmax(0,1fr)!important;}
 body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects .age-entry-single{display:block!important;width:100%!important;min-width:0!important;}
 body.setup-mode #patientSetup .estimated-age-fields.age-estimate-selects select{width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;}
 </style>
