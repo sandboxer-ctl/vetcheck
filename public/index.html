@@ -4614,7 +4614,6 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
    const title=heading?.querySelector('strong')?.textContent.trim().toUpperCase()||('Fluid'+index);
    const list=kind.querySelector('.fluid-order-list');
    const prefix=title.toLowerCase();
-   if(list)configureRows(heading,'fluid'+title.toLowerCase(),'[unused]',null,title);
    // Configure against the actual order list while keeping the clock directly under its IVF/CRI/SQ heading.
    if(list){
     const key='fluid'+title.toLowerCase();
