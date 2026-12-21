@@ -4922,6 +4922,21 @@ body{background:
 #patientSetup .imaging-order .cageside-individual-start-time .cageside-start-time-picker{
  flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
 }
+/* Individual clocks: keep the AM/PM switch at the far right of the time picker. */
+#patientSetup .vital-start-time .vital-time-control,
+#patientSetup .cageside-individual-start-time .cageside-start-time-controls{
+ display:flex!important;align-items:center!important;gap:8px!important;
+}
+#patientSetup .vital-start-time .vital-time-control{max-width:260px!important}
+#patientSetup .vital-start-time .vital-time-text,
+#patientSetup .cageside-individual-start-time .cageside-start-time-picker{
+ flex:1 1 auto!important;min-width:0!important;
+}
+#patientSetup .vital-start-time .ampm-switch,
+#patientSetup .cageside-individual-start-time .cageside-start-time-period{
+ flex:0 0 76px!important;width:76px!important;min-width:76px!important;
+ margin-left:auto!important;
+}
 /* Home-page color stays clipped to each component's own outline. */
 #homePage,#homePage *{box-sizing:border-box!important}
 #homePage .home-patient,#homePage .home-empty,#homePage .home-sort,#homePage .home-search,#homePage .home-action-icon,#homePage .home-category-nav button{
