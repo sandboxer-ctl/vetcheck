@@ -3379,7 +3379,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   let period='AM';
   const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(clockMode==='24h'?h:(h%12)+(ampm.get()==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
   const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=clockMode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const populate=(preserve=input.value)=>{text.replaceChildren(new Option('Select time',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(preserve);};
+  const populate=(preserve=input.value)=>{text.replaceChildren(new Option('Select',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(preserve);};
   if(input.value){const [h]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
   const ampm=makeSwitch(period,['AM','PM'],'ampm-switch','AM or PM',()=>sync());
   const initial=input.value||'';input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
@@ -3683,7 +3683,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  });
  root.querySelectorAll('.vital-time-text').forEach(select=>{
   const first=select.options&&select.options[0];
-  if(first&&first.value==='')first.textContent='Click to select time';
+  if(first&&first.value==='')first.textContent='Select';
  });
  const apply=root.querySelector('#applyVitalsStartTime');
  const sync=()=>{
@@ -4486,7 +4486,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   const period=document.createElement('button');period.type='button';period.className='cageside-start-time-period';period.textContent='AM';period.setAttribute('aria-label','Switch AM or PM');
   const value=document.createElement('input');value.type='hidden';value.name=fieldName;
   const refresh=()=>{
-   const old=value.value;picker.replaceChildren(new Option('Select time',''));
+   const old=value.value;picker.replaceChildren(new Option('Select',''));
    timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
    if(old){picker.value=old.slice(0,2)+':'+old.slice(3);period.textContent=Number(old.slice(0,2))>=12?'PM':'AM';}
    period.hidden=mode==='24h';
