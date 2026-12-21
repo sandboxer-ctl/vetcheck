@@ -8276,8 +8276,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(admissionGrid){
    // Move Patient Belongings into the patient-information accordion stack.
    // Retain the existing selection controls and listeners; normalize the accordion shell.
-   const belongingsSection=[...root.querySelectorAll('.setup-admission-card > details.status-subsection')]
-    .find(section=>section.querySelector('select[name="belongings"]'));
+   const belongingsSelect=root.querySelector('select[name="belongings"]');
+   const belongingsSection=belongingsSelect?.closest('details');
    if(belongingsSection){
     const summary=belongingsSection.querySelector(':scope > summary');
     const body=belongingsSection.querySelector(':scope > .status-subsection-body');
@@ -8471,7 +8471,29 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const root=document.getElementById('patientSetup');
   const grid=root?.querySelector('.setup-signalment-grid');
   if(!grid)return;
-  const order=['patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'];
+  // Normalize the existing belongings accordion and place it in the same
+  // ordered stack as the dynamically-created Family Contact section.
+  const belongingsSelect=root.querySelector('select[name="belongings"]');
+  const belongingsSection=belongingsSelect?.closest('details');
+  if(belongingsSection){
+   const summary=belongingsSection.querySelector(':scope > summary');
+   const body=belongingsSection.querySelector(':scope > .status-subsection-body, :scope > .signalment-group-body');
+   belongingsSection.classList.remove('status-subsection');
+   belongingsSection.classList.add('signalment-group-accordion','patient-extra-accordion');
+   belongingsSection.dataset.group='belongings';
+   if(summary){
+    summary.className='signalment-group-summary';
+    if(!summary.querySelector('strong')){
+     summary.replaceChildren();
+     const title=document.createElement('strong');title.textContent='PATIENT BELONGINGS';
+     const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+     summary.append(title,mark);
+    }
+   }
+   if(body){body.classList.remove('status-subsection-body');body.classList.add('signalment-group-body');}
+   if(belongingsSection.parentElement!==grid)grid.append(belongingsSection);
+  }
+  const order=['patient-id','identity','age','weight','sex','species','breed','color-markings','belongings','family-contact'];
   order.forEach(name=>{
    const section=grid.querySelector(':scope > .signalment-group-accordion[data-group="'+name+'"]');
    if(section)grid.append(section);
