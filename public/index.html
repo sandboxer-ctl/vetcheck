@@ -1573,6 +1573,23 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 </style>
 </head>
 <body>
+<script id="fetchvet-clean-stray-newline-markers">
+(()=>{
+ const clean=()=>{
+  const body=document.body,toolbar=body?.querySelector(':scope > .cageside-toolbar');
+  if(!body)return;
+  for(const node of [...body.childNodes]){
+   if(node===toolbar)break;
+   const value=(node.nodeType===3?node.nodeValue:node.nodeType===1?node.textContent:'').trim();
+   if(/^(?:\/n|\\n){2,}$/i.test(value)||/^n(?:\/n){2,}$/i.test(value))node.remove();
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();
+ const observer=new MutationObserver(clean);
+ const start=()=>{if(document.body)observer.observe(document.body,{childList:true});};
+ start();
+})();
+</script>
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
  <div class="cageside-logo setup-logo" aria-label="fetchvet veterinary patient care"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">veterinary patient care, on the go</span></div>
  <div class="cageside-tools">
