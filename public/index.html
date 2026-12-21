@@ -2104,6 +2104,14 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
     </div>
    </details>
+   <div class="patient-status-final" aria-label="Patient status">
+    <span class="patient-status-final-label">PATIENT STATUS</span>
+    <div class="setup-role-toggle patient-status-toggle" role="group" aria-label="Patient status">
+     <button type="button" data-patient-status="admitted" class="active" aria-pressed="true">Admitted</button>
+     <button type="button" data-patient-status="ready-for-discharge" aria-pressed="false">Ready for Discharge</button>
+    </div>
+    <input type="hidden" name="patientStatus" value="admitted">
+   </div>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
@@ -10231,6 +10239,20 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(primaryDvmSection.details);
   }
 
+  const patientStatusToggle=root.querySelector('.patient-status-toggle');
+  if(patientStatusToggle&&!patientStatusToggle.dataset.bound){
+   patientStatusToggle.dataset.bound='1';
+   const statusInput=root.querySelector('input[name="patientStatus"]');
+   patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(button=>button.addEventListener('click',()=>{
+    if(statusInput)statusInput.value=button.dataset.patientStatus;
+    patientStatusToggle.querySelectorAll('[data-patient-status]').forEach(item=>{
+     const active=item===button;
+     item.classList.toggle('active',active);
+     item.setAttribute('aria-pressed',String(active));
+    });
+   }));
+  }
+
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
   const cap=value=>{const v=String(value||'');return v? v.charAt(0).toUpperCase()+v.slice(1):v;};
   const normalize=scope=>{
@@ -10343,6 +10365,13 @@ body.setup-mode #patientSetup select[name="admissionType"] option{
  text-transform:capitalize!important;
  -webkit-text-transform:capitalize!important;
 }
+</style>
+
+<style id="patient-status-final-toggle">
+body.setup-mode #patientSetup .patient-status-final{display:flex;flex-direction:column;gap:8px;margin:14px 0 2px;padding:12px;border:1px solid #e5ddec;border-radius:12px;background:rgba(255,255,255,.8)}
+body.setup-mode #patientSetup .patient-status-final-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c}
+body.setup-mode #patientSetup .patient-status-toggle{display:flex!important;width:100%!important;max-width:none!important;gap:6px}
+body.setup-mode #patientSetup .patient-status-toggle button{flex:1 1 0!important;min-width:0!important;white-space:normal!important}
 </style>
 </body>
 </html>
