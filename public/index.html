@@ -1714,8 +1714,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
        <label class="setup-field ekg-interval-field">Frequency
         <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
        </label>
-       <div class="ekg-start-time-area" id="ekgStartTimeArea"></div>
-       <input type="hidden" name="ekgStartTime" id="ekgStartTimeValue">
+       <div class="vitals-bulk-start ekg-bulk-start"><label class="setup-field">Start Time<input type="time" name="ekgStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" name="ekgApplyStartTimeToAll" id="applyEkgStartTime" checked><span>Apply to all</span></label></div>
       </div>
      </div>
     </div>
@@ -4560,42 +4559,23 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   spec.list&&new MutationObserver(sync).observe(spec.list,{childList:true,subtree:true});
   sync();
  });
- // EKG: explicit Yes/No control; No reveals the same interval and shared/individual clock pattern as Vitals.
+ // EKG uses the same single shared Start Time row as Vitals.
  const ekgChoice=root.querySelector('.ekg-continuous-choice');
  const ekgValue=root.querySelector('#ekgContinuousTelemetry');
  const ekgFields=root.querySelector('#ekgScheduledFields');
- const ekgHost=root.querySelector('#ekgStartTimeArea');
- const ekgBacking=root.querySelector('#ekgStartTimeValue');
- if(ekgChoice&&ekgValue&&ekgFields&&ekgHost&&!ekgHost.dataset.clockReady){
-  ekgHost.dataset.clockReady='1';
-  const master=addClock(ekgHost,'ekgSharedStartTime','EKG shared start time','ekgSharedClockValue');
-  const individual=addClock(ekgHost,'ekgIndividualStartTime','EKG individual start time','ekgIndividualClockValue');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='ekgApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));
-  if(master)master.append(applyWrap);
-  const sync=()=>{
-   const continuous=ekgValue.value==='true',scheduled=!continuous,shared=apply.checked;
-   ekgFields.hidden=!scheduled;
-   if(master)master.hidden=!shared;
-   if(individual)individual.hidden=shared;
-   if(master?._value)master._value.disabled=!scheduled||!shared;
-   if(individual?._value)individual._value.disabled=!scheduled||shared;
-   const freq=ekgFields.querySelector('input[name="ekgEvery"]');
-   if(freq)freq.disabled=!scheduled;
-   if(ekgBacking){ekgBacking.value=shared?(master?._value?.value||''):(individual?._value?.value||'');ekgBacking.disabled=!scheduled;}
+ if(ekgChoice&&ekgValue&&ekgFields){
+  const syncEkg=()=>{
+   const continuous=ekgValue.value==='true';
+   ekgFields.hidden=continuous;
    ekgChoice.querySelectorAll('[data-ekg-continuous]').forEach(btn=>{
     const active=btn.dataset.ekgContinuous===(continuous?'yes':'no');
     btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
    });
   };
   ekgChoice.querySelectorAll('[data-ekg-continuous]').forEach(btn=>btn.addEventListener('click',()=>{
-   ekgValue.value=btn.dataset.ekgContinuous==='yes'?'true':'false';sync();
+   ekgValue.value=btn.dataset.ekgContinuous==='yes'?'true':'false';syncEkg();
   }));
-  apply.addEventListener('change',sync);
-  master?._value?.addEventListener('change',sync);
-  individual?._value?.addEventListener('change',sync);
-  sync();
+  syncEkg();
  }
  // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
