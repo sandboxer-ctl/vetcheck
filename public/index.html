@@ -2702,7 +2702,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
   const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Primary Caretaker: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
+  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Treatment Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
  function insertRows(){
   const body=document.querySelector('#flowSheet tbody');if(!body)return;
@@ -7573,7 +7573,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
-   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Primary Caretaker','Other Team Members','Team Notes'],
+   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
    'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -10204,7 +10204,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(assignedSection.details);
    syncAssigned();
 
-   const caregiverSection=subsection('PRIMARY CARETAKER');
+   const caregiverSection=subsection('TREATMENT TECH');
    const line=make('div',{class:'team-role-row'});
    const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
    const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
