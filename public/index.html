@@ -8982,3 +8982,26 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option{display:inlin
 body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option input{display:inline-block!important;width:16px!important;height:16px!important;min-height:16px!important;margin:0!important;accent-color:#9876c7!important}
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{opacity:.42!important;cursor:not-allowed!important}
 </style>
+
+<style id="fetchvet-reproductive-status-width">
+/* Give Reproductive Status the remaining row width beside the compact Sex toggle. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+ grid-template-rows:44px!important;align-items:stretch!important;gap:8px 12px!important;
+ width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
+ grid-column:1!important;grid-row:1!important;display:flex!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
+ grid-column:2!important;grid-row:1!important;display:block!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+}
+</style>
