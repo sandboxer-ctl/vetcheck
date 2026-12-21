@@ -8118,13 +8118,17 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const breedField=root.querySelector('.signalment-breed');
  const species=speciesField?.querySelector('select[name="species"]');
  const breed=breedField?.querySelector('select[name="breed"]');
- if(species&&breed&&!breedField.querySelector('.breed-type-toggle')){
-  const type=document.createElement('div');type.className='breed-type-toggle';
-  type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
-  type.classList.add('setup-role-toggle');
-  const breedRow=breedField.querySelector('.breed-control-row');
-  if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
-  else breedField.append(type);
+ if(species&&breed){
+  let type=breedField.querySelector('.breed-type-toggle');
+  if(!type){
+   type=document.createElement('div');type.className='breed-type-toggle';
+   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">purebred</button>';
+   type.classList.add('setup-role-toggle');
+   const breedRow=breedField.querySelector('.breed-control-row');
+   if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
+   else breedField.append(type);
+  }
+  if(!root.querySelector('.patient-color-accordion')){
   const colorSection=document.createElement('details');
   colorSection.className='signalment-group-accordion patient-color-accordion';
   colorSection.dataset.group='color-markings';
@@ -8170,6 +8174,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   if(patientIdField){patientIdField.style.display='grid';patientIdField.style.gridColumn='1 / -1';patientIdField.style.gridRow='8';colorSection.insertAdjacentElement('afterend',patientIdField);}
   const clientAccordion=root.querySelector('.signalment-group-accordion[data-group="client"]');
   if(clientAccordion){clientAccordion.style.gridColumn='1 / -1';clientAccordion.style.gridRow='9';}
+  }
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
    Feline:['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']
