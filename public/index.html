@@ -1694,28 +1694,54 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <label class="setup-field bloodwork-option-field">Option<select name="imagingType" aria-label="Imaging option">
-        <optgroup label="Radiography (X-ray)">
-         <option>Thoracic radiographs</option><option>Abdominal radiographs</option><option>Thoracic and abdominal radiographs</option><option>Pelvic radiographs</option><option>Hip radiographs</option><option>Shoulder radiographs</option><option>Humerus radiographs</option><option>Elbow radiographs</option><option>Radius and ulna radiographs</option><option>Carpus and manus radiographs</option><option>Femur radiographs</option><option>Stifle radiographs</option><option>Tibia and fibula radiographs</option><option>Tarsus and pes radiographs</option><option>Cervical spine radiographs</option><option>Thoracic spine radiographs</option><option>Lumbar spine radiographs</option><option>Lumbosacral spine radiographs</option><option>Complete spinal radiographs</option><option>Skull radiographs</option><option>Dental radiographs</option><option>Nasal cavity radiographs</option><option>Whole-body radiographs</option><option>Orthopedic screening radiographs</option>
+        <optgroup label="Radiographs · Thorax">
+         <option>Thoracic radiographs - 2 view</option><option>Thoracic radiographs - 3 view</option><option>Thoracic radiographs - right lateral</option><option>Thoracic radiographs - left lateral</option><option>Thoracic radiographs - DV</option><option>Thoracic radiographs - VD</option>
         </optgroup>
-        <optgroup label="Ultrasonography">
-         <option>Abdominal ultrasonography</option><option>Thoracic ultrasonography</option><option>Focused abdominal ultrasound (AFAST)</option><option>Focused thoracic ultrasound (TFAST)</option><option>Musculoskeletal ultrasonography</option><option>Reproductive ultrasonography</option><option>Ocular ultrasonography</option><option>Urinary tract ultrasonography</option>
+        <optgroup label="Radiographs · Abdomen">
+         <option>Abdominal radiographs - 2 view</option><option>Abdominal radiographs - 3 view</option><option>Abdominal radiographs - right lateral</option><option>Abdominal radiographs - left lateral</option><option>Abdominal radiographs - VD</option><option>Abdominal radiographs - GDV series</option>
         </optgroup>
-        <optgroup label="Echocardiography">
-         <option>Complete echocardiogram</option><option>Focused cardiac ultrasound</option><option>Doppler echocardiography</option>
+        <optgroup label="Radiographs · Pelvis and hips">
+         <option>Pelvic radiographs</option><option>Hip radiographs</option><option>OFA hip radiographs</option><option>Sacroiliac radiographs</option>
         </optgroup>
-        <optgroup label="Computed Tomography (CT)">
+        <optgroup label="Radiographs · Forelimbs">
+         <option>Shoulder radiographs</option><option>Humerus radiographs</option><option>Elbow radiographs</option><option>Radius and ulna radiographs</option><option>Carpus and manus radiographs</option><option>Digits radiographs - forelimb</option>
+        </optgroup>
+        <optgroup label="Radiographs · Hindlimbs">
+         <option>Femur radiographs</option><option>Stifle radiographs</option><option>Tibia and fibula radiographs</option><option>Tarsus and pes radiographs</option><option>Digits radiographs - hindlimb</option>
+        </optgroup>
+        <optgroup label="Radiographs · Spine">
+         <option>Cervical spine radiographs</option><option>Thoracic spine radiographs</option><option>Lumbar spine radiographs</option><option>Lumbosacral spine radiographs</option><option>Complete spinal radiographs</option>
+        </optgroup>
+        <optgroup label="Radiographs · Head and neck">
+         <option>Skull radiographs</option><option>Dental radiographs</option><option>Nasal cavity radiographs</option><option>Pharynx and larynx radiographs</option>
+        </optgroup>
+        <optgroup label="Radiographs · Other regions">
+         <option>Whole-body radiographs</option><option>Orthopedic screening radiographs</option><option>Other radiographic region</option>
+        </optgroup>
+        <optgroup label="Ultrasound · Abdomen">
+         <option>Complete abdominal ultrasound</option><option>Focused abdominal ultrasound (AFAST)</option><option>Urinary tract ultrasound</option><option>Reproductive ultrasound</option><option>Pregnancy ultrasound</option>
+        </optgroup>
+        <optgroup label="Ultrasound · Thorax">
+         <option>Thoracic ultrasound</option><option>Focused thoracic ultrasound (TFAST)</option><option>Pleural ultrasound</option><option>Lung ultrasound</option>
+        </optgroup>
+        <optgroup label="Ultrasound · Cardiac (Echo)">
+         <option>Complete echocardiogram</option><option>Focused cardiac ultrasound</option><option>Doppler echocardiography</option><option>Recheck echocardiogram</option>
+        </optgroup>
+        <optgroup label="Ultrasound · Musculoskeletal">
+         <option>Musculoskeletal ultrasound</option><option>Tendon and ligament ultrasound</option><option>Joint ultrasound</option>
+        </optgroup>
+        <optgroup label="Ultrasound · Other">
+         <option>Ocular ultrasound</option><option>Cervical ultrasound</option><option>Ultrasound-guided procedure</option><option>Other ultrasound region</option>
+        </optgroup>
+        <optgroup label="Advanced · CT">
          <option>Head CT</option><option>Thoracic CT</option><option>Abdominal CT</option><option>Pelvic CT</option><option>Spinal CT</option><option>Musculoskeletal CT</option><option>Whole-body CT</option><option>CT angiography</option>
         </optgroup>
-        <optgroup label="Magnetic Resonance Imaging (MRI)">
+        <optgroup label="Advanced · MRI">
          <option>Brain MRI</option><option>Spinal MRI</option><option>Musculoskeletal MRI</option><option>Joint MRI</option><option>Abdominal MRI</option><option>Other MRI region</option>
         </optgroup>
-        <optgroup label="Fluoroscopy">
-         <option>Dynamic swallowing study</option><option>Upper gastrointestinal fluoroscopy</option><option>Lower urinary tract fluoroscopy</option><option>Other fluoroscopic study</option>
+        <optgroup label="Advanced · Scope">
+         <option>Upper gastrointestinal endoscopy</option><option>Colonoscopy</option><option>Bronchoscopy</option><option>Rhinoscopy</option><option>Cystoscopy</option><option>Arthroscopy</option><option>Laryngoscopy</option><option>Other endoscopic procedure</option>
         </optgroup>
-        <optgroup label="Nuclear Medicine">
-         <option>Bone scintigraphy</option><option>Thyroid scintigraphy</option><option>Renal scintigraphy</option><option>Other nuclear imaging study</option>
-        </optgroup>
-        <option>Other diagnostic imaging</option>
        </select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
