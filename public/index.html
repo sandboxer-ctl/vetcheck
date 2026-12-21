@@ -4382,7 +4382,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const enhance=select=>{
   if(!select||select.dataset.dropdownReady)return;select.dataset.dropdownReady='1';
-  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';
+  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';details.open=select.name==='imagingType';
   const summary=document.createElement('summary');summary.className='diagnostic-multi-trigger';
   const text=document.createElement('span');text.className='diagnostic-multi-summary';
   const chevron=document.createElement('span');chevron.className='diagnostic-multi-chevron';chevron.textContent='⌄';summary.append(text,chevron);
