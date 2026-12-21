@@ -8437,3 +8437,27 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  margin:0!important;padding:0!important;gap:6px!important;
 }
 </style>
+
+
+<style id="fetchvet-admission-heading-and-clock-alignment">
+/* Match the Fetch wordmark: clean sans-serif with its cool purple-to-blue gradient. */
+body.setup-mode #patientSetup .setup-intro{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;width:100%!important;
+}
+body.setup-mode #patientSetup .setup-intro #setupHeading,
+body.setup-mode #patientSetup .setup-intro .setup-title{
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important;
+ line-height:1.2!important;font-weight:750!important;letter-spacing:-.55px!important;
+ text-transform:lowercase!important;
+ background:linear-gradient(105deg,#b88be9 0%,#a99be9 28%,#929feb 56%,#79b9ed 82%,#70c9ec 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:flex-end!important;margin:0 0 0 auto!important;
+}
+</style>
