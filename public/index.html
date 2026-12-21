@@ -10496,6 +10496,88 @@ body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
  body.setup-mode #patientSetup .signalment-weight .weight-unit-row{flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;}
 }
 </style>
+
+<style id="fetchvet-patient-status-size-parity">
+/* Patient Status uses the same card and accordion scale as Patient Information. */
+body.setup-mode #patientSetup .setup-admission-card{
+ box-sizing:border-box!important;
+ padding:16px!important;
+}
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head{
+ display:flex!important;align-items:center!important;
+ min-height:46px!important;height:auto!important;
+ margin:-16px -16px 15px!important;
+ padding:12px 16px!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-admission-card>.setup-card-head h2{
+ margin:0!important;font:700 13px/1.2 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .patient-status-final{
+ display:grid!important;
+ grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr)!important;
+ align-items:center!important;gap:8px!important;
+ width:100%!important;max-width:100%!important;
+ margin:0 0 12px!important;padding:0!important;
+ box-sizing:border-box!important;white-space:normal!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .patient-status-final-label,
+body.setup-mode #patientSetup .setup-admission-card .patient-waiting-for-label{
+ font:700 10px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.04em!important;white-space:nowrap!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .patient-status-select-wrap,
+body.setup-mode #patientSetup .setup-admission-card .patient-waiting-reason-wrap{
+ display:block!important;min-width:0!important;width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .patient-status-final select{
+ display:block!important;width:100%!important;min-width:0!important;
+ min-height:40px!important;height:40px!important;
+ box-sizing:border-box!important;padding:0 26px 0 10px!important;
+ font:13px Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection{
+ display:block!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;margin:0 0 10px!important;
+ border:1px solid #e5ddec!important;border-radius:12px!important;
+ overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection:last-child{margin-bottom:0!important}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-height:46px!important;height:46px!important;
+ box-sizing:border-box!important;margin:0!important;padding:0 14px!important;
+ font:700 11px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.045em!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>.status-subsection-body{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;padding:12px!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection:not([open])>.status-subsection-body{display:none!important}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection .setup-field{
+ display:flex!important;flex-direction:column!important;gap:5px!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+ font:600 12px/1.25 Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection input:not([type="checkbox"]):not([type="radio"]),
+body.setup-mode #patientSetup .setup-admission-card .status-subsection select,
+body.setup-mode #patientSetup .setup-admission-card .status-subsection textarea{
+ width:100%!important;min-width:0!important;min-height:40px!important;
+ box-sizing:border-box!important;font:13px Arial,Helvetica,sans-serif!important;
+}
+@media(max-width:420px){
+ body.setup-mode #patientSetup .setup-admission-card .patient-status-final{
+  grid-template-columns:max-content minmax(0,1fr)!important;
+ }
+ body.setup-mode #patientSetup .setup-admission-card .patient-status-final-label{grid-column:1!important}
+ body.setup-mode #patientSetup .setup-admission-card .patient-status-select-wrap{grid-column:2!important}
+ body.setup-mode #patientSetup .setup-admission-card .patient-waiting-for-label{grid-column:1!important}
+ body.setup-mode #patientSetup .setup-admission-card .patient-waiting-reason-wrap{grid-column:2!important}
+}
+</style>
+
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
