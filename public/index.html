@@ -1635,7 +1635,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
   <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button></div></div><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.01" required placeholder="Required" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="dob-question-row"><span>Known DOB? *</span><div class="setup-role-toggle dob-toggle" role="group" aria-label="Known date of birth"><button type="button" data-dob-known="yes" aria-pressed="false">Yes</button><button type="button" class="active" data-dob-known="no" aria-pressed="true">No</button><span class="dob-age-result" aria-live="polite"></span></div></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><input type="hidden" name="dobKnown" value="no"></div>
+    <div class="setup-field signalment-age"><div class="dob-question-row"><span>Known DOB? *</span><div class="dob-toggle-wrap"><div class="setup-role-toggle dob-toggle" role="group" aria-label="Known date of birth"><button type="button" data-dob-known="yes" aria-pressed="false">Yes</button><button type="button" class="active" data-dob-known="no" aria-pressed="true">No</button></div><span class="dob-age-result" aria-live="polite"></span></div></div><div class="dob-fields" hidden><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" aria-label="Birth month"><span>/</span><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" aria-label="Birth day"><span>/</span><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="YY" aria-label="Birth year (two digits)"></div><div class="estimated-age-fields"><input name="ageYears" type="number" min="0" max="150" step="1" placeholder="-" inputmode="numeric" aria-label="Age in years"><span>years</span><input name="ageMonths" type="number" min="0" max="11" step="1" placeholder="-" inputmode="numeric" aria-label="Age in months"><span>months</span></div><input type="hidden" name="dobKnown" value="no"></div>
     <label class="setup-field signalment-sex">Sex *<select name="sex" required><option value="">Select</option><option value="FI">Female Intact (FI)</option><option value="FS">Female Spayed (FS)</option><option value="MI">Male Intact (MI)</option><option value="MN">Male Neutered (MN)</option></select></label>
     <label class="setup-field signalment-name">Patient Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
@@ -5363,44 +5363,44 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-breed{grid-colu
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{grid-column:1 / span 5!important;grid-row:5!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-column:6 / span 7!important;grid-row:5!important}
 
-/* Touch-friendly toggles and aligned patient-information rows. */
+/* Unified patient setup segmented toggles: same size, same blue, one-tap selection. */
 body.setup-mode #patientSetup .setup-role-toggle{
- display:inline-flex!important;align-items:stretch!important;gap:0!important;
- padding:0!important;min-height:34px!important;box-sizing:border-box!important;
- border:1px solid #c7d9e6!important;border-radius:999px!important;
- overflow:hidden!important;background:#f7fbfe!important;
- touch-action:manipulation!important;cursor:pointer!important;
-}
-body.setup-mode #patientSetup .signalment-weight .weight-heading .setup-role-toggle{
- margin:0!important;align-self:center!important;flex:0 0 auto!important;
-}
-body.setup-mode #patientSetup .setup-role-toggle button{
- flex:1 1 0!important;min-width:48px!important;min-height:32px!important;
- border:0!important;border-radius:999px!important;padding:5px 12px!important;
- touch-action:manipulation!important;cursor:pointer!important;
-}
-body.setup-mode #patientSetup .setup-role-toggle button.active{
- background:#dcecff!important;color:#245b9b!important;border-color:transparent!important;
- box-shadow:none!important;
+ display:inline-flex!important;align-items:stretch!important;justify-content:stretch!important;
+ width:116px!important;height:36px!important;min-height:36px!important;flex:0 0 116px!important;
+ gap:0!important;padding:2px!important;box-sizing:border-box!important;
+ border:1px solid #a9ccef!important;border-radius:999px!important;overflow:hidden!important;
+ background:#edf6ff!important;touch-action:manipulation!important;cursor:pointer!important;
 }
 body.setup-mode #patientSetup .setup-role-toggle button{
  display:flex!important;align-items:center!important;justify-content:center!important;
- flex:1 1 0!important;min-width:44px!important;min-height:28px!important;
- padding:5px 12px!important;margin:0!important;cursor:pointer!important;
- touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
+ flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;
+ height:30px!important;min-height:30px!important;margin:0!important;padding:0 6px!important;
+ border:0!important;border-radius:999px!important;background:transparent!important;
+ color:#47739d!important;font-size:12px!important;font-weight:650!important;line-height:1!important;
+ box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button.active{
+ background:linear-gradient(135deg,#c9e4ff 0%,#a9d2fa 100%)!important;
+ color:#174f87!important;box-shadow:0 1px 3px rgba(47,112,176,.18)!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading .setup-role-toggle{
+ margin:0!important;align-self:center!important;
+}
+body.setup-mode #patientSetup .dob-toggle-wrap{
+ display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-age-result{
+ font-size:12px!important;font-weight:650!important;color:#245b9b!important;white-space:nowrap!important;
 }
 body.setup-mode #patientSetup .weight-heading,
 body.setup-mode #patientSetup .dob-question-row{
- display:flex!important;align-items:center!important;min-height:34px!important;
+ display:flex!important;align-items:center!important;min-height:36px!important;
  gap:8px!important;margin:0 0 6px!important;
 }
 body.setup-mode #patientSetup .setup-signalment-grid{align-items:start!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.setup-field{
  align-self:stretch!important;min-width:0!important;
-}
-body.setup-mode #patientSetup .setup-signalment-grid .signalment-weight .weight-heading,
-body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-question-row{
- min-height:34px!important;
 }
 body.setup-mode #patientSetup .setup-signalment-grid .signalment-weight input,
 body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex select{
@@ -5409,5 +5409,4 @@ body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex select{
 body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .estimated-age-fields,
 body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields{
  min-height:44px!important;align-items:center!important;
-}
-</style>
+}</style>
