@@ -9711,5 +9711,39 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+<script id="fetchvet-lowercase-all-selections">
+(()=>{
+ const preserve=[
+  'CBC','CHEM','LYTES','cPL','fPL','iSTAT','PCV','TS','PLT','PT','PTT',
+  'CT','MRI','LRS','NaCl','KCl','KPhos','Norm-R','Plasma-Lyte A',
+  'mEq','mL','OP','ICU','LF','LR','RF','RR','AM','PM','BP'
+ ];
+ const normalize=value=>{
+  let out=String(value??'').toLowerCase();
+  preserve.forEach(term=>{
+   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>');
+   out=out.replace(new RegExp('(^|[^a-z0-9])'+escaped.toLowerCase()+'(?=$|[^a-z0-9])','gi'),(m,p)=>p+term);
+  });
+  return out;
+ };
+ const selectors='select option,[role="option"],.setup-role-toggle button,.sex-gender-toggle button,[data-breed-type],.diagnostic-multi-picker button,.belongings-picker>summary';
+ const update=el=>{
+  if(!(el instanceof Element))return;
+  if(el.matches(selectors)){
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let node;while((node=walker.nextNode())){const next=normalize(node.nodeValue);if(node.nodeValue!==next)node.nodeValue=next;}
+  }
+ };
+ const scan=root=>{
+  if(root.nodeType===1)update(root);
+  root.querySelectorAll?.(selectors).forEach(update);
+ };
+ scan(document);
+ new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==='characterData')update(record.target.parentElement);
+  record.addedNodes?.forEach(node=>scan(node));
+ })).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+})();
+</script>
 </body>
 </html>
