@@ -8131,9 +8131,15 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const markingsDescription=document.createElement('label');
   markingsDescription.className='setup-field patient-markings-description';
   markingsDescription.hidden=true;
+  markingsDescription.style.setProperty('display','none','important');
   markingsDescription.innerHTML='<span>describe markings</span><textarea name="specialMarkingsDescription" rows="2" placeholder="describe special markings"></textarea>';
   const markingsCheckbox=markingsLabel.querySelector('input');
-  markingsCheckbox.addEventListener('change',()=>{markingsDescription.hidden=!markingsCheckbox.checked;if(!markingsCheckbox.checked)markingsDescription.querySelector('textarea').value='';});
+  markingsCheckbox.addEventListener('change',()=>{
+   const showMarkings=markingsCheckbox.checked;
+   markingsDescription.hidden=!showMarkings;
+   markingsDescription.style.setProperty('display',showMarkings?'grid':'none','important');
+   if(!showMarkings)markingsDescription.querySelector('textarea').value='';
+  });
   colorBody.append(color,markingsLabel,markingsDescription);
   colorSection.append(colorTitle,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
