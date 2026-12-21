@@ -1578,7 +1578,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>TREATMENTS</h2><p>Orders, schedules, fluids, diagnostics, and care notes.</p></div></div>
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
+    <div class="treatment-subhead"><strong>VITALS</strong></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
      <div class="setup-field-label">VITALS</div><div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
      <div class="vitals-entry">
@@ -1594,11 +1594,14 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
       </div>
      </div>
     </div>
+   </div>
+   <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
     <div class="diagnostic-group">
      <div class="diagnostic-group-title">BLOODWORK</div>
      <div id="bloodworkOrderList" class="bloodwork-order-list"></div>
      <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field">Test<select name="bloodworkType"><option value="">Select</option><option>PCV/TS</option><option>CBC</option><option>iSTAT</option><option>PCV/TS + iSTAT</option><option>Chemistry</option><option>Electrolytes</option><option>Coagulation</option><option>Blood glucose</option><option value="Other">Other</option></select></label>
+       <label class="setup-field">Test<select name="bloodworkType" multiple size="1" aria-label="Select one or more bloodwork tests"><option>PCV/TS</option><option>CBC</option><option>PLT #</option><option>Canine Full (CBC/CHEM17/LYTES)</option><option>Feline Full (CBC/CHEM/LYTES)</option><option>cPL/fPL</option><option>PT</option><option>PTT</option><option>PT/PTT</option><option>iSTAT + PCV/TS</option><option>CHEM 10</option><option>Other</option></select></label>
        <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
        <label class="setup-field">Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
        <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><select name="bloodworkUnit"><option value="hr" selected>hr</option><option value="min">min</option><option value="day">day</option><option value="once">once</option></select></div></label>
@@ -1610,7 +1613,7 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
      <div class="diagnostic-group-title">IMAGING</div>
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <label class="setup-field">Imaging<select name="imagingType"><option value="">Select</option><option>TXR</option><option>AXR</option><option>AUS</option><option>POCUS</option><option>PLUR</option><option>La:AO</option><option>CT</option><option>1V</option><option value="Other">Other</option></select></label>
+       <label class="setup-field">Imaging<select name="imagingType" multiple size="1" aria-label="Select one or more imaging studies"><option>2 View Chest Rads (2VTXR)</option><option>3 View Chest Rads (3VTXR)</option><option>3 View Cardio Chest Rads (3VVDTXR)</option><option>Met Check (Right Lat Chest)</option><option>2V Extremity - Front Right</option><option>2V Extremity - Front Left</option><option>2V Extremity - Right Hind</option><option>2V Extremity - Left Hind</option><option>3 View Abdomen (3VAXR)</option><option>GDV Check (Right Lat Abd)</option><option>1 View Abdomen - Right Lateral</option><option>1 View Abdomen - Left Lateral</option><option>1 View Abdomen - VD</option><option>1 View Chest - Right Lateral</option><option>1 View Chest - Left Lateral</option><option>1 View Chest - VD</option><option>Other</option></select></label>
        <label class="setup-field imaging-custom-wrap" hidden>Specify imaging<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field">Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
@@ -1618,6 +1621,9 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
      <button type="button" class="setup-add" id="addImagingOrder">+</button>
     </div>
    </div>
+   <div class="treatment-subsection treatment-work-section">
+    <div class="treatment-subhead"><strong>TREATMENTS</strong></div>
+    <div class="treatment-work-inner">
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
     <div class="fluid-kind-section">
@@ -1673,6 +1679,21 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
     <div id="setupMedications"></div><button type="button" class="setup-add setup-add-below" id="addSetupMedication">+</button><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
    </div>
    <div class="treatment-subsection">
+    <div class="treatment-subhead"><strong>FLUID BALANCE</strong></div>
+    <div class="setup-grid fluid-balance-grid">
+     <label class="setup-field">Intake (mL)<input name="fluidBalanceIntake" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+     <label class="setup-field">Output (mL)<input name="fluidBalanceOutput" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+     <label class="setup-field">Intake details<input name="fluidBalanceIntakeDetails" placeholder="IVF, SQ, PO…"></label>
+     <label class="setup-field">Output details<input name="fluidBalanceOutputDetails" placeholder="Urine, vomit, drains…"></label>
+     <label class="setup-field" style="grid-column:1/-1">Notes<textarea name="fluidBalanceNotes" rows="2" placeholder="Additional fluid balance notes"></textarea></label>
+    </div>
+   </div>
+   </div>
+   </div>
+   <div class="treatment-subsection treatment-other-section">
+    <div class="treatment-subhead"><strong>OTHER</strong></div>
+    <div class="treatment-other-inner">
+   <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
     <div id="setupTreatments"></div><button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
    </div>
@@ -1682,8 +1703,10 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
     <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
    </div>
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>OTHER</strong></div>
+    <div class="treatment-subhead"><strong>OTHER NOTES</strong></div>
     <label class="setup-field">Other notes<textarea name="otherTreatmentNotes" rows="3" placeholder="Enter additional treatment details…"></textarea></label>
+   </div>
+   </div>
    </div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
@@ -3322,10 +3345,9 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   function sync(){Object.entries(buttons).forEach(([value,btn])=>{btn.classList.toggle('active',value===current);btn.setAttribute('aria-pressed',String(value===current));});}
   return {box,get:()=>current,set:value=>{current=value;sync();}};
  };
- const formatSwitch=makeSwitch(clockMode,['12h','24h'],'time-format-switch','Time format',next=>{clockMode=next;fields.forEach(input=>input._vitalTime?.refresh());});
+ const formatSwitch=makeSwitch(clockMode,['12h','24h'],'time-format-switch','Clock display format',next=>{clockMode=next;fields.forEach(input=>input._vitalTime?.refresh());});
  const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
- const formatLabel=document.createElement('span');formatLabel.textContent='TIME FORMAT';
- formatRow.append(formatLabel,formatSwitch.box);
+ formatRow.append(formatSwitch.box);
  const intro=root.querySelector('.setup-intro');
  if(intro)intro.append(formatRow);
  const wrap=(input)=>{
@@ -4280,4 +4302,14 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .setup-intro .vitals-format-row{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;white-space:nowrap!important}
 #patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:10px!important;font-weight:750!important;letter-spacing:.06em!important;color:#78869a!important}
 @media(max-width:420px){#patientSetup .setup-intro{gap:6px!important}#patientSetup .setup-intro .vitals-format-row{gap:5px!important}#patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:9px!important}}
+</style>
+
+<style id="cageside-section-groups-and-multiselect-v1">
+#patientSetup .treatment-work-section>.setup-subsection-head,#patientSetup .treatment-other-section>.setup-subsection-head{background:linear-gradient(105deg,rgba(239,233,255,.7),rgba(231,244,255,.68) 55%,rgba(233,249,242,.58))!important}
+#patientSetup .treatment-work-inner,#patientSetup .treatment-other-inner{padding:0 10px 8px}
+#patientSetup .treatment-work-inner>.treatment-subsection,#patientSetup .treatment-other-inner>.treatment-subsection{margin:8px 0!important;border:1px solid rgba(194,199,229,.42)!important;border-radius:11px!important;padding:10px!important;background:rgba(255,255,255,.7)!important}
+#patientSetup .treatment-work-inner .treatment-subhead,#patientSetup .treatment-other-inner .treatment-subhead{margin:0 0 9px!important}
+#patientSetup select[multiple]{min-height:46px!important;height:46px!important;width:100%!important;border-radius:10px!important;background-color:#fff!important;padding:8px 32px 8px 10px!important;font:500 13px Arial,sans-serif!important}
+#patientSetup .setup-intro .vitals-format-row>span:first-child{display:none!important}
+#patientSetup .fluid-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style>
