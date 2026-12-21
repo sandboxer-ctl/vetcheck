@@ -2061,7 +2061,7 @@ document.addEventListener('click',e=>{
     const bp=vitalsAccordion?.querySelector('.bp-details');
     if(bp&&!bp.closest('details')){
      const bpSummary=document.createElement('summary');bpSummary.className='setup-nested-summary bp-settings-summary';
-     const bpTitle=document.createElement('strong');bpTitle.textContent='BP SETTINGS';bpSummary.append(bpTitle,mark('setup-nested-mark'));
+     const bpTitle=document.createElement('strong');bpTitle.textContent='BP DETAILS';bpSummary.append(bpTitle,mark('setup-nested-mark'));
      const bpBody=document.createElement('div');bpBody.className='setup-nested-body bp-settings-body';
      bp.replaceWith(bpBody);bpBody.append(bp);
      const bpAccordion=document.createElement('details');bpAccordion.className='bp-settings-accordion';bpAccordion.open=false;
@@ -3357,7 +3357,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   if(node.closest('details.bp-settings-accordion'))return;
   const details=document.createElement('details');details.className='bp-settings-accordion';details.open=false;
   const summary=document.createElement('summary');summary.className='setup-nested-summary';
-  const label=document.createElement('strong');label.textContent='BP SETTINGS';summary.append(label,makeMark());
+  const label=document.createElement('strong');label.textContent='BP DETAILS';summary.append(label,makeMark());
   const body=document.createElement('div');body.className='setup-nested-body bp-settings-body';
   node.replaceWith(details);details.append(summary,body);body.append(node);
  });
@@ -3404,6 +3404,26 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .setup-nested-body,
 #patientSetup .fluid-order-body{min-width:0!important}
 </style>
+
+<style id="bp-details-below-vital-info">
+/* Keep BP details on their own full-width row beneath the BP measurement info. */
+#patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.bp-settings-accordion{
+ grid-column:1 / -1!important;
+ grid-row:3!important;
+ justify-self:stretch!important;
+ align-self:stretch!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:8px 0 0!important;
+}
+#patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.bp-details{
+ grid-column:1 / -1!important;
+ grid-row:3!important;
+ width:100%!important;
+ margin:8px 0 0!important;
+}
+</style>
+
 </body>
 </html>
 
