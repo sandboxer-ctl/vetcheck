@@ -10121,6 +10121,15 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="fetchvet-reproductive-label-capitalization">
+/* Keep reproductive choices in title-style capitalization despite legacy lowercase rules. */
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button,
+body.setup-mode #patientSetup .signalment-sex .sex-status-select,
+body.setup-mode #patientSetup .signalment-sex .sex-status-select option{
+ text-transform:capitalize!important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
