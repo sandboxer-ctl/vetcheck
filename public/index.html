@@ -5056,16 +5056,17 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 <!-- fetchvet-blue-lavender-cohesive-aura-v1 -->
 <style id="fetchvet-blue-green-aura-theme-v2">
 :root{
+ color-scheme:light dark!important;
  --blue:#579bea!important;--green:#78bd91!important;--accent:#579bea!important;
  --ink:#344653!important;--muted:#71818a!important;--line:#dce9e7!important;
 }
-html,body{background:Canvas!important;color:CanvasText!important;background-attachment:initial!important}
+html,body{min-height:100%;background:Canvas!important;color:CanvasText!important;background-attachment:initial!important}body{background-color:Canvas!important;color:CanvasText!important}main.shell,.shell,#homePage,#patientSetup,#patientSetupForm{background:Canvas!important;color:CanvasText!important}
 .cageside-toolbar.setup-toolbar{
  background:linear-gradient(105deg,#e4f2ef 0%,#e6f5f2 55%,#eaf7ed 100%)!important;
  border-bottom:1px solid #d8e9e5!important;box-shadow:0 5px 22px rgba(83,139,143,.10)!important
 }
 #homePage{background:Canvas!important;color:CanvasText!important}
-#patientSetup{background:transparent!important}
+#patientSetup,#patientSetupForm{background:transparent!important}
 #patientSetup .setup-card,#patientSetup details.setup-treatments-card,
 #patientSetup details.setup-subsection-accordion,#patientSetup .diagnostic-group{
  background:rgba(255,255,255,.91)!important;border:1px solid #dce9e7!important;
@@ -5083,9 +5084,7 @@ html,body{background:Canvas!important;color:CanvasText!important;background-atta
 #patientSetup input:focus,#patientSetup select:focus,#patientSetup textarea:focus{
  outline:3px solid rgba(87,155,234,.16)!important;border-color:#78bda9!important
 }
-#patientSetup input:not([type=checkbox]):not([type=radio]),#patientSetup select,#patientSetup textarea{
- border-color:#d7e6e3!important;background:#fff!important
-}
+#patientSetup input:not([type=checkbox]):not([type=radio]),#patientSetup select,#patientSetup textarea{ border-color:color-mix(in srgb,CanvasText 18%,Canvas)!important;background:Field!important;color:FieldText!important}
 #patientSetup input[type=checkbox],#patientSetup input[type=radio],
 #patientSetup input[type=range]{accent-color:#55a99c!important}
 #patientSetup .nav-item.active,#patientSetup .app-nav .active,.app-nav .active{
