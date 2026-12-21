@@ -10047,9 +10047,11 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    addressGroup.append(streetNumber,apartmentNumber,streetAddress);
    const city=field('City','familyCity','City','text','address-level2');
    const state=make('label',{class:'family-contact-field'});
-   state.append(make('span',{},'ST'));
-   const stateInput=make('input',{type:'text',name:'familyState',placeholder:'ST','aria-label':'state','autocomplete':'address-level1'});
-   stateInput.maxLength=2;stateInput.autocapitalize='characters';state.append(stateInput);
+   state.append(make('span',{},'State'));
+   const stateInput=make('select',{name:'familyState','aria-label':'state','autocomplete':'address-level1'});
+   stateInput.add(new Option('select state',''));
+   [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']].forEach(([abbr,name])=>stateInput.add(new Option(name,abbr)));
+   state.append(stateInput);
    const zip=field('ZIP','familyZip','ZIP','text','postal-code');
    zip.querySelector('input').inputMode='numeric';zip.querySelector('input').maxLength=10;
    const bottom=make('div',{class:'family-address-bottom'});bottom.append(city,state,zip);
@@ -10061,14 +10063,22 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    let contactCount=0;
    const bindContact=(contact,index)=>{
     contact.dataset.contactIndex=String(index);
-    // Delegate formatting so added phone rows and cloned contacts behave identically.
+    // Format phone numbers as ###-###-#### without jumping the cursor.
     contact.addEventListener('input',event=>{
      const input=event.target.closest('.family-phone-row input[type="tel"]');
      if(!input)return;
+     const before=input.value.slice(0,input.selectionStart??input.value.length);
+     const digitsBefore=before.replace(/\D/g,'').length;
      const digits=input.value.replace(/\D/g,'').slice(0,10);
-     input.value=digits.length>6?digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6):digits.length>3?digits.slice(0,3)+'-'+digits.slice(3):digits;
+     const formatted=digits.length>6?digits.slice(0,3)+'-'+digits.slice(3,6)+'-'+digits.slice(6):digits.length>3?digits.slice(0,3)+'-'+digits.slice(3):digits;
+     input.value=formatted;
+     let caret=0,count=0;
+     while(caret<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[caret]))count++;caret++;}
+     if(digitsBefore>3&&caret===4)caret++;
+     if(digitsBefore>6&&caret===8)caret++;
+     input.setSelectionRange(caret,caret);
     });
-    contact.querySelectorAll('input').forEach(input=>{
+    contact.querySelectorAll('input,select,textarea').forEach(input=>{
      const base=input.dataset.baseName||input.name;
      input.dataset.baseName=base;
      if(base==='primaryFamilyContact'){
