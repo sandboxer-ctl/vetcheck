@@ -1571,43 +1571,6 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  -webkit-text-fill-color:transparent!important;color:transparent!important;
 }
 </style>
-<style id="cageside-diagnostics-vitals-clock-parity">
-#patientSetup .diagnostic-group-title{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:10px!important;flex-wrap:wrap!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time{
- display:flex!important;flex:1 1 100%!important;align-items:flex-end!important;
- justify-content:space-between!important;gap:10px!important;width:100%!important;
- margin:8px 0 10px!important;padding:10px!important;
- border:1px solid rgba(194,199,229,.5)!important;border-radius:12px!important;
- background:linear-gradient(105deg,rgba(245,241,255,.82),rgba(239,235,252,.72) 55%,rgba(248,246,255,.78))!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-field{
- flex:1 1 auto!important;min-width:0!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-controls{
- width:100%!important;max-width:230px!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-apply{
- padding-bottom:8px!important;
-}
-@media(max-width:390px){
- #patientSetup .diagnostic-group-title>.cageside-section-start-time{gap:7px!important;padding:8px!important}
-}
-</style>
-<style id="fetchvet-diagnostics-shared-clock-layout-v2">
-#patientSetup .diagnostic-group>.cageside-section-start-time{
- display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
- gap:10px!important;width:100%!important;margin:8px 0 12px!important;padding:10px!important;
- border:1px solid rgba(194,181,222,.48)!important;border-radius:12px!important;
- background:linear-gradient(105deg,rgba(245,241,251,.94),rgba(239,233,248,.86) 55%,rgba(248,246,252,.92))!important;
-}
-#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-field{flex:1 1 auto!important;min-width:0!important}
-#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-controls{width:100%!important;max-width:230px!important}
-#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-apply{padding-bottom:8px!important}
-@media(max-width:520px){#patientSetup .diagnostic-group>.cageside-section-start-time{gap:7px!important;padding:8px!important}}
-</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -4192,11 +4155,6 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 }
 </style>
 
-<style id="simple-native-clock-style">
-#patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #d9e2ea;border-radius:9px;background:#fff;color:#30485b;font:14px Arial,sans-serif!important}
-#patientSetup .bloodwork-order .setup-field{min-width:0}
-</style>
-
 <style id="vitals-one-per-line">
 /* Give every vital its own full-width row on iPhone. */
 #patientSetup .diagnostic-vitals .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:0!important;width:100%!important}
@@ -4556,7 +4514,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 
 
 <!-- fetchvet-static-diagnostic-clocks-v1 -->
-<style id="fetchvet-static-diagnostic-clocks-v1">
+<style id="fetchvet-static-diagnostic-clocks-v1-style">
 #patientSetup .fetchvet-static-clock{display:flex!important;align-items:flex-end!important;gap:12px!important;flex-wrap:wrap!important;width:100%!important;margin:9px 0 12px!important;padding:12px!important;border:1px solid #d5dff2!important;border-radius:13px!important;background:linear-gradient(110deg,#eaf3ff 0%,#f0edff 100%)!important}
 #patientSetup .fetchvet-static-master{display:grid!important;gap:5px!important;flex:1 1 180px!important;min-width:0!important;color:#405a80!important;font-size:12px!important;font-weight:700!important}
 #patientSetup .fetchvet-static-master input,#patientSetup .bloodwork-row-start input,#patientSetup .imaging-row-start input{display:block!important;width:100%!important;min-height:42px!important;padding:8px 10px!important;border:1px solid #cbd8ef!important;border-radius:9px!important;background:#fff!important;color:#283e62!important;font:inherit!important}
@@ -4594,6 +4552,9 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  new MutationObserver(init).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="fetchvet-native-clock-controls-v1">
+#patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid #cbd8ef;border-radius:9px;background:#fff;color:#283e62;font:16px Arial,sans-serif}
+</style>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
@@ -4788,206 +4749,11 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 @media(max-width:390px){#patientSetup .cageside-section-start-time{gap:7px!important;padding:8px!important}#patientSetup .cageside-start-time-controls{max-width:100%!important}}
 </style>
 
-<style id="cageside-diagnostics-individual-order-clock-style">
-#patientSetup .bloodwork-order .cageside-diagnostic-order-clock{
- grid-column:1 / -1!important;width:100%!important;min-width:0!important;
- margin:2px 0 0!important;padding:8px 0 0!important;
- border:0!important;border-top:1px solid #e8edf4!important;
- background:transparent!important;
-}
-#patientSetup .bloodwork-order .cageside-diagnostic-order-clock[hidden]{display:none!important}
-#patientSetup .bloodwork-order .cageside-diagnostic-order-clock .cageside-start-time-controls{width:100%!important;max-width:100%!important}
-</style>
-<style id="cageside-diagnostics-subsection-start-times-v1">
-#patientSetup .diagnostic-group .cageside-subsection-start-time{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- width:100%!important;min-width:0!important;margin:7px 0 2px!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;
-}
-#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-caption{
- display:block!important;margin:0 0 5px!important;color:#66788c!important;
- font:650 11px Arial,sans-serif!important;
-}
-#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-controls{
- width:100%!important;max-width:none!important;min-height:38px!important;
- border:1px solid #dfe6ed!important;border-radius:10px!important;
- background:linear-gradient(110deg,#f3f8ff,#f4faff)!important;
-}
-#patientSetup .diagnostic-group .cageside-subsection-start-time .cageside-start-time-picker{
- min-height:30px!important;font-size:14px!important;
-}
-#patientSetup .diagnostic-group .cageside-subsection-start-time[hidden]{display:none!important}
-</style>
-<style id="cageside-clock-inline-heading-fix">
-#patientSetup .diagnostic-group-title,
-#patientSetup .treatment-subhead{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:8px!important;flex-wrap:wrap!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time,
-#patientSetup .treatment-subhead>.cageside-section-start-time{
- display:flex!important;flex:0 1 260px!important;align-items:center!important;
- gap:8px!important;width:auto!important;max-width:100%!important;
- margin:0 0 0 auto!important;padding:4px 7px!important;
- border:1px solid rgba(194,199,229,.42)!important;border-radius:10px!important;
- background:linear-gradient(105deg,rgba(232,241,255,.72),rgba(237,247,255,.76) 58%,rgba(235,247,250,.76))!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-field,
-#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-field{
- flex:1 1 130px!important;min-width:0!important;gap:2px!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-caption,
-#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-caption{
- font-size:10px!important;white-space:nowrap!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-controls,
-#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-controls{
- min-height:32px!important;padding:2px 5px!important;max-width:none!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-picker,
-#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-picker{
- height:27px!important;min-height:27px!important;font-size:13px!important;
-}
-#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-apply,
-#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-apply{
- padding:0!important;font-size:10px!important;
-}
-@media(max-width:520px){
- #patientSetup .diagnostic-group-title>.cageside-section-start-time,
- #patientSetup .treatment-subhead>.cageside-section-start-time{
-  flex:1 1 100%!important;width:100%!important;margin:5px 0 2px!important;
- }
-}
-</style>
-
-
-
 <!-- fetchvet-diagnostics-clock-and-aura-fix-v1 -->
 
 
 <!-- fetchvet-blue-green-wordmark-v1 -->
-<style id="fetchvet-blue-green-wordmark-v1">
-/* Keep the soft lavender-pink aura; give the fetch wordmark its playful blue-to-green signature. */
-.cageside-logo .brand-fetch,
-#homePage .home-brand .brand-fetch,
-#homePage .home-brand span,
-.brand-fetch,
-.treatments-brand .brand-fetch{
- background:linear-gradient(105deg,#54b9ee 0%,#62c9d1 48%,#83d59c 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
- -webkit-text-fill-color:transparent!important;color:transparent!important;
-}
-</style>
-
 <!-- fetchvet-full-page-aura-v3 -->
-<style id="fetchvet-full-page-aura-v3">
-:root{
- --blue:#78c9e8!important;--green:#8ed8b0!important;
- --bg:#f5f9fb!important;--line:#e2eaf0!important;
- --ink:#303b45!important;--muted:#74818b!important;
-}
-/* One cohesive, airy aura across the entire app */
-html{min-height:100%;background:#f5f9fb!important}
-body{
- min-height:100vh!important;
- background:
-  radial-gradient(ellipse at 4% 4%,rgba(139,211,239,.34),transparent 34%),
-  radial-gradient(ellipse at 96% 9%,rgba(170,226,197,.32),transparent 34%),
-  radial-gradient(ellipse at 76% 88%,rgba(229,204,240,.26),transparent 38%),
-  radial-gradient(ellipse at 10% 96%,rgba(255,218,229,.26),transparent 34%),
-  linear-gradient(135deg,#f6fbff 0%,#f4fbf8 34%,#fbf7ff 68%,#fff8fb 100%)!important;
- background-attachment:fixed!important;
- color:#303b45!important;
-}
-.cageside-toolbar.setup-toolbar{
- background:linear-gradient(105deg,rgba(222,244,253,.96) 0%,rgba(228,248,239,.96) 52%,rgba(243,232,250,.96) 100%)!important;
- border-bottom:1px solid rgba(204,224,231,.85)!important;
- box-shadow:0 5px 22px rgba(83,125,145,.09)!important;
- backdrop-filter:blur(18px)!important;
-}
-#patientSetup{background:transparent!important}
-#patientSetup .setup-intro{background:transparent!important}
-#patientSetup .setup-title{
- background:linear-gradient(100deg,#48aee0 0%,#55c3c5 48%,#72c991 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
- -webkit-text-fill-color:transparent!important;color:transparent!important;
-}
-#patientSetup .setup-card,
-#patientSetup details.setup-treatments-card,
-#patientSetup details.setup-subsection-accordion,
-#patientSetup .diagnostic-group{
- background:rgba(255,255,255,.84)!important;
- border:1px solid rgba(218,231,235,.9)!important;
- box-shadow:0 7px 24px rgba(78,111,126,.055)!important;
- border-radius:16px!important;
-}
-#patientSetup .setup-card-head,
-#patientSetup details.setup-treatments-card>.setup-accordion-head,
-#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
- background:linear-gradient(100deg,rgba(229,245,252,.9),rgba(232,248,239,.88) 55%,rgba(246,237,251,.9))!important;
-}
-#patientSetup .setup-card-head h2,
-#patientSetup .setup-subsection-head,
-#patientSetup .setup-accordion-head{
- color:#465866!important;
-}
-#patientSetup input:not([type=checkbox]):not([type=radio]),
-#patientSetup select,
-#patientSetup textarea{
- border-color:#dce8eb!important;
- background:rgba(255,255,255,.96)!important;
- border-radius:10px!important;
- box-shadow:inset 0 1px 2px rgba(50,90,105,.025)!important;
-}
-#patientSetup input:focus,
-#patientSetup select:focus,
-#patientSetup textarea:focus{
- outline:3px solid rgba(111,197,205,.17)!important;
- border-color:#86cbd0!important;
-}
-#patientSetup button.primary,
-#patientSetup button.setup-add,
-#patientSetup button.setup-add-below,
-#patientSetup .setup-submit,
-#patientSetup button[type=submit]{
- background:linear-gradient(105deg,#62bde8 0%,#66c9c6 52%,#83d39c 100%)!important;
- border:0!important;color:#173d48!important;
- box-shadow:0 4px 12px rgba(91,186,185,.18)!important;
-}
-#patientSetup .app-nav,
-.app-nav{
- background:rgba(255,255,255,.72)!important;
- border:1px solid rgba(218,231,235,.9)!important;
- box-shadow:0 4px 16px rgba(78,111,126,.045)!important;
- backdrop-filter:blur(14px)!important;
-}
-#patientSetup .nav-item.active,
-.nav-item.active{
- background:linear-gradient(105deg,#e3f4fc,#e6f7ee)!important;
- color:#397e83!important;
-}
-#patientSetup .diagnostic-group-title>.fetchvet-diagnostic-clock{
- background:linear-gradient(105deg,#eaf7fc,#eaf8f0 58%,#f5effb)!important;
- border-color:#d9e9e8!important;
-}
-#patientSetup .fetchvet-diagnostic-apply{color:#477d79!important}
-#patientSetup .fetchvet-diagnostic-clock input[type=time],
-#patientSetup .fetchvet-order-clock input[type=time]{
- border-color:#d5e6e7!important;
-}
-#patientSetup .setup-segment button.active,
-#patientSetup .setup-segment button[aria-pressed=true]{
- background:linear-gradient(105deg,#dff2fb,#e2f5e9)!important;
- color:#397b7b!important;
-}
-@media(max-width:600px){
- body{background-attachment:scroll!important}
- #patientSetup .setup-card,
- #patientSetup details.setup-treatments-card,
- #patientSetup details.setup-subsection-accordion{border-radius:14px!important}
-}
-</style>
-
 <!-- fetchvet-blue-lavender-cohesive-aura-v1 -->
 <style id="fetchvet-blue-lavender-cohesive-aura-v1">
 :root{--blue:#6599e8!important;--green:#8b8ee8!important;--accent:#6599e8!important}
