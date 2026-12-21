@@ -7565,6 +7565,30 @@ body.setup-mode #patientSetup select option{
  text-transform:lowercase!important;
 }
 </style>
+
+<style id="fetchvet-repro-status-match-native-select">
+/* Reproductive Status uses the exact same native select treatment as Species/Breed. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select-label{
+ display:block!important;position:relative!important;align-self:stretch!important;
+ width:100%!important;min-width:0!important;height:auto!important;
+ margin:0!important;padding:0!important;font:inherit!important;line-height:normal!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select{
+ -webkit-appearance:auto!important;appearance:auto!important;
+ display:block!important;flex:none!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ margin:0!important;padding:10px 11px!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;
+ background:#fff!important;color:#31273b!important;
+ font:400 14px Arial,Helvetica,sans-serif!important;
+ line-height:normal!important;letter-spacing:normal!important;
+ box-shadow:none!important;outline:none!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select:focus{
+ border-color:#cbb8df!important;outline:none!important;box-shadow:0 0 0 2px rgba(173,139,207,.12)!important;
+}
+</style>
 </html>
 
 <style id="age-estimate-known-gradient-toggle">
