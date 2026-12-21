@@ -4573,7 +4573,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   const master=addClock(group,key+'SectionStartTime',label);
   const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
   const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.insertAdjacentElement('afterend',group);
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.append(group);
   let index=0;
   const attach=row=>{
    if(!row||row.dataset['clock_'+key]==='1')return;
@@ -4614,7 +4614,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   const master=addClock(group,'fluidordersSectionStartTime','Fluid Orders');
   const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
   const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='fluidordersApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.insertAdjacentElement('afterend',group);
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.append(group);
   const lists=[...fluidSection.querySelectorAll('.fluid-order-list')];let index=0;
   const attach=row=>{
    if(!row||row.classList.contains('fluid-order-seed')||row.dataset.fluidordersClock==='1')return;
@@ -4704,4 +4704,45 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  min-height:30px!important;font-size:14px!important;
 }
 #patientSetup .diagnostic-group .cageside-subsection-start-time[hidden]{display:none!important}
+</style>
+<style id="cageside-clock-inline-heading-fix">
+#patientSetup .diagnostic-group-title,
+#patientSetup .treatment-subhead{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;flex-wrap:wrap!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time,
+#patientSetup .treatment-subhead>.cageside-section-start-time{
+ display:flex!important;flex:0 1 260px!important;align-items:center!important;
+ gap:8px!important;width:auto!important;max-width:100%!important;
+ margin:0 0 0 auto!important;padding:4px 7px!important;
+ border:1px solid rgba(194,199,229,.42)!important;border-radius:10px!important;
+ background:linear-gradient(105deg,rgba(232,241,255,.72),rgba(237,247,255,.76) 58%,rgba(243,249,247,.7))!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-field,
+#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-field{
+ flex:1 1 130px!important;min-width:0!important;gap:2px!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-caption,
+#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-caption{
+ font-size:10px!important;white-space:nowrap!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-controls,
+#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-controls{
+ min-height:32px!important;padding:2px 5px!important;max-width:none!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-picker,
+#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-picker{
+ height:27px!important;min-height:27px!important;font-size:13px!important;
+}
+#patientSetup .diagnostic-group-title>.cageside-section-start-time .cageside-start-time-apply,
+#patientSetup .treatment-subhead>.cageside-section-start-time .cageside-start-time-apply{
+ padding:0!important;font-size:10px!important;
+}
+@media(max-width:520px){
+ #patientSetup .diagnostic-group-title>.cageside-section-start-time,
+ #patientSetup .treatment-subhead>.cageside-section-start-time{
+  flex:1 1 100%!important;width:100%!important;margin:5px 0 2px!important;
+ }
+}
 </style>
