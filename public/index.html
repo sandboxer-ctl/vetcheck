@@ -4474,14 +4474,18 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   const sync=()=>{
    const shared=!!apply.checked;
    spec.list?.querySelectorAll(spec.row).forEach(row=>{
+    const legacy=row.querySelector('label.bloodwork-row-start,label.imaging-row-start');
+    const previous=legacy?.querySelector('input')?.value||'';
+    legacy?.remove();
     let backing=row.querySelector('input[name="'+spec.field+'"]');
+    let individual=row.querySelector('.cageside-start-time-field');
+    if(!individual){
+     const rowClock=addClock(row,spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'StartTime',spec.key+' order',spec.field);
+     if(rowClock){rowClock.classList.add('cageside-individual-start-time');individual=rowClock;if(previous)rowClock._value.value=previous;}
+    }
+    backing=individual?.querySelector('input[type="hidden"][name="'+spec.field+'"]')||backing;
     if(!backing){
      backing=document.createElement('input');backing.type='hidden';backing.name=spec.field;row.append(backing);
-    }
-    let field=row.querySelector('[data-start-time-name="'+spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'"]');
-    if(!field){
-     const rowClock=addClock(row,spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'StartTime',spec.key+' order',spec.field);
-     if(rowClock)rowClock.classList.add('cageside-individual-start-time');
     }
     const individual=row.querySelector('.cageside-start-time-field');
     if(individual)individual.hidden=shared;
