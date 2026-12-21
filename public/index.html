@@ -10239,6 +10239,23 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row input{display:block!important;width:100%!important;grid-column:1/-1!important}
 body.setup-mode #patientSetup .family-contact-subsection-body .family-add-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin-top:8px!important;font-size:22px!important;line-height:1!important}
 </style>
+
+<style id="patient-status-accordion-match">
+/* Match Patient Status subsection headers to the Patient Information accordion headers. */
+body.setup-mode #patientSetup .setup-admission-card .status-subsection{
+ border:1px solid #e5ddec!important;border-radius:12px!important;background:rgba(255,255,255,.78)!important;
+ margin:0 0 9px!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ min-height:44px!important;width:100%!important;padding:10px 12px!important;box-sizing:border-box!important;
+ list-style:none!important;cursor:pointer!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;font:700 11px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.045em!important;text-transform:uppercase!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
