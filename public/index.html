@@ -8113,17 +8113,27 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    else breedField.append(type);
   }
   if(!root.querySelector('.patient-color-accordion')){
-  const colorSection=document.createElement('div');
+  const colorSection=document.createElement('details');
   colorSection.className='setup-field patient-color-accordion';
   colorSection.dataset.group='color-markings';
-  const colorTitle=document.createElement('strong');
+  colorSection.open=false;
+  const colorTitle=document.createElement('summary');
   colorTitle.className='patient-color-title';
   colorTitle.textContent='COLOR';
   const colorBody=document.createElement('div');colorBody.className='patient-color-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<select name="coatColor" aria-label="Coat color" required><option value="" selected disabled>select color</option></select>';
-  colorBody.append(colorTitle,color);
-  colorSection.append(colorBody);
+  color.innerHTML='<select name="coatColor" aria-label="coat color" required><option value="" selected disabled>select color</option></select>';
+  const markingsLabel=document.createElement('label');
+  markingsLabel.className='patient-special-markings-option';
+  markingsLabel.innerHTML='<input type="checkbox" name="hasSpecialMarkings"> <span>special markings</span>';
+  const markingsDescription=document.createElement('label');
+  markingsDescription.className='setup-field patient-markings-description';
+  markingsDescription.hidden=true;
+  markingsDescription.innerHTML='<span>describe markings</span><textarea name="specialMarkingsDescription" rows="2" placeholder="describe special markings"></textarea>';
+  const markingsCheckbox=markingsLabel.querySelector('input');
+  markingsCheckbox.addEventListener('change',()=>{markingsDescription.hidden=!markingsCheckbox.checked;});
+  colorBody.append(color,markingsLabel,markingsDescription);
+  colorSection.append(colorTitle,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
@@ -9741,6 +9751,54 @@ body.setup-mode #patientSetup .patient-color-field{
 </style>
 </body>
 </html>
+<style id="fetchvet-color-accordion-final">
+/* COLOR is a closed-by-default collapsible group containing coat color and optional markings. */
+body.setup-mode #patientSetup details.patient-color-accordion{
+ display:block!important;grid-column:1 / -1!important;width:100%!important;min-width:0!important;
+ margin:8px 0 0!important;padding:0!important;border:1px solid #e3dced!important;
+ border-radius:10px!important;background:#fff!important;box-shadow:none!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup details.patient-color-accordion>.patient-color-title{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:42px!important;margin:0!important;padding:0 13px!important;cursor:pointer!important;
+ list-style:none!important;color:#3f4246!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.04em!important;background:linear-gradient(105deg,#f4edfb 0%,#edf3fc 100%)!important;
+}
+body.setup-mode #patientSetup details.patient-color-accordion>.patient-color-title::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup details.patient-color-accordion>.patient-color-title:after{content:"+";font-size:18px;font-weight:400;color:#71648a}
+body.setup-mode #patientSetup details.patient-color-accordion[open]>.patient-color-title:after{content:"−"}
+body.setup-mode #patientSetup details.patient-color-accordion:not([open])>.patient-color-body{display:none!important}
+body.setup-mode #patientSetup details.patient-color-accordion[open]>.patient-color-body{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ padding:12px!important;width:100%!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .patient-color-field{display:block!important;width:100%!important;margin:0!important}
+body.setup-mode #patientSetup .patient-color-field select[name="coatColor"]{
+ display:block!important;width:100%!important;height:44px!important;min-height:44px!important;
+ box-sizing:border-box!important;border:1px solid #e1d6eb!important;border-radius:9px!important;
+ padding:0 11px!important;background:#fff!important;color:#51466c!important;
+ font:14px Arial,Helvetica,sans-serif!important;text-align:left!important;
+}
+body.setup-mode #patientSetup .patient-special-markings-option{
+ display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;
+ color:#51466c!important;font:600 12px Arial,Helvetica,sans-serif!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .patient-special-markings-option input{
+ width:17px!important;height:17px!important;min-height:17px!important;margin:0!important;
+ accent-color:#a99be9!important;
+}
+body.setup-mode #patientSetup .patient-markings-description{display:grid!important;gap:5px!important;margin:0!important}
+body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important}
+body.setup-mode #patientSetup .patient-markings-description span{
+ color:#625271!important;font:600 11px Arial,Helvetica,sans-serif!important
+}
+body.setup-mode #patientSetup .patient-markings-description textarea{
+ width:100%!important;min-height:64px!important;box-sizing:border-box!important;
+ padding:9px 11px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;
+ background:#fff!important;color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important;resize:vertical!important
+}
+</style>
+
 
 <style id="fetchvet-species-breed-color-select-repair">
 /* Keep Species, Breed and Color controls visibly available in admission order. */
