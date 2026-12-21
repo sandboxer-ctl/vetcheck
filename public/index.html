@@ -1632,7 +1632,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 <section id="patientSetup" aria-labelledby="setupHeading">
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">NEW PATIENT ADMISSION</h1></div>
  <form id="patientSetupForm">
-  <section class="setup-card"><div class="setup-card-head"><div><h2>INFO</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
+  <section class="setup-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><span>Weight *</span><div class="setup-weight-control"><input name="weight" type="number" min="0.001" step="0.001" required placeholder="Required" aria-label="Weight required" data-unit="lb"><div class="setup-segment"><button type="button" class="active" data-setup-weight="lb">lb</button><button type="button" data-setup-weight="kg">kg</button></div></div></div>
     <label class="setup-field signalment-age">Age * <span class="age-control"><input name="ageYears" type="number" min="0" max="99" step="1" placeholder="Enter age" inputmode="numeric" aria-label="Age amount"><span class="age-unit-toggle" role="group" aria-label="Age unit"><button type="button" class="active" data-age-unit="years">Years</button><button type="button" data-age-unit="months">Months</button><button type="button" data-age-unit="days">Days</button></span><input name="ageMonths" type="hidden" value=""><select name="ageYearsUnit" aria-label="Age unit" class="age-unit-select" tabindex="-1"><option value="years" selected>years</option><option value="months">months</option><option value="days">days</option></select><select name="ageMonthsUnit" aria-label="Legacy age unit" class="age-unit-select" tabindex="-1"><option value="months" selected>months</option><option value="days">days</option></select></span></label>
@@ -1654,12 +1654,12 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
   </div></div></section>
   
 
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
    <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Status" required><option value="" selected disabled>Choose One</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
    <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
   </section>
   <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>CARE PLAN</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
+   <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>VITALS</strong></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
