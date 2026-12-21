@@ -3687,6 +3687,55 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 }
 </style>
 
+
+<style id="vitals-left-align-x-right">
+/* Keep every vital control flush-left and pin the skip X to the far right. */
+#patientSetup .vital-measure{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 28px!important;
+ column-gap:8px!important;
+ align-items:start!important;
+ text-align:left!important;
+}
+#patientSetup .vital-measure>.vital-title-line,
+#patientSetup .vital-measure>.vital-frequency,
+#patientSetup .vital-measure>.vital-start-time{
+ grid-column:1!important;
+ justify-self:stretch!important;
+ width:100%!important;
+ margin-left:0!important;
+ text-align:left!important;
+ align-items:flex-start!important;
+}
+#patientSetup .vital-measure>.vital-title-line{grid-row:1!important}
+#patientSetup .vital-measure>.vital-frequency{grid-row:2!important}
+#patientSetup .vital-measure>.vital-start-time{grid-row:3!important}
+#patientSetup .vital-measure>.vital-skip{
+ grid-column:2!important;
+ grid-row:1!important;
+ justify-self:end!important;
+ align-self:start!important;
+ margin:0!important;
+}
+#patientSetup .vital-measure>.bp-details{grid-column:1/-1!important;grid-row:4!important;width:100%!important}
+#patientSetup .vital-start-time[hidden]{display:none!important}
+</style>
+<script id="vitals-individual-clock-visibility">
+(()=>{
+ const root=document.getElementById('patientSetup');if(!root)return;
+ const apply=root.querySelector('#applyVitalsStartTime');
+ const sync=()=>{
+  const showIndividual=!!apply&&!apply.checked;
+  root.querySelectorAll('.vital-measure>.vital-start-time').forEach(label=>{
+   label.hidden=!showIndividual;
+   label.style.display=showIndividual?'flex':'none';
+  });
+ };
+ apply?.addEventListener('change',sync);
+ sync();
+})();
+</script>
+
 </body>
 </html>
 
