@@ -3301,9 +3301,9 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   const box=document.createElement('span');box.className='vital-time-control';
   const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label','Start time');
   let period='AM';
-  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(clockMode==='24h'?h:(h%12)+(period==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(clockMode==='24h'?h:(h%12)+(ampm.get()==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
   const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=clockMode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
-  const populate=()=>{const previous=current24();text.replaceChildren(new Option('Select time',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(previous);};
+  const populate=(preserve=input.value)=>{text.replaceChildren(new Option('Select time',''));const start=clockMode==='24h'?0:1,end=clockMode==='24h'?23:12;for(let h=start;h<=end;h++)for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}setFrom24(preserve);};
   if(input.value){const [h]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
   const ampm=makeSwitch(period,['AM','PM'],'ampm-switch','AM or PM',()=>sync());
   const initial=input.value||'';input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
@@ -3311,7 +3311,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   populate();if(initial)setFrom24(initial);ampm.box.hidden=clockMode==='24h';
   function sync(){const value=current24();ampm.box.hidden=clockMode==='24h';if(!value){input.value='';return;}input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
   text.addEventListener('change',sync);
-  input._vitalTime={text,period:ampm,get value(){return input.value;},refresh:()=>{const value=input.value;populate();if(value)setFrom24(value);ampm.set(period);ampm.box.hidden=clockMode==='24h';},set:value=>{setFrom24(value);ampm.set(period);sync();}};
+  input._vitalTime={text,period:ampm,get value(){return input.value;},refresh:()=>{const value=input.value;populate(value);ampm.set(period);ampm.box.hidden=clockMode==='24h';},set:value=>{setFrom24(value);ampm.set(period);sync();}};
  };
  fields.forEach(wrap);
  fields.filter(x=>x.name!=='vitalsBulkStartTime').forEach(input=>{const row=input.closest('.vital-measure'),label=input.closest('.vital-start-time');if(row&&label)row.append(label);});
