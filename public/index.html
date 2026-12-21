@@ -5885,3 +5885,22 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
 .cageside-patient .unit-toggle{padding:2px!important;border-radius:999px!important;background:#f7f3fc!important}
 .cageside-patient .unit-toggle button{min-width:42px!important;height:28px!important;padding:0 10px!important}
 </style>
+
+
+<style id="cageside-cpr-unselected-neutral">
+/* CPR is intentionally unanswered on a new admission. Keep both choices neutral
+   until the user explicitly selects Yes or No; only the chosen option gradients. */
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
+ background:#f7f3fc!important;border-color:var(--toggle-border)!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:not(.active){
+ background:transparent!important;background-image:none!important;
+ color:#77717f!important;box-shadow:none!important;font-weight:650!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active{
+ background:var(--toggle-gradient)!important;background-image:var(--toggle-gradient)!important;
+ color:var(--toggle-text)!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
+ font-weight:750!important;
+}
+</style>
