@@ -8089,3 +8089,30 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
  display:flex!important;flex-direction:row!important;align-items:stretch!important;
 }
 </style>
+
+
+<style id="fetchvet-patient-name-row-symmetry">
+/* Keep Pet Name and Family Name on one balanced, even row. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ justify-content:stretch!important;
+ gap:10px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
+ display:flex!important;flex-direction:column!important;
+ align-self:stretch!important;justify-self:stretch!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:0!important;margin:0!important;padding:0!important;
+ font-size:0!important;line-height:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name input,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family input{
+ display:block!important;flex:0 0 44px!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ margin:0!important;padding:0 12px!important;
+ box-sizing:border-box!important;font:400 14px/1.2 Arial,Helvetica,sans-serif!important;
+}
