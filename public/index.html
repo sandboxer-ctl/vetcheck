@@ -2131,6 +2131,19 @@ document.addEventListener('click',e=>{
   heading.appendChild(btn);
  });
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
+ // Make the complete segmented control a hit target, including its outer
+ // padding/border. Taps on either half select that half; button taps retain
+ // their native button behavior.
+ form.querySelectorAll('.setup-role-toggle').forEach(group=>{
+  group.addEventListener('click',event=>{
+   if(event.target.closest('button'))return;
+   const options=[...group.querySelectorAll('button')];
+   if(options.length<2)return;
+   const rect=group.getBoundingClientRect();
+   const index=event.clientX<rect.left+rect.width/2?0:options.length-1;
+   options[index].click();
+  });
+ });
  const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
  const breedOptions={
   Canine:[
@@ -5353,8 +5366,22 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
 /* Touch-friendly toggles and aligned patient-information rows. */
 body.setup-mode #patientSetup .setup-role-toggle{
  display:inline-flex!important;align-items:stretch!important;gap:0!important;
- padding:2px!important;min-height:32px!important;box-sizing:border-box!important;
+ padding:0!important;min-height:34px!important;box-sizing:border-box!important;
+ border:1px solid #c7d9e6!important;border-radius:999px!important;
+ overflow:hidden!important;background:#f7fbfe!important;
  touch-action:manipulation!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-heading .setup-role-toggle{
+ margin:0!important;align-self:center!important;flex:0 0 auto!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button{
+ flex:1 1 0!important;min-width:48px!important;min-height:32px!important;
+ border:0!important;border-radius:999px!important;padding:5px 12px!important;
+ touch-action:manipulation!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .setup-role-toggle button.active{
+ background:#dcecff!important;color:#245b9b!important;border-color:transparent!important;
+ box-shadow:none!important;
 }
 body.setup-mode #patientSetup .setup-role-toggle button{
  display:flex!important;align-items:center!important;justify-content:center!important;
