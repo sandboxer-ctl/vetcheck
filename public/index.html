@@ -1576,15 +1576,17 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 #patientSetup .ekg-frequency-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 #patientSetup .ekg-continuous-toggle{display:flex;align-items:center;gap:9px;min-height:40px;color:#536579;font-size:14px;font-weight:650}
 #patientSetup .ekg-continuous-toggle input{width:18px;height:18px;margin:0;accent-color:#668fe0}
-#patientSetup .ekg-frequency-row .setup-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#536579;font-size:13px;font-weight:650}
-#patientSetup .ekg-frequency-row .setup-q{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:8px;width:100%;min-height:46px}
-#patientSetup .ekg-frequency-row .setup-q input{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #dce4eb;border-radius:10px;background:#fff;color:#273847;font:600 15px Arial,sans-serif}
+#patientSetup .ekg-scheduled-fields{display:flex;flex-direction:column;gap:8px;width:100%;max-width:260px}
+#patientSetup .ekg-scheduled-fields[hidden]{display:none!important}
+#patientSetup .ekg-scheduled-fields .setup-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#536579;font-size:13px;font-weight:650}
+#patientSetup .ekg-scheduled-fields .setup-q{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;gap:8px;width:100%;min-height:46px}
+#patientSetup .ekg-scheduled-fields .setup-q input{width:100%;min-width:0;min-height:44px;padding:8px;border:1px solid #dce4eb;border-radius:10px;background:#fff;color:#273847;font:600 15px Arial,sans-serif}
 #patientSetup .ekg-hour-unit{color:#65748a;font-size:13px}
-
+#patientSetup .ekg-start-time-area{width:100%;min-width:0}
+#patientSetup .ekg-start-time-area .cageside-section-start-time{margin:0!important}
+#patientSetup .ekg-start-time-area .cageside-start-time-apply{margin-top:7px}
 </style>
-<script id="fetchvet-ekg-frequency-toggle">
-(()=>{const root=document.getElementById('patientSetup');if(!root)return;const continuous=root.querySelector('#ekgContinuousTelemetry'),interval=root.querySelector('#ekgIntervalField');if(!continuous||!interval)return;const sync=()=>{interval.hidden=continuous.checked;const input=interval.querySelector('input');if(input)input.disabled=continuous.checked;};continuous.addEventListener('change',sync);sync();})();
-</script>
+
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -1702,12 +1704,14 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
      <div class="diagnostic-group-title">EKG</div>
      <div class="ekg-frequency-row">
       <label class="ekg-continuous-toggle"><input type="checkbox" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" checked><span>Continuous Telemetry</span></label>
-      <label class="setup-field ekg-interval-field" id="ekgIntervalField" hidden>Frequency
-       <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="#"><span class="ekg-hour-unit">hr</span></div>
-      </label>
+      <div class="ekg-scheduled-fields" id="ekgScheduledFields" hidden>
+       <label class="setup-field ekg-interval-field">Frequency
+        <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
+       </label>
+       <div class="ekg-start-time-area" id="ekgStartTimeArea"></div>
+      </div>
      </div>
-    </div>
-   </div>
+    </div>   </div>
    <div class="treatment-subsection treatment-work-section">
     <div class="treatment-subhead"><strong>TREATMENTS</strong></div>
     <div class="treatment-work-inner">
@@ -4548,6 +4552,46 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   spec.list&&new MutationObserver(sync).observe(spec.list,{childList:true,subtree:true});
   sync();
  });
+ // EKG: Yes means continuous telemetry; No reveals the q-hour interval and Vitals-style start clock.
+ const ekgToggle=root.querySelector('#ekgContinuousTelemetry');
+ const ekgFields=root.querySelector('#ekgScheduledFields');
+ const ekgHost=root.querySelector('#ekgStartTimeArea');
+ if(ekgToggle&&ekgFields&&ekgHost&&!ekgHost.dataset.clockReady){
+  ekgHost.dataset.clockReady='1';
+  const ekgMaster=addClock(ekgHost,'ekgSharedStartTime','EKG start time','ekgStartTime');
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='ekgApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));
+  ekgMaster?.append(applyWrap);
+  const individual=addClock(ekgHost,'ekgIndividualStartTime','EKG start time','ekgStartTime');
+  if(individual){individual.classList.add('cageside-individual-start-time');}
+  const syncEkg=()=>{
+   const scheduled=!ekgToggle.checked;
+   ekgFields.hidden=!scheduled;
+   const shared=apply.checked;
+   if(ekgMaster)ekgMaster.hidden=!shared;
+   if(individual)individual.hidden=shared;
+   const freq=ekgFields.querySelector('input[name="ekgEvery"]');
+   if(freq)freq.disabled=!scheduled;
+   const masterValue=ekgMaster?._value?.value||'';
+   if(shared&&individual&&masterValue){
+    individual._value.value=masterValue;
+    const picker=individual.querySelector('select');if(picker)picker.value=masterValue;
+   }
+  };
+  apply.addEventListener('change',syncEkg);
+  ekgToggle.addEventListener('change',syncEkg);
+  ekgMaster?._value?.addEventListener('change',()=>{
+   if(apply.checked&&individual){
+    individual._value.value=ekgMaster._value.value;
+    const picker=individual.querySelector('select');if(picker)picker.value=ekgMaster._value.value;
+   }
+  });
+  individual?._value?.addEventListener('change',()=>{
+   if(!apply.checked){const backing=ekgHost.querySelector('input[type="hidden"][name="ekgStartTime"]');if(backing)backing.value=individual._value.value;}
+  });
+  syncEkg();
+ }
  // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
  if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
