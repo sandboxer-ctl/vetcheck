@@ -8256,7 +8256,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const isPureMode=()=>!!type.querySelector('[data-breed-type="purebred"].active');
   const setMix=()=>{
    const options=mixOptions[species.value]||[];
-   breed.replaceChildren(new Option('Select Breed',''));
+   breed.replaceChildren(new Option('Unknown',''));
    options.forEach(value=>breed.add(new Option(value,value)));
    breed.value='';
   };
