@@ -8170,6 +8170,9 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    if(input){input.placeholder='optional';input.setAttribute('aria-label','patient id');}
    makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField]);
   }
+  if(familyField){
+   makeAdmissionAccordion('family-contact','FAMILY CONTACT',[familyField]);
+  }
 
   }
   const mixOptions={
@@ -9872,4 +9875,9 @@ body.setup-mode #patientSetup .patient-color-field{display:block!important;width
 <style id="fetchvet-special-markings-hidden-state-fix">
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description:not([hidden]){display:grid!important;visibility:visible!important}
+</style>
+
+<style id="fetchvet-markings-description-full-width">
+body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description{display:grid!important;grid-column:1 / -1!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;}
+body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description textarea{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
 </style>
