@@ -7139,3 +7139,49 @@ body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
 body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:0!important;}
 </style>
+
+<style id="restore-admission-clock-toggle-top-right">
+body.setup-mode #patientSetup .setup-intro{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:8px!important;position:relative!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ position:static!important;inset:auto!important;flex:0 0 auto!important;
+ width:auto!important;min-width:0!important;margin:0 0 0 auto!important;
+ align-self:center!important;z-index:5!important;pointer-events:auto!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ min-width:42px!important;width:auto!important;height:30px!important;
+ pointer-events:auto!important;
+}
+</style>
+<script id="ensure-admission-clock-toggle-visible">
+(()=>{
+ const root=document.getElementById('patientSetup'),intro=root?.querySelector('.setup-intro');
+ if(!root||!intro)return;
+ let toggle=intro.querySelector('.cageside-time-format');
+ if(!toggle){
+  toggle=document.createElement('div');toggle.className='cageside-time-format';
+  toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');
+  let mode='12h';
+  const draw=()=>{
+   toggle.replaceChildren();
+   ['12h','24h'].forEach(value=>{
+    const button=document.createElement('button');button.type='button';button.textContent=value;
+    button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));
+    button.addEventListener('click',()=>{
+     mode=value;draw();
+     root.querySelectorAll('input[type="time"]').forEach(input=>input.lang=mode==='12h'?'en-US':'en-GB');
+     root.querySelectorAll('.cageside-start-time-field').forEach(field=>field._refresh?.());
+    });
+    toggle.append(button);
+   });
+  };
+  draw();
+ }
+ const title=intro.querySelector('.setup-title');
+ if(title&&toggle.previousElementSibling!==title)title.insertAdjacentElement('afterend',toggle);
+})();
+</script>
