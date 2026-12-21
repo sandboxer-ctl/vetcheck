@@ -2054,7 +2054,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     
     
     <label class="setup-field signalment-id"><input name="record" aria-label="Patient ID" placeholder="optional"></label>
-    <div class="setup-field signalment-client-id"><input name="clientId" aria-label="Client" placeholder="client name or ID number"></div>
+
    </div>
   </section>
   
@@ -8133,7 +8133,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   markingsDescription.hidden=true;
   markingsDescription.innerHTML='<span>describe markings</span><textarea name="specialMarkingsDescription" rows="2" placeholder="describe special markings"></textarea>';
   const markingsCheckbox=markingsLabel.querySelector('input');
-  markingsCheckbox.addEventListener('change',()=>{markingsDescription.hidden=!markingsCheckbox.checked;});
+  markingsCheckbox.addEventListener('change',()=>{markingsDescription.hidden=!markingsCheckbox.checked;if(!markingsCheckbox.checked)markingsDescription.querySelector('textarea').value='';});
   colorBody.append(color,markingsLabel,markingsDescription);
   colorSection.append(colorTitle,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
@@ -8158,22 +8158,14 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    return details;
   };
   const patientIdField=root.querySelector('.signalment-id');
-  const clientField=root.querySelector('.signalment-client-id');
   const familyField=root.querySelector('.signalment-family');
   if(patientIdField){
    const input=patientIdField.querySelector('input');
    if(input){input.placeholder='optional';input.setAttribute('aria-label','patient id');}
    makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField]);
   }
-  if(familyField||clientField){
-   if(clientField){
-    let input=clientField.querySelector('input');
-    if(input){
-     input.placeholder='client name or id number';
-     input.setAttribute('aria-label','client name or id number');
-    }
-   }
-   makeAdmissionAccordion('client-family','CLIENT/FAMILY CONTACT',[familyField,clientField]);
+  if(familyField){
+   makeAdmissionAccordion('family-contact','FAMILY CONTACT',[familyField]);
   }
   }
   const mixOptions={
