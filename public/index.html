@@ -10023,6 +10023,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    };
    const emailRow=()=>{
     const row=make('div',{class:'family-repeat-row family-email-row'});
+    const fields=make('div',{class:'family-email-fields'});
     const local=make('input',{type:'text',name:'familyEmailLocal[]',placeholder:'','aria-label':'email address','autocomplete':'off'});
     const at=make('span',{class:'family-email-at'},'@');
     const domain=make('select',{name:'familyEmailDomain[]','aria-label':'email domain'});
@@ -10034,7 +10035,8 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
      custom.hidden=!other;custom.disabled=!other;
      if(!other)custom.value='';
     });
-    row.append(local,at,domain,custom);addRepeatRemove(row);return row;
+    fields.append(local,at,domain,custom);
+    row.append(fields);addRepeatRemove(row);return row;
    };
    const repeatGroup=(caption,rowBuilder)=>{
     const group=make('div',{class:'family-member-repeat'});
@@ -10434,4 +10436,25 @@ body.setup-mode #patientSetup .family-email-row .family-email-at{align-self:cent
 body.setup-mode #patientSetup .family-email-row .family-email-custom{grid-column:1/-1!important}
 body.setup-mode #patientSetup .family-email-row .family-email-custom[hidden]{display:none!important}
 @media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
+</style>
+
+<style id="fetchvet-family-remove-x-alignment">
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 30px!important;gap:7px!important;align-items:center!important;width:100%!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>input,
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-email-fields{
+ grid-column:1!important;min-width:0!important;width:100%!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-email-fields{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(112px,auto)!important;gap:6px!important;align-items:center!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-email-fields input,
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-email-fields select{
+ min-width:0!important;width:100%!important;box-sizing:border-box!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-remove-button{
+ grid-column:2!important;grid-row:1!important;width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;color:#806a91!important;font:16px Arial,sans-serif!important
+}
+body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row>.family-remove-button:active{background:#f1eaf5!important;border-radius:50%!important}
 </style>
