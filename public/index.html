@@ -1939,7 +1939,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
     <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Reproductive Status</option><option value="U">Unknown</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">First Name *<input name="name" required placeholder="Pet first name"></label>
     <label class="setup-field signalment-family">Last Name<input name="familyName" placeholder="Pet last name"></label>
-    <div class="setup-field signalment-species"><span class="species-field-label">Species</span><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Avian</option><option>Canine</option><option>Exotic</option><option>Feline</option><option>Other</option></select></div></div>
+    <div class="setup-field signalment-species"><span class="species-field-label">Species</span><div class="species-control-row"><select name="species" aria-label="Species"><option value="">Select</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
     <div class="setup-field signalment-breed"><span class="breed-field-label">Breed</span><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="">Select</option></select></div></div>
     
     
@@ -1950,9 +1950,40 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
-   <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>CPR *</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="CPR status"><button type="button" data-cpr-status="yes" aria-pressed="false">Yes</button><button type="button" data-cpr-status="no" aria-pressed="false">No</button></span><label class="cpr-unknown-option"><input type="checkbox" id="cprUnknown" checked><span>Unknown</span></label></div><input type="hidden" name="cprStatus" value="unknown"></div>
-   <label class="setup-field setup-admission-select"><select name="admissionType" aria-label="Location" required><option value="" selected disabled>Location *</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
-   <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom admission type<input name="customAdmission" placeholder="Enter admission type"></label>
+   <details class="status-subsection" open><summary>Code Status</summary>
+    <div class="status-subsection-body">
+     <div class="status-code-location-row">
+      <div class="setup-field setup-cpr-field"><div class="setup-primary-line"><span>Code Status</span><span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status"><button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button><button type="button" data-cpr-status="no" aria-pressed="false">DNR</button><button type="button" data-cpr-status="unknown" aria-pressed="true">Unknown</button></span></div><input type="hidden" name="cprStatus" value="unknown"><input type="checkbox" id="cprUnknown" checked hidden></div>
+      <label class="setup-field setup-admission-select"><span>Location</span><select name="admissionType" aria-label="Location"><option value="" selected disabled>Choose location</option><option value="Outpatient">Outpatient (OP)</option><option value="Hospitalization">Hospitalization (ICU)</option><option value="Medical Boarding">Medical Boarding (Med Board)</option><option value="Other">Other</option></select></label>
+     </div>
+     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>Custom location<input name="customAdmission" placeholder="Enter location"></label>
+    </div>
+   </details>
+   <details class="status-subsection" open><summary>Ready for Discharge?</summary>
+    <div class="status-subsection-body">
+     <div class="setup-role-toggle discharge-toggle" role="group" aria-label="Ready for discharge"><button type="button" data-discharge="no" class="active" aria-pressed="true">No</button><button type="button" data-discharge="yes" aria-pressed="false">Yes</button></div>
+     <input type="hidden" name="readyForDischarge" value="no">
+     <div class="discharge-fields" hidden>
+      <label class="setup-field">Schedule Pickup Time<input type="time" name="dischargePickupTime" step="900"></label>
+      <div class="discharge-checklist">
+       <label><input type="checkbox" name="dischargeMedsFilled"> Medications filled</label>
+       <label><input type="checkbox" name="dischargePrinted"> Discharge instructions printed</label>
+       <label><input type="checkbox" name="dischargeEmailed"> Discharge instructions emailed</label>
+      </div>
+     </div>
+    </div>
+   </details>
+   <details class="status-subsection" open><summary>Belongings</summary>
+    <div class="status-subsection-body">
+     <label class="setup-field">Patient belongings
+      <select name="belongings" multiple size="1" aria-label="Patient belongings">
+       <option value="Collar">Collar</option><option value="Leash">Leash</option><option value="Harness">Harness</option><option value="Medications">Medications</option><option value="Other">Other</option>
+      </select>
+     </label>
+     <label class="setup-field belongings-other-wrap" hidden>Other belongings<input name="belongingsOther" placeholder="Describe other belongings"></label>
+     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> Select all belongings</label>
+    </div>
+   </details>
   </section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
@@ -7216,6 +7247,130 @@ body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-ac
  color:#31273b!important;font:14px Arial,Helvetica,sans-serif!important;
 }
 </style>
+
+<style id="fetchvet-requested-admission-refinements">
+/* One consistent select treatment, matching the Age unit selector. */
+body.setup-mode #patientSetup select:not([multiple]){
+ min-height:44px!important;height:44px!important;padding:9px 34px 9px 12px!important;
+ border:1px solid #ded5e9!important;border-radius:10px!important;
+ background-color:#fff!important;color:#51466c!important;
+ font:14px Arial,Helvetica,sans-serif!important;box-shadow:0 1px 2px rgba(67,48,91,.04)!important;
+}
+body.setup-mode #patientSetup .signalment-name,
+body.setup-mode #patientSetup .signalment-family{border:0!important;box-shadow:none!important}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ border-top:0!important;padding-top:0!important;margin-top:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-name:before,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-family:before{content:none!important;display:none!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team-wrap{max-width:680px!important;margin:0 auto!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 14px!important;width:100%!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team>.setup-field{min-width:0!important;max-width:100%!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team input{width:100%!important;max-width:100%!important}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection{
+ border:1px solid #e5deed!important;border-radius:12px!important;background:#fff!important;
+ margin:0 0 10px!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
+ list-style:none!important;cursor:pointer!important;padding:12px 14px!important;
+ font:700 13px Arial,Helvetica,sans-serif!important;color:#51466c!important;
+ background:linear-gradient(105deg,#f0eafb 0%,#e6e8fa 55%,#e1eff9 100%)!important;
+}
+body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .status-subsection-body{padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+body.setup-mode #patientSetup .status-code-location-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important;align-items:end!important}
+body.setup-mode #patientSetup .status-code-location-row .setup-cpr-field{min-width:0!important;margin:0!important}
+body.setup-mode #patientSetup .status-code-location-row .setup-primary-line{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+body.setup-mode #patientSetup .status-code-location-row .cpr-toggle{width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 auto!important;height:40px!important;min-height:40px!important}
+body.setup-mode #patientSetup .status-code-location-row .cpr-toggle button{flex:1 1 0!important;min-width:0!important}
+body.setup-mode #patientSetup .discharge-toggle{display:flex!important;width:132px!important;max-width:100%!important}
+body.setup-mode #patientSetup .discharge-toggle button{flex:1 1 0!important}
+body.setup-mode #patientSetup .discharge-fields{display:flex;flex-direction:column;gap:10px}
+body.setup-mode #patientSetup .discharge-fields[hidden]{display:none!important}
+body.setup-mode #patientSetup .discharge-checklist{display:flex;flex-direction:column;gap:8px}
+body.setup-mode #patientSetup .discharge-checklist label,.belongings-select-all{display:flex;align-items:center;gap:8px;color:#51466c;font-size:12px}
+body.setup-mode #patientSetup .belongings-select-all input,.discharge-checklist input{width:16px!important;height:16px!important;min-height:16px!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-line{gap:6px!important}
+@media(max-width:520px){
+ body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-columns:minmax(0,1fr)!important}
+ body.setup-mode #patientSetup .status-code-location-row{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+<script id="fetchvet-patient-admission-final-refinements">
+(()=>{
+ const init=()=>{
+  const root=document.querySelector('#patientSetup'),form=root?.querySelector('#patientSetupForm');
+  if(!root||!form||root.dataset.admissionRefinementsReady)return;
+  root.dataset.admissionRefinementsReady='1';
+  const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
+  if(species){const order=['Canine','Feline','Avian','Exotic','Other'];[...species.options].sort((a,b)=>{const x=order.indexOf(a.value),y=order.indexOf(b.value);return (x<0?99:x)-(y<0?99:y)}).forEach(o=>species.appendChild(o));}
+  // The Mix/Purebred switch owns the list. Keep the requested domestic names readable.
+  const mix=()=>root.querySelector('[data-breed-type="mix"]')?.classList.contains('active');
+  const refreshBreedMode=()=>{
+   const type=root.querySelector('.breed-type-toggle'),pure=type?.querySelector('[data-breed-type="purebred"]');
+   if(pure&&species)pure.textContent=species.value==='Canine'?'AKC Recognized':species.value==='Feline'?'AFC Recognized':'Purebred';
+   if(!breed||!species)return;
+   if(mix()){
+    const vals=species.value==='Canine'?['Toy','Mini','Small','Medium','Large','XLarge']:species.value==='Feline'?['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']:[];
+    breed.innerHTML='<option value="">Select</option>'+vals.map(v=>'<option>'+v+'</option>').join('');
+   }
+  };
+  root.querySelectorAll('[data-breed-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshBreedMode,0)));
+  species?.addEventListener('change',()=>setTimeout(refreshBreedMode,0));
+  refreshBreedMode();
+  // Weight: whole-number and two-digit decimal dropdowns, combined into the existing form value.
+  const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
+  if(weight&&control&&!control.querySelector('.weight-parts')){
+   const parts=document.createElement('div');parts.className='weight-parts';
+   const whole=document.createElement('select');whole.name='weightWhole';whole.setAttribute('aria-label','Weight whole number');
+   whole.innerHTML='<option value="">0-222</option>'+Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
+   const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.setAttribute('aria-label','Weight decimal');
+   decimal.innerHTML='<option value="">00-99</option>'+Array.from({length:100},(_,i)=>'<option value="'+String(i).padStart(2,'0')+'">'+String(i).padStart(2,'0')+'</option>').join('');
+   parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';
+   const sync=()=>{if(whole.value!==''&&decimal.value!==''){weight.value=(Number(whole.value)+Number(decimal.value)/100).toFixed(2);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));}else weight.value='';};
+   const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Number(weight.value);whole.value=String(Math.min(222,Math.floor(n)));decimal.value=String(Math.round((n-Math.floor(n))*100)).padStart(2,'0');}};
+   whole.addEventListener('change',sync);decimal.addEventListener('change',sync);display();
+   const style=document.createElement('style');style.textContent='body.setup-mode #patientSetup .weight-parts{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 auto;min-width:0}body.setup-mode #patientSetup .weight-parts select{width:100%;min-width:0}';document.head.append(style);
+  }
+  // CPR/DNR/Unknown is a true three-way status control; Unknown clears the CPR/DNR choice.
+  const cprValue=form.elements.namedItem('cprStatus'),unknown=form.querySelector('#cprUnknown');
+  const codeButtons=[...root.querySelectorAll('.cpr-toggle [data-cpr-status]')];
+  const syncCode=val=>{
+   if(!cprValue)return;cprValue.value=val; if(unknown)unknown.checked=val==='unknown';
+   codeButtons.forEach(b=>{const active=b.dataset.cprStatus===val;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=false;});
+  };
+  codeButtons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();syncCode(b.dataset.cprStatus==='yes'?'yes':b.dataset.cprStatus==='no'?'no':'unknown');},true));
+  syncCode(cprValue?.value||'unknown');
+  // Location is shown beside Code Status; preserve the existing Other-location field.
+  const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
+  location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
+  // Discharge workflow.
+  const dischargeValue=form.elements.namedItem('readyForDischarge'),dischargeFields=root.querySelector('.discharge-fields');
+  root.querySelectorAll('[data-discharge]').forEach(b=>b.addEventListener('click',()=>{
+   const yes=b.dataset.discharge==='yes';if(dischargeValue)dischargeValue.value=yes?'yes':'no';
+   root.querySelectorAll('[data-discharge]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});
+   if(dischargeFields)dischargeFields.hidden=!yes;
+  }));
+  // Belongings multi-select, select-all, and custom Other text.
+  const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
+  const syncBelongings=()=>{if(all)all.checked=belongings&&[...belongings.options].filter(o=>o.value!=='Other').every(o=>o.selected);if(other)other.hidden=!([...belongings.selectedOptions].some(o=>o.value==='Other'));};
+  belongings?.addEventListener('change',syncBelongings);
+  all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
+  syncBelongings();
+  // Always show one blank order when Bloodwork or Imaging is first opened.
+  const seed=(listId,templateId,selector)=>{
+   const list=root.querySelector('#'+listId),template=root.querySelector('#'+templateId);
+   if(list&&template&&!list.querySelector(selector)){const row=template.content.firstElementChild.cloneNode(true);list.append(row);}
+  };
+  seed('bloodworkOrderList','bloodworkOrderTemplate','[data-bloodwork-order]');
+  seed('imagingOrderList','imagingOrderTemplate','[data-imaging-order]');
+  // Remove stray literal newline markers and whitespace nodes before the FetchVet toolbar.
+  const toolbar=document.querySelector('body > .cageside-toolbar');
+  if(toolbar){let n=toolbar.previousSibling;while(n&&(n.nodeType===3)&&(!n.nodeValue.trim()||/^(?:\\n|\/n|n\/){2,}$/i.test(n.nodeValue.trim()))){const prev=n.previousSibling;n.remove();n=prev;}}
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
 
@@ -7478,7 +7633,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   breedField.insertAdjacentElement('afterend',color);
   const mixOptions={
    Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
-   Feline:['DSH','DMH','DLH']
+   Feline:['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']
   };
   const setMix=()=>{
    const options=mixOptions[species.value]||[];
@@ -7496,7 +7651,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   };
   const updatePureLabel=()=>{
    const pure=type.querySelector('[data-breed-type="purebred"]');
-   if(pure)pure.textContent=species.value==='Canine'?'AKC Recognized':'Purebred';
+   if(pure)pure.textContent=(species.value==='Canine'||species.value==='Feline')?(species.value==='Canine'?'AKC Recognized':'AFC Recognized'):'Purebred';
   };
 
   const buttons=[...type.querySelectorAll('button')];
