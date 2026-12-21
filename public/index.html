@@ -4282,22 +4282,17 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  #patientSetup .vitals-bulk-start .ampm-switch{flex-basis:62px!important;width:62px!important;min-width:62px!important}
 }
 </style>
-<script id="cageside-bloodwork-row-start-sync-v2">
+<script id="cageside-bloodwork-row-start-sync-v3">
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
- const group=root.querySelector('[data-start-group="diagnostics"]');
- const apply=group?.querySelector('input[type="checkbox"]');
- const master=group?.querySelector('input[name="diagnosticsBloodworkStartTime"]');
  const rows=()=>[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]')];
  let serial=0;
  const sync=()=>{
-  // If shared mode is active, only the Diagnostics master clock is shown.
-  const shared=apply ? apply.checked : true;
   rows().forEach(row=>{
    let field=row.querySelector('.bloodwork-row-start');
    if(!field)return;
    if(!field.dataset.customClockReady){
-    const previous=field.querySelector('input[type="time"]')?.value||master?.value||'';
+    const previous=field.querySelector('input[type="time"]')?.value||'';
     field.remove();
     field=window.cagesideCreateStartClock?.(row,'bloodworkRow'+(++serial)+'Clock','Bloodwork','bloodworkStartTime');
     if(!field)return;
@@ -4306,16 +4301,13 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
     if(previous){const picker=field.querySelector('select');if(picker)picker.value=previous;}
     field.dataset.customClockReady='1';
    }
-   field.hidden=shared;
-   field.style.setProperty('display',shared?'none':'flex','important');
-   if(shared&&master?.value){
-    field._value.value=master.value;
-    const picker=field.querySelector('select');if(picker)picker.value=master.value;
-   }
+   // Keep the time selector directly with its matching bloodwork option.
+   const option=row.querySelector('.bloodwork-option-field');
+   if(option&&field.previousElementSibling!==option)option.insertAdjacentElement('afterend',field);
+   field.hidden=false;
+   field.style.setProperty('display','flex','important');
   });
  };
- apply?.addEventListener('change',sync);
- master?.addEventListener('change',sync);
  root.addEventListener('click',event=>{
   if(event.target.closest('#addBloodworkOrder'))requestAnimationFrame(sync);
  });
@@ -4572,10 +4564,9 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  if(diagnostics){
   const blood=diagnostics.querySelector('#bloodworkOrderList')?.parentElement;
   const imaging=diagnostics.querySelector('#imagingOrderList')?.parentElement||[...diagnostics.querySelectorAll('.diagnostic-group')].find(x=>/IMAGING/i.test(x.textContent.slice(0,80)));
-  const bloodHost=blood?.querySelector('.diagnostic-group-title')||blood;
   const imagingHost=imaging?.querySelector('.diagnostic-group-title')||imaging;
+  // Bloodwork timing is assigned independently to every bloodwork order row.
   ensureGroup(diagnostics,'diagnostics',[
-   {host:bloodHost,name:'diagnosticsBloodworkStartTime',label:'Bloodwork'},
    {host:imagingHost,name:'diagnosticsImagingStartTime',label:'Imaging'}
   ]);
  }
