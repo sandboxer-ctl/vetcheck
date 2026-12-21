@@ -10631,6 +10631,23 @@ body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
 
 
 
+
+<style id="fetchvet-care-plan-top-level-inset-fix">
+/* Keep Vitals, Diagnostics, and sibling care-plan sections on the same inset as the reference accordions. */
+body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection.setup-subsection-accordion{
+ width:calc(100% - clamp(24px,7%,48px))!important;
+ max-width:calc(100% - clamp(24px,7%,48px))!important;
+ margin:0 0 0 clamp(24px,7%,48px)!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:600px){
+ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>details.treatment-subsection.setup-subsection-accordion{
+  width:calc(100% - 40px)!important;
+  max-width:calc(100% - 40px)!important;
+  margin-left:20px!important;
+ }
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
