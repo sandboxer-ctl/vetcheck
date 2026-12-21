@@ -10359,7 +10359,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    syncAssigned();
 
    const caregiverSection=subsection('TREATMENT TECH');
-   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'Name','aria-label':'Treatment Tech',class:'team-entry'});
+   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'Current LVT or Assistant','aria-label':'Treatment Tech',class:'team-entry'});
    caregiverSection.content.append(field('',caregiver));
    team.append(caregiverSection.details);
 
