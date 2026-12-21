@@ -8426,3 +8426,14 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  content:none!important;display:none!important;border:0!important;
 }
 </style>
+
+<style id="fetchvet-match-patient-name-spacing-to-weight">
+/* Match the Patient Name accordion's interior spacing to Current Weight. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ padding:12px!important;margin:0!important;gap:10px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
+ margin:0!important;padding:0!important;gap:6px!important;
+}
+</style>
