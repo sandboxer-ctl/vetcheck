@@ -10210,7 +10210,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
    const assistant=make('button',{type:'button','data-primary-role':'Assistant',class:'active','aria-pressed':'true'},'Assistant');
    toggle.append(lvt,assistant);
-   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'Current Caregiver','aria-label':'Current Caregiver',class:'team-entry'});
+   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'Name','aria-label':'Current Caregiver',class:'team-entry'});
    const roleValue=make('input',{type:'hidden',name:'primaryRole',value:'Assistant'});
    [lvt,assistant].forEach(button=>button.addEventListener('click',()=>{
     roleValue.value=button.dataset.primaryRole;
