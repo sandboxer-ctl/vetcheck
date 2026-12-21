@@ -5054,84 +5054,80 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 <!-- fetchvet-blue-green-wordmark-v1 -->
 <!-- fetchvet-full-page-aura-v3 -->
 <!-- fetchvet-blue-lavender-cohesive-aura-v1 -->
-<style id="fetchvet-blue-lavender-cohesive-aura-v1">
-:root{--blue:#6599e8!important;--green:#8b8ee8!important;--accent:#6599e8!important}
-html,body{background:#f5f8ff!important}
-body{background:
- radial-gradient(ellipse at 0% 0%,rgba(135,183,248,.32),transparent 38%),
- radial-gradient(ellipse at 100% 4%,rgba(184,174,244,.28),transparent 38%),
- radial-gradient(ellipse at 75% 100%,rgba(206,199,250,.25),transparent 42%),
- linear-gradient(135deg,#f5f9ff 0%,#f3f6ff 48%,#f8f5ff 100%)!important;background-attachment:fixed!important;color:#34445d!important}
-.cageside-toolbar.setup-toolbar{background:linear-gradient(105deg,#e2efff 0%,#e8eaff 52%,#eee7ff 100%)!important;border-bottom:1px solid #d9e2f5!important;box-shadow:0 5px 22px rgba(91,117,171,.10)!important}
-#homePage{background:radial-gradient(ellipse at 5% 0%,rgba(135,183,248,.3),transparent 38%),radial-gradient(ellipse at 100% 5%,rgba(184,174,244,.27),transparent 40%),linear-gradient(135deg,#f5f9ff,#f3f5ff 52%,#f8f5ff)!important}
+<style id="fetchvet-blue-green-aura-theme-v2">
+:root{
+ --blue:#579bea!important;--green:#78bd91!important;--accent:#579bea!important;
+ --ink:#344653!important;--muted:#71818a!important;--line:#dce9e7!important;
+}
+html,body{background:#f5faf9!important}
+body{
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(125,190,235,.30),transparent 39%),
+  radial-gradient(ellipse at 100% 5%,rgba(143,211,180,.27),transparent 40%),
+  radial-gradient(ellipse at 75% 100%,rgba(179,224,207,.24),transparent 42%),
+  linear-gradient(135deg,#f5faff 0%,#f1f9f7 52%,#f6fbf8 100%)!important;
+ background-attachment:fixed!important;color:#344653!important;
+}
+.cageside-toolbar.setup-toolbar{
+ background:linear-gradient(105deg,#e4f2ff 0%,#e6f5f2 55%,#eaf7ed 100%)!important;
+ border-bottom:1px solid #d8e9e5!important;box-shadow:0 5px 22px rgba(83,139,143,.10)!important
+}
+#homePage{
+ background:
+ radial-gradient(ellipse at 5% 0%,rgba(125,190,235,.28),transparent 39%),
+ radial-gradient(ellipse at 100% 5%,rgba(143,211,180,.25),transparent 40%),
+ linear-gradient(135deg,#f5faff 0%,#f1f9f7 55%,#f6fbf8 100%)!important
+}
 #patientSetup{background:transparent!important}
-#patientSetup .setup-card,#patientSetup details.setup-treatments-card,#patientSetup details.setup-subsection-accordion,#patientSetup .diagnostic-group{background:rgba(255,255,255,.88)!important;border:1px solid #dfe6f5!important;box-shadow:0 6px 22px rgba(89,111,160,.06)!important;border-radius:15px!important}
-#patientSetup .setup-card-head,#patientSetup details.setup-treatments-card>.setup-accordion-head,#patientSetup details.setup-subsection-accordion>.setup-subsection-head{background:linear-gradient(105deg,#e8f2ff 0%,#eeedff 100%)!important}
-#patientSetup button.primary,#patientSetup button.setup-add,#patientSetup button.setup-add-below,#patientSetup button[type=submit],#patientSetup .setup-submit{background:linear-gradient(105deg,#5799ed 0%,#7d8fe9 58%,#a18be9 100%)!important;color:#fff!important;border:0!important;box-shadow:0 4px 13px rgba(100,130,210,.19)!important}
-#patientSetup input:focus,#patientSetup select:focus,#patientSetup textarea:focus{outline:3px solid rgba(105,151,231,.17)!important;border-color:#88a9e8!important}
-#patientSetup input:not([type=checkbox]):not([type=radio]),#patientSetup select,#patientSetup textarea{border-color:#d9e2f2!important;background:#fff!important}
-#patientSetup .nav-item.active,#patientSetup .app-nav .active,.app-nav .active{background:linear-gradient(105deg,#e4f0ff,#eeebff)!important;color:#4d70b0!important}
-#patientSetup .fetchvet-static-clock{background:linear-gradient(110deg,#e7f2ff 0%,#eeebff 100%)!important;border-color:#d6e0f5!important}
-#patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#49699e!important}
-.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch{background:linear-gradient(105deg,#579bea 0%,#55b6b0 55%,#78bd91 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
-
-/* Final mobile fit: keep the time value and AM/PM control inside one bordered field. */
-#patientSetup .cageside-start-time-field{width:100%!important;min-width:0!important;max-width:100%!important}
-#patientSetup .cageside-start-time-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 46px!important;align-items:center!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
-#patientSetup .cageside-start-time-picker{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;height:32px!important;padding:0 4px!important;box-sizing:border-box!important;font-size:14px!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-
-#patientSetup .fetchvet-static-clock .cageside-start-time-controls{max-width:none!important}
-#patientSetup .fetchvet-static-clock .cageside-start-time-field{flex:1 1 180px!important;min-width:0!important}
-
-/* Match individual diagnostic time selectors to the compact Vitals option. */
-#patientSetup .bloodwork-order .cageside-individual-start-time,
-#patientSetup .imaging-order .cageside-individual-start-time{
- width:max-content!important;max-width:100%!important;flex:0 0 auto!important;
+#patientSetup .setup-card,#patientSetup details.setup-treatments-card,
+#patientSetup details.setup-subsection-accordion,#patientSetup .diagnostic-group{
+ background:rgba(255,255,255,.91)!important;border:1px solid #dce9e7!important;
+ box-shadow:0 6px 22px rgba(76,126,129,.07)!important;border-radius:15px!important
 }
-#patientSetup .bloodwork-order .cageside-individual-start-time .cageside-start-time-controls,
-#patientSetup .imaging-order .cageside-individual-start-time .cageside-start-time-controls{
- display:flex!important;grid-template-columns:none!important;
- width:204px!important;max-width:204px!important;min-width:0!important;
+#patientSetup .setup-card-head,#patientSetup details.setup-treatments-card>.setup-accordion-head,
+#patientSetup details.setup-subsection-accordion>.setup-subsection-head{
+ background:linear-gradient(105deg,#e6f2ff 0%,#e8f5f2 100%)!important
 }
-#patientSetup .bloodwork-order .cageside-individual-start-time .cageside-start-time-picker,
-#patientSetup .imaging-order .cageside-individual-start-time .cageside-start-time-picker{
- flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;
+#patientSetup button.primary,#patientSetup button.setup-add,#patientSetup button.setup-add-below,
+#patientSetup button[type=submit],#patientSetup .setup-submit{
+ background:linear-gradient(105deg,#579bea 0%,#59b5b2 55%,#78bd91 100%)!important;
+ color:#fff!important;border:0!important;box-shadow:0 4px 13px rgba(77,157,151,.18)!important
 }
-/* Keep the EKG start-time control compact instead of stretching across the page. */
-#patientSetup .ekg-start-time-area{width:204px!important;max-width:204px!important;min-width:0!important}
-#patientSetup .ekg-start-time-area .cageside-start-time-field{width:204px!important;max-width:204px!important;flex:0 0 204px!important}
-#patientSetup .ekg-start-time-area .cageside-start-time-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;align-items:center!important;gap:5px!important;width:204px!important;max-width:204px!important;min-width:0!important}
-#patientSetup .ekg-start-time-area .cageside-start-time-period{grid-column:2!important;justify-self:end!important;flex:0 0 76px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
-#patientSetup .ekg-start-time-area .cageside-start-time-picker{grid-column:1!important;min-width:0!important;width:100%!important}
-
-/* Individual clocks: keep the AM/PM switch at the far right of the time picker. */
-#patientSetup .vital-start-time .vital-time-control,
-#patientSetup .cageside-individual-start-time .cageside-start-time-controls{
- display:flex!important;align-items:center!important;gap:8px!important;
+#patientSetup input:focus,#patientSetup select:focus,#patientSetup textarea:focus{
+ outline:3px solid rgba(87,155,234,.16)!important;border-color:#78bda9!important
 }
-#patientSetup .vital-start-time .vital-time-control{max-width:260px!important}
-#patientSetup .vital-start-time .vital-time-text,
-#patientSetup .cageside-individual-start-time .cageside-start-time-picker{
- flex:1 1 auto!important;min-width:0!important;
+#patientSetup input:not([type=checkbox]):not([type=radio]),#patientSetup select,#patientSetup textarea{
+ border-color:#d7e6e3!important;background:#fff!important
 }
-#patientSetup .vital-start-time .ampm-switch,
-#patientSetup .cageside-individual-start-time .cageside-start-time-period{
- flex:0 0 76px!important;width:76px!important;min-width:76px!important;
- margin-left:auto!important;
+#patientSetup input[type=checkbox],#patientSetup input[type=radio],
+#patientSetup input[type=range]{accent-color:#55a99c!important}
+#patientSetup .nav-item.active,#patientSetup .app-nav .active,.app-nav .active{
+ background:linear-gradient(105deg,#e4f1ff,#e6f5ef)!important;color:#397d79!important
 }
-/* Home-page color stays clipped to each component's own outline. */
-#homePage,#homePage *{box-sizing:border-box!important}
-#homePage .home-patient,#homePage .home-empty,#homePage .home-sort,#homePage .home-search,#homePage .home-action-icon,#homePage .home-category-nav button{
- background-clip:padding-box!important;
+#patientSetup .fetchvet-static-clock{
+ background:linear-gradient(110deg,#e7f3ff 0%,#e8f6f0 100%)!important;border-color:#d6e7e3!important
 }
-#homePage .home-patient,#homePage .home-empty,#homePage .home-sort{
- overflow:hidden!important;
- border-radius:15px!important;
+#patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#477e7a!important}
+.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch{
+ background:linear-gradient(105deg,#579bea 0%,#55b6b0 55%,#78bd91 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important
 }
-#homePage .home-patient{border:1px solid #dce7f7!important;background:linear-gradient(125deg,#fff 0%,#f4f8ff 100%)!important}
-#homePage .home-empty{border:1px dashed #cbd9f2!important;background:linear-gradient(125deg,#fff 0%,#f1f4ff 100%)!important}
-#homePage .home-sort{border:1px solid #dce5f5!important;background:rgba(255,255,255,.92)!important}
-#homePage .home-search{border:1px solid #dce5f5!important;background:#fff!important}
-#homePage .home-action-icon{border:1px solid #d5e2f8!important;background:linear-gradient(135deg,#dceeff 0%,#c9d8ff 100%)!important;color:#456baf!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
-#homePage .home-category-nav button.active{border:1px solid #d7def5!important;background:linear-gradient(135deg,#eaf3ff 0%,#eeeaff 100%)!important;color:#4d6eaa!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important}
+#patientSetup .cageside-start-time-period button.active,
+#patientSetup .time-format-switch-option.active{
+ background:linear-gradient(120deg,#e2efff,#e2f3eb)!important;color:#397d79!important
+}
+#patientSetup .cageside-start-time-apply input{accent-color:#55a99c!important}
+#patientSetup .cageside-section-start-time{
+ border-color:rgba(153,195,187,.48)!important;
+ background:linear-gradient(105deg,rgba(226,241,255,.76),rgba(226,245,237,.76))!important
+}
+#patientSetup .cageside-subsection-start-time{
+ border-color:#dce9e7!important;background:rgba(244,250,247,.9)!important
+}
+#homePage .home-patient{border:1px solid #dce9e7!important;background:linear-gradient(125deg,#fff 0%,#f0f8f6 100%)!important}
+#homePage .home-empty{border:1px dashed #c9dfd8!important;background:linear-gradient(125deg,#fff 0%,#eff7f5 100%)!important}
+#homePage .home-sort,#homePage .home-search{border:1px solid #dce9e7!important;background:rgba(255,255,255,.94)!important}
+#homePage .home-action-icon{border:1px solid #d4e6e2!important;background:linear-gradient(135deg,#dceeff 0%,#c9eadb 100%)!important;color:#397e83!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important}
+#homePage .home-category-nav button.active{border:1px solid #d1e5dc!important;background:linear-gradient(135deg,#e6f2ff 0%,#e3f3e9 100%)!important;color:#397d79!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important}
 </style>
