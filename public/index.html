@@ -3328,9 +3328,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
  const formatLabel=document.createElement('span');formatLabel.textContent='TIME FORMAT';
  formatRow.append(formatLabel,formatSwitch.box);
- const vitals=root.querySelector('.diagnostic-vitals');
- const bulkWrap=root.querySelector('.vitals-bulk-start');
- if(vitals&&bulkWrap)vitals.insertBefore(formatRow,bulkWrap);
+ const intro=root.querySelector('.setup-intro');
+ if(intro)intro.append(formatRow);
  const wrap=(input)=>{
   const box=document.createElement('span');box.className='vital-time-control';
   const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label','Start time');
@@ -4275,4 +4274,11 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .setup-treatments-card .setup-footnote{margin:8px 0 0!important}
 #patientSetup .setup-treatments-card textarea[name="nurseNotes"],
 #patientSetup .setup-treatments-card textarea[name="otherTreatmentNotes"]{width:100%;min-height:92px}
+</style>
+
+<style id="cageside-time-format-admission-heading">
+#patientSetup .setup-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#patientSetup .setup-intro .vitals-format-row{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;white-space:nowrap!important}
+#patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:10px!important;font-weight:750!important;letter-spacing:.06em!important;color:#78869a!important}
+@media(max-width:420px){#patientSetup .setup-intro{gap:6px!important}#patientSetup .setup-intro .vitals-format-row{gap:5px!important}#patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:9px!important}}
 </style>
