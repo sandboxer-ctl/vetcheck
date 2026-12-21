@@ -8169,12 +8169,21 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    if(input){input.placeholder='patient id';input.setAttribute('aria-label','patient id');}
    patientIdAccordion=makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField],colorSection);
   }
-  const identityAccordion=root.querySelector('.signalment-group-accordion[data-group="identity"]');
-  if(patientIdAccordion&&identityAccordion){
-   identityAccordion.parentNode.insertBefore(patientIdAccordion,identityAccordion);
-  }
   if(firstNameField&&familyField){
-   // Keep the patient's own name fields in PATIENT NAME. FAMILY CONTACT gets separate client details.
+   // Restore the dedicated patient-name accordion immediately after Patient ID.
+   const patientNameAccordion=makeAdmissionAccordion('identity','PATIENT NAME',[firstNameField,familyField],colorSection);
+   if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',patientNameAccordion);
+   const configurePatientName=(field,labelText,placeholder,aria)=>{
+    [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
+    const input=field.querySelector('input');if(!input)return;
+    input.placeholder=placeholder;input.setAttribute('aria-label',aria);
+    let label=field.querySelector('.name-field-label');
+    if(!label){label=document.createElement('span');label.className='name-field-label';field.insertBefore(label,input);}
+    label.textContent=labelText;
+   };
+   configurePatientName(firstNameField,'First Name','Pet Name','pet name');
+   configurePatientName(familyField,'Last Name','Family Name','family name');
+   // FAMILY CONTACT remains a separate section after PATIENT NAME.
    const contactFields=[];
    const makeContactField=(labelText,name,placeholder,type='text',rows)=>{
     const label=document.createElement('label');label.className='setup-field family-contact-field';
