@@ -6900,6 +6900,76 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button.active{
  box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
 </style>
+
+<style id="fetchvet-admission-layout-cleanup">
+/* Consistent compact admission heading and the same segmented-control treatment. */
+body.setup-mode #patientSetup .setup-intro{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;
+ margin:0 0 12px!important;padding:0 2px!important;text-align:left!important;
+}
+body.setup-mode #patientSetup .setup-intro .setup-title{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+ font:700 16px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.01em!important;color:#51466c!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;max-width:104px!important;height:34px!important;
+ min-height:34px!important;max-height:34px!important;box-sizing:border-box!important;
+ flex-flow:row nowrap!important;align-items:center!important;justify-content:stretch!important;
+ gap:2px!important;margin:0!important;padding:3px!important;
+ border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+ overflow:hidden!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
+ display:flex!important;flex:1 1 0!important;flex-basis:0!important;
+ width:0!important;min-width:0!important;max-width:none!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0 2px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#766b87!important;
+ font:650 10px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;
+ box-shadow:none!important;
+}
+body.setup-mode #patientSetup .setup-intro .cageside-time-format button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+/* Current Weight is deliberately expanded on admission and its controls stay visible. */
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"]{
+ display:block!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"]>.signalment-group-body{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"] .signalment-weight{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:column!important;align-items:stretch!important;gap:8px!important;
+ width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"] .setup-weight-control{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:row!important;align-items:center!important;gap:9px!important;
+ width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"] .weight-unit-row{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;margin:0!important;
+}
+body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-accordion[data-group="weight"] .setup-weight-control>input[name="weight"]{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:static!important;flex:1 1 0!important;width:0!important;
+ min-width:0!important;max-width:none!important;height:40px!important;
+ min-height:40px!important;box-sizing:border-box!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;
+ padding:9px 11px!important;background:#fff!important;
+ color:#31273b!important;font:14px Arial,Helvetica,sans-serif!important;
+}
+</style>
 </body>
 </html>
 
