@@ -7226,3 +7226,67 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button{
  if(root)new MutationObserver(placeTeam).observe(root,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="patient-admission-toggle-layout-final-repair">
+/* Final override: keep every two-choice control on one clean, non-overlapping row. */
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle,
+body.setup-mode #patientSetup .age-mode-toggle,
+body.setup-mode #patientSetup .sex-gender-toggle,
+body.setup-mode #patientSetup .breed-type-toggle,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:stretch!important;gap:2px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+ padding:3px!important;border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+}
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle button,
+body.setup-mode #patientSetup .age-mode-toggle button,
+body.setup-mode #patientSetup .sex-gender-toggle button,
+body.setup-mode #patientSetup .breed-type-toggle button,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle button{
+ display:flex!important;flex:1 1 0!important;flex-basis:0!important;
+ width:0!important;min-width:0!important;max-width:none!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0 2px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#766b87!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;
+ font-weight:650!important;line-height:1!important;letter-spacing:0!important;
+ text-align:center!important;text-indent:0!important;text-transform:none!important;
+ white-space:nowrap!important;word-break:normal!important;overflow:hidden!important;
+ text-overflow:clip!important;box-shadow:none!important;
+}
+body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle button.active,
+body.setup-mode #patientSetup .age-mode-toggle button.active,
+body.setup-mode #patientSetup .sex-gender-toggle button.active,
+body.setup-mode #patientSetup .breed-type-toggle button.active,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active,
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle button.active{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+}
+body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
+ flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+}
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
+ flex:0 0 116px!important;width:116px!important;min-width:116px!important;max-width:116px!important;
+ height:32px!important;min-height:32px!important;max-height:32px!important;
+}
+body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
+ flex:0 0 auto!important;width:auto!important;min-width:104px!important;max-width:116px!important;
+ height:30px!important;min-height:30px!important;max-height:30px!important;
+}
+body.setup-mode #patientSetup .sex-gender-toggle button::before,
+body.setup-mode #patientSetup .sex-gender-toggle button::after,
+body.setup-mode #patientSetup .breed-type-toggle button::before,
+body.setup-mode #patientSetup .breed-type-toggle button::after{content:none!important;display:none!important}
+</style>
