@@ -10818,3 +10818,56 @@ body.setup-mode #patientSetup .status-subsection-body{
   }
 }
 </style>
+
+
+<style id="fetchvet-care-plan-reference-spacing">
+/* Bring the care-plan subsections into the same inset rhythm as Patient Information. */
+body.setup-mode #patientSetup .setup-treatments-card{
+  padding-bottom:28px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card > .treatment-subsection,
+body.setup-mode #patientSetup .setup-treatments-card .treatment-work-inner > .treatment-subsection{
+  box-sizing:border-box!important;
+  width:calc(100% - clamp(24px,7%,48px))!important;
+  margin:16px 0 0 clamp(24px,7%,48px)!important;
+  padding:18px 18px 20px!important;
+  border:1px solid rgba(174,153,195,.48)!important;
+  border-radius:14px!important;
+  background:linear-gradient(125deg,#fbf9fd 0%,#fff 58%,#f8fbff 100%)!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card > .treatment-subsection:first-of-type{
+  margin-top:16px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .treatment-subhead{
+  min-height:44px!important;
+  display:flex!important;
+  align-items:center!important;
+  margin:0 0 14px!important;
+  padding:0 4px 12px!important;
+  border-bottom:1px solid rgba(213,196,229,.55)!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .treatment-work-inner{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:16px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .treatment-work-inner > .treatment-subsection{
+  width:100%!important;
+  margin:0!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .fetchvet-diagnostic-category{
+  width:100%!important;
+  margin:0 0 14px!important;
+}
+body.setup-mode #patientSetup .setup-treatments-card .fluid-order-block{
+  width:100%!important;
+  margin:0 0 14px!important;
+}
+@media(max-width:600px){
+ body.setup-mode #patientSetup .setup-treatments-card > .treatment-subsection{
+  width:calc(100% - 40px)!important;
+  margin-left:20px!important;
+  padding:16px 14px 18px!important;
+ }
+}
+</style>
