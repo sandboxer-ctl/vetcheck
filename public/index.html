@@ -1784,6 +1784,45 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-age-result{
  body.setup-mode #patientSetup .signalment-age .age-entry-row .age-mode-toggle{width:92px!important;min-width:92px!important;max-width:92px!important;}
  body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{gap:4px!important;}
 }
+</style><style id="fetchvet-four-section-equal-widths">
+/* Patient Information, Patient Status, Patient Care Team and Care Plan share one exact outer width. */
+body.setup-mode #patientSetup,
+body.setup-mode #patientSetup #patientSetupForm{
+ display:block!important;
+ width:100%!important;max-width:980px!important;min-width:0!important;
+ margin-left:auto!important;margin-right:auto!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;
+}
+body.setup-mode #patientSetup #patientSetupForm > .setup-patient-info-card,
+body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card,
+body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion,
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card,
+body.setup-mode #patientSetup #patientSetupForm > details.setup-card{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;box-sizing:border-box!important;align-self:stretch!important;
+}
+body.setup-mode #patientSetup #patientSetupForm > .setup-patient-info-card,
+body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card,
+body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion,
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card{
+ overflow:hidden!important;
+}
+body.setup-mode #patientSetup #patientSetupForm > .setup-patient-info-card > .setup-card-head,
+body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > .setup-card-head,
+body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion > .signalment-group-summary,
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > .setup-card-head{
+ display:flex!important;width:calc(100% + 0px)!important;max-width:none!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion > .signalment-group-body,
+body.setup-mode #patientSetup #patientSetupForm > .setup-card > .setup-accordion-body{
+ width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+}
 </style></head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
