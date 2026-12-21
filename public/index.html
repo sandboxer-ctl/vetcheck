@@ -7298,8 +7298,9 @@ body.setup-mode #patientSetup .discharge-checklist label,.belongings-select-all{
 body.setup-mode #patientSetup .belongings-select-all input,.discharge-checklist input{width:16px!important;height:16px!important;min-height:16px!important}
 body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-line{gap:6px!important}
 @media(max-width:520px){
- body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-columns:minmax(0,1fr)!important}
- body.setup-mode #patientSetup .status-code-location-row{grid-template-columns:minmax(0,1fr)!important}
+ body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.setup-mode #patientSetup .status-code-location-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ body.setup-mode #patientSetup .status-code-location-row .cpr-toggle{width:100%!important}
 }
 </style>
 <script id="fetchvet-patient-admission-final-refinements">
@@ -7387,7 +7388,19 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
-</body>
+<style id="fetchvet-compact-team-and-status-final">
+body.setup-mode #patientSetup .setup-team-accordion .setup-team-wrap{max-width:520px!important;margin:0 auto!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 10px!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team>.setup-field{min-width:0!important}
+body.setup-mode #patientSetup .setup-team-accordion .setup-team input{width:100%!important;min-width:0!important}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ padding:0 12px 12px!important;margin:0!important;border:0!important;border-top:0!important;box-shadow:none!important;gap:10px!important
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
+ margin-top:0!important;padding-top:0!important;border-top:0!important
+}
+</style></body>
 </html>
 
 <style id="age-estimate-known-gradient-toggle">
