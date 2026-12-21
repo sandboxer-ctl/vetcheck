@@ -7328,11 +7328,11 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
   if(weight&&control&&!control.querySelector('.weight-parts')){
    const parts=document.createElement('div');parts.className='weight-parts';
-   const whole=document.createElement('select');whole.name='weightWhole';whole.setAttribute('aria-label','Weight whole number');
+   const whole=document.createElement('select');whole.name='weightWhole';whole.required=true;whole.setAttribute('aria-label','Weight whole number');
    whole.innerHTML='<option value="">0-222</option>'+Array.from({length:223},(_,i)=>'<option value="'+i+'">'+i+'</option>').join('');
-   const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.setAttribute('aria-label','Weight decimal');
+   const decimal=document.createElement('select');decimal.name='weightDecimal';decimal.required=true;decimal.setAttribute('aria-label','Weight decimal');
    decimal.innerHTML='<option value="">00-99</option>'+Array.from({length:100},(_,i)=>'<option value="'+String(i).padStart(2,'0')+'">'+String(i).padStart(2,'0')+'</option>').join('');
-   parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';
+   parts.append(whole,decimal);control.insertBefore(parts,weight);weight.type='hidden';weight.required=false;
    const sync=()=>{if(whole.value!==''&&decimal.value!==''){weight.value=(Number(whole.value)+Number(decimal.value)/100).toFixed(2);weight.dispatchEvent(new Event('input',{bubbles:true}));weight.dispatchEvent(new Event('change',{bubbles:true}));}else weight.value='';};
    const display=()=>{if(weight.value!==''&&Number.isFinite(Number(weight.value))){const n=Number(weight.value);whole.value=String(Math.min(222,Math.floor(n)));decimal.value=String(Math.round((n-Math.floor(n))*100)).padStart(2,'0');}};
    whole.addEventListener('change',sync);decimal.addEventListener('change',sync);weight.addEventListener('change',display);display();
