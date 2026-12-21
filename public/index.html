@@ -1857,6 +1857,42 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  padding:8px 30px 8px 10px!important;background-color:#fff!important;
  color:#51466c!important;font:13px Arial,Helvetica,sans-serif!important;
 }
+</style><style id="fetchvet-care-team-card-alignment">
+/* Keep Patient Care Team in the same card column and visual frame as the other sections. */
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion{
+ position:relative!important;inset:auto!important;float:none!important;transform:none!important;
+ display:block!important;flex:0 0 auto!important;align-self:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+ border:1px solid #e5ddec!important;border-radius:14px!important;
+ background:#fff!important;overflow:hidden!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion>.signalment-group-summary{
+ display:flex!important;position:relative!important;inset:auto!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:46px!important;min-height:46px!important;max-height:46px!important;
+ margin:0!important;padding:0 14px!important;box-sizing:border-box!important;
+ align-items:center!important;justify-content:space-between!important;
+ border:0!important;border-radius:0!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion>.signalment-group-body{
+ display:block!important;position:relative!important;width:100%!important;
+ max-width:none!important;min-width:0!important;margin:0!important;
+ padding:12px!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-team-wrap{
+ display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:0!important;border:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-team{
+ display:grid!important;width:100%!important;max-width:none!important;min-width:0!important;
+ grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-team>.setup-field{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;box-sizing:border-box!important;
+}
 </style></head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
