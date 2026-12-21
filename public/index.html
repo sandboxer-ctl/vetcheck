@@ -4382,48 +4382,39 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const enhance=select=>{
   if(!select||select.dataset.dropdownReady)return;select.dataset.dropdownReady='1';
-  if(select.name==='imagingType'){
-   const panel=document.createElement('div');panel.className='diagnostic-imaging-options';
-   [...select.options].forEach(option=>{
-    const label=document.createElement('label');label.className='diagnostic-imaging-option';
-    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
-    checkbox.addEventListener('change',()=>{
-     option.selected=checkbox.checked;
-     select.dispatchEvent(new Event('change',{bubbles:true}));
-    });
-    const name=document.createElement('span');name.textContent=option.textContent;
-    label.append(checkbox,name);panel.append(label);
-   });
-   select.classList.add('diagnostic-multi-native');
-   select.before(panel);
-   select.after(select);
-   return;
-  }
   const details=document.createElement('details');details.className='diagnostic-multi-dropdown';
+  details.open=false;
   const summary=document.createElement('summary');summary.className='diagnostic-multi-trigger';
   const text=document.createElement('span');text.className='diagnostic-multi-summary';
   const chevron=document.createElement('span');chevron.className='diagnostic-multi-chevron';chevron.textContent='⌄';summary.append(text,chevron);
   const panel=document.createElement('div');panel.className='diagnostic-multi-options';
+  const refresh=()=>{
+   const chosen=[...select.selectedOptions].map(o=>o.textContent);
+   text.textContent=chosen.length?chosen.join(', '):'Select';
+  };
   [...select.options].forEach(option=>{
    const label=document.createElement('label');label.className='diagnostic-multi-option';
    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
-   checkbox.addEventListener('change',()=>{option.selected=checkbox.checked;select.dispatchEvent(new Event('change',{bubbles:true}));refresh();});
+   checkbox.addEventListener('change',()=>{
+    option.selected=checkbox.checked;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    refresh();
+   });
    const name=document.createElement('span');name.textContent=option.textContent;label.append(checkbox,name);panel.append(label);
   });
-  const refresh=()=>{const chosen=[...select.selectedOptions].map(o=>o.textContent);text.textContent=chosen.length?chosen.join(', '):'Select';};
-  select.classList.add('diagnostic-multi-native');select.before(details);details.append(summary,panel);details.after(select);refresh();
+  select.classList.add('diagnostic-multi-native');
+  select.before(details);details.append(summary,panel);details.after(select);refresh();
+  select.addEventListener('change',()=>{
+   [...panel.querySelectorAll('input[type="checkbox"]')].forEach((checkbox,index)=>{checkbox.checked=!!select.options[index]?.selected;});
+   refresh();
+  });
  };
- const scan=scope=>scope.querySelectorAll('select[multiple][name="bloodworkType"],select[multiple][name="imagingType"]').forEach(enhance);
+ const scan=scope=>scope.querySelectorAll('select[multiple][name="imagingType"]').forEach(enhance);
  scan(root);
  document.addEventListener('click',event=>{
-  if(event.target.closest('#addBloodworkOrder')){const row=root.querySelector('#bloodworkOrderList [data-bloodwork-order]:last-child');if(row)scan(row);}
-  if(event.target.closest('#addImagingOrder')){const row=root.querySelector('#imagingOrderList [data-imaging-order]:last-child');if(row)scan(row);}
- });
- document.addEventListener('change',event=>{
-  if(event.target.matches('#imagingOrderList select[name="imagingType"]')){
-   const row=event.target.closest('[data-imaging-order]');
-   const checks=row?.querySelectorAll('.diagnostic-imaging-option input')||[];
-   checks.forEach((checkbox,index)=>{checkbox.checked=!!event.target.options[index]?.selected;});
+  if(event.target.closest('#addImagingOrder')){
+   const row=root.querySelector('#imagingOrderList [data-imaging-order]:last-child');
+   if(row)scan(row);
   }
  });
 })();
