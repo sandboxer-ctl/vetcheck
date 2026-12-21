@@ -4373,3 +4373,51 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .diagnostic-multi-option input{width:17px;height:17px;accent-color:#8b91c8;flex:0 0 auto}
 #patientSetup .bloodwork-order .diagnostic-multi-dropdown{grid-column:1 / -2}
 </style>
+
+<script id="cageside-section-start-times-v2">
+(()=>{
+ const form=document.getElementById('patientSetupForm');if(!form)return;
+ const makeClock=(name,label)=>{
+  const wrap=document.createElement('div');wrap.className='section-start-time-control';
+  const field=document.createElement('label');field.className='section-start-time-field';
+  const caption=document.createElement('span');caption.textContent='◷  Start time';
+  const input=document.createElement('input');input.type='time';input.name=name;input.step='900';input.lang='en-US';input.setAttribute('aria-label',label+' start time');
+  field.append(caption,input);wrap.append(field);return {wrap,input};
+ };
+ const groups=[
+  {name:'diagnostics',title:'DIAGNOSTICS',section:()=>[...form.querySelectorAll('.setup-subsection-accordion')].find(x=>x.querySelector(':scope > summary strong')?.textContent.trim()==='DIAGNOSTICS'),children:()=>[...form.querySelectorAll('.diagnostic-group-accordion')].filter(x=>['BLOODWORK','IMAGING'].includes(x.querySelector(':scope > summary strong')?.textContent.trim()))},
+  {name:'treatments',title:'TREATMENTS',section:()=>[...form.querySelectorAll('.setup-subsection-accordion')].find(x=>x.classList.contains('treatment-work-section')),children:()=>[...form.querySelectorAll('.treatment-inner-accordion')].filter(x=>['FLUID ORDERS','MEDICATIONS','FLUID BALANCE'].includes(x.querySelector(':scope > summary strong')?.textContent.trim()))},
+  {name:'other',title:'OTHER',section:()=>[...form.querySelectorAll('.setup-subsection-accordion')].find(x=>x.classList.contains('treatment-other-section')),children:()=>[...form.querySelectorAll('.treatment-inner-accordion')].filter(x=>['DVM TO DO','NURSE NOTES'].includes(x.querySelector(':scope > summary strong')?.textContent.trim()))}
+ ];
+ groups.forEach(group=>{
+  const section=group.section();if(!section||section.dataset.startTimeReady)return;section.dataset.startTimeReady='1';
+  const body=section.querySelector(':scope > .setup-subsection-body');if(!body)return;
+  const master=makeClock(group.name+'SectionStartTime',group.title);
+  const apply=document.createElement('label');apply.className='section-apply-all';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=true;checkbox.name=group.name+'ApplyStartTimeToAll';apply.append(checkbox,document.createTextNode('Apply to all'));
+  const bar=document.createElement('div');bar.className='section-start-time-bar';bar.append(master.wrap,apply);body.prepend(bar);
+  const childControls=[];
+  group.children().forEach(child=>{
+   const childBody=child.querySelector(':scope > .setup-subsection-body');if(!childBody)return;
+   const title=child.querySelector(':scope > summary strong')?.textContent.trim()||group.title;
+   const clock=makeClock(group.name+title.toLowerCase().replace(/[^a-z]+/g,'')+'StartTime',title);
+   clock.wrap.classList.add('section-child-start-time');childBody.prepend(clock.wrap);childControls.push(clock);
+  });
+  const sync=()=>{
+   const shared=checkbox.checked;childControls.forEach(c=>{c.wrap.hidden=shared;if(shared&&master.input.value)c.input.value=master.input.value;});
+  };
+  checkbox.addEventListener('change',sync);
+  master.input.addEventListener('change',()=>{if(checkbox.checked)childControls.forEach(c=>c.input.value=master.input.value);});
+  sync();
+ });
+})();
+</script>
+<style id="cageside-section-start-times-style-v2">
+#patientSetup .section-start-time-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 11px;border:1px solid rgba(194,199,229,.48);border-radius:12px;background:linear-gradient(105deg,rgba(239,233,255,.46),rgba(231,244,255,.52) 55%,rgba(233,249,242,.44))}
+#patientSetup .section-start-time-field{display:flex;align-items:center;gap:10px;min-width:0;color:#65748a;font:700 11px Arial,sans-serif}
+#patientSetup .section-start-time-field input{width:130px;min-height:38px;padding:6px 9px;border:1px solid #dce4eb;border-radius:9px;background:#fff;color:#46566d;font:600 14px Arial,sans-serif}
+#patientSetup .section-apply-all{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#75839a;font:600 11px Arial,sans-serif}
+#patientSetup .section-apply-all input{width:17px;height:17px;accent-color:#9296c9}
+#patientSetup .section-child-start-time{margin:0 0 12px;padding:9px 10px;border:1px solid rgba(194,199,229,.38);border-radius:10px;background:rgba(247,249,255,.75)}
+#patientSetup .section-child-start-time[hidden]{display:none!important}
+@media(max-width:390px){#patientSetup .section-start-time-field{gap:6px;font-size:10px}#patientSetup .section-start-time-field input{width:112px}#patientSetup .section-start-time-bar{gap:7px;padding:9px}}
+</style>
