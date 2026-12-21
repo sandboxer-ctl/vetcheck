@@ -8274,8 +8274,30 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   // Enforce the requested admission-section order without changing section contents.
   const admissionGrid=root.querySelector('.setup-signalment-grid');
   if(admissionGrid){
+   // Move Patient Belongings into the patient-information accordion stack.
+   // Retain the existing selection controls and listeners; normalize the accordion shell.
+   const belongingsSection=[...root.querySelectorAll('.setup-admission-card > details.status-subsection')]
+    .find(section=>section.querySelector('select[name="belongings"]'));
+   if(belongingsSection){
+    const summary=belongingsSection.querySelector(':scope > summary');
+    const body=belongingsSection.querySelector(':scope > .status-subsection-body');
+    belongingsSection.classList.remove('status-subsection');
+    belongingsSection.classList.add('signalment-group-accordion','patient-extra-accordion');
+    belongingsSection.dataset.group='belongings';
+    if(summary){
+     summary.className='signalment-group-summary';
+     summary.replaceChildren();
+     const title=document.createElement('strong');title.textContent='PATIENT BELONGINGS';
+     const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');
+     summary.append(title,mark);
+    }
+    if(body){body.classList.remove('status-subsection-body');body.classList.add('signalment-group-body');}
+    const contactAccordion=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="family-contact"]');
+    if(contactAccordion)contactAccordion.insertAdjacentElement('beforebegin',belongingsSection);
+    else admissionGrid.append(belongingsSection);
+   }
    const orderedGroups=[
-    'patient-id','identity','age','weight','sex','species','breed','color-markings','family-contact'
+    'patient-id','identity','age','weight','sex','species','breed','color-markings','belongings','family-contact'
    ];
    orderedGroups.forEach(group=>{
     const section=admissionGrid.querySelector(':scope > .signalment-group-accordion[data-group="'+group+'"]');
