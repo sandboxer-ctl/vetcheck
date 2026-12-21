@@ -2075,8 +2075,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </div>
     </div>
    </details>
-   <details class="status-subsection location-field">
-    <summary>Location</summary>
+   <details class="status-subsection location-field" aria-label="Location">
+    <summary style="display:flex!important;visibility:visible!important;height:auto!important">Location</summary>
     <div class="status-subsection-body">
      <label class="setup-field setup-admission-select">
       <select name="admissionType" aria-label="location">
@@ -10276,7 +10276,20 @@ body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field
 </style>
 
 <style id="fetchvet-location-dropdown-visibility-fix">
-/* Match Location to Code Status: collapsed status subsection with a native select inside. */
+/* Location uses the exact Patient Status accordion pattern used by Code Status. */
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field{
+ display:block!important;width:100%!important;
+}
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field>summary{
+ display:flex!important;visibility:visible!important;min-height:44px!important;width:100%!important;
+ align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field:not([open])>.status-subsection-body{
+ display:none!important;
+}
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field[open]>.status-subsection-body{
+ display:flex!important;flex-direction:column!important;gap:10px!important;padding:0 12px 12px!important;
+}
 body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select,
 body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select select{
  display:block!important;width:100%!important;max-width:none!important;min-height:46px!important;box-sizing:border-box!important;
