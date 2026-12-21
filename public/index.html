@@ -7971,8 +7971,14 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   colorSummary.append(colorTitle,colorMark);
   const colorBody=document.createElement('div');colorBody.className='signalment-group-body';
   const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<span>Color or Markings</span><input name="coatColor" placeholder="Enter color or markings (optional)">';
-  colorBody.append(color);colorSection.append(colorSummary,colorBody);
+  color.innerHTML='<span>Color</span><select name="coatColor"><option value="" selected disabled>Select color</option><option>Black</option><option>White</option><option>Brown</option><option>Chocolate</option><option>Tan</option><option>Fawn</option><option>Cream</option><option>Gray</option><option>Blue</option><option>Silver</option><option>Red</option><option>Orange</option><option>Ginger</option><option>Yellow</option><option>Gold</option><option>Brindle</option><option>Merle</option><option>Calico</option><option>Tortoiseshell</option><option>Other</option></select>';
+  const markingsWrap=document.createElement('label');markingsWrap.className='patient-markings-check';
+  markingsWrap.innerHTML='<input type="checkbox" name="hasMarkings"><span>Markings</span>';
+  const markings=document.createElement('label');markings.className='setup-field patient-markings-description';markings.hidden=true;
+  markings.innerHTML='<span>Markings description</span><input name="coatMarkings" placeholder="Describe markings">';
+  const markingsCheck=markingsWrap.querySelector('input');
+  markingsCheck.addEventListener('change',()=>{markings.hidden=!markingsCheck.checked;if(!markingsCheck.checked)markings.querySelector('input').value='';});
+  colorBody.append(color,markingsWrap,markings);colorSection.append(colorSummary,colorBody);
   const breedAccordion=breedField.closest('.signalment-group-accordion');
   if(breedAccordion)breedAccordion.insertAdjacentElement('afterend',colorSection);
   else breedField.insertAdjacentElement('afterend',colorSection);
@@ -9261,4 +9267,22 @@ html body.setup-mode #patientSetup .signalment-sex label[for="sex"]{
 html body.setup-mode #patientSetup .signalment-sex{
  grid-template-rows:34px!important;
 }
+</style>
+
+<style id="fetchvet-color-markings-controls">
+body.setup-mode #patientSetup .patient-color-field select{
+ display:block;width:100%;min-height:44px;height:44px;box-sizing:border-box;
+ padding:10px 12px;border:1px solid #e1d6eb;border-radius:9px;
+ background:#fff;color:#51466c;font:14px Arial,Helvetica,sans-serif;
+ text-align:center;text-align-last:center;
+}
+body.setup-mode #patientSetup .patient-markings-check{
+ display:flex;align-items:center;gap:9px;margin-top:12px;
+ color:#625271;font:600 13px Arial,Helvetica,sans-serif;
+}
+body.setup-mode #patientSetup .patient-markings-check input{
+ width:18px;height:18px;accent-color:#b99bdc;margin:0;
+}
+body.setup-mode #patientSetup .patient-markings-description{margin-top:10px;}
+body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important;}
 </style>
