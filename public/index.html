@@ -2154,7 +2154,7 @@ html body.setup-mode #patientSetup .patient-extra-accordion[data-group="belongin
     <div class="status-subsection-body">
      <label class="setup-field">
       <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="None" selected>none</option><option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
+       <option value="Carrier">carrier</option><option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option><option value="None" selected>none</option>
       </select>
      </label>
      <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
@@ -7589,7 +7589,7 @@ body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{
    const picker=document.createElement('details');picker.className='belongings-picker';
    const summary=document.createElement('summary');summary.textContent='Choose Belongings';picker.append(summary);
    const menu=document.createElement('div');menu.className='belongings-picker-menu';
-   [...belongings.options].forEach(option=>{
+   [...belongings.options].filter(option=>option.value!=='None').forEach(option=>{
     const label=document.createElement('label');label.className='belongings-option-row';
     const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
     const name=document.createElement('span');name.textContent=option.textContent;
@@ -7607,6 +7607,15 @@ body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{
     });
    });
    if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
+   const noneLabel=document.createElement('label');noneLabel.className='belongings-option-row belongings-none-row';
+   const noneCheck=document.createElement('input');noneCheck.type='checkbox';noneCheck.value='None';noneCheck.checked=!![...belongings.options].find(o=>o.value==='None')?.selected;
+   const noneText=document.createElement('span');noneText.textContent='none';noneLabel.append(noneCheck,noneText);menu.append(noneLabel);
+   noneCheck.addEventListener('change',()=>{
+    const none=[...belongings.options].find(o=>o.value==='None');
+    if(noneCheck.checked)[...belongings.options].forEach(o=>o.selected=o.value==='None');
+    else if(none)none.selected=false;
+    syncBelongings();
+   });
    picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
   }
   const noneOption=belongings?[...belongings.options].find(o=>o.value==='None'):null;
@@ -7618,7 +7627,9 @@ body.setup-mode #patientSetup .patient-status-accordion-body>.status-subsection{
    if(other)other.hidden=!selected.some(o=>o.value==='Other');
    const summary=root.querySelector('.belongings-picker>summary');
    if(summary)summary.textContent=noneSelected?'none':selected.map(o=>o.textContent).join(', ')||'Choose Belongings';
-   root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{
+   const noneCheck=root.querySelector('.belongings-none-row input');
+   if(noneCheck)noneCheck.checked=noneSelected;
+   root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll):not(.belongings-none-row input)').forEach(check=>{
     const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;
    });
   };
