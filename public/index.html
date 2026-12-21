@@ -7465,22 +7465,6 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   root.dataset.admissionRefinementsReady='1';
   const species=form.elements.namedItem('species'),breed=form.elements.namedItem('breed');
   if(species){const options=[['','select species'],['Canine','canine'],['Feline','feline'],['Avian','avian'],['Exotic','exotic'],['Other','other']];species.replaceChildren(...options.map(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;if(!value){option.disabled=true;option.selected=true;}return option;}));species.value='';}
-  // The Mix/Purebred switch owns the list. Keep the requested domestic names readable.
-  const mix=()=>root.querySelector('[data-breed-type="mix"]')?.classList.contains('active');
-  const refreshBreedMode=()=>{
-   const type=root.querySelector('.breed-type-toggle'),pure=type?.querySelector('[data-breed-type="purebred"]');
-   if(pure)pure.textContent='Purebred';
-   if(!breed||!species)return;
-   if(mix()){
-    const vals=species.value==='Canine'?['Toy','Mini','Small','Medium','Large','XLarge']:species.value==='Feline'?['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']:[];
-    breed.innerHTML='<option value="" selected disabled>Select breed</option>'+vals.map(v=>'<option>'+v+'</option>').join('');
-   }else{
-    [...breed.options].forEach(option=>{const value=option.value.toLowerCase();if(!value)return;if(species.value==='Canine'&&(/mix|mixed breed|all-american|shelter|unknown|not listed/.test(value)))option.remove();if(species.value==='Feline'&&(/domestic|mixed breed|unknown|not listed/.test(value)))option.remove();});
-   }
-  };
-  root.querySelectorAll('[data-breed-type]').forEach(b=>b.addEventListener('click',()=>setTimeout(refreshBreedMode,0)));
-  species?.addEventListener('change',()=>setTimeout(refreshBreedMode,0));
-  refreshBreedMode();
   // Weight: whole number + visible decimal point + one decimal digit.
   const weight=form.elements.namedItem('weight'),control=root.querySelector('.signalment-weight .setup-weight-control');
   if(weight&&control&&!control.querySelector('.weight-parts')){
@@ -9790,12 +9774,12 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="breed"]:no
 body.setup-mode #patientSetup .patient-color-accordion:not([open])>.signalment-group-body{display:block!important;}
 body.setup-mode #patientSetup .signalment-species,
 body.setup-mode #patientSetup .signalment-breed{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;}
-body.setup-mode #patientSetup .signalment-species .species-control-row,
-body.setup-mode #patientSetup .signalment-breed .breed-control-row{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+body.setup-mode #patientSetup .signalment-species .species-control-row{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;}
 body.setup-mode #patientSetup .signalment-species select[name="species"],
 body.setup-mode #patientSetup .signalment-breed select[name="breed"],
 body.setup-mode #patientSetup .patient-color-field select[name="coatColor"]{display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding:0 12px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background-color:#fff!important;color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important;text-align:left!important;text-align-last:left!important;opacity:1!important;visibility:visible!important;}
-body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:34px!important;min-height:34px!important;max-height:34px!important;margin:0!important;}
 body.setup-mode #patientSetup .patient-color-accordion{margin-top:0!important;}
 body.setup-mode #patientSetup .patient-color-field{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
 </style>
