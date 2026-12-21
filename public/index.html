@@ -5757,3 +5757,87 @@ body.setup-mode #patientSetup .setup-admission-select select{
  box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="cageside-global-segmented-toggle-system">
+/* GLOBAL TOGGLE SYSTEM: one shared geometry, typography, and gradient treatment. */
+:root{
+ --toggle-gradient:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%);
+ --toggle-gradient-soft:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%);
+ --toggle-border:#c9c2e8;
+ --toggle-text:#51466c;
+}
+:is(
+ .setup-role-toggle,.dob-toggle,.age-unit-toggle,.vital-unit-toggle,
+ .unit-toggle,.time-toggle,.cpr-toggle,.ekg-choice,
+ .cageside-time-format,.ampm-toggle,.home-sort
+){
+ display:inline-flex!important;align-items:center!important;justify-content:stretch!important;
+ gap:2px!important;padding:2px!important;box-sizing:border-box!important;
+ border:1px solid var(--toggle-border)!important;border-radius:999px!important;
+ background:#f7f3fc!important;overflow:hidden!important;vertical-align:middle!important;
+}
+:is(
+ .setup-role-toggle,.dob-toggle,.age-unit-toggle,.vital-unit-toggle,
+ .unit-toggle,.time-toggle,.cpr-toggle,.ekg-choice,
+ .cageside-time-format,.ampm-toggle,.home-sort
+) > button,
+:is(.ekg-choice) button,
+:is(.cageside-time-format) button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-height:28px!important;height:28px!important;
+ min-width:42px!important;padding:0 10px!important;margin:0!important;
+ border:0!important;border-radius:999px!important;background:var(--toggle-gradient-soft)!important;
+ color:var(--toggle-text)!important;font-family:Arial,Helvetica,sans-serif!important;
+ font-size:11px!important;font-weight:650!important;line-height:1!important;
+ white-space:nowrap!important;box-shadow:none!important;touch-action:manipulation!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+:is(
+ .setup-role-toggle,.dob-toggle,.age-unit-toggle,.vital-unit-toggle,
+ .unit-toggle,.time-toggle,.cpr-toggle,.ekg-choice,
+ .cageside-time-format,.ampm-toggle,.home-sort
+) > button.active,
+:is(.ekg-choice) button.active,
+:is(.cageside-time-format) button.active,
+:is(.ampm-toggle) button.active,
+:is(.home-sort) button.active,
+#homePage .home-category-nav button.active{
+ background:var(--toggle-gradient)!important;border:0!important;
+ color:var(--toggle-text)!important;font-weight:750!important;
+ box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
+}
+:is(
+ .setup-role-toggle,.dob-toggle,.age-unit-toggle,.vital-unit-toggle,
+ .unit-toggle,.time-toggle,.cpr-toggle,.ekg-choice,
+ .cageside-time-format,.ampm-toggle,.home-sort
+) > button:focus-visible{
+ outline:2px solid #8f9fe5!important;outline-offset:1px!important;
+}
+/* Preserve the established compact 100 x 32 patient-admission segmented control. */
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle,
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-toggle,
+body.setup-mode #patientSetup .setup-primary-line>.setup-role-toggle,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
+ width:100px!important;min-width:100px!important;max-width:100px!important;
+ height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 100px!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-role-toggle button,
+body.setup-mode #patientSetup .dob-toggle-wrap .dob-toggle button,
+body.setup-mode #patientSetup .setup-primary-line>.setup-role-toggle button,
+body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
+ flex:1 1 50%!important;width:50%!important;min-width:0!important;max-width:50%!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;padding:0 4px!important;
+}
+#patientSetup .vital-unit-toggle{height:32px!important;min-height:32px!important;border-radius:999px!important}
+#patientSetup .vital-unit-toggle button{height:26px!important;min-height:26px!important;padding:0 9px!important}
+#homePage .home-sort{border-radius:999px!important}
+#homePage .home-sort button{height:28px!important;min-height:28px!important;border-radius:999px!important}
+#homePage .home-category-nav button.active{
+ background:var(--toggle-gradient)!important;color:var(--toggle-text)!important;
+ border-color:transparent!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
+}
+/* Time period selectors share the same gradient without changing clock dimensions. */
+#patientSetup .ampm-toggle{height:32px!important;min-height:32px!important;padding:2px!important}
+#patientSetup .ampm-toggle button{height:26px!important;min-height:26px!important}
+</style>
