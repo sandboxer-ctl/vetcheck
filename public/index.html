@@ -1929,7 +1929,7 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><label class="age-entry-single"><input name="ageYears" type="text" maxlength="16" placeholder="e.g. 8yr6mo" inputmode="text" autocomplete="off" aria-label="Enter age, for example 8 years 6 months"></label></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
+    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields"><label class="age-entry-single"><select name="ageYears" aria-label="Estimated age in years"><option value="" selected disabled>Select age</option><option value="0">0 yr</option><option value="0.5">0.5 yr</option><option value="1">1 yr</option><option value="1.5">1.5 yr</option><option value="2">2 yr</option><option value="2.5">2.5 yr</option><option value="3">3 yr</option><option value="3.5">3.5 yr</option><option value="4">4 yr</option><option value="4.5">4.5 yr</option><option value="5">5 yr</option><option value="5.5">5.5 yr</option><option value="6">6 yr</option><option value="6.5">6.5 yr</option><option value="7">7 yr</option><option value="7.5">7.5 yr</option><option value="8">8 yr</option><option value="8.5">8.5 yr</option><option value="9">9 yr</option><option value="9.5">9.5 yr</option><option value="10">10 yr</option><option value="10.5">10.5 yr</option><option value="11">11 yr</option><option value="11.5">11.5 yr</option><option value="12">12 yr</option><option value="12.5">12.5 yr</option><option value="13">13 yr</option><option value="13.5">13.5 yr</option><option value="14">14 yr</option><option value="14.5">14.5 yr</option><option value="15">15 yr</option><option value="15.5">15.5 yr</option><option value="16">16 yr</option><option value="16.5">16.5 yr</option><option value="17">17 yr</option><option value="17.5">17.5 yr</option><option value="18">18 yr</option><option value="18.5">18.5 yr</option><option value="19">19 yr</option><option value="19.5">19.5 yr</option><option value="20">20 yr</option><option value="20.5">20.5 yr</option><option value="21">21 yr</option><option value="21.5">21.5 yr</option><option value="22">22 yr</option><option value="22.5">22.5 yr</option><option value="23">23 yr</option><option value="23.5">23.5 yr</option><option value="24">24 yr</option><option value="24.5">24.5 yr</option><option value="25">25 yr</option><option value="25.5">25.5 yr</option><option value="26">26 yr</option><option value="26.5">26.5 yr</option><option value="27">27 yr</option><option value="27.5">27.5 yr</option><option value="28">28 yr</option><option value="28.5">28.5 yr</option><option value="29">29 yr</option><option value="29.5">29.5 yr</option><option value="30">30 yr</option></select></label></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><span class="sex-field-label">Sex *</span><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Repro Status</option><option value="U">Unknown</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option></select></label><input type="hidden" name="sex" required value="U"></div>
     <label class="setup-field signalment-name">Pet Name *<input name="name" required placeholder="First Name"></label>
     <label class="setup-field signalment-family">Family Name<input name="familyName" placeholder="Last Name"></label>
@@ -2556,7 +2556,7 @@ document.addEventListener('click',e=>{
  const setDobMode=known=>{dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=known;ageEstimated.value=known?'no':'yes';ageModeButtons.forEach(button=>{const active=button.dataset.ageMode===(known?'known':'estimate');button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});validateAge();};
  ageModeButtons.forEach(button=>button.addEventListener('click',()=>setDobMode(button.dataset.ageMode==='known')));
  const parseEstimatedAge=raw=>{const value=raw.trim().toLowerCase().replace(/\s+/g,'');if(/^\d+(?:\.\d+)?$/.test(value)){const years=Number(value);return Number.isFinite(years)&&years>=0&&years<=150?{valid:true,display:value+' yr'}:{valid:false};}const match=value.match(/^(?:(\d+(?:\.\d+)?)(?:y|yr|yrs|year|years))?(?:(\d+(?:\.\d+)?)(?:m|mo|mos|month|months))?$/);if(!match||(!match[1]&&!match[2]))return{valid:false};const years=Number(match[1]||0),months=Number(match[2]||0);if(years>150||months>=12||(years===150&&months>0))return{valid:false};return{valid:true,display:(match[1]?match[1]+'yr':'')+(match[2]?match[2]+'mo':'')};};const validateAge=()=>{ageYears.setCustomValidity('');dobInputs.forEach(x=>x.setCustomValidity(''));if(dobKnown.value==='yes'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else{dobAgeResult.textContent='';const parsed=parseEstimatedAge(ageYears.value);ageYears.setCustomValidity(parsed.valid?'':'Enter age like 8yr6mo (months 0–11).');}};
- [...dobInputs,ageYears].forEach(x=>x.addEventListener('input',validateAge));setDobMode(false);
+ [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});setDobMode(false);
  form.addEventListener('submit',e=>{e.preventDefault();validateAge();if(!cprValue.value){document.getElementById('setupStatus').textContent='Select CPR status (Yes or No).';cprButtons[0]?.focus();return;}['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
 })();
 </script>
@@ -8160,5 +8160,83 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  min-height:44px!important;max-height:44px!important;margin:0!important;
  padding:0 12px!important;box-sizing:border-box!important;
  font:400 14px/1.2 Arial,Helvetica,sans-serif!important;
+}
+</style>
+
+
+<style id="fetchvet-patient-info-spacing-symmetry-final">
+/* One consistent spacing and control rhythm across patient information. */
+body.setup-mode #patientSetup .signalment-group-accordion>.signalment-group-body{
+ display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;gap:12px!important;
+ padding:14px!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion>.signalment-group-body>.setup-field{
+ width:100%!important;min-width:0!important;max-width:none!important;
+ margin:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion .setup-field>input,
+body.setup-mode #patientSetup .signalment-group-accordion .setup-field>select,
+body.setup-mode #patientSetup .signalment-group-accordion .setup-field .sex-status-select,
+body.setup-mode #patientSetup .signalment-group-accordion .setup-field .species-control-row select,
+body.setup-mode #patientSetup .signalment-group-accordion .setup-field .breed-control-row select{
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;align-items:stretch!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
+ display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field input{
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:auto 44px!important;align-items:end!important;
+ gap:8px 10px!important;width:100%!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-field-label{
+ grid-column:1/-1!important;grid-row:1!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle,
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ grid-row:2!important;width:100%!important;min-width:0!important;
+ height:44px!important;min-height:44px!important;margin:0!important;
+ align-self:stretch!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{
+ grid-column:1!important;display:flex!important;align-items:stretch!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button{
+ flex:1 1 50%!important;height:44px!important;min-height:44px!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ grid-column:2!important;display:block!important;font-size:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-row{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+ gap:10px!important;align-items:stretch!important;width:100%!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-row .age-mode-toggle{
+ width:104px!important;min-width:104px!important;height:44px!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .estimated-age-fields,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-single{
+ display:block!important;width:100%!important;min-width:0!important;
+ height:44px!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age-entry-single select{
+ display:block!important;width:100%!important;min-width:0!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ box-sizing:border-box!important;
 }
 </style>
