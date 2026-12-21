@@ -3758,6 +3758,30 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 }
 </style>
 
+
+<style id="vitals-clock-visible-time">
+/* Keep the actual selected time readable instead of letting the select collapse or clip. */
+#patientSetup .vitals-bulk-start .vital-time-text,
+#patientSetup .vital-start-time .vital-time-text{
+ display:block!important;
+ flex:0 0 112px!important;
+ width:112px!important;min-width:112px!important;max-width:112px!important;
+ height:40px!important;min-height:40px!important;
+ padding:5px 8px!important;
+ appearance:auto!important;-webkit-appearance:menulist!important;
+ background:#fff!important;color:#263849!important;
+ font-family:Arial,sans-serif!important;font-size:17px!important;
+ font-weight:700!important;line-height:1.2!important;
+ opacity:1!important;text-align:center!important;
+}
+#patientSetup .vitals-bulk-start .vital-time-control,
+#patientSetup .vital-start-time .vital-time-control{
+ display:flex!important;align-items:center!important;
+ min-height:48px!important;width:max-content!important;max-width:100%!important;
+ padding:4px 7px!important;gap:7px!important;
+}
+</style>
+
 </body>
 </html>
 
