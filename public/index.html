@@ -10184,7 +10184,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    assigned.add(new Option('Admitting DVM','same'));
    assigned.add(new Option('Other DVM','other'));
    assigned.value='same';
-   const assignedName=make('input',{type:'text',name:'dvm',placeholder:'Currently in Charge','aria-label':'Currently in Charge',class:'team-entry'});
+   const assignedName=make('input',{type:'text',name:'dvm',placeholder:'Name','aria-label':'Name',class:'team-entry'});
    assignedName.hidden=true;
    assignedName.disabled=true;
    const syncAssigned=()=>{
