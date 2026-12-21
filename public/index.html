@@ -2087,26 +2087,24 @@ document.addEventListener('click',e=>{
  [...form.querySelectorAll(':scope > .setup-card:not(.setup-treatments-card)')].forEach(card=>wrapCard(card,false));
  const treatments=form.querySelector(':scope > .setup-treatments-card');
  if(treatments){
-  const diagnostics=treatments.querySelector(':scope > .treatment-subsection');
-  if(diagnostics){
-   const vitals=diagnostics.querySelector(':scope > .diagnostic-vitals');
-   if(vitals){
-    const vitalsAccordion=wrapGroup(vitals,'VITALS','diagnostic-vitals-accordion');
-    const bp=vitalsAccordion?.querySelector('.bp-details');
-    if(bp&&!bp.closest('details')){
-     const bpSummary=document.createElement('summary');bpSummary.className='setup-nested-summary bp-settings-summary';
-     const bpTitle=document.createElement('strong');bpTitle.textContent='BP DETAILS';bpSummary.append(bpTitle,mark('setup-nested-mark'));
-     const bpBody=document.createElement('div');bpBody.className='setup-nested-body bp-settings-body';
-     bp.replaceWith(bpBody);bpBody.append(bp);
-     const bpAccordion=document.createElement('details');bpAccordion.className='bp-settings-accordion';bpAccordion.open=false;
-     bpBody.before(bpAccordion);bpAccordion.append(bpSummary,bpBody);
-    }
+  const diagnostics=[...treatments.querySelectorAll(':scope > .treatment-subsection')].find(section=>section.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='DIAGNOSTICS');
+  const vitalsSection=[...treatments.querySelectorAll(':scope > .treatment-subsection')].find(section=>section.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='VITALS');
+  const vitals=vitalsSection?.querySelector(':scope > .diagnostic-vitals');
+  if(vitals){
+   const bp=vitals.querySelector('.bp-details');
+   if(bp&&!bp.closest('details')){
+    const bpSummary=document.createElement('summary');bpSummary.className='setup-nested-summary bp-settings-summary';
+    const bpTitle=document.createElement('strong');bpTitle.textContent='BP DETAILS';bpSummary.append(bpTitle,mark('setup-nested-mark'));
+    const bpBody=document.createElement('div');bpBody.className='setup-nested-body bp-settings-body';
+    bp.replaceWith(bpBody);bpBody.append(bp);
+    const bpAccordion=document.createElement('details');bpAccordion.className='bp-settings-accordion';bpAccordion.open=false;
+    bpBody.before(bpAccordion);bpAccordion.append(bpSummary,bpBody);
    }
-   [...diagnostics.querySelectorAll(':scope > .diagnostic-group')].forEach(group=>{
-    const heading=group.querySelector(':scope > .diagnostic-group-title');
-    wrapGroup(group,heading?.textContent?.trim()||'DIAGNOSTICS','diagnostic-group-accordion');
-   });
   }
+  if(diagnostics)[...diagnostics.querySelectorAll(':scope > .diagnostic-group')].forEach(group=>{
+   const heading=group.querySelector(':scope > .diagnostic-group-title');
+   wrapGroup(group,heading?.textContent?.trim()||'DIAGNOSTICS','diagnostic-group-accordion');
+  });
   treatments.querySelectorAll(':scope > .treatment-subsection').forEach(section=>{
    const head=section.querySelector(':scope > .treatment-subhead');if(!head||section.tagName==='DETAILS')return;
    const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
@@ -3409,7 +3407,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  }
  // Vitals and diagnostic subsections.
  form.querySelectorAll('.diagnostic-vitals').forEach(node=>{
-  if(node.tagName!=='DETAILS')convert(node,'VITALS','nested',node.querySelector(':scope > .diagnostic-group-title, :scope > .setup-field-label'));
+  const standalone=node.closest('.treatment-subsection')?.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='VITALS';
+  if(node.tagName!=='DETAILS'&&!standalone)convert(node,'VITALS','nested',node.querySelector(':scope > .diagnostic-group-title, :scope > .setup-field-label'));
  });
  form.querySelectorAll('.diagnostic-group').forEach(node=>{
   if(node.tagName!=='DETAILS'){
