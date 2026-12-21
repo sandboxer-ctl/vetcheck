@@ -10247,3 +10247,13 @@ body.setup-mode #patientSetup .patient-color-accordion .patient-markings-descrip
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description{display:grid!important;grid-column:1 / -1!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;}
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description textarea{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
 </style>
+
+<style id="fetchvet-reproductive-label-capitalization-final">
+/* Override the later global lowercase rule on reproductive controls. Source labels are already title-cased. */
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button,
+body.setup-mode #patientSetup .signalment-sex .sex-status-select,
+body.setup-mode #patientSetup .signalment-sex .sex-status-select option {
+  text-transform: none !important;
+  -webkit-text-transform: none !important;
+}
+</style>
