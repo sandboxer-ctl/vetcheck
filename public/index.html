@@ -10369,8 +10369,9 @@ body.setup-mode #patientSetup select[name="admissionType"] option{
 
 <style id="patient-status-final-toggle">
 /* Keep the Current Status label beside the shared pill-style segmented toggle. */
-body.setup-mode #patientSetup .patient-status-final{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
-body.setup-mode #patientSetup .patient-status-final-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c;white-space:nowrap}
+body.setup-mode #patientSetup .patient-status-final{display:flex!important;flex-direction:row!important;direction:ltr!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:10px!important;margin:14px 0 2px;padding:0;border:0;border-radius:0;background:transparent}
+body.setup-mode #patientSetup .patient-status-final .patient-status-toggle{order:1!important;flex:0 0 auto!important}
+body.setup-mode #patientSetup .patient-status-final .patient-status-final-label{order:2!important;display:inline-block!important;flex:0 0 auto!important;font-size:11px;font-weight:800;letter-spacing:.08em;color:#51466c;white-space:nowrap}
 body.setup-mode #patientSetup .patient-status-toggle{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:none!important;gap:2px!important;margin:0!important;padding:2px!important;border:1px solid #e3d6ef!important;border-radius:999px!important;background:#f9f5fc!important;overflow:hidden!important;vertical-align:middle}
 body.setup-mode #patientSetup .patient-status-toggle button{flex:0 0 auto!important;min-width:0!important;height:27px!important;min-height:27px!important;padding:4px 11px!important;border:0!important;border-radius:999px!important;white-space:nowrap!important;background:transparent!important;color:#78628d!important;font:inherit!important;font-size:11px!important;font-weight:650!important}
 body.setup-mode #patientSetup .patient-status-toggle button.active{background:linear-gradient(105deg,#e8dcfa 0%,#d9dcfa 48%,#cce8fb 100%)!important;border-color:#c4c9ef!important;color:#51466c!important;font-weight:800!important}
