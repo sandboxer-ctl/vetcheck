@@ -6615,7 +6615,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  const groups=[
   {title:'AGE',nodes:['.signalment-age'],area:'age'},
   {title:'PATIENT NAME',nodes:['.signalment-name','.signalment-family'],area:'identity'},
-  {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
+  {title:'CURRENT WT',nodes:['.signalment-weight'],area:'weight'},
   {title:'SEX',nodes:['.signalment-sex'],area:'sex'},
   {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
   {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
@@ -6887,5 +6887,20 @@ body.setup-mode #patientSetup .signalment-group-summary .setup-accordion-mark{
  body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggle{
   flex-basis:132px!important;width:132px!important;min-width:132px!important;max-width:132px!important;
  }
+}
+</style>
+
+<style id="subsection-chevron-right-alignment">
+body.setup-mode #patientSetup .signalment-group-summary{
+ display:flex!important;justify-content:space-between!important;
+ align-items:center!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary>strong{
+ flex:0 1 auto!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 22px!important;width:22px!important;height:22px!important;
+ margin-left:auto!important;
 }
 </style>
