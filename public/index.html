@@ -3282,23 +3282,36 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
  const fields=[...root.querySelectorAll('input[type="time"][name^="vital"][name$="StartTime"],input[type="time"][name="vitalsBulkStartTime"]')];
- const parse=(raw,period)=>{const v=String(raw||'').trim().toUpperCase();const m=v.match(/^(\d{1,2})(?::(\d{1,2}))?\\s*(AM|PM)?$/);if(!m)return null;const h=Number(m[1]),min=Number(m[2]||0);if(h<1||h>12||min>59)return null;return {h,min,p:m[3]||period||'AM'};};
- const makeSwitch=(initial)=>{const box=document.createElement('span');box.className='ampm-switch';box.setAttribute('role','group');box.setAttribute('aria-label','AM or PM');let current=initial||'AM';const buttons={};['AM','PM'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='ampm-option';b.textContent=p;b.setAttribute('aria-pressed',String(p===current));b.addEventListener('click',()=>{current=p;sync();box.dispatchEvent(new CustomEvent('periodchange'));});buttons[p]=b;box.append(b);});function sync(){Object.entries(buttons).forEach(([p,b])=>{b.classList.toggle('active',p===current);b.setAttribute('aria-pressed',String(p===current));});}return {box,get:()=>current,set:p=>{current=p;sync();}};};
- const wrap=(input)=>{const box=document.createElement('span');box.className='vital-time-control';const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label',input.getAttribute('aria-label')||'Start time');text.add(new Option('Time',''));for(let h=1;h<=12;h++){for(let m of [0,15,30,45])text.add(new Option(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'),String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')));}let initial='AM';let selected='';if(input.value){const [hh,mm]=input.value.split(':').map(Number);initial=hh>=12?'PM':'AM';selected=(hh%12||12)+':'+String(mm).padStart(2,'0');}text.value=selected;const sw=makeSwitch(initial);input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');input.parentNode.insertBefore(box,input);box.append(text,sw.box,input);
- const sync=()=>{if(!text.value){input.value='';return;}const [h,m]=text.value.split(':').map(Number);const hour=(h%12)+(sw.get()==='PM'?12:0);input.value=String(hour).padStart(2,'0')+':'+String(m).padStart(2,'0');input.dispatchEvent(new Event('change',{bubbles:true}));};
- text.addEventListener('change',sync);sw.box.addEventListener('periodchange',sync);
- input._vitalTime={text,period:sw,get value(){return input.value;},set:(value)=>{if(!value){text.value='';input.value='';return;}const match=value.match(/^(\d{2}):(\d{2})$/);if(!match)return;const h=Number(match[1]);sw.set(h>=12?'PM':'AM');text.value=String(h%12||12).padStart(2,'0')+':'+match[2];input.value=value;}};
+ const makeSwitch=(initial,values,cls,label,onChange)=>{
+  const box=document.createElement('span');box.className=cls;box.setAttribute('role','group');box.setAttribute('aria-label',label);
+  let current=initial;const buttons={};
+  values.forEach(value=>{const btn=document.createElement('button');btn.type='button';btn.className=cls+'-option';btn.textContent=value;btn.setAttribute('aria-pressed',String(value===current));btn.addEventListener('click',()=>{current=value;sync();onChange?.(current);});buttons[value]=btn;box.append(btn);});
+  function sync(){Object.entries(buttons).forEach(([value,btn])=>{btn.classList.toggle('active',value===current);btn.setAttribute('aria-pressed',String(value===current));});}
+  return {box,get:()=>current,set:value=>{current=value;sync();}};
+ };
+ const wrap=(input)=>{
+  const box=document.createElement('span');box.className='vital-time-control';
+  const text=document.createElement('select');text.className='vital-time-text';text.setAttribute('aria-label','Start time');
+  let mode='12h',period='AM';
+  const current24=()=>{if(!text.value)return '';const [h,m]=text.value.split(':').map(Number);return String(mode==='24h'?h:(h%12)+(period==='PM'?12:0)).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+  const setFrom24=value=>{if(!value){text.value='';return;}const [h,m]=value.split(':').map(Number);period=h>=12?'PM':'AM';text.value=mode==='24h'?String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'):String(h%12||12).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+  const populate=()=>{const previous=current24();text.replaceChildren(new Option('Select time',''));const start=mode==='24h'?0:1,end=mode==='24h'?23:12;for(let h=start;h<=end;h++){for(const m of [0,15,30,45]){const value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text.add(new Option(value,value));}}setFrom24(previous);};
+  if(input.value){const [h,m]=input.value.split(':').map(Number);period=h>=12?'PM':'AM';}
+  const ampm=makeSwitch(period,['AM','PM'],'ampm-switch','AM or PM',()=>sync());
+  const format=makeSwitch(mode,['12h','24h'],'time-format-switch','12 or 24 hour time',next=>{mode=next;populate();ampm.box.hidden=mode==='24h';sync();});
+  const initial=input.value||'';input.type='hidden';input.removeAttribute('step');input.removeAttribute('lang');input.classList.add('vital-time-value');
+  box.append(text,ampm.box,format.box,input);input.parentNode.insertBefore(box,input);
+  populate();if(initial)setFrom24(initial);ampm.box.hidden=mode==='24h';
+  function sync(){const value=current24();if(!value){input.value='';return;}input.value=value;input.dispatchEvent(new Event('change',{bubbles:true}));}
+  text.addEventListener('change',sync);
+  input._vitalTime={text,period:ampm,format,get value(){return input.value;},set:value=>{setFrom24(value);ampm.set(period);sync();}};
  };
  fields.forEach(wrap);
- // Place each individual start-time control at the right edge of its vital row.
- fields.filter(x=>x.name!=='vitalsBulkStartTime').forEach(input=>{const row=input.closest('.vital-measure');const label=input.closest('.vital-start-time');if(row&&label)row.append(label);});
- const bulk=root.querySelector('[name="vitalsBulkStartTime"]');
- const applyAll=root.querySelector('#applyVitalsStartTime');
- const individual=fields.filter(x=>x!==bulk);
- const syncMode=()=>{const shared=!!applyAll?.checked;individual.forEach(x=>{const label=x.closest('.vital-start-time');if(label)label.hidden=shared;});if(shared&&bulk?._vitalTime?.value){individual.forEach(x=>x._vitalTime?.set(bulk.value));}};
+ fields.filter(x=>x.name!=='vitalsBulkStartTime').forEach(input=>{const row=input.closest('.vital-measure'),label=input.closest('.vital-start-time');if(row&&label)row.append(label);});
+ const bulk=root.querySelector('[name="vitalsBulkStartTime"]'),applyAll=root.querySelector('#applyVitalsStartTime'),individual=fields.filter(x=>x!==bulk);
+ const syncMode=()=>{const shared=!!applyAll?.checked;individual.forEach(x=>{const label=x.closest('.vital-start-time');if(label)label.hidden=shared;});if(shared&&bulk?._vitalTime?.value)individual.forEach(x=>x._vitalTime?.set(bulk.value));};
  applyAll?.addEventListener('change',syncMode);
- bulk?._vitalTime?.text?.addEventListener('input',()=>{if(applyAll?.checked)individual.forEach(x=>x._vitalTime?.set(bulk.value));});
- bulk?._vitalTime?.box?.addEventListener('periodchange',()=>{if(applyAll?.checked)individual.forEach(x=>x._vitalTime?.set(bulk.value));});
+ bulk?._vitalTime?.text?.addEventListener('change',()=>{if(applyAll?.checked)individual.forEach(x=>x._vitalTime?.set(bulk.value));});
  syncMode();
 })();
 </script>
@@ -3800,6 +3813,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 }
 </style>
 
+
+<style id="vitals-12-24-hour-toggle">
+#patientSetup .vital-time-control{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
+#patientSetup .time-format-switch{display:inline-flex!important;flex:0 0 auto!important;gap:2px!important;padding:2px!important;border:1px solid #dce5ec!important;border-radius:8px!important;background:#f1f5f8!important}
+#patientSetup .time-format-switch-option{min-width:34px!important;height:28px!important;padding:3px 5px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#718292!important;font:700 10px Arial,sans-serif!important}
+#patientSetup .time-format-switch-option.active{background:#fff!important;color:#356f99!important;box-shadow:0 1px 2px rgba(35,63,82,.14)!important}
+#patientSetup .ampm-switch[hidden]{display:none!important}
+#patientSetup .vital-time-text{flex:0 0 124px!important;width:124px!important;min-width:124px!important;max-width:124px!important}
+</style>
 </body>
 </html>
 
