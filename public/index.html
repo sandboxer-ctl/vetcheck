@@ -10041,7 +10041,56 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const bottom=make('div',{class:'family-address-bottom'});bottom.append(city,state,zip);
    addressGroup.append(bottom);
    grid.append(subsection('Address',addressGroup));
-   familyBody.append(grid);
+
+   // Multiple family contacts; exactly one may be marked primary.
+   const contactList=make('div',{class:'family-contact-list'});
+   let contactCount=0;
+   const bindContact=(contact,index)=>{
+    contact.dataset.contactIndex=String(index);
+    contact.querySelectorAll('input').forEach(input=>{
+     const base=input.dataset.baseName||input.name;
+     input.dataset.baseName=base;
+     if(base==='primaryFamilyContact'){
+      input.name='primaryFamilyContact';
+      input.value=String(index);
+      input.addEventListener('change',updatePrimaryVisibility);
+     }else{
+      input.name=base+'['+index+']';
+      input.value='';
+     }
+    });
+    contact.querySelectorAll('.family-add-button').forEach(button=>{
+     button.addEventListener('click',()=>{
+      const list=button.parentElement.querySelector('.family-repeat-list');
+      const row=list?.querySelector('.family-repeat-row');
+      if(!row)return;
+      const copy=row.cloneNode(true);
+      copy.querySelectorAll('input').forEach(input=>input.value='');
+      list.append(copy);
+     });
+    });
+   };
+   const updatePrimaryVisibility=()=>{
+    const selected=contactList.querySelector('.family-primary-row input[type="checkbox"]:checked');
+    contactList.querySelectorAll('.family-primary-row').forEach(row=>{
+     const check=row.querySelector('input');
+     row.hidden=!!selected&&check!==selected;
+    });
+   };
+   const addContact=(source)=>{
+    const card=source?source.cloneNode(true):grid;
+    const index=contactCount++;
+    const heading=make('div',{class:'family-contact-entry-title'},'Contact '+(index+1));
+    const entry=make('section',{class:'family-contact-entry'});
+    entry.append(heading,card);
+    contactList.append(entry);
+    bindContact(card,index);
+    updatePrimaryVisibility();
+   };
+   addContact(null);
+   const addContactButton=make('button',{type:'button',class:'family-add-button family-add-contact-button','aria-label':'Add another contact'},'+');
+   addContactButton.addEventListener('click',()=>addContact(contactList.querySelector('.family-contact-grid')));
+   familyBody.append(contactList,addContactButton);
   }
 
   // Care team: only admitting DVM is required. Other roles default to the admitting DVM.
@@ -10299,4 +10348,12 @@ html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button[d
 html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button[data-breed-type="purebred"] {
   text-transform: capitalize !important;
 }
+</style>
+
+<style id="fetchvet-family-multiple-contacts">
+body.setup-mode #patientSetup .family-contact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+body.setup-mode #patientSetup .family-contact-entry{min-width:0;width:100%;padding:10px;border:1px solid #e6deed;border-radius:12px;background:#fff}
+body.setup-mode #patientSetup .family-contact-entry-title{font:600 13px Arial,Helvetica,sans-serif;color:#675579;margin:0 0 8px}
+body.setup-mode #patientSetup .family-primary-row[hidden]{display:none!important}
+body.setup-mode #patientSetup .family-add-contact-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:10px auto 0!important;font-size:22px!important;line-height:1!important}
 </style>
