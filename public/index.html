@@ -1596,6 +1596,18 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  #patientSetup .diagnostic-group-title>.cageside-section-start-time{gap:7px!important;padding:8px!important}
 }
 </style>
+<style id="fetchvet-diagnostics-shared-clock-layout-v2">
+#patientSetup .diagnostic-group>.cageside-section-start-time{
+ display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+ gap:10px!important;width:100%!important;margin:8px 0 12px!important;padding:10px!important;
+ border:1px solid rgba(194,181,222,.48)!important;border-radius:12px!important;
+ background:linear-gradient(105deg,rgba(245,241,251,.94),rgba(239,233,248,.86) 55%,rgba(248,246,252,.92))!important;
+}
+#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-field{flex:1 1 auto!important;min-width:0!important}
+#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-controls{width:100%!important;max-width:230px!important}
+#patientSetup .diagnostic-group>.cageside-section-start-time .cageside-start-time-apply{padding-bottom:8px!important}
+@media(max-width:520px){#patientSetup .diagnostic-group>.cageside-section-start-time{gap:7px!important;padding:8px!important}}
+</style>
 </head>
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -4407,6 +4419,186 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  background:linear-gradient(105deg,rgba(245,241,251,.94),rgba(239,233,248,.86) 55%,rgba(248,246,252,.92))!important;
 }
 </style>
+<script id="cageside-start-time-controls-v4">
+(()=>{
+ const root=document.getElementById('patientSetup'),form=document.getElementById('patientSetupForm');
+ if(!root||!form||form.dataset.startTimeV4)return;form.dataset.startTimeV4='1';
+ let mode='12h';
+ const timeOptions=()=>{
+  const out=[];
+  for(let h=0;h<24;h++)for(let m=0;m<60;m+=15){
+   const hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0');
+   const label=mode==='24h'?hh+':'+mm:(String(h%12||12).padStart(2,'0')+':'+mm);
+   out.push({value:hh+':'+mm,label,period:h<12?'AM':'PM'});
+  }
+  return out;
+ };
+ const addClock=(host,name,label,fieldName=name)=>{
+  if(!host||host.querySelector('[data-start-time-name="'+name+'"]'))return null;
+  const field=document.createElement('div');field.className='cageside-start-time-field';field.dataset.startTimeName=name;
+  const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷  Start time';caption.htmlFor=name+'Picker';
+  const controls=document.createElement('div');controls.className='cageside-start-time-controls';
+  const picker=document.createElement('select');picker.id=name+'Picker';picker.className='cageside-start-time-picker';picker.setAttribute('aria-label',label+' start time');
+  const period=document.createElement('button');period.type='button';period.className='cageside-start-time-period';period.textContent='AM';period.setAttribute('aria-label','Switch AM or PM');
+  const value=document.createElement('input');value.type='hidden';value.name=fieldName;
+  const refresh=()=>{
+   const old=value.value;picker.replaceChildren(new Option('Select',''));
+   timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
+   if(old){picker.value=old.slice(0,2)+':'+old.slice(3);period.textContent=Number(old.slice(0,2))>=12?'PM':'AM';}
+   period.hidden=mode==='24h';
+  };
+  const sync=()=>{
+   if(!picker.value){value.value='';return;}
+   let [h,m]=picker.value.split(':').map(Number);
+   if(mode==='12h'){h=(h%12)+(period.textContent==='PM'?12:0);}
+   value.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+   value.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  picker.addEventListener('change',sync);
+  period.addEventListener('click',()=>{period.textContent=period.textContent==='AM'?'PM':'AM';sync();});
+  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
+  field._refresh=refresh;field._value=value;return field;
+ };
+ window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
+ const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
+ const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection, :scope > .treatment-other-inner > .treatment-subsection')];
+ const ensureGroup=(section,key,childSpecs)=>{
+  if(!section)return;
+  const head=section.querySelector(':scope > .treatment-subhead');
+  const host=document.createElement('div');host.className='cageside-section-start-time';host.dataset.startGroup=key;
+  if(head)head.insertAdjacentElement('afterend',host);else section.prepend(host);
+  const master=addClock(host,key+'SectionStartTime',key+' section');
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));host.append(applyWrap);
+  const children=[];
+  childSpecs.forEach(spec=>{
+   if(!spec.host)return;
+   const field=addClock(spec.host,spec.name,spec.label);if(field){field.classList.add('cageside-subsection-start-time');children.push(field);}
+  });
+  const sync=()=>{
+   children.forEach(field=>{
+    field.hidden=apply.checked;
+    if(apply.checked&&master?._value?.value){field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;}
+   });
+  };
+  apply.addEventListener('change',sync);
+  master?._value?.addEventListener('change',()=>{
+   if(apply.checked)children.forEach(field=>{field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;});
+  });
+  sync();
+ };
+ // Vitals: mirror the proven Diagnostics shared clock and Apply to all interaction.
+ const vitalsSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='VITALS');
+ if(vitalsSection&&!vitalsSection.querySelector('[data-start-group="vitals"]')){
+  vitalsSection.querySelector('.vitals-bulk-start')?.remove();
+  vitalsSection.querySelectorAll('.vital-start-time').forEach(label=>{
+   label.querySelector('.vital-time-control')?.remove();
+   label.remove();
+  });
+  const measures=[...vitalsSection.querySelectorAll('.vital-measure')];
+  const specs=measures.map((measure,index)=>{
+   const frequency=measure.querySelector(':scope > .vital-frequency');
+   const raw=(measure.querySelector('.vital-name')?.textContent||('Vital'+index)).trim().split(/\\s+/)[0];
+   const name=raw.replace(/[^a-z0-9]/gi,'')||('Vital'+index);
+   return {host:frequency||measure,name:'vitals'+name+'StartTime',label:raw};
+  });
+  ensureGroup(vitalsSection,'vitals',specs);
+ }
+ // Diagnostics: independent Apply to all clocks for Bloodwork and Imaging.
+ const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
+ const configureRows=(host,key,list,selector,label)=>{
+  if(!host||!list)return;
+  // Reuse only a fully initialized group. Remove stale placeholder groups left by older builds.
+  let group=host.querySelector(':scope > [data-start-group="'+key+'"]');
+  if(group&&!group.querySelector('.cageside-start-time-field')){group.remove();group=null;}
+  if(group)return;
+  group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
+  const master=addClock(group,key+'SectionStartTime',label);
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.insertAdjacentElement('afterend',group);
+  let index=0;
+  const attach=row=>{
+   if(!row||row.dataset['clock_'+key]==='1')return;
+   const backing=row.querySelector(selector);if(!backing)return;
+   row.dataset['clock_'+key]='1';
+   const field=addClock(row,key+'Order'+(++index)+'StartTime',label,backing.name||key+'StartTime');
+   if(!field)return;
+   field.classList.add('cageside-individual-start-time');
+   const originalLabel=backing.closest('label');if(originalLabel)originalLabel.hidden=true;else backing.hidden=true;
+   const set=value=>{field._value.value=value||'';const picker=field.querySelector('select');if(picker)picker.value=value||'';backing.value=value||'';};
+   field._set=set;
+   field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
+   if(apply.checked&&master?._value?.value)set(master._value.value);
+  };
+  const sync=()=>{
+   list.querySelectorAll(':scope > *').forEach(attach);
+   list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{
+    field.hidden=apply.checked;
+    if(apply.checked&&master?._value?.value)field._set?.(master._value.value);
+   });
+  };
+  apply.addEventListener('change',sync);
+  master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
+  const observer=new MutationObserver(sync);observer.observe(list,{childList:true,subtree:true});
+  sync();
+ };
+ if(diagnostics){
+  const bloodGroup=diagnostics.querySelector('.diagnostic-group');
+  const imageGroup=diagnostics.querySelectorAll('.diagnostic-group')[1];
+  if(bloodGroup)configureRows(bloodGroup.querySelector('.diagnostic-group-title'),'bloodwork',bloodGroup.querySelector('#bloodworkOrderList'),'input[name="bloodworkStartTime"]','Bloodwork');
+  if(imageGroup)configureRows(imageGroup.querySelector('.diagnostic-group-title'),'imaging',imageGroup.querySelector('#imagingOrderList'),'input[name="imagingStartTime"]','Imaging');
+ }
+ // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
+ const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
+ if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
+  const head=fluidSection.querySelector(':scope > .treatment-subhead');
+  const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup='fluidorders';
+  const master=addClock(group,'fluidordersSectionStartTime','Fluid Orders');
+  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
+  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='fluidordersApplyStartTimeToAll';
+  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.append(group);
+  const lists=[...fluidSection.querySelectorAll('.fluid-order-list')];let index=0;
+  const attach=row=>{
+   if(!row||row.classList.contains('fluid-order-seed')||row.dataset.fluidordersClock==='1')return;
+   const kind=row.classList.contains('ivf-order')?'ivf':row.classList.contains('cri-order')?'cri':'sq';
+   const backing=row.querySelector('input[name="'+kind+'StartTime"]');if(!backing)return;
+   row.dataset.fluidordersClock='1';
+   const field=addClock(row,'fluidordersOrder'+(++index)+'StartTime','Fluid '+kind.toUpperCase(),backing.name);
+   if(!field)return;field.classList.add('cageside-individual-start-time');
+   backing.closest('label')?.setAttribute('hidden','');
+   const set=value=>{field._value.value=value||'';const p=field.querySelector('select');if(p)p.value=value||'';backing.value=value||'';};
+   field._set=set;field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
+   if(apply.checked&&master?._value?.value)set(master._value.value);
+  };
+  const sync=()=>{lists.forEach(list=>list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach));lists.forEach(list=>list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);}));};
+  apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
+  const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
+ }
+ const medicationSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='MEDICATIONS');
+ if(medicationSection){
+  const list=medicationSection.querySelector('#setupMedications');
+  if(list)configureRows(medicationSection.querySelector(':scope > .treatment-subhead'),'medications',list,'[data-key="startTime"]','Medications');
+ }
+ const otherSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>x.classList.contains('treatment-other-section'));
+ if(otherSection){
+  const list=otherSection.querySelector('#setupTreatments');
+  if(list)configureRows(otherSection.querySelector(':scope > .treatment-subhead'),'other',list,'[data-key="startTime"]','Other');
+ }
+ // Keep all existing order-level start times visible and selectable.
+ form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
+ const intro=root.querySelector('.setup-intro');
+ if(intro){
+  let toggle=intro.querySelector('.cageside-time-format');
+  if(!toggle){toggle=document.createElement('div');toggle.className='cageside-time-format';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');intro.append(toggle);}
+  const draw=()=>{
+   toggle.replaceChildren();
+   ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',()=>{mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
+  };draw();
+ }
+})();
+</script>
 </body>
 </html>
 <style id="cageside-treatment-sections-match-vitals-v1">
@@ -4580,186 +4772,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 
 
 
-<script id="cageside-start-time-controls-v4">
-(()=>{
- const root=document.getElementById('patientSetup'),form=document.getElementById('patientSetupForm');
- if(!root||!form||form.dataset.startTimeV4)return;form.dataset.startTimeV4='1';
- let mode='12h';
- const timeOptions=()=>{
-  const out=[];
-  for(let h=0;h<24;h++)for(let m=0;m<60;m+=15){
-   const hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0');
-   const label=mode==='24h'?hh+':'+mm:(String(h%12||12).padStart(2,'0')+':'+mm);
-   out.push({value:hh+':'+mm,label,period:h<12?'AM':'PM'});
-  }
-  return out;
- };
- const addClock=(host,name,label,fieldName=name)=>{
-  if(!host||host.querySelector('[data-start-time-name="'+name+'"]'))return null;
-  const field=document.createElement('div');field.className='cageside-start-time-field';field.dataset.startTimeName=name;
-  const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷  Start time';caption.htmlFor=name+'Picker';
-  const controls=document.createElement('div');controls.className='cageside-start-time-controls';
-  const picker=document.createElement('select');picker.id=name+'Picker';picker.className='cageside-start-time-picker';picker.setAttribute('aria-label',label+' start time');
-  const period=document.createElement('button');period.type='button';period.className='cageside-start-time-period';period.textContent='AM';period.setAttribute('aria-label','Switch AM or PM');
-  const value=document.createElement('input');value.type='hidden';value.name=fieldName;
-  const refresh=()=>{
-   const old=value.value;picker.replaceChildren(new Option('Select',''));
-   timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
-   if(old){picker.value=old.slice(0,2)+':'+old.slice(3);period.textContent=Number(old.slice(0,2))>=12?'PM':'AM';}
-   period.hidden=mode==='24h';
-  };
-  const sync=()=>{
-   if(!picker.value){value.value='';return;}
-   let [h,m]=picker.value.split(':').map(Number);
-   if(mode==='12h'){h=(h%12)+(period.textContent==='PM'?12:0);}
-   value.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-   value.dispatchEvent(new Event('change',{bubbles:true}));
-  };
-  picker.addEventListener('change',sync);
-  period.addEventListener('click',()=>{period.textContent=period.textContent==='AM'?'PM':'AM';sync();});
-  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();
-  field._refresh=refresh;field._value=value;return field;
- };
- window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
- const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
- const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection, :scope > .treatment-other-inner > .treatment-subsection')];
- const ensureGroup=(section,key,childSpecs)=>{
-  if(!section)return;
-  const head=section.querySelector(':scope > .treatment-subhead');
-  const host=document.createElement('div');host.className='cageside-section-start-time';host.dataset.startGroup=key;
-  if(head)head.insertAdjacentElement('afterend',host);else section.prepend(host);
-  const master=addClock(host,key+'SectionStartTime',key+' section');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));host.append(applyWrap);
-  const children=[];
-  childSpecs.forEach(spec=>{
-   if(!spec.host)return;
-   const field=addClock(spec.host,spec.name,spec.label);if(field){field.classList.add('cageside-subsection-start-time');children.push(field);}
-  });
-  const sync=()=>{
-   children.forEach(field=>{
-    field.hidden=apply.checked;
-    if(apply.checked&&master?._value?.value){field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;}
-   });
-  };
-  apply.addEventListener('change',sync);
-  master?._value?.addEventListener('change',()=>{
-   if(apply.checked)children.forEach(field=>{field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;});
-  });
-  sync();
- };
- // Vitals: mirror the proven Diagnostics shared clock and Apply to all interaction.
- const vitalsSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='VITALS');
- if(vitalsSection&&!vitalsSection.querySelector('[data-start-group="vitals"]')){
-  vitalsSection.querySelector('.vitals-bulk-start')?.remove();
-  vitalsSection.querySelectorAll('.vital-start-time').forEach(label=>{
-   label.querySelector('.vital-time-control')?.remove();
-   label.remove();
-  });
-  const measures=[...vitalsSection.querySelectorAll('.vital-measure')];
-  const specs=measures.map((measure,index)=>{
-   const frequency=measure.querySelector(':scope > .vital-frequency');
-   const raw=(measure.querySelector('.vital-name')?.textContent||('Vital'+index)).trim().split(/\\s+/)[0];
-   const name=raw.replace(/[^a-z0-9]/gi,'')||('Vital'+index);
-   return {host:frequency||measure,name:'vitals'+name+'StartTime',label:raw};
-  });
-  ensureGroup(vitalsSection,'vitals',specs);
- }
- // Diagnostics: independent Apply to all clocks for Bloodwork and Imaging.
- const diagnostics=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='DIAGNOSTICS');
- const configureRows=(host,key,list,selector,label)=>{
-  if(!host||!list)return;
-  // Reuse only a fully initialized group. Remove stale placeholder groups left by older builds.
-  let group=host.querySelector(':scope > [data-start-group="'+key+'"]');
-  if(group&&!group.querySelector('.cageside-start-time-field')){group.remove();group=null;}
-  if(group)return;
-  group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup=key;
-  const master=addClock(group,key+'SectionStartTime',label);
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);host.append(group);
-  let index=0;
-  const attach=row=>{
-   if(!row||row.dataset['clock_'+key]==='1')return;
-   const backing=row.querySelector(selector);if(!backing)return;
-   row.dataset['clock_'+key]='1';
-   const field=addClock(row,key+'Order'+(++index)+'StartTime',label,backing.name||key+'StartTime');
-   if(!field)return;
-   field.classList.add('cageside-individual-start-time');
-   const originalLabel=backing.closest('label');if(originalLabel)originalLabel.hidden=true;else backing.hidden=true;
-   const set=value=>{field._value.value=value||'';const picker=field.querySelector('select');if(picker)picker.value=value||'';backing.value=value||'';};
-   field._set=set;
-   field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
-   if(apply.checked&&master?._value?.value)set(master._value.value);
-  };
-  const sync=()=>{
-   list.querySelectorAll(':scope > *').forEach(attach);
-   list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{
-    field.hidden=apply.checked;
-    if(apply.checked&&master?._value?.value)field._set?.(master._value.value);
-   });
-  };
-  apply.addEventListener('change',sync);
-  master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
-  const observer=new MutationObserver(sync);observer.observe(list,{childList:true,subtree:true});
-  sync();
- };
- if(diagnostics){
-  const bloodGroup=diagnostics.querySelector('.diagnostic-group');
-  const imageGroup=diagnostics.querySelectorAll('.diagnostic-group')[1];
-  if(bloodGroup)configureRows(bloodGroup.querySelector('.diagnostic-group-title'),'bloodwork',bloodGroup.querySelector('#bloodworkOrderList'),'input[name="bloodworkStartTime"]','Bloodwork');
-  if(imageGroup)configureRows(imageGroup.querySelector('.diagnostic-group-title'),'imaging',imageGroup.querySelector('#imagingOrderList'),'input[name="imagingStartTime"]','Imaging');
- }
- // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
- const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
- if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
-  const head=fluidSection.querySelector(':scope > .treatment-subhead');
-  const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup='fluidorders';
-  const master=addClock(group,'fluidordersSectionStartTime','Fluid Orders');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='fluidordersApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.append(group);
-  const lists=[...fluidSection.querySelectorAll('.fluid-order-list')];let index=0;
-  const attach=row=>{
-   if(!row||row.classList.contains('fluid-order-seed')||row.dataset.fluidordersClock==='1')return;
-   const kind=row.classList.contains('ivf-order')?'ivf':row.classList.contains('cri-order')?'cri':'sq';
-   const backing=row.querySelector('input[name="'+kind+'StartTime"]');if(!backing)return;
-   row.dataset.fluidordersClock='1';
-   const field=addClock(row,'fluidordersOrder'+(++index)+'StartTime','Fluid '+kind.toUpperCase(),backing.name);
-   if(!field)return;field.classList.add('cageside-individual-start-time');
-   backing.closest('label')?.setAttribute('hidden','');
-   const set=value=>{field._value.value=value||'';const p=field.querySelector('select');if(p)p.value=value||'';backing.value=value||'';};
-   field._set=set;field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
-   if(apply.checked&&master?._value?.value)set(master._value.value);
-  };
-  const sync=()=>{lists.forEach(list=>list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach));lists.forEach(list=>list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);}));};
-  apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
-  const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
- }
- const medicationSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='MEDICATIONS');
- if(medicationSection){
-  const list=medicationSection.querySelector('#setupMedications');
-  if(list)configureRows(medicationSection.querySelector(':scope > .treatment-subhead'),'medications',list,'[data-key="startTime"]','Medications');
- }
- const otherSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>x.classList.contains('treatment-other-section'));
- if(otherSection){
-  const list=otherSection.querySelector('#setupTreatments');
-  if(list)configureRows(otherSection.querySelector(':scope > .treatment-subhead'),'other',list,'[data-key="startTime"]','Other');
- }
- // Keep all existing order-level start times visible and selectable.
- form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
- const intro=root.querySelector('.setup-intro');
- if(intro){
-  let toggle=intro.querySelector('.cageside-time-format');
-  if(!toggle){toggle=document.createElement('div');toggle.className='cageside-time-format';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');intro.append(toggle);}
-  const draw=()=>{
-   toggle.replaceChildren();
-   ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',()=>{mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
-  };draw();
- }
-})();
-</script>
+
 <style id="cageside-start-time-controls-v4-style">
 #patientSetup .setup-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
 #patientSetup .cageside-time-format{display:flex!important;flex:0 0 auto!important;gap:3px!important;padding:3px!important;border:1px solid #dfe6ed!important;border-radius:10px!important;background:linear-gradient(120deg,#edf4ff,#eef8ff)!important}
