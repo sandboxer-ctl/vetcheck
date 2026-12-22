@@ -11028,45 +11028,31 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
 }
 </style>
 
-<style id="fetchvet-care-plan-team-parity">
-/* Keep every direct treatment subsection on the same measured Patient Name inset. */
-body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > details.treatment-subsection,
-body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-subsection {
-  display: block !important;
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  min-width: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  box-sizing: border-box !important;
-}
-body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > details.treatment-subsection > .setup-subsection-body {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-</style>
-
 <style id="fetchvet-care-plan-spacing-parity-final">
+/* Use the same 12px content inset and border-box sizing as Patient Name and Care Team. */
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 14px !important;
-  margin: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 10px !important;
-  box-sizing: border-box !important;
+  padding: 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > * {
-  margin: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection > .setup-subsection-body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 </style>
