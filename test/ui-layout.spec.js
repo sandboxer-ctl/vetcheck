@@ -284,7 +284,7 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
     expect(inlineLayout.monthsLabel.left).toBeGreaterThanOrEqual(inlineLayout.months.right);
     const ageBodyBottom = await age.locator('.signalment-group-body').evaluate(el => el.getBoundingClientRect().bottom);
     for (const rect of [inlineLayout.years, inlineLayout.months, inlineLayout.yearsLabel, inlineLayout.monthsLabel]) {
-      expect(Math.abs(rect.top - inlineLayout.years.top)).toBeLessThanOrEqual(1);
+      expect(Math.abs((rect.top + rect.height / 2) - (inlineLayout.years.top + inlineLayout.years.height / 2))).toBeLessThanOrEqual(1);
       expect(rect.bottom).toBeLessThanOrEqual(ageBodyBottom);
     }
 
