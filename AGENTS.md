@@ -1,7 +1,7 @@
 # fetchvet — AI engineering handoff
 
 > Read this file before inspecting, editing, testing, or deploying this repository.
-> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `28030fa2353c6e98a5e25078862148da154852c8`; subsequent commits on this branch add documentation and quality checks, not UI changes. Always re-fetch the branch head before editing.
+> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `62d59632394161c359d54b61e38060112c22a9e7`; subsequent commits on this branch add documentation and quality checks. Always re-fetch before editing. Always re-fetch the branch head before editing.
 
 ## 1. Mission and product boundaries
 
@@ -32,13 +32,13 @@ This repository is unusually small and the UI is concentrated in one large file.
 
 - `server.js` serves `public/`, returns JSON from `/health`, and falls back to `public/index.html`.
 - `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test`, and `npm run audit:ui` as `node scripts/audit-ui.js`.
-- The inspected `public/index.html` contains 11,165 lines and approximately 771 KB of source.
-- The inspected file contains 254 `<style>` tags, 31 `<script>` tags, 326 unique element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
+- The inspected `public/index.html` contains 11,070 lines and 765,836 characters of source.
+- The inspected file contains 254 `<style>` tags, 30 `<script>` tags, 325 element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
 - The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
-- There are 9,215 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
-- There are 25 style blocks and 1 script block after the closing `</html>` tag. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
+- There are 9,170 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
+- There are 25 style blocks after the closing `</html>` tag and no script blocks after it. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
 - No duplicate IDs were detected in the inspected snapshot. The new test suite checks this on every run.
-- The Patient Care Plan OTHER markup is absent in this snapshot, but 18 stale selector/script references remain. The audit reports this as a warning; do not assume the removal is complete.
+- The Patient Care Plan OTHER markup, selectors, accordion script, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
 
 ## 3. Current architecture and navigation model
 
@@ -156,9 +156,9 @@ Do not combine these phases into one giant pull request.
 ## 10. Verified repository snapshot
 
 - Repository: `sandboxer-ctl/vetcheck`
-- Inspected branch: `page-one-care-plan-visibility-parity`
-- Inspected commit: `28030fa2353c6e98a5e25078862148da154852c8`
-- Inspected `public/index.html` blob: `455877b31153800df61a1841b29176ee28b0d651`
+- Inspected branch: `fetchvet-ui-quality-foundation`
+- Inspected application source commit: `62d59632394161c359d54b61e38060112c22a9e7`
+- Inspected `public/index.html` blob: `3528cb3e05ae0668379444368af275de5e5eaaa1`
 - The branch may move. Always re-fetch before editing.
 
 
