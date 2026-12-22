@@ -1,1 +1,13 @@
-{"name":"cageside","version":"1.0.0","private":true,"scripts":{"start":"node server.js"},"dependencies":{"express":"4.21.2"}}
+{
+  "name": "cageside",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "audit:ui": "node scripts/audit-ui.js"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
