@@ -1883,11 +1883,6 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 @media(prefers-reduced-motion:reduce){.species-sound-bubble,.species-sound-bubble.sound-pop{animation:none!important}}
 @media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
 </style>
-<style id="fetchvet-belongings-option-descriptions">
-body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row{display:grid!important;grid-template-columns:16px minmax(72px,auto) minmax(0,1fr)!important;align-items:center!important;gap:9px!important;width:100%!important}
-body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description{width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;padding:6px 9px!important;border:1px solid #ded5e9!important;border-radius:8px!important;background:#fff!important;font-size:12px!important}
-body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .belongings-description[hidden]{display:none!important}
-</style>
 <style id="fetchvet-main-accordion-subtitle-hide">
 body.setup-mode #patientSetup summary.setup-accordion-head p,
 body.setup-mode #patientSetup summary.setup-accordion-head small,
@@ -2099,13 +2094,24 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
    <details class="status-subsection">
     <summary>belongings</summary>
     <div class="status-subsection-body">
-     <label class="setup-field">
-      <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
+     <div class="setup-field patient-belongings-field">
+      <select name="belongings" aria-label="patient belongings" multiple size="1">
+       <option value="Collar">collar</option>
+       <option value="Leash">leash</option>
+       <option value="Harness">harness</option>
+       <option value="Carrier/Crate">carrier / crate</option>
+       <option value="Bedding/Blanket">bedding / blanket</option>
+       <option value="Toy">toy</option>
+       <option value="Food">food</option>
+       <option value="Treats">treats</option>
+       <option value="Medications">medications</option>
+       <option value="Medical Records">medical records</option>
+       <option value="Personal Items">personal items</option>
+       <option value="Unknown">unknown</option>
+       <option value="Other">other</option>
       </select>
-     </label>
-     <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
-     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
+      <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="describe other belongings"></label>
+     </div>
     </div>
    </details>
   </section>
@@ -7458,12 +7464,6 @@ body.setup-mode #patientSetup .status-code-location-row .cpr-toggle button{flex:
 body.setup-mode #patientSetup .discharge-toggle{display:flex!important;width:132px!important;max-width:100%!important}
 body.setup-mode #patientSetup .discharge-toggle button{flex:1 1 0!important}
 body.setup-mode #patientSetup .discharge-fields{display:flex;flex-direction:column;gap:10px}
-body.setup-mode #patientSetup .belongings-picker{position:relative;width:100%}
-body.setup-mode #patientSetup .belongings-picker>summary{display:flex;align-items:center;min-height:44px;padding:9px 34px 9px 12px;border:1px solid #ded5e9;border-radius:10px;background:#fff;color:#51466c;cursor:pointer}
-body.setup-mode #patientSetup .belongings-picker-menu{display:flex;flex-direction:column;gap:10px;padding:12px;margin-top:5px;border:1px solid #ded5e9;border-radius:10px;background:#fff}
-body.setup-mode #patientSetup .belongings-picker-menu label{display:flex;align-items:center;gap:8px}
-body.setup-mode #patientSetup .belongings-picker-menu input{width:16px!important;height:16px!important;min-height:16px!important}
-body.setup-mode #patientSetup select[name="belongings"]{display:none!important}
 body.setup-mode #patientSetup .discharge-fields[hidden]{display:none!important}
 body.setup-mode #patientSetup .discharge-checklist{display:flex;flex-direction:column;gap:8px}
 body.setup-mode #patientSetup .discharge-checklist label,.belongings-select-all{display:flex;align-items:center;gap:8px;color:#51466c;font-size:12px}
@@ -7496,27 +7496,17 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   // location is shown beside Code Status; preserve the existing Other-location field.
   const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
   location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
-  // Belongings multi-select, select-all, and custom Other text.
-  const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
-  if(belongings){
-   const picker=document.createElement('details');picker.className='belongings-picker';
-   const summary=document.createElement('summary');summary.textContent='Choose Belongings';picker.append(summary);
-   const menu=document.createElement('div');menu.className='belongings-picker-menu';
-   [...belongings.options].forEach(option=>{
-    const label=document.createElement('label');label.className='belongings-option-row';
-    const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
-    const name=document.createElement('span');name.textContent=option.textContent;
-    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional Description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
-    label.append(check,name,description);menu.append(label);
-    check.addEventListener('change',()=>{option.selected=check.checked;description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();});
-   });
-   if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
-   picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
-  }
-  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose Belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
-  belongings?.addEventListener('change',syncBelongings);
-  all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
-  syncBelongings();
+  // Native multi-select belongings control with a conditional Other description.
+  const belongings=form.elements.namedItem('belongings');
+  const belongingsOther=root.querySelector('.belongings-other-wrap');
+  const belongingsOtherInput=form.elements.namedItem('belongingsOther');
+  const syncBelongingsOther=()=>{
+   const showOther=[...(belongings?.selectedOptions||[])].some(option=>option.value==='Other');
+   if(belongingsOther)belongingsOther.hidden=!showOther;
+   if(!showOther&&belongingsOtherInput)belongingsOtherInput.value='';
+  };
+  belongings?.addEventListener('change',syncBelongingsOther);
+  syncBelongingsOther();
   // Always show one blank order when Bloodwork or Imaging is first opened.
   const seed=(listId,templateId,selector)=>{
    const list=root.querySelector('#'+listId),template=root.querySelector('#'+templateId);
