@@ -280,7 +280,9 @@ test('AGE estimate fields start blank with dash placeholders and months allow 0â
       const ml = months.parentElement.querySelector('span').getBoundingClientRect();
       return { years: y.toJSON(), months: m.toJSON(), yearsLabel: yl.toJSON(), monthsLabel: ml.toJSON() };
     });
-    expect(inlineLayout.years.width).toBe(50);
+    expect(inlineLayout.years.width).toBe(44);
+    expect(inlineLayout.years.height).toBe(40);
+    expect(inlineLayout.months.height).toBe(40);
     expect(inlineLayout.months.width).toBe(44);
     expect(inlineLayout.yearsLabel.left).toBeGreaterThanOrEqual(inlineLayout.years.right);
     expect(inlineLayout.monthsLabel.left).toBeGreaterThanOrEqual(inlineLayout.months.right);
