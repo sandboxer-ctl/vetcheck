@@ -243,7 +243,7 @@ test('patient name shows two stacked full-width prompt-only inputs', async ({ pa
   expect(Math.abs(layout.pet.width - layout.family.width)).toBeLessThanOrEqual(1);
 });
 
-test('AGE estimate defaults months to zero and limits months to 0–12', async ({ page }) => {
+test('AGE estimate fields start blank with dash placeholders and months allow 0–12', async ({ page }) => {
   for (const width of mobileWidths) {
     await openAdmission(page, width);
     const age = page.locator('#patientSetup details.signalment-group-accordion[data-group="age"]');
@@ -254,7 +254,9 @@ test('AGE estimate defaults months to zero and limits months to 0–12', async (
     await expect(years).toBeVisible();
     await expect(months).toBeVisible();
     await expect(years).toHaveValue('');
-    await expect(months).toHaveValue('0');
+    await expect(months).toHaveValue('');
+    await expect(years).toHaveAttribute('placeholder', '-');
+    await expect(months).toHaveAttribute('placeholder', '-');
     await expect(years).toHaveAttribute('inputmode', 'numeric');
     await expect(years).toHaveAttribute('pattern', '[0-9]*');
     await expect(years).toHaveAttribute('maxlength', '2');
