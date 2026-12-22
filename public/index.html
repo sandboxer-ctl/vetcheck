@@ -8038,12 +8038,16 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   const control=weight.querySelector('.setup-weight-control'),units=weight.querySelector('.weight-unit-row');
   if(control&&units){control.prepend(units);}
  }
- // Rename and move the complete Care Team accordion to its own section after Patient Status.
+ // Exchange the complete Patient Status and Patient Information section positions.
+ const infoCard=root.querySelector('.setup-patient-info-card');
+ const statusCard=root.querySelector('.setup-admission-card');
+ if(infoCard&&statusCard)infoCard.insertAdjacentElement('beforebegin',statusCard);
+ // Keep Patient Care Team after both sections.
  const team=root.querySelector('.setup-team-accordion');
  if(team){
   const title=team.querySelector('.signalment-group-summary strong');if(title)title.textContent='PATIENT CARE TEAM';
-  const statusCard=root.querySelector('.setup-admission-card');
-  if(statusCard)statusCard.insertAdjacentElement('afterend',team);
+  const infoCard=root.querySelector('.setup-patient-info-card');
+  if(infoCard)infoCard.insertAdjacentElement('afterend',team);
   const wrap=team.querySelector('.setup-team-wrap');
   const heading=wrap?.querySelector('.setup-team-heading');if(heading)heading.remove();
   const teamGrid=wrap?.querySelector('.setup-team');
