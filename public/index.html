@@ -2130,36 +2130,12 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>STATUS</h2></div></div>
-   <details class="status-subsection patient-current-status">
-    <summary>CURRENT STATUS</summary>
-    <div class="status-subsection-body">
-   <div class="patient-status-final" aria-label="Patient status">
-    <span class="patient-status-final-label">CURRENTLY</span>
-    <label class="patient-status-select-wrap">
-     <select name="patientStatus" aria-label="Current patient status">
-      <option value="admitted">Admitted</option>
-      <option value="waiting" selected>Waiting</option>
-      <option value="discharged">Discharged</option>
-     </select>
-    </label>
-    <label class="patient-waiting-reason-wrap" hidden>
-     <span class="patient-waiting-for-label">FOR</span>
-     <select name="waitingReason" aria-label="Waiting reason">
-      <option value="" disabled>Select one</option>
-      <option value="admission">Admission</option>
-      <option value="discharge">Discharge</option>
-      <option value="treatment" selected>Treatment</option>
-     </select>
-    </label>
-   </div>
-    </div>
-   </details>
-   <details class="status-subsection">
-    <summary>Code Status</summary>
+   <details class="status-subsection cpr-status-subsection">
+    <summary>CPR OR DNR</summary>
     <div class="status-subsection-body">
      <div class="setup-field setup-cpr-field">
       <div class="setup-primary-line">
-       <span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status">
+       <span class="setup-role-toggle cpr-toggle" role="group" aria-label="CPR or DNR">
         <button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button>
         <button type="button" data-cpr-status="no" aria-pressed="false">DNR</button>
        </span>
@@ -2167,6 +2143,20 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
       </div>
       <input type="hidden" name="cprStatus" value="unknown">
      </div>
+    </div>
+   </details>
+   <details class="status-subsection progress-update-subsection">
+    <summary>PROGRESS UPDATE</summary>
+    <div class="status-subsection-body">
+     <label class="progress-update-select-wrap">
+      <select name="progressUpdate" aria-label="Progress update">
+       <option value="waiting_for_treatment" data-keep-lowercase="true" selected>waiting for treatment</option>
+       <option value="preparing_for_admission" data-keep-lowercase="true">preparing for admission</option>
+       <option value="ready_for_discharge" data-keep-lowercase="true">ready for discharge</option>
+       <option value="in_limbo" data-keep-lowercase="true">in limbo</option>
+       <option value="unknown" data-keep-lowercase="true">unknown</option>
+      </select>
+     </label>
     </div>
    </details>
    <details class="status-subsection location-field" aria-label="Location">
@@ -10201,20 +10191,6 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(otherSection.details);
   }
 
-  const patientStatusSelect=root.querySelector('select[name="patientStatus"]');
-  const waitingReasonWrap=root.querySelector('.patient-waiting-reason-wrap');
-  const waitingReasonSelect=root.querySelector('select[name="waitingReason"]');
-  if(patientStatusSelect&&!patientStatusSelect.dataset.bound){
-   patientStatusSelect.dataset.bound='1';
-   const syncWaitingReason=()=>{
-    const isWaiting=patientStatusSelect.value==='waiting';
-    if(waitingReasonWrap)waitingReasonWrap.hidden=!isWaiting;
-    if(!isWaiting&&waitingReasonSelect)waitingReasonSelect.value='';
-   };
-   patientStatusSelect.addEventListener('change',syncWaitingReason);
-   syncWaitingReason();
-  }
-
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
   const cap=value=>{const v=String(value||'');return v? v.charAt(0).toUpperCase()+v.slice(1):v;};
   const normalize=scope=>{
@@ -11493,6 +11469,19 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.sig
 }
 </style>
 
+
+<style id="fetchvet-progress-update-native-select">
+body.setup-mode #patientSetup .progress-update-select-wrap{display:block!important;width:100%!important;min-width:0!important;margin:0!important}
+body.setup-mode #patientSetup .progress-update-subsection select[name="progressUpdate"]{
+ display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ box-sizing:border-box!important;padding:0 8px!important;margin:0!important;
+ border:1px solid #d7c9e8!important;border-radius:10px!important;
+ background:#fff!important;color:#51466c!important;
+ font:inherit!important;font-size:12px!important;font-weight:650!important;
+}
+</style>
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
