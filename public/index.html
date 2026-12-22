@@ -11051,24 +11051,6 @@ body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-b
   box-sizing: border-box;
 }
 
-/* One readable text size throughout the app. Weight and color carry hierarchy.
-   Keep the approved reproductive-status accordion and intentional hidden labels unchanged. */
-html body:not(#fv-text-size-never-1):not(#fv-text-size-never-2) {
-  font-family: var(--fv-font-family) !important;
-  font-size: var(--fv-text-size) !important;
-  line-height: var(--fv-line-height) !important;
-}
-html body:not(#fv-text-size-never-1):not(#fv-text-size-never-2) *:not(.vital-start-time):not(.signalment-group-accordion[data-group="sex"]):not(.signalment-group-accordion[data-group="sex"] *):not(.signalment-group-accordion[data-group="identity"] .setup-field):not(.signalment-group-accordion[data-group="identity"] .signalment-name):not(.signalment-group-accordion[data-group="identity"] .signalment-family):not(.sex-status-select-label) {
-  font-family: var(--fv-font-family) !important;
-  font-size: var(--fv-text-size) !important;
-  line-height: var(--fv-line-height) !important;
-}
-html body #patientSetup .signalment-group-accordion[data-group="sex"] {
-  font-family: var(--fv-font-family) !important;
-  font-size: 12px !important;
-  line-height: 1.4 !important;
-}
-
 /* Normalize every admission accordion header without touching reproductive-status body controls. */
 html body #patientSetup summary.signalment-group-summary,
 html body #patientSetup summary.signalment-group-summary strong,
@@ -11087,6 +11069,40 @@ html body #patientSetup .treatment-vitals-section > .treatment-subhead {
   letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
 }
+</style>
+
+<style id="fetchvet-patient-name-stacked-final">
+/* Only the PATIENT NAME layout changes here. Preserve native sizing everywhere else. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:10px!important;
+ width:100%!important;
+ padding:12px!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body > .signalment-name,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body > .signalment-family{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:column!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body > .signalment-name input,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body > .signalment-family input{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .name-field-label{display:none!important;}
 </style>
 </body>
 </html>
