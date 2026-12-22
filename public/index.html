@@ -7694,6 +7694,11 @@ body.setup-mode #patientSetup .sex-gender-toggle>button{
  display:flex!important;align-items:center!important;justify-content:center!important;
  text-align:center!important;
 }
+/* Patient Information placeholders are left-aligned within their existing fields. */
+body.setup-mode #patientSetup .setup-patient-info-card input::placeholder,
+body.setup-mode #patientSetup .setup-patient-info-card textarea::placeholder{
+ text-align:left!important;
+}
 </style>
 
 
