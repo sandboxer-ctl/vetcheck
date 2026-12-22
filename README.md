@@ -1,32 +1,51 @@
-# Cageside
+# fetchvet
 
-Private, iPhone-optimized veterinary ICU treatment sheet.
+iPhone-first veterinary patient-care interface.
 
-## Current features
+## Read this first
 
-- Email magic-link authentication with an explicit authorized-email allowlist.
-- Patient records with a flag displayed to the left of the patient name.
-- Time-column ICU sheet for observations. Measurements are blank until entered.
-- Treatment orders with dose/instructions directly beneath the order name.
-- Clickable IVF/CRI rate entry; the latest recorded mL/hr rate is shown in light blue.
-- Time-stamped nursing notes shown as light-blue pulse cards that open on tap.
-- Shift handoff summary and print layout.
-- Supabase Row Level Security and owner-scoped patient data.
+- AI coding agents must read [AGENTS.md](./AGENTS.md) before editing, testing, or deploying.
+- The application UI is primarily in `public/index.html`. It contains the screen markup, CSS, and client-side JavaScript.
+- `server.js` is a small Express server that serves `public/` and exposes `/health`.
+- The current browser application source does **not** initialize a Supabase client and does **not** call a patient-data API. Do not claim that this UI is authenticated, synced, or saving real patient records.
+- Supabase resources exist separately, but the agreed sequence is to finish and approve the UI using non-production data first. Only then may the user authorize a separate integration phase.
+- Page One is patient admission / Patient Information. The ICU Sheet is a separate workspace. Do not confuse the two or invent URL fragments to navigate between them.
 
-## Run locally
+## Local development
 
-`npm install && npm start`
+Requirements: Node.js 22 or later.
 
-The server listens on `PORT` (default 3000) and exposes `/health` for deployment health checks.
+```sh
+npm install
+npm start
+```
 
-## Supabase setup
+The server listens on `PORT` (default `3000`) and exposes `/health`.
 
-The browser uses the project's publishable key only. Never place a Supabase service-role or secret key in browser code. Auth access is restricted by `public.authorized_users`; the app checks `is_authorized_cageside_user()` and every patient-data table has owner-scoped RLS.
+## Quality checks
 
-Add the deployed Railway hostname to Supabase Authentication's allowed redirect URLs and set the site URL to that hostname. Email magic links must be enabled. Add authorized email addresses to `public.authorized_users` through an administrator-controlled channel.
+```sh
+npm test
+npm run audit:ui
+npm run test:e2e
+```
 
-## Deployment
+- `npm test` runs source-integrity and regression checks.
+- `npm run audit:ui` reports legacy CSS/document-structure debt without rewriting files.
+- `npm run test:e2e` runs Chromium and WebKit browser checks at iPhone viewport widths. It compares the PATIENT NAME accordion edges with VITALS, DIAGNOSTICS, and IMAGING, and checks horizontal overflow.
+- GitHub Actions runs these checks on this branch and pull requests.
+- A passing build or health check is not visual QA. Do not claim a UI change is correct without browser evidence.
 
-Railway service: `cageside-web`. The repository must be granted to Railway's GitHub App before Railway can deploy this private repository. Configure the service source as `sandboxer-ctl/vetcheck`, branch `main`.
+## Current known technical debt
 
-Clinical documentation is a recordkeeping aid, not a substitute for the medical record or clinician verification. Verify all orders, doses, fluid rates, and entries before clinical use.
+- The main HTML file still contains many inline style blocks and inline scripts.
+- Twenty-five style blocks remain after the closing HTML element.
+- The stylesheet cascade contains more than 9,000 `!important` declarations.
+- The source has been given baseline integrity and browser-layout tests, but it has not yet completed a full CSS/JavaScript modularization or a full typography migration.
+- The root CSS now defines shared design tokens. Legacy component styles still contain explicit font sizes and spacing values; uniform typography and spacing are not yet fully migrated.
+
+Do not fix this debt by appending another arbitrary override. Trace the complete selector and DOM path, make a minimal structural correction, and extend the regression tests.
+
+## Product and clinical safety
+
+Use the product name `fetchvet` in user-facing text. This interface supports veterinary patient-care workflows; clinical decisions and entries must remain under qualified staff review. Do not invent diagnoses, treatment plans, doses, or clinical facts.
