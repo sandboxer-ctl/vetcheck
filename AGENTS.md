@@ -1,7 +1,7 @@
 # fetchvet — AI engineering handoff
 
 > Read this file before inspecting, editing, testing, or deploying this repository.
-> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `5c0ef5204716b922184f4adb0e68b78c11872d31`; subsequent commits on this branch add documentation and quality checks. Always re-fetch before editing. Always re-fetch the branch head before editing.
+> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `2be8f675c1ef8b68614b446fd962ee34b247da71`; subsequent commits on this branch add documentation and quality checks. Always re-fetch the branch head before editing.
 
 ## 1. Mission and product boundaries
 
@@ -33,11 +33,11 @@ This repository is unusually small and the UI is concentrated in one large file.
 ### Runtime facts verified from source
 
 - `server.js` serves `public/`, returns JSON from `/health`, and falls back to `public/index.html`.
-- `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test`, `npm run audit:ui` as `node scripts/audit-ui.js`, and `npm run test:e2e` as `playwright test`.
-- The inspected `public/index.html` contains 11,070 lines and 765,799 characters of source.
+- `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test test/ui-invariants.test.js`, `npm run audit:ui` as `node scripts/audit-ui.js`, and `npm run test:e2e` as `playwright test`.
+- The inspected `public/index.html` contains 11,073 lines and 766,336 characters of source.
 - The inspected file contains 254 `<style>` tags, 30 `<script>` tags, 76 actual HTML element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
 - The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
-- There are 9,170 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
+- There are 9,174 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
 - There are 25 style blocks after the closing `</html>` tag and no script blocks after it. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
 - No duplicate HTML IDs were detected. The new test suite checks this on every run using parsed tag boundaries rather than matching arbitrary `id=` text in scripts and data attributes.
 - The Patient Care Plan OTHER markup, selectors, accordion scripts, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
@@ -71,9 +71,11 @@ This repository is unusually small and the UI is concentrated in one large file.
 
 Treat these as design invariants, not suggestions:
 
-- Use one shared font family and one shared type-size token across the interface. The user's requirement is uniform text sizing; establish hierarchy with weight, color, and spacing rather than arbitrary font-size changes.
+- Use one shared font family and one shared type-size token across the interface. The user requires equal text sizing; establish hierarchy with weight and color, not arbitrary font-size changes.
+- The root CSS tokens now define `--fv-font-family`, `--fv-text-size: 14px`, `--fv-line-height: 1.4`, `--fv-page-gutter: 20px`, `--fv-page-gutter-mobile: 14px`, `--fv-section-gap: 10px`, `--fv-card-padding: 14px`, `--fv-nested-right-inset: 22px`, `--fv-control-height: 44px`, and `--fv-card-radius: 12px`. The body base font uses the family, size, and line-height tokens.
+- This is only the token foundation: legacy component rules still contain explicit font sizes. Do not claim all visible text is uniform until those declarations have been migrated and browser-tested.
 - Do not introduce tiny helper text. Keep controls and labels readable on iPhone.
-- Use one spacing scale and one shared page gutter. Proposed baseline tokens for a deliberate system-wide normalization: 8px small gap, 12px standard inner gap, 16px section/card padding; 12px mobile page gutter and 20px wider-screen gutter. Confirm these against approved screenshots before applying globally.
+- Use the shared spacing tokens above. Do not introduce one-off margins, widths, or padding values without a measured reason.
 - Apply `box-sizing: border-box` consistently.
 - Every card and accordion header must fit inside its parent content box. Child width must never exceed the parent content width. No negative-margin or `calc(100% + Npx)` width compensation.
 - PATIENT NAME is the geometry reference for the VITALS, DIAGNOSTICS, and IMAGING boxes. Their left and right edges must match PATIENT NAME within 1 CSS pixel at 320, 375, 390, 402, and 430 CSS-pixel viewport widths.
@@ -113,7 +115,7 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 
 - Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.
 - Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.
-- Run `npm run test:e2e` to launch the app in Chromium and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it also checks horizontal overflow.
+- Run `npm run test:e2e` to launch the app in Chromium and WebKit and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it also checks horizontal overflow.
 - GitHub Actions runs source tests, responsive browser tests, and the audit on pushes to this branch and pull requests.
 - Passing source checks do not prove clinical workflow correctness, accessibility, or visual behavior outside the tested viewports. Browser evidence is required before claiming a UI fix works.
 
@@ -162,7 +164,7 @@ Do not combine these phases into one giant pull request.
 
 - Repository: `sandboxer-ctl/vetcheck`
 - Inspected branch: `fetchvet-ui-quality-foundation`
-- Inspected application source commit: `5c0ef5204716b922184f4adb0e68b78c11872d31`
+- Inspected application source commit: `2be8f675c1ef8b68614b446fd962ee34b247da71`
 - Inspected `public/index.html` blob: `49d59a09a1880df3c91fc712c4e28de669cc449d`
 - The branch may move. Always re-fetch before editing.
 
