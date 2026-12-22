@@ -30,7 +30,7 @@ npm run audit:ui
 npm run test:e2e
 ```
 
-- `npm test` runs source-integrity and regression checks.
+- `npm test` runs source-integrity and regression checks, including PostCSS parsing of every inline stylesheet and JavaScript syntax checks.
 - `npm run audit:ui` reports legacy CSS/document-structure debt without rewriting files.
 - `npm run test:e2e` runs Chromium and WebKit browser checks at iPhone viewport widths. It compares the PATIENT NAME accordion edges with VITALS, DIAGNOSTICS, and IMAGING, checks the shared vertical gap and horizontal overflow, and verifies uniform 14px visible Page One typography while preserving the protected reproductive-status section.
 - GitHub Actions runs these checks on this branch and pull requests.
@@ -40,7 +40,8 @@ npm run test:e2e
 
 - The main HTML file still contains many inline style blocks and inline scripts.
 - No content remains after the closing HTML element; the audit now fails if trailing markup, CSS, or JavaScript returns.
-- The document still contains 253 inline style blocks, including blocks inside the body, and the stylesheet cascade contains more than 9,000 `!important` declarations. These are the next consolidation targets.
+- The document still contains 253 inline style blocks, including blocks inside the body. PostCSS parses each block in CI; consolidation is still needed to reduce duplication and cascade complexity.
+- The stylesheet cascade contains more than 9,000 `!important` declarations. This remains a major maintenance target.
 - Visible application text is normalized to 14px with one shared font family and line height. The approved reproductive-status accordion and intentionally hidden labels are preserved as explicit exceptions.
 - The root CSS defines shared typography, spacing, control-height, and inset tokens. Legacy spacing declarations still need gradual consolidation.
 - The source has baseline integrity checks, Chromium and WebKit layout tests, and a typography audit. It has not yet completed full CSS/JavaScript modularization or validation of every style element's placement.
