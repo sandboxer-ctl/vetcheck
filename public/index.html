@@ -2252,26 +2252,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
    </div>
-   <details class="treatment-subsection setup-subsection-accordion treatment-other-section">
-  <summary class="treatment-subhead setup-subsection-head">
-    <strong>OTHER</strong>
-    <span class="setup-accordion-mark" aria-hidden="true"></span>
-  </summary>
-  <div class="setup-subsection-body treatment-other-inner">
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
-      <div id="setupTreatments"></div>
-      <button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
-    </div>
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
-      <label class="setup-field">
-        Nurse Notes
-        <textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea>
-      </label>
-    </div>
-  </div>
-</details>
+   
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -11095,17 +11076,20 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details
 </style>
 
 <style id="fetchvet-care-plan-spacing-parity-final">
+/* Match the Care Team accordion body's 12px inset; keep the same 10px vertical gap. */
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 14px !important;
+  padding: 12px !important;
   display: flex !important;
   flex-direction: column !important;
+  align-items: stretch !important;
   gap: 10px !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection,
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
+  display: block !important;
   width: 100% !important;
   max-width: 100% !important;
+  min-width: 0 !important;
   margin: 0 !important;
   box-sizing: border-box !important;
 }
