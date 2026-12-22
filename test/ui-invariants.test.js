@@ -27,6 +27,12 @@ test('the application document has a single root form and core admission section
   assert.match(html, /name=["']name["']/);
 });
 
+test('the HTML document has no content after its closing element', () => {
+  const closing = html.toLowerCase().lastIndexOf('</html>');
+  assert.notEqual(closing, -1, 'Missing closing HTML element');
+  assert.equal(html.slice(closing + '</html>'.length).trim(), '');
+});
+
 test('HTML element IDs are unique', () => {
   const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
   const tags = markup.match(/<[a-z][^>]*>/gi) || [];
