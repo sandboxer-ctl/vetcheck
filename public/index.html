@@ -2031,7 +2031,7 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-c
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><input name="ageEstimateValue" type="text" inputmode="decimal" pattern="(?:0|[0-9]{1,2})(?:\\.[05])?" placeholder="00.0" aria-label="estimated age" autocomplete="off"><select name="ageEstimateUnit" aria-label="estimated age unit"><option value="years" selected>Years</option><option value="months">Months</option><option value="days">Days</option></select><input name="ageYears" type="hidden" value=""><input name="ageMonths" type="hidden" value=""><input name="ageDays" type="hidden" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="text" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" placeholder="MM" aria-label="Birth month" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobDay" type="text" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" placeholder="DD" aria-label="Birth date" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobYear" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="YY" aria-label="Birth year (two digits)" autocomplete="off"></label><span class="dob-age-result" aria-live="polite" hidden></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
+    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><input name="ageEstimateValue" type="text" inputmode="decimal" pattern="(?:0|[0-9]{1,2})(?:\\.[05])?" placeholder="00.0" aria-label="estimated age" autocomplete="off"><select name="ageEstimateUnit" aria-label="estimated age unit"><option value="years" selected>yr</option><option value="months">mo</option><option value="days">d</option></select><input name="ageYears" type="hidden" value=""><input name="ageMonths" type="hidden" value=""><input name="ageDays" type="hidden" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="text" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" placeholder="MM" aria-label="Birth month" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobDay" type="text" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" placeholder="DD" aria-label="Birth date" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobYear" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="YY" aria-label="Birth year (two digits)" autocomplete="off"></label><span class="dob-age-result" aria-live="polite" hidden></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
@@ -11273,6 +11273,51 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
 </style>
 
 </body>
+
+<style id="fetchvet-estimated-age-control-fit">
+/* Keep both estimate controls comfortably sized while staying inside the age row. */
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
+  display:flex!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{
+  display:block!important;
+  flex:1 1 88px!important;
+  width:auto!important;
+  min-width:76px!important;
+  max-width:none!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  padding:0 8px!important;
+  text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{
+  display:block!important;
+  flex:0 0 66px!important;
+  width:66px!important;
+  min-width:66px!important;
+  max-width:66px!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  padding:0 19px 0 7px!important;
+  font-size:13px!important;
+}
+@media(max-width:380px){
+  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{gap:5px!important;}
+  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{min-width:70px!important;}
+  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{flex-basis:60px!important;width:60px!important;min-width:60px!important;max-width:60px!important;padding-left:5px!important;padding-right:16px!important;}
+}
+</style>
+
 </html>
 
 
