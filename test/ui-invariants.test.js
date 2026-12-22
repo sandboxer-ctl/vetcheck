@@ -1,0 +1,54 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const htmlPath = path.resolve(__dirname, '../public/index.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
+
+test('the application document has a single root form and core admission sections', () => {
+  assert.match(html, /<!doctype html>/i);
+  assert.match(html, /<html\b[^>]*lang=["']en["']/i);
+  assert.equal((html.match(/<form\b[^>]*id=["']patientSetupForm["']/gi) || []).length, 1);
+  for (const section of ['PATIENT INFORMATION', 'PATIENT CARE TEAM', 'PATIENT CARE PLAN']) {
+    assert.ok(html.includes(section), `Missing required admission section: ${section}`);
+  }
+  assert.match(html, /name=["']name["']/);
+});
+
+test('HTML element IDs are unique', () => {
+  const ids = [...html.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gs)].map((match) => match[2]);
+  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  assert.deepEqual(duplicates, []);
+});
+
+test('the approved reproductive-status choices remain in the admission form', () => {
+  assert.match(html, /class=["'][^"']*signalment-sex[^"']*["']/);
+  assert.match(html, /aria-label=["']Reproductive status["']/);
+  for (const value of ['spayed', 'neutered', 'U']) {
+    assert.match(html, new RegExp(`<option\\s+value=["']${value}["']`, 'i'));
+  }
+  assert.match(html, /data-gender=["']M["']/);
+  assert.match(html, /data-gender=["']F["']/);
+});
+
+test('the removed Patient Care Plan OTHER UI has not returned', () => {
+  assert.doesNotMatch(html, /class=["'][^"']*treatment-other-section/);
+  assert.doesNotMatch(html, /id=["']setupTreatments["']/);
+  assert.doesNotMatch(html, /<strong>\s*DVM TO DO\s*<\/strong>/i);
+});
+
+test('every inline JavaScript block parses successfully', () => {
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  assert.ok(scripts.length > 0, 'No inline application scripts were found');
+  scripts.forEach((match, index) => {
+    const id = match[1].match(/\bid=["']([^"']+)["']/i)?.[1] || `inline-script-${index + 1}`;
+    assert.doesNotThrow(
+      () => new vm.Script(match[2], { filename: id }),
+      `JavaScript syntax error in ${id}`
+    );
+  });
+});
