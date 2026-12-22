@@ -1,0 +1,31 @@
+name: fetchvet quality checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - fetchvet-ui-quality-foundation
+
+permissions:
+  contents: read
+
+jobs:
+  source-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run regression checks
+        run: npm test
+
+      - name: Audit legacy UI structure
+        run: npm run audit:ui
