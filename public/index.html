@@ -2060,6 +2060,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   
 
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
+   <details class="status-subsection patient-current-status">
+    <summary>CURRENT STATUS</summary>
+    <div class="status-subsection-body">
    <div class="patient-status-final" aria-label="Patient status">
     <span class="patient-status-final-label">CURRENTLY</span>
     <label class="patient-status-select-wrap">
@@ -2079,6 +2082,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
      </select>
     </label>
    </div>
+    </div>
+   </details>
    <details class="status-subsection">
     <summary>Code Status</summary>
     <div class="status-subsection-body">
@@ -2135,8 +2140,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   </section>
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
-   <div class="treatment-subsection">
+   <div class="treatment-subsection treatment-vitals-section">
     <div class="treatment-subhead"><strong>VITALS</strong></div>
+    <div class="cageside-time-format-slot" aria-label="Time format"></div>
     <div class="diagnostic-vitals" aria-label="Vitals">
      <div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
      <div class="vitals-entry">
@@ -4079,10 +4085,13 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
  formatRow.append(formatSwitch.box);
  const carePlan=root.querySelector('.setup-treatments-card');
- const carePlanHead=carePlan?.querySelector(':scope > summary.setup-accordion-head, :scope > .setup-card-head');
- if(carePlanHead){
-  let toggle=carePlanHead.querySelector('.cageside-time-format');
-  if(!toggle){toggle=document.createElement('div');toggle.className='cageside-time-format';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');carePlanHead.append(toggle);}
+ const formatSlot=carePlan?.querySelector('.treatment-vitals-section > .cageside-time-format-slot');
+ if(formatSlot){
+  const toggle=document.createElement('div');
+  toggle.className='cageside-time-format';
+  toggle.setAttribute('role','group');
+  toggle.setAttribute('aria-label','Time format');
+  formatSlot.append(toggle);
   const draw=()=>{
    toggle.replaceChildren();
    ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
@@ -10683,6 +10692,59 @@ body.setup-mode #patientSetup input[type="checkbox"] {
   height: 17px !important;
   min-height: 17px !important;
   accent-color: #9299eb !important;
+}
+</style>
+<style id="cageside-step2b-fixes">
+/* Keep the reproductive-status accordion aligned with every sibling signalment card. */
+body.setup-mode #patientSetup .setup-signalment-grid details.signalment-group-accordion[data-group="sex"],
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] {
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  min-width: 0 !important;
+  margin-left: 22px !important;
+}
+
+/* The time-format control belongs inside VITALS, never in the care-plan title bar. */
+body.setup-mode #patientSetup .treatment-vitals-section > .cageside-time-format-slot {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 10px !important;
+}
+body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+body.setup-mode #patientSetup .setup-treatments-card > .setup-accordion-body > .treatment-other-section,
+body.setup-mode #patientSetup .setup-treatments-card .treatment-other-section {
+  display: block !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  margin-left: 22px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.setup-mode #patientSetup .treatment-other-section > summary,
+body.setup-mode #patientSetup details.treatment-other-section > .treatment-subhead,
+body.setup-mode #patientSetup .treatment-other-section > .setup-subsection-body {
+  visibility: visible !important;
+}
+body.setup-mode #patientSetup details.patient-current-status {
+  display: block !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  margin: 0 0 0 22px !important;
+}
+body.setup-mode #patientSetup details.patient-current-status > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+body.setup-mode #patientSetup details.patient-current-status > .status-subsection-body {
+  display: block !important;
 }
 </style>
 </body>
