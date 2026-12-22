@@ -2820,8 +2820,7 @@ document.addEventListener('click',e=>{
   details.append(summary,body);block.replaceWith(details);
  });
 })();
-
-
+</script>
 
 <style>
 /* Admission entry hierarchy: title, admission category, then patient information. */
@@ -2833,6 +2832,7 @@ document.addEventListener('click',e=>{
 #patientSetup .setup-admission-card .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
 #patientSetup .setup-signalment-grid{margin-top:2px}
 </style>
+<script>
 <style>
 #patientSetup .setup-intro{margin:14px 0 12px}#patientSetup .setup-title{margin:0;font-size:19px;font-weight:700}
 #patientSetup .setup-admission-card{padding:14px 16px!important}#patientSetup .setup-admission-card .setup-card-head{margin:0 0 8px!important}#patientSetup .setup-admission-card h2{font-size:12px;letter-spacing:.08em}
@@ -11095,19 +11095,18 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details
 </style>
 
 <style id="fetchvet-care-plan-spacing-parity-final">
-/* Keep care-plan content aligned with the patient care team card above it. */
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body{
-  padding:14px !important;
-  display:flex !important;
-  flex-direction:column !important;
-  gap:10px !important;
-  box-sizing:border-box !important;
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
+  padding: 12px 14px 16px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
 }
 body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection,
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section{
-  width:100% !important;
-  max-width:100% !important;
-  margin:0 !important;
-  box-sizing:border-box !important;
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 </style>
