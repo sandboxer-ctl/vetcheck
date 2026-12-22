@@ -11275,6 +11275,31 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
 </body>
 </html>
 
+
+<style id="fetchvet-estimated-age-control-width">
+/* Keep the estimate value and years/months/days selector compact inside the age section. */
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
+  width:180px!important;
+  max-width:calc(100% - 114px)!important;
+  min-width:0!important;
+  justify-self:start!important;
+  flex:0 1 180px!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"],
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+}
+@media(max-width:380px){
+  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
+    width:160px!important;
+    max-width:calc(100% - 102px)!important;
+    flex-basis:160px!important;
+  }
+}
+</style>
+
 <style id="fetchvet-estimated-age-single-unit-control">
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[type="hidden"]{display:none!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields{
