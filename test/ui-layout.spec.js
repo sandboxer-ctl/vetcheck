@@ -300,7 +300,7 @@ test('AGE estimate fields start blank with dash placeholders and months allow 0â
   }
 });
 
-test('DOB inputs use dash placeholders and match AGE estimate box dimensions', async ({ page }) => {
+test('DOB inputs use MM/DD/YY placeholders, slash separators and match AGE estimate box dimensions', async ({ page }) => {
   for (const width of mobileWidths) {
     await openAdmission(page, width);
     const age = page.locator('#patientSetup details.signalment-group-accordion[data-group="age"]');
@@ -313,8 +313,10 @@ test('DOB inputs use dash placeholders and match AGE estimate box dimensions', a
     for (const input of dob) {
       await expect(input).toBeVisible();
       await expect(input).toHaveValue('');
-      await expect(input).toHaveAttribute('placeholder', '-');
+      await expect(input).toHaveAttribute('placeholder', ['MM', 'DD', 'YY'][dob.indexOf(input)]);
     }
+    await expect(age.locator('.dob-separator')).toHaveCount(2);
+    await expect(age.locator('.dob-unit-field > span')).toHaveCount(0);
     const knownGeometry = await Promise.all(dob.map(input => input.evaluate(el => {
       const r = el.getBoundingClientRect();
       return { width: r.width, height: r.height };
