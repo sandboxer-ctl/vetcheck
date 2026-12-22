@@ -95,6 +95,15 @@ for (const width of mobileWidths) {
       ).toBeLessThanOrEqual(1);
     }
 
+    const expectedGap = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fv-section-gap'))
+    );
+    const actualGap = boxes.diagnostics.top - (boxes.vitals.top + boxes.vitals.height);
+    expect(
+      Math.abs(actualGap - expectedGap),
+      `VITALS-to-DIAGNOSTICS gap differs from the shared spacing token at ${width}px: ${actualGap}px vs ${expectedGap}px`
+    ).toBeLessThanOrEqual(1);
+
     const overflow = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth
