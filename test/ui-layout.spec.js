@@ -196,3 +196,49 @@ test('admission accordion headers share typography without changing reproductive
   expect(measurements.withRule.body).toEqual(measurements.withoutRule.body);
   expect(measurements.withRule.controls).toEqual(measurements.withoutRule.controls);
 });
+
+
+test('patient name shows two stacked full-width prompt-only inputs', async ({ page }) => {
+  await openAdmission(page, 390);
+  const identity = page.locator('#patientSetup details.signalment-group-accordion[data-group="identity"]');
+  const body = identity.locator(':scope > .signalment-group-body');
+  const petName = body.locator('.signalment-name input');
+  const familyName = body.locator('.signalment-family input');
+
+  await expect(identity).toBeVisible();
+  await expect(petName).toBeVisible();
+  await expect(familyName).toBeVisible();
+  await expect(petName).toHaveAttribute('placeholder', 'Pet Name');
+  await expect(familyName).toHaveAttribute('placeholder', 'Family Name');
+  await expect(body.locator('.name-field-label')).toHaveCount(0);
+
+  const layout = await page.evaluate(() => {
+    const body = document.querySelector('#patientSetup details.signalment-group-accordion[data-group="identity"] > .signalment-group-body');
+    const pet = body?.querySelector('.signalment-name input');
+    const family = body?.querySelector('.signalment-family input');
+    if (!body || !pet || !family) return null;
+    const style = getComputedStyle(body);
+    const a = pet.getBoundingClientRect();
+    const b = family.getBoundingClientRect();
+    const parent = body.getBoundingClientRect();
+    return {
+      display: style.display,
+      direction: style.flexDirection,
+      gap: style.gap,
+      padding: style.padding,
+      pet: { left: a.left, right: a.right, top: a.top, width: a.width },
+      family: { left: b.left, right: b.right, top: b.top, width: b.width },
+      parent: { left: parent.left, right: parent.right }
+    };
+  });
+
+  expect(layout).not.toBeNull();
+  expect(layout.display).toBe('flex');
+  expect(layout.direction).toBe('column');
+  expect(layout.gap).toBe('10px');
+  expect(layout.padding).toBe('12px');
+  expect(layout.pet.top).toBeLessThan(layout.family.top);
+  expect(Math.abs(layout.pet.left - layout.family.left)).toBeLessThanOrEqual(1);
+  expect(Math.abs(layout.pet.right - layout.family.right)).toBeLessThanOrEqual(1);
+  expect(Math.abs(layout.pet.width - layout.family.width)).toBeLessThanOrEqual(1);
+});
