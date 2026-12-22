@@ -7675,7 +7675,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const getValue=name=>{const el=form.elements.namedItem(name);if(!el)return '';if(el instanceof RadioNodeList)return [...el].filter(x=>x.checked).map(x=>x.value).join(', ');if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.multiple)return [...el.selectedOptions].map(o=>o.textContent).join(', ');return String(el.value||'').trim();};
   const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
   const makeSOAP=()=>{
-   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
+   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','ID NUMBER'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
    const subjective=[textField('nurseNotes','Nurse notes'),textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
    const objective=[];
    const sheet=document.getElementById('flowSheet');
@@ -8210,12 +8210,12 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
   let patientIdAccordion=null;
   if(patientIdField){
    const input=patientIdField.querySelector('input');
-   if(input){input.placeholder='Patient ID';input.setAttribute('aria-label','Patient ID');}
-   patientIdAccordion=makeAdmissionAccordion('patient-id','PATIENT ID',[patientIdField],colorSection);
+   if(input){input.placeholder='ID NUMBER';input.setAttribute('aria-label','ID NUMBER');}
+   patientIdAccordion=makeAdmissionAccordion('patient-id','ID NUMBER',[patientIdField],colorSection);
   }
   if(firstNameField&&familyField){
    // Restore the dedicated patient-name accordion immediately after Patient ID.
-   const patientNameAccordion=makeAdmissionAccordion('identity','PATIENT NAME',[firstNameField,familyField],colorSection);
+   const patientNameAccordion=makeAdmissionAccordion('identity','NAME',[firstNameField,familyField],colorSection);
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',patientNameAccordion);
    const configurePatientName=(field,placeholder,aria)=>{
     [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
