@@ -11230,3 +11230,48 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
 }
 </style>
+
+<style id="fetchvet-repro-and-breed-authoritative-layout">
+/* Final layout authority: reproductive status and breed are dependent native dropdowns. */
+html body.setup-mode #patientSetup .signalment-sex{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:8px!important;width:100%!important;max-width:340px!important;min-width:0!important;
+ margin:0 auto!important;padding:0 8px 12px!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-select-wrap,
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select-wrap{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select-wrap[hidden]{display:none!important;}
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-select,
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+ display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0 10px!important;box-sizing:border-box!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;background:#fff!important;
+ color:#31273b!important;font:400 13px Arial,Helvetica,sans-serif!important;
+}
+html body.setup-mode #patientSetup .signalment-breed{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;max-width:340px!important;min-width:0!important;
+ margin:0 auto!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-breed .breed-control-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
+ display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
+ flex:none!important;width:100%!important;max-width:none!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0 10px!important;box-sizing:border-box!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;background:#fff!important;
+ color:#31273b!important;font:400 13px Arial,Helvetica,sans-serif!important;
+}
+html body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
+html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:none!important;}
+</style>
