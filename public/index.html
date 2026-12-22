@@ -2259,26 +2259,6 @@ body.setup-mode #patientSetup .setup-card-head p {
    </div>
    </div>
    </div>
-   <details class="treatment-subsection setup-subsection-accordion treatment-other-section">
-  <summary class="treatment-subhead setup-subsection-head">
-    <strong>OTHER</strong>
-    <span class="setup-accordion-mark" aria-hidden="true"></span>
-  </summary>
-  <div class="setup-subsection-body treatment-other-inner">
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
-      <div id="setupTreatments"></div>
-      <button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
-    </div>
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
-      <label class="setup-field">
-        Nurse Notes
-        <textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea>
-      </label>
-    </div>
-  </div>
-</details>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -2518,7 +2498,7 @@ document.addEventListener('click',e=>{
 
 /* Page 1 admission workflow and handoff into the live ICU sheet. */
 (function(){
- const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form||!list)return;
+ const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form)return;
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();if(!el.matches('input[type="time"]')||!v)return v;const m=v.match(/^(\\d{2}):(\\d{2})$/);if(!m)return v;const h=Number(m[1]);return (h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')};
@@ -2544,7 +2524,7 @@ document.addEventListener('click',e=>{
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
- document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
+ document.getElementById('addSetupTreatment')?.addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  function bindFluidBlock(block,type){
   block.querySelectorAll('input,select').forEach(el=>{
@@ -10764,18 +10744,6 @@ body.setup-mode #patientSetup details.treatment-other-section > .treatment-other
 })();
 </script>
 
-<style id="cageside-show-other-section">
-body.setup-mode #patientSetup details.treatment-other-section {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  border: 1px solid #e5ddec !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-</style>
 <style id="cageside-care-plan-exact-parity">
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
   padding: 14px !important;
