@@ -1990,25 +1990,21 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-c
 </style>
 <style id="fetchvet-age-native-mobile-selector">
 /* Use the browser's native select control so mobile devices open their system picker. */
-body.setup-mode #patientSetup .signalment-age .age-unit-picker{
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker{
  position:relative!important;display:block!important;flex:0 0 104px!important;
  width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
 }
-body.setup-mode #patientSetup .signalment-age .age-unit-picker .age-unit-trigger,
-body.setup-mode #patientSetup .signalment-age .age-unit-picker .age-unit-menu{
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker .age-unit-trigger,
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker .age-unit-menu{
  display:none!important;
 }
-body.setup-mode #patientSetup .signalment-age .age-unit-picker select[name="ageEstimateUnit"]{
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
  display:block!important;position:relative!important;opacity:1!important;visibility:visible!important;
  pointer-events:auto!important;appearance:auto!important;-webkit-appearance:menulist!important;
- width:100%!important;min-width:0!important;max-width:none!important;
+ flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;
  height:40px!important;min-height:40px!important;max-height:40px!important;
  box-sizing:border-box!important;padding:0 8px!important;
-}
-@media(max-width:380px){
- body.setup-mode #patientSetup .signalment-age .age-unit-picker{
-  flex-basis:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
- }
 }
 </style>
 </head>
