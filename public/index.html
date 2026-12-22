@@ -11561,6 +11561,32 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
 body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
 </style>
 
+
+<style id="fetchvet-weight-input-left-toggle-right">
+/* Weight row: keep the amount entry on the left and unit selector on the right. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control,
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control>input[name="weight"],
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input[name="weight"]{
+ order:1!important;display:block!important;flex:1 1 0!important;
+ width:0!important;min-width:0!important;max-width:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-unit-row,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ order:2!important;display:flex!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+ margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .weight-unit-row .setup-role-toggle,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;
+ min-width:104px!important;max-width:104px!important;
+}
+</style>
+
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
