@@ -21,17 +21,17 @@ This repository is unusually small and the UI is concentrated in one large file.
 |---|---|
 | `public/index.html` | Entire browser UI, markup, CSS, and client-side JavaScript. Main implementation file. |
 | `server.js` | Minimal Express static-file server and `/health` endpoint. |
-| `package.json` | Node package metadata; Express 4.21.2 is the only declared dependency. |
+| `package.json` | Node package metadata; Express 4.21.2 is the runtime dependency and Playwright Test is a development dependency. |
 | `README.md` | Existing project notes. Some backend/auth statements are stale; compare them with actual code before relying on them. |
 | `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
 | `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |
-| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |
+| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |\n| `test/ui-layout.spec.js` | Playwright browser checks for iPhone accordion geometry and horizontal overflow. |\n| `playwright.config.js` | Browser-test server and runner configuration. |
 | `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
 
 ### Runtime facts verified from source
 
 - `server.js` serves `public/`, returns JSON from `/health`, and falls back to `public/index.html`.
-- `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test`, and `npm run audit:ui` as `node scripts/audit-ui.js`.
+- `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test`, `npm run audit:ui` as `node scripts/audit-ui.js`, and `npm run test:e2e` as `playwright test`.
 - The inspected `public/index.html` contains 11,070 lines and 765,799 characters of source.
 - The inspected file contains 254 `<style>` tags, 30 `<script>` tags, 76 actual HTML element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
 - The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
@@ -110,8 +110,9 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 
 - Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.
 - Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.
-- GitHub Actions runs both commands on pushes to this branch and pull requests.
-- These are source-integrity checks only. They do not prove browser behavior, responsive layout, accessibility, or visual alignment. Browser-based QA remains mandatory before claiming a UI fix works.
+- Run `npm run test:e2e` to launch the app in Chromium and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it also checks horizontal overflow.
+- GitHub Actions runs source tests, responsive browser tests, and the audit on pushes to this branch and pull requests.
+- Passing source checks do not prove clinical workflow correctness, accessibility, or visual behavior outside the tested viewports. Browser evidence is required before claiming a UI fix works.
 
 ## 7. Required workflow for every code change
 
