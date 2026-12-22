@@ -23,13 +23,14 @@ async function readAccordionEdges(page) {
       .find((item) => item.querySelector(':scope > summary strong')?.textContent.trim().toUpperCase() === title);
     const patientName = root?.querySelector('details.signalment-group-accordion[data-group="identity"]');
     const diagnostics = directSection('DIAGNOSTICS');
-    const imaging = [...(diagnostics?.querySelectorAll('details.diagnostic-group-accordion') || [])]
-      .find((item) => item.querySelector(':scope > summary strong')?.textContent.trim().toUpperCase() === 'IMAGING');
+    const teamRow = [...(root?.querySelectorAll('.care-team-subsection') || [])]
+      .find((item) => item.querySelector(':scope > summary')?.textContent.trim().toUpperCase() === 'ADMITTING DVM');
     const sections = {
       'patient name': patientName,
+      'admitting dvm': teamRow,
       'vitals': directSection('VITALS'),
       'diagnostics': diagnostics,
-      'imaging': imaging
+      'treatments': directSection('TREATMENTS')
     };
     return Object.fromEntries(Object.entries(sections).map(([name, element]) => {
       if (!element) return [name, null];
@@ -71,12 +72,19 @@ for (const width of mobileWidths) {
     await openAdmission(page, width);
     const boxes = await readAccordionEdges(page);
 
-    for (const name of ['patient name', 'vitals', 'diagnostics', 'imaging']) {
+    for (const name of ['patient name', 'admitting dvm', 'vitals', 'diagnostics', 'treatments']) {
       expect(boxes[name], `Missing visible ${name} accordion at viewport ${width}px`).not.toBeNull();
     }
 
     const reference = boxes['patient name'];
-    for (const name of ['vitals', 'diagnostics', 'imaging']) {
+    console.log(`EDGE_MEASUREMENTS ${width}px ${JSON.stringify(Object.fromEntries(
+      Object.entries(boxes).map(([name, box]) => [name, box && {
+        left: Number(box.left.toFixed(2)),
+        right: Number(box.right.toFixed(2)),
+        width: Number(box.width.toFixed(2))
+      }])
+    ))}`);
+    for (const name of ['admitting dvm', 'vitals', 'diagnostics', 'treatments']) {
       expect(
         Math.abs(boxes[name].left - reference.left),
         `${name} left edge differs from patient name at ${width}px: ${JSON.stringify(boxes)}`
