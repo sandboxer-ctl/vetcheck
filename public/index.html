@@ -11015,3 +11015,16 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
  font-weight:750!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
 }
 </style>
+
+<style id="fetchvet-care-plan-accordion-alignment-approved">
+/* Keep the four PATIENT CARE PLAN top-level subsections on the shared nested-card inset. */
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection.setup-subsection-accordion,
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-other-section {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  min-width: 0 !important;
+  margin: 0 0 10px 22px !important;
+}
+</style>
