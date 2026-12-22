@@ -11123,10 +11123,13 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{
  display:flex!important;flex:0 0 44px!important;flex-direction:column!important;align-items:stretch!important;
  width:44px!important;min-width:44px!important;max-width:44px!important;margin:0!important;
 }
-body.setup-mode #patientSetup .signalment-age .dob-fields input{
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobMonth"],
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobDay"],
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobYear"]{
  display:block!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
  height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 4px!important;
- box-sizing:border-box!important;text-align:center!important;
+ box-sizing:border-box!important;text-align:center!important;line-height:normal!important;
+ appearance:textfield!important;-webkit-appearance:none!important;
 }
 </style>
 </body>
