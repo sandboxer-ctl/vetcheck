@@ -11074,6 +11074,24 @@ html body #patientSetup .signalment-group-accordion[data-group="sex"] {
   font-size: 12px !important;
   line-height: 1.4 !important;
 }
+
+/* Normalize every admission accordion header without touching reproductive-status body controls. */
+html body #patientSetup summary.signalment-group-summary,
+html body #patientSetup summary.signalment-group-summary strong,
+html body #patientSetup summary.setup-accordion-head,
+html body #patientSetup summary.setup-subsection-head,
+html body #patientSetup summary.setup-nested-summary,
+html body #patientSetup summary.fluid-order-summary,
+html body #patientSetup .status-subsection > summary,
+html body #patientSetup .care-team-subsection > summary,
+html body #patientSetup .patient-color-title {
+  font-family: var(--fv-font-family) !important;
+  font-size: var(--fv-text-size) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
 </style>
 </body>
 </html>
