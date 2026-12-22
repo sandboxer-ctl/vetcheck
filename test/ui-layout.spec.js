@@ -257,10 +257,10 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
     await expect(months).toHaveValue('');
     await expect(years).toHaveAttribute('inputmode', 'numeric');
     await expect(years).toHaveAttribute('pattern', '[0-9]*');
-    await expect(years).toHaveAttribute('maxlength', '3');
+    await expect(years).toHaveAttribute('maxlength', '2');
     await expect(months).toHaveAttribute('inputmode', 'numeric');
     await expect(months).toHaveAttribute('pattern', '[0-9]*');
-    await expect(months).toHaveAttribute('maxlength', '1');
+    await expect(months).toHaveAttribute('maxlength', '2');
 
     const geometry = await page.evaluate(() => {
       const a = document.querySelector('#patientSetup input[aria-label="years"]').getBoundingClientRect();
@@ -279,9 +279,10 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
       return { years: y.toJSON(), months: m.toJSON(), yearsLabel: yl.toJSON(), monthsLabel: ml.toJSON() };
     });
     expect(inlineLayout.years.width).toBe(50);
-    expect(inlineLayout.months.width).toBe(38);
+    expect(inlineLayout.months.width).toBe(44);
     expect(inlineLayout.yearsLabel.left).toBeGreaterThanOrEqual(inlineLayout.years.right);
     expect(inlineLayout.monthsLabel.left).toBeGreaterThanOrEqual(inlineLayout.months.right);
+    expect(await age.locator('.age-unit-field span').first().evaluate(el => getComputedStyle(el).fontSize)).toBe('12px');
     const ageBodyBottom = await age.locator('.signalment-group-body').evaluate(el => el.getBoundingClientRect().bottom);
     for (const rect of [inlineLayout.years, inlineLayout.months, inlineLayout.yearsLabel, inlineLayout.monthsLabel]) {
       expect(Math.abs((rect.top + rect.height / 2) - (inlineLayout.years.top + inlineLayout.years.height / 2))).toBeLessThanOrEqual(1);
@@ -289,8 +290,8 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
     }
 
     await years.fill('1234a');
-    await expect(years).toHaveValue('123');
-    await months.fill('98b');
-    await expect(months).toHaveValue('9');
+    await expect(years).toHaveValue('12');
+    await months.fill('987b');
+    await expect(months).toHaveValue('98');
   }
 });
