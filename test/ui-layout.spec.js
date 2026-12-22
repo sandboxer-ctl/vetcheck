@@ -34,12 +34,33 @@ async function readAccordionEdges(page) {
     return Object.fromEntries(Object.entries(sections).map(([name, element]) => {
       if (!element) return [name, null];
       const rect = element.getBoundingClientRect();
+      const ancestors = [];
+      let current = element;
+      while (current && current !== root.parentElement) {
+        const box = current.getBoundingClientRect();
+        const style = getComputedStyle(current);
+        ancestors.push({
+          tag: current.tagName.toLowerCase(),
+          className: typeof current.className === 'string' ? current.className : '',
+          left: box.left,
+          right: box.right,
+          width: box.width,
+          paddingLeft: style.paddingLeft,
+          paddingRight: style.paddingRight,
+          marginLeft: style.marginLeft,
+          marginRight: style.marginRight,
+          display: style.display,
+          boxSizing: style.boxSizing
+        });
+        current = current.parentElement;
+      }
       return [name, {
         left: rect.left,
         right: rect.right,
         width: rect.width,
         top: rect.top,
-        height: rect.height
+        height: rect.height,
+        ancestors
       }];
     }));
   });
