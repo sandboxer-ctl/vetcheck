@@ -7527,7 +7527,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-co
 body.setup-mode #patientSetup .setup-team-accordion .setup-team>.setup-field{min-width:0!important}
 body.setup-mode #patientSetup .setup-team-accordion .setup-team input{width:100%!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- padding:0 12px 12px!important;margin:0!important;border:0!important;border-top:0!important;box-shadow:none!important;gap:10px!important
+ padding:12px!important;margin:0!important;border:0!important;border-top:0!important;box-shadow:none!important;gap:10px!important
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
@@ -8400,7 +8400,7 @@ body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input{width:4
 body.setup-mode #patientSetup .age-entry-row .dob-fields input{width:38px!important;min-width:0!important;padding:7px 3px!important;}
 body.setup-mode #patientSetup .age-entry-row .dob-fields[hidden],
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields[hidden]{display:none!important;}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{}
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field{font-size:0!important;}
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field input{font-size:14px!important;width:100%!important;min-width:0!important;}
 body.setup-mode #patientSetup .signalment-weight .weight-heading{font-size:12px!important;font-weight:650!important;}
@@ -8966,8 +8966,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
 <style id="fetchvet-patient-name-row-symmetry">
 /* Keep Pet Name and Family Name on one balanced, even row. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- display:grid!important;
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ display:flex!important;flex-direction:column!important;
+ 
  align-items:stretch!important;
  justify-content:stretch!important;
  gap:10px!important;
@@ -9015,7 +9015,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select option{
 
 <style id="fetchvet-patient-name-spacing-uniform-final">
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ display:flex!important;flex-direction:column!important;
  align-items:stretch!important;gap:10px!important;padding:12px!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
@@ -9057,7 +9057,7 @@ body.setup-mode #patientSetup .signalment-group-accordion .setup-field .breed-co
  box-sizing:border-box!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ display:flex!important;flex-direction:column!important;
  gap:10px!important;align-items:stretch!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
@@ -9138,8 +9138,8 @@ body.setup-mode #patientSetup .signalment-group-accordion .setup-field .age-entr
  margin:0!important;box-sizing:border-box!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:12px!important;align-items:end!important;padding:14px!important;
+ display:flex!important;flex-direction:column!important;
+ gap:10px!important;align-items:end!important;padding:12px!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-name,
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .signalment-family{
@@ -9202,7 +9202,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
   padding:12px!important;gap:10px!important;
  }
  body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  
  }
 }
 </style>
@@ -9236,7 +9236,7 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 <style id="fetchvet-identity-top-gap-fix">
 /* Remove excess space above First Name / Last Name in Patient Information. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
- padding-top:4px!important;
+ padding:12px!important;
  margin-top:0!important;
 }
 </style>
@@ -9267,7 +9267,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  border:0!important;border-top:0!important;box-shadow:none!important;
- padding-top:4px!important;margin-top:0!important;
+ padding:12px!important;margin-top:0!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body:before,
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body:after{
