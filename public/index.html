@@ -11504,3 +11504,30 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
 }
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-menu button[aria-selected="true"]{background:#eee8f1!important;}
 </style>
+
+<style id="fetchvet-estimate-height-and-dob-width-only">
+/* Match estimated-age controls to the existing 40px DOB inputs. */
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects input[name="ageEstimateValue"],
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker,
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-trigger{
+ height:40px!important;
+ min-height:40px!important;
+ max-height:40px!important;
+ box-sizing:border-box!important;
+}
+/* Widen only the three DOB input boxes slightly; leave slash separators and gaps untouched. */
+body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{
+ flex:0 0 46px!important;
+ width:46px!important;
+ min-width:46px!important;
+ max-width:46px!important;
+}
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobMonth"],
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobDay"],
+body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobYear"]{
+ flex:0 0 46px!important;
+ width:46px!important;
+ min-width:46px!important;
+ max-width:46px!important;
+}
+</style>
