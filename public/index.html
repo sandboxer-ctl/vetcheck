@@ -9768,7 +9768,7 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 <!-- Remove only stray literal newline-marker text nodes; preserve code and user-entered text. -->
 <script id="fetchvet-remove-stray-newline-markers">
 (()=>{
- const marker=/^(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*(?:\\\\[nr]|\\/n|n\\/)(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*$/i;
+ const marker = /^(?:\\\\[nr]|\\/n|n\\/|\\s)*(?:\\\\[nr]|\\/n|n\\/)(?:\\\\[nr]|\\/n|n\\/|\\s)*$/i;
  const clean=()=>{
   const root=document.body;if(!root)return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const remove=[];let node;
