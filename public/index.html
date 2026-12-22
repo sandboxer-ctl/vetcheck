@@ -7137,7 +7137,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  const groups=[
   {title:'AGE',nodes:['.signalment-age'],area:'age'},
   {title:'CURRENT WEIGHT',nodes:['.signalment-weight'],area:'weight'},
-  {title:'REPRODUCTIVE STATUS',nodes:['.signalment-sex'],area:'sex'},
+  {title:'REPRO STATUS',nodes:['.signalment-sex'],area:'sex'},
   {title:'SPECIES',nodes:['.signalment-species'],area:'species'},
   {title:'BREED',nodes:['.signalment-breed'],area:'breed'},
 
@@ -9455,28 +9455,7 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option input{display
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{opacity:.42!important;cursor:not-allowed!important}
 </style>
 
-<style id="fetchvet-reproductive-status-width">
-/* Give Reproductive Status the remaining row width beside the compact Sex toggle. */
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
- display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
- grid-template-rows:44px!important;align-items:stretch!important;gap:8px 12px!important;
- width:100%!important;margin:0!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
- grid-column:1!important;grid-row:1!important;display:flex!important;
- width:104px!important;min-width:104px!important;max-width:104px!important;
- height:44px!important;min-height:44px!important;max-height:44px!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
- grid-column:2!important;grid-row:1!important;display:block!important;
- width:100%!important;min-width:0!important;max-width:none!important;
- height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
- display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
- height:44px!important;min-height:44px!important;max-height:44px!important;
-}
-</style>
+
 
 <style id="fetchvet-sex-toggle-match-age-toggle">
 /* Match the Sex control's pill, border, gradient and active treatment to Age's DOB/Estimate control. */
@@ -9615,77 +9594,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
 }
 </style>
 
-<style id="fetchvet-sex-section-layout-final">
-/* Canonical Sex subsection: one heading, then the Male/Female toggle beside Reproductive Status. */
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
- display:grid!important;
- grid-template-columns:104px minmax(0,1fr)!important;
- grid-template-rows: auto 40px!important;
- align-items:center!important;
- column-gap:8px!important;row-gap:7px!important;
- width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
- box-sizing:border-box!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex:before{
- content:"Sex *"!important;display:block!important;
- grid-column:1 / -1!important;grid-row:1!important;
- margin:0!important;padding:0!important;
- font:600 13px/1.3 Arial,Helvetica,sans-serif!important;color:#3f4246!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-field-label{
- display:none!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
- grid-column:1!important;grid-row:2!important;
- display:flex!important;flex:0 0 104px!important;
- width:104px!important;min-width:104px!important;max-width:104px!important;
- height:34px!important;min-height:34px!important;max-height:34px!important;
- align-self:center!important;justify-self:start!important;
- margin:0!important;padding:3px!important;gap:2px!important;
- box-sizing:border-box!important;border:1px solid #d9cfe9!important;
- border-radius:999px!important;background:rgba(248,245,253,.96)!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button{
- display:flex!important;flex:1 1 0!important;width:0!important;min-width:0!important;
- height:26px!important;min-height:26px!important;max-height:26px!important;
- align-items:center!important;justify-content:center!important;
- margin:0!important;padding:0 3px!important;border:0!important;border-radius:999px!important;
- background:transparent!important;color:#766b87!important;
- font:650 10px/1 Arial,Helvetica,sans-serif!important;text-align:center!important;
- box-shadow:none!important;white-space:nowrap!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button.active,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle>button[aria-pressed="true"]{
- background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
- color:#51466c!important;font-weight:750!important;
- box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
- grid-column:2!important;grid-row:2!important;
- display:block!important;position:relative!important;
- width:100%!important;min-width:0!important;height:40px!important;
- min-height:40px!important;max-height:40px!important;
- margin:0!important;padding:0!important;align-self:center!important;
- box-sizing:border-box!important;font-size:inherit!important;line-height:normal!important;
-}
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select{
- display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
- height:40px!important;min-height:40px!important;max-height:40px!important;
- margin:0!important;padding:0 10px!important;box-sizing:border-box!important;
- border:1px solid #e2d8eb!important;border-radius:9px!important;
- background:#fff!important;color:#31273b!important;
- font:400 13px Arial,Helvetica,sans-serif!important;
- text-align:center!important;text-align-last:center!important;
-}
-@media(max-width:360px){
- body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
-  grid-template-columns:96px minmax(0,1fr)!important;column-gap:6px!important;
- }
- body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
-  flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
- }
-}
-</style>
+
 
 <style id="fetchvet-remove-sex-inner-heading">
 /* Use the accordion title as the only Sex label; no duplicate inner "Sex *". */
@@ -11555,6 +11464,35 @@ html body.setup-mode #patientSetup .signalment-species .breed-type-toggle>button
  box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
 </style>
+
+<style id="fetchvet-repro-status-control-parity-final">
+/* Repro uses the same centered control geometry as Age and Breed: 104px pill, 8px gap, 40px native select. */
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:100%!important;max-width:340px!important;min-width:0!important;
+ margin:0 auto!important;padding:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex:before,
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex .sex-field-label{
+ display:none!important;content:none!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex>.sex-gender-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;align-self:center!important;
+ margin:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex>.sex-status-select-label{
+ display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;align-self:center!important;
+ margin:0!important;padding:0!important;line-height:normal!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body>.signalment-sex .sex-status-select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0 12px!important;vertical-align:middle!important;box-sizing:border-box!important;
+}
+</style>
+
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
