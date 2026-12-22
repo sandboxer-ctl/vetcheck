@@ -44,4 +44,6 @@ if (importantDeclarations > 1000) report.warnings.push('The CSS cascade relies h
 if (otherReferences) report.warnings.push('Obsolete Patient Care Plan OTHER selectors or scripts remain after its markup removal.');
 if (report.removedOtherMarkupPresent) report.warnings.push('Patient Care Plan OTHER markup is still present.');
 
+if (trailingStyleBlocks || trailingScriptBlocks || trailing.trim()) process.exitCode = 1;
+
 process.stdout.write(JSON.stringify(report, null, 2) + '\n');
