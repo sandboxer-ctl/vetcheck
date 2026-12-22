@@ -10799,6 +10799,31 @@ html body.setup-mode #patientSetup .signalment-sex .sex-status-select-wrap[hidde
 html body.setup-mode #patientSetup .signalment-sex .sex-gender-select,
 html body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;box-sizing:border-box!important;padding:0 8px!important;margin:0!important;border:1px solid #d7c9e8!important;border-radius:10px!important;background:#fff!important;color:#51466c!important;font:inherit!important;font-size:12px!important;font-weight:650!important;}
 </style>
+
+<style id="fetchvet-patient-status-secondary-menu-width-fix">
+/* The card's direct-child inset is 14px on each side. Keep each nested status
+   accordion inside that inset instead of letting width:100% add 28px overflow. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection{
+ display:block!important;
+ flex:0 0 auto!important;
+ width:calc(100% - 28px)!important;
+ max-width:calc(100% - 28px)!important;
+ min-width:0!important;
+ margin-left:14px!important;
+ margin-right:14px!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > summary,
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > .status-subsection-body{
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > .status-subsection-body{
+ overflow:hidden!important;
+}
+</style>
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
