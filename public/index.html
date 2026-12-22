@@ -8219,15 +8219,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  const species=speciesField?.querySelector('select[name="species"]');
  const breed=breedField?.querySelector('select[name="breed"]');
  if(species&&breed){
-  let type=breedField.querySelector('.breed-type-toggle');
-  if(!type){
-   type=document.createElement('div');type.className='breed-type-toggle';
-   type.innerHTML='<button type="button" data-breed-type="mix" class="active" aria-pressed="true">Mix</button><button type="button" data-breed-type="purebred" aria-pressed="false">Purebred</button>';
-   type.classList.add('setup-role-toggle');
-   const breedRow=breedField.querySelector('.breed-control-row');
-   if(breedRow)breedRow.insertBefore(type,breedRow.querySelector('select[name="breed"]'));
-   else breedField.append(type);
-  }
+  // The breed type and breed controls are the two native dropdowns in the form.
+  // Do not generate a legacy Mix/Purebred button toggle here.
   if(!root.querySelector('.patient-color-accordion')){
   const colorSection=document.createElement('details');
   colorSection.className='signalment-group-accordion patient-color-accordion';
@@ -8363,48 +8356,9 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    });
   }
   }
-  const mixOptions={
-   Canine:['Toy','Mini','Small','Medium','Large','XLarge'],
-   Feline:['Domestic Shorthair','Domestic Mediumhair','Domestic Longhair']
-  };
-  const isMixMode=()=>!!type.querySelector('[data-breed-type="mix"].active');
-  const isPureMode=()=>!!type.querySelector('[data-breed-type="purebred"].active');
-  const setMix=()=>{
-   const options=mixOptions[species.value]||[];
-   breed.replaceChildren(new Option('Unknown',''));
-   options.forEach(value=>breed.add(new Option(value,value)));
-   breed.value='';
-  };
-  const filterPurebredOptions=()=>{
-   [...breed.options].forEach(option=>{
-    const value=option.value.toLowerCase();
-    if(!value)return;
-    if(/mixed breed|all-american|shelter|unknown|not listed/.test(value))option.remove();
-   });
-  };
-  const setPure=()=>{
-   species.dispatchEvent(new Event('change',{bubbles:true}));
-   filterPurebredOptions();
-   breed.value='';
-  };
-  const buttons=[...type.querySelectorAll('button')];
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-   const mix=button.dataset.breedType==='mix';
-   buttons.forEach(item=>{
-    const active=item===button;
-    item.classList.toggle('active',active);
-    item.setAttribute('aria-pressed',String(active));
-   });
-   if(mix)setMix();else setPure();
-   refreshCoatColors();
-  }));
-  species.addEventListener('change',()=>{
-   if(isMixMode())setMix();
-   else if(isPureMode())filterPurebredOptions();
-   refreshCoatColors();
-  });
+  // Keep coat-color behavior in sync with the native species and breed selectors.
+  species.addEventListener('change',refreshCoatColors);
   breed.addEventListener('change',refreshCoatColors);
-  setMix();
 
   const coatColorSelect=color.querySelector('select[name="coatColor"]');
   const dogColors=['Black','White','Brown','Chocolate','Liver','Tan','Fawn','Cream','Gold','Yellow','Red','Apricot','Sable','Gray','Blue','Silver','Brindle','Roan','Merle','Blue Merle','Red Merle','Chocolate Merle','Tri-color','Tricolor','Bicolor','Parti-color','Piebald','Harlequin','Ticked','Speckled','Agouti','Other'];
@@ -8468,7 +8422,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    const previous=coatColorSelect.value;
    const selectedSpecies=species.value;
    const selectedBreed=breed.value;
-   const pure=!!type.querySelector('[data-breed-type="purebred"].active');
+   const pure=breedTypeSelect.value==='purebred';
    let options=selectedSpecies==='Canine'?dogColors:selectedSpecies==='Feline'?catColors:otherColors;
    if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=dogBreedColors[selectedBreed];
    if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=catBreedColors[selectedBreed];
