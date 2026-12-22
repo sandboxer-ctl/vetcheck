@@ -7945,8 +7945,8 @@ body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
   const colorMark=document.createElement('span');colorMark.className='setup-accordion-mark';colorMark.setAttribute('aria-hidden','true');
   colorTitle.append(colorHeading,colorMark);
   const colorBody=document.createElement('div');colorBody.className='signalment-group-body patient-color-body';
-  const color=document.createElement('label');color.className='setup-field patient-color-field';
-  color.innerHTML='<select name="coatColor" aria-label="coat color" required><option value="" selected disabled>select color</option></select>';
+  const color=document.createElement('div');color.className='setup-field patient-color-field';
+  color.innerHTML='<select name="coatColor" aria-label="coat color" multiple size="1" required></select><label class="setup-field patient-color-other-wrap" hidden>other color<input name="coatColorOther" placeholder="describe other color"></label>';
   const markingsLabel=document.createElement('label');
   markingsLabel.className='patient-special-markings-option';
   markingsLabel.innerHTML='<input type="checkbox" name="hasSpecialMarkings"> <span>Special Markings?</span>';
@@ -8130,20 +8130,32 @@ body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
    'Oriental':['Black','White','Blue','Chocolate','Lilac','Cinnamon','Fawn','Red','Cream','Smoke','Tabby','Tortoiseshell','Bicolor'],
    'Sphynx':['Black','White','Blue','Red','Cream','Chocolate','Lilac','Tortoiseshell','Calico','Tabby','Pointed']
   };
+  const coatColorOtherWrap=color.querySelector('.patient-color-other-wrap');
+  const coatColorOtherInput=color.querySelector('input[name="coatColorOther"]');
+  function syncCoatColorOther(){
+   const showOther=[...coatColorSelect.selectedOptions].some(option=>option.value==='Other');
+   coatColorOtherWrap.hidden=!showOther;
+   if(!showOther)coatColorOtherInput.value='';
+  }
   function refreshCoatColors(){
    if(!coatColorSelect)return;
-   const previous=coatColorSelect.value;
+   const previous=[...coatColorSelect.selectedOptions].map(option=>option.value);
    const selectedSpecies=species.value;
    const selectedBreed=breed.value;
    const pure=breedTypeSelect.value==='purebred';
    let options=selectedSpecies==='Canine'?dogColors:selectedSpecies==='Feline'?catColors:otherColors;
-   if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=dogBreedColors[selectedBreed];
-   if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=catBreedColors[selectedBreed];
-   coatColorSelect.replaceChildren(new Option('Select Color',''));
+   if(pure&&selectedSpecies==='Canine'&&dogBreedColors[selectedBreed])options=[...new Set([...options,...dogBreedColors[selectedBreed]])];
+   if(pure&&selectedSpecies==='Feline'&&catBreedColors[selectedBreed])options=[...new Set([...options,...catBreedColors[selectedBreed]])];
+   coatColorSelect.replaceChildren();
    coatColorSelect.add(new Option('Unknown','Unknown'));
-   options.filter(value=>value!=='Unknown').forEach(value=>coatColorSelect.add(new Option(value,value)));
-   coatColorSelect.value=previous&&[...coatColorSelect.options].some(option=>option.value===previous)?previous:'Unknown';
+   options.filter(value=>value!=='Unknown'&&value!=='Other').forEach(value=>coatColorSelect.add(new Option(value,value)));
+   coatColorSelect.add(new Option('Other','Other'));
+   const validPrevious=previous.filter(value=>[...coatColorSelect.options].some(option=>option.value===value));
+   [...coatColorSelect.options].forEach(option=>{option.selected=validPrevious.includes(option.value);});
+   if(!validPrevious.length)coatColorSelect.options[0].selected=true;
+   syncCoatColorOther();
   }
+  coatColorSelect.addEventListener('change',syncCoatColorOther);
   species.addEventListener('change',refreshCoatColors);
   breed.addEventListener('change',refreshCoatColors);
   breedTypeSelect.addEventListener('change',refreshCoatColors);
