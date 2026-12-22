@@ -41,8 +41,9 @@ npm run test:e2e
 - The main HTML file still contains many inline style blocks and inline scripts.
 - Twenty-five style blocks remain after the closing HTML element.
 - The stylesheet cascade contains more than 9,000 `!important` declarations.
-- The source has been given baseline integrity and browser-layout tests, but it has not yet completed a full CSS/JavaScript modularization or a full typography migration.
-- The root CSS now defines shared design tokens. Legacy component styles still contain explicit font sizes and spacing values; uniform typography and spacing are not yet fully migrated.
+- Visible application text is normalized to 14px with one shared font family and line height. The approved reproductive-status accordion and intentionally hidden labels are preserved as explicit exceptions.
+- The root CSS defines shared typography, spacing, control-height, and inset tokens. Legacy spacing declarations still need gradual consolidation.
+- The source has baseline integrity checks, Chromium and WebKit layout tests, and a typography audit. It has not yet completed full CSS/JavaScript modularization or full HTML-document cleanup.
 
 Do not fix this debt by appending another arbitrary override. Trace the complete selector and DOM path, make a minimal structural correction, and extend the regression tests.
 
