@@ -11391,25 +11391,15 @@ select.addEventListener('change',sync);sync();
 
 
 <style id="fetchvet-belongings-patient-info-plus-control">
-/* Match Belongings header and plus indicator to the Patient ID accordion control. */
+/* Use the same real accordion mark as Patient ID, not a separate pseudo-element imitation. */
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  gap:12px!important;min-height:44px!important;width:100%!important;
  padding:10px 12px!important;box-sizing:border-box!important;
  list-style:none!important;cursor:pointer!important;
- background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
- color:#51466c!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
- letter-spacing:.06em!important;text-transform:uppercase!important;
 }
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::-webkit-details-marker{display:none!important}
-body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::after{
- content:"+";display:grid!important;place-items:center!important;
- flex:0 0 25px!important;width:25px!important;height:25px!important;
- border:0!important;border-radius:50%!important;background:#f5f1fa!important;
- color:#80669a!important;font:400 19px/1 Arial,Helvetica,sans-serif!important;
- margin:0 0 0 auto!important;
-}
-body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"][open]>summary::after{content:"−"}
+body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::after{content:none!important;display:none!important}
 </style>
 
 <style id="fetchvet-reproductive-controls-match-age">
@@ -11662,7 +11652,16 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
   belongings.classList.add('signalment-group-accordion');
   const summary=belongings.querySelector(':scope > summary');
   const body=belongings.querySelector(':scope > .status-subsection-body');
-  if(summary)summary.classList.add('signalment-group-summary');
+  if(summary){
+   summary.classList.add('signalment-group-summary');
+   summary.classList.add('setup-accordion-head');
+   if(!summary.querySelector(':scope > .setup-accordion-mark')){
+    const mark=document.createElement('span');
+    mark.className='setup-accordion-mark';
+    mark.setAttribute('aria-hidden','true');
+    summary.append(mark);
+   }
+  }
   if(body)body.classList.add('signalment-group-body');
   belongings.dataset.movedToPatientInfo='1';
   family.insertAdjacentElement('beforebegin',belongings);
@@ -11887,5 +11886,91 @@ body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobYear"]{
  width:46px!important;
  min-width:46px!important;
  max-width:46px!important;
+}
+</style>
+
+
+<style id="fetchvet-patient-controls-centered-parity">
+/* Center the four patient selectors in their available card width and use one shared control geometry. */
+body.setup-mode #patientSetup .signalment-weight,
+body.setup-mode #patientSetup .signalment-age,
+body.setup-mode #patientSetup .signalment-sex,
+body.setup-mode #patientSetup .signalment-breed{min-width:0!important;}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control,
+body.setup-mode #patientSetup .signalment-age,
+body.setup-mode #patientSetup .signalment-sex,
+body.setup-mode #patientSetup .signalment-breed{
+ width:100%!important;max-width:340px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;
+}
+body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input[name="weight"]{
+ flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+ padding:0 8px!important;box-sizing:border-box!important;text-align:center!important;border:1px solid #e1d6eb!important;border-radius:9px!important;
+ outline:0!important;box-shadow:none!important;background:#fff!important;
+}
+body.setup-mode #patientSetup .signalment-age{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;column-gap:8px!important;row-gap:7px!important;align-items:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading{display:contents!important}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading>span{grid-column:1 / -1!important;grid-row:1!important;}
+body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggle{grid-column:1!important;grid-row:2!important;align-self:center!important;}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields,
+body.setup-mode #patientSetup .signalment-age .dob-fields{
+ grid-column:2!important;grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields input[name="ageEstimateValue"],
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-picker,
+body.setup-mode #patientSetup .signalment-age .dob-fields input{
+ height:40px!important;min-height:40px!important;max-height:40px!important;box-sizing:border-box!important;
+ border:1px solid #e1d6eb!important;border-radius:9px!important;outline:0!important;box-shadow:none!important;background:#fff!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields input[name="ageEstimateValue"],
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-picker{flex:1 1 0!important;width:0!important;min-width:0!important;}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-picker select[name="ageEstimateUnit"]{
+ height:40px!important;min-height:40px!important;max-height:40px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;
+ outline:0!important;box-shadow:none!important;background:#fff!important;
+}
+body.setup-mode #patientSetup .signalment-sex{
+ display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;grid-template-rows:40px!important;
+ column-gap:8px!important;row-gap:0!important;align-items:center!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle,
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle,
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;margin:0!important;padding:3px!important;gap:2px!important;
+ box-sizing:border-box!important;border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
+ display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;height:40px!important;margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-sex .sex-status-select,
+body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+ box-sizing:border-box!important;border:1px solid #e1d6eb!important;border-radius:9px!important;outline:0!important;box-shadow:none!important;background:#fff!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{
+ display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;align-self:center!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row select{flex:1 1 0!important;width:0!important;}
+body.setup-mode #patientSetup .signalment-age .age-mode-toggle button,
+body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button,
+body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-toggle button,
+body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button{
+ flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:26px!important;min-height:26px!important;max-height:26px!important;
+ margin:0!important;padding:0 4px!important;border:0!important;border-radius:999px!important;
 }
 </style>
