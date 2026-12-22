@@ -11181,6 +11181,86 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{flex:0 
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{flex:1 0 100%!important;width:100%!important;}
 @media(max-width:380px){body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field,body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{flex-basis:40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;}body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{flex-basis:12px!important;width:12px!important;}}
 </style>
+
+<style id="fetchvet-dob-and-estimate-final-alignment">
+/* Keep the age mode control fixed on the left; align DOB fields and estimate unit/value beside it. */
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)!important;
+ align-items:start!important;
+ justify-content:stretch!important;
+ gap:5px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields .dob-unit-field{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields input{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:42px!important;
+ min-height:42px!important;
+ box-sizing:border-box!important;
+ padding:7px 2px!important;
+ text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields .dob-separator{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ align-self:center!important;
+ min-width:5px!important;
+ height:42px!important;
+ line-height:42px!important;
+ margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;
+ gap:7px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:42px!important;
+ min-height:42px!important;
+ box-sizing:border-box!important;
+ padding:7px 20px 7px 7px!important;
+ font-size:12px!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:42px!important;
+ min-height:42px!important;
+ box-sizing:border-box!important;
+ padding:7px 4px!important;
+ text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"][hidden]{
+ display:none!important;
+}
+@media(max-width:360px){
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{gap:3px!important}
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields .dob-separator{min-width:4px!important}
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{gap:5px!important}
+ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select{padding-left:5px!important;padding-right:16px!important;font-size:11px!important}
+}
+</style>
+
 </body>
 </html>
 
