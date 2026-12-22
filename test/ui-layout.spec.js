@@ -242,3 +242,39 @@ test('patient name shows two stacked full-width prompt-only inputs', async ({ pa
   expect(Math.abs(layout.pet.right - layout.family.right)).toBeLessThanOrEqual(1);
   expect(Math.abs(layout.pet.width - layout.family.width)).toBeLessThanOrEqual(1);
 });
+
+test('AGE estimate uses blank side-by-side years and months fields with digit limits', async ({ page }) => {
+  for (const width of mobileWidths) {
+    await openAdmission(page, width);
+    const age = page.locator('#patientSetup details.signalment-group-accordion[data-group="age"]');
+    await age.locator('summary').click();
+    await age.locator('[data-age-mode="estimate"]').click();
+    const years = age.locator('input[aria-label="years"]');
+    const months = age.locator('input[aria-label="months"]');
+
+    await expect(years).toBeVisible();
+    await expect(months).toBeVisible();
+    await expect(years).toHaveValue('');
+    await expect(months).toHaveValue('');
+    await expect(years).toHaveAttribute('inputmode', 'numeric');
+    await expect(years).toHaveAttribute('pattern', '[0-9]*');
+    await expect(years).toHaveAttribute('maxlength', '3');
+    await expect(months).toHaveAttribute('inputmode', 'numeric');
+    await expect(months).toHaveAttribute('pattern', '[0-9]*');
+    await expect(months).toHaveAttribute('maxlength', '1');
+
+    const geometry = await page.evaluate(() => {
+      const a = document.querySelector('#patientSetup input[aria-label="years"]').getBoundingClientRect();
+      const b = document.querySelector('#patientSetup input[aria-label="months"]').getBoundingClientRect();
+      return { years: { left: a.left, right: a.right, top: a.top }, months: { left: b.left, right: b.right, top: b.top }, viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth };
+    });
+    expect(geometry.months.left).toBeGreaterThan(geometry.years.right);
+    expect(Math.abs(geometry.years.top - geometry.months.top)).toBeLessThanOrEqual(1);
+    expect(geometry.document, `Horizontal overflow at ${width}px: ${JSON.stringify(geometry)}`).toBeLessThanOrEqual(geometry.viewport);
+
+    await years.fill('1234a');
+    await expect(years).toHaveValue('123');
+    await months.fill('98b');
+    await expect(months).toHaveValue('9');
+  }
+});
