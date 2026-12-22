@@ -11374,3 +11374,54 @@ body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="a
 <style id="fetchvet-hide-dob-age-result">
 body.setup-mode #patientSetup .signalment-age .dob-age-result{display:none!important;}
 </style>
+
+
+<style id="fetchvet-age-controls-fit-margins-final">
+/* Keep both age controls comfortably sized while containing the pair inside the card margins. */
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects{
+  display:flex!important;
+  flex:1 1 100%!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects input[name="ageEstimateValue"]{
+  display:block!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:46px!important;
+  min-height:46px!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
+  display:block!important;
+  flex:0 0 142px!important;
+  width:142px!important;
+  min-width:142px!important;
+  max-width:142px!important;
+  height:46px!important;
+  min-height:46px!important;
+  box-sizing:border-box!important;
+  padding-left:10px!important;
+  padding-right:22px!important;
+  text-align:center!important;
+}
+@media(max-width:380px){
+  body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
+    flex-basis:128px!important;
+    width:128px!important;
+    min-width:128px!important;
+    max-width:128px!important;
+  }
+}
+</style>
