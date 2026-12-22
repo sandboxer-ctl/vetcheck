@@ -11075,36 +11075,4 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details
 }
 </style>
 
-<style id="fetchvet-care-plan-spacing-parity-final">
-/* Match the Care Team accordion body's 12px inset; keep the same 10px vertical gap. */
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 12px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 10px !important;
-  box-sizing: border-box !important;
-}
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
-  display: block !important;
-  width: calc(100% - 12px) !important;
-  max-width: calc(100% - 12px) !important;
-  min-width: 0 !important;
-  margin: 0 12px 0 0 !important;
-  box-sizing: border-box !important;
-}
-
-<style id="fetchvet-care-plan-vitals-diagnostics-right-inset">
-/* Preserve the left edge; inset only the right edge of Vitals and diagnostic/imaging bars. */
-body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection.treatment-vitals-section,
-body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection:has(> .setup-subsection-body > details.diagnostic-group-accordion),
-body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection > .setup-subsection-body > details.diagnostic-group-accordion {
-  width: calc(100% - 12px) !important;
-  max-width: calc(100% - 12px) !important;
-  min-width: 0 !important;
-  margin-left: 0 !important;
-  margin-right: 12px !important;
-  box-sizing: border-box !important;
-}
-</style>
 </style>
