@@ -11028,18 +11028,24 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
 </style>
 
 <style id="fetchvet-care-plan-team-parity">
-/* Match PATIENT CARE PLAN directly to PATIENT CARE TEAM's 14px inset. */
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 14px !important;
-}
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
+/* Match the actual care-plan structure to the full-width care-team content area. */
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > details.treatment-subsection,
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-subsection {
+  display: block !important;
   width: 100% !important;
   max-width: 100% !important;
+  min-width: 0 !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-other-section {
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > details.treatment-subsection > .setup-subsection-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-other-section {
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
