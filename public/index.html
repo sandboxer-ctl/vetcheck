@@ -8320,6 +8320,38 @@ body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-body>detai
  }
 }
 </style>
+
+<style id="fetchvet-uniform-four-cards">
+/* One shared outer-card and accordion-header treatment for all four admission cards. */
+html body.setup-mode #patientSetupForm > details.setup-card{
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0 0 14px!important;
+  border-radius:14px!important;overflow:hidden!important;
+}
+html body.setup-mode #patientSetupForm > details.setup-card > summary.setup-accordion-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;
+  height:50px!important;min-height:50px!important;max-height:50px!important;
+  margin:0!important;padding:0 16px!important;
+  border:0!important;border-bottom:1px solid #d5c9ee!important;border-radius:0!important;
+  background:linear-gradient(105deg,#f0eafb 0%,#edf0fb 58%,#edf5fb 100%)!important;
+  color:#51466c!important;font:700 13px/1.3 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.035em!important;text-transform:uppercase!important;box-shadow:none!important;
+}
+html body.setup-mode #patientSetupForm > details.setup-card > summary.setup-accordion-head::marker{content:""!important;}
+html body.setup-mode #patientSetupForm > details.setup-card > summary.setup-accordion-head > .setup-accordion-mark{
+  display:inline-flex!important;flex:0 0 25px!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;
+  margin:0 0 0 12px!important;padding:0!important;border:1px solid #c9bddf!important;border-radius:50%!important;
+  background:rgba(255,255,255,.72)!important;color:#65577d!important;
+  font:400 19px/1 Arial,Helvetica,sans-serif!important;box-shadow:none!important;
+}
+html body.setup-mode #patientSetupForm > details.setup-card > summary.setup-accordion-head::-webkit-details-marker{display:none!important;}
+html body.setup-mode #patientSetupForm > details.setup-card > .setup-accordion-body{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">body.setup-mode #patientSetup .setup-signalment-grid>.patient-extra-accordion{
