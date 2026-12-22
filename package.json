@@ -5,9 +5,13 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "audit:ui": "node scripts/audit-ui.js"
+    "audit:ui": "node scripts/audit-ui.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }
