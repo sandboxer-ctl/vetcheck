@@ -11518,6 +11518,53 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sig
  body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{width:96px!important;min-width:96px!important;max-width:96px!important;flex-basis:96px!important}
 }
 </style>
+
+<style id="fetchvet-age-scroller-and-breed-toggle-weight-parity">
+/* Match the age native picker to the reproductive-status picker without a dark native outline. */
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker select[name="ageEstimateUnit"]{
+ border:1px solid #e1d6eb!important;
+ border-radius:9px!important;
+ outline:0!important;
+ box-shadow:none!important;
+ background-color:#fff!important;
+ -webkit-appearance:menulist-button!important;
+ appearance:auto!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker select[name="ageEstimateUnit"]:focus,
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker select[name="ageEstimateUnit"]:focus-visible,
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker select[name="ageEstimateUnit"]:active{
+ border:1px solid #e1d6eb!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+
+/* Make Mix/Purebred use the exact segmented-pill dimensions and finish as the lb/kg toggle. */
+html body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
+ display:inline-flex!important;flex:0 0 100px!important;
+ width:100px!important;min-width:100px!important;max-width:100px!important;
+ height:34px!important;min-height:34px!important;max-height:34px!important;
+ align-items:center!important;justify-content:stretch!important;gap:2px!important;
+ margin:0!important;padding:3px!important;box-sizing:border-box!important;
+ border:1px solid #c9c2e8!important;border-radius:999px!important;
+ background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;
+ overflow:hidden!important;
+}
+html body.setup-mode #patientSetup .signalment-species .breed-type-toggle>button{
+ display:flex!important;flex:1 1 0!important;width:auto!important;min-width:0!important;
+ height:26px!important;min-height:26px!important;max-height:26px!important;
+ align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;
+ background:transparent!important;color:#766b87!important;
+ font:650 11px/1 Arial,Helvetica,sans-serif!important;
+ box-shadow:none!important;white-space:nowrap!important;
+}
+html body.setup-mode #patientSetup .signalment-species .breed-type-toggle>button.active,
+html body.setup-mode #patientSetup .signalment-species .breed-type-toggle>button[aria-pressed="true"]{
+ background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;
+ color:#51466c!important;font-weight:750!important;
+ box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
+}
+</style>
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
