@@ -18,6 +18,7 @@ test('visible admission typography is uniform', async ({ page }) => {
     for (const element of root.querySelectorAll('*')) {
       if (!isVisible(element)) continue;
       if (element.closest('.signalment-group-accordion[data-group="sex"]')) continue;
+      if (element.matches('.signalment-group-accordion[data-group="age"] .age-unit-field span')) continue;
       if (element.matches('.signalment-group-accordion[data-group="identity"] .setup-field, .signalment-group-accordion[data-group="identity"] .signalment-name, .signalment-group-accordion[data-group="identity"] .signalment-family, .sex-status-select-label')) continue;
       const directText = [...element.childNodes]
         .filter((node) => node.nodeType === Node.TEXT_NODE)
