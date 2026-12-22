@@ -299,3 +299,41 @@ test('AGE estimate fields start blank with dash placeholders and months allow 0â
     await expect(months).toHaveValue('98');
   }
 });
+
+test('DOB inputs use dash placeholders and match AGE estimate box dimensions', async ({ page }) => {
+  for (const width of mobileWidths) {
+    await openAdmission(page, width);
+    const age = page.locator('#patientSetup details.signalment-group-accordion[data-group="age"]');
+    await age.locator('[data-age-mode="known"]').click();
+    const dob = [
+      age.locator('input[aria-label="Birth month"]'),
+      age.locator('input[aria-label="Birth date"]'),
+      age.locator('input[aria-label="Birth year (two digits)"]')
+    ];
+    for (const input of dob) {
+      await expect(input).toBeVisible();
+      await expect(input).toHaveValue('');
+      await expect(input).toHaveAttribute('placeholder', '-');
+    }
+    const knownGeometry = await Promise.all(dob.map(input => input.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return { width: r.width, height: r.height };
+    })));
+    for (const box of knownGeometry) {
+      expect(box.width).toBe(44);
+      expect(box.height).toBe(40);
+    }
+    await age.locator('[data-age-mode="estimate"]').click();
+    const estimate = [
+      age.locator('input[aria-label="years"]'),
+      age.locator('input[aria-label="months"]')
+    ];
+    for (const input of estimate) {
+      const box = await input.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { width: r.width, height: r.height };
+      });
+      expect(box).toEqual({ width: 44, height: 40 });
+    }
+  }
+});
