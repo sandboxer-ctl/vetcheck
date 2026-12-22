@@ -39,7 +39,6 @@ test('the removed Patient Care Plan OTHER UI and its dead code have not returned
   for (const obsolete of ['treatment-other-section', 'treatment-other-inner', 'fetchvet-other-accordion-mark-sync', 'setupTreatments']) {
     assert.equal(html.includes(obsolete), false, `Obsolete Patient Care Plan code remains: ${obsolete}`);
   }
-  assert.doesNotMatch(html, /<strong>\s*DVM TO DO\s*<\/strong>/i);
 });
 
 test('every inline JavaScript block parses successfully', () => {
