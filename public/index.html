@@ -11489,6 +11489,30 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  line-height:1!important;pointer-events:none!important;
 }
 </style>
+
+<script id="fetchvet-move-belongings-into-patient-information">
+(()=>{
+ const move=()=>{
+  const root=document.getElementById('patientSetup');
+  const info=root?.querySelector('.setup-patient-info-card');
+  const status=root?.querySelector('.setup-admission-card');
+  const family=info?.querySelector('[data-group="family-contact"]');
+  const belongings=[...(status?.querySelectorAll('details.status-subsection')||[])].find(details=>
+   details.querySelector('summary')?.textContent.trim().toLowerCase()==='belongings'
+  );
+  if(!info||!family||!belongings||belongings.dataset.movedToPatientInfo==='1')return;
+  belongings.classList.add('signalment-group-accordion');
+  const summary=belongings.querySelector(':scope > summary');
+  const body=belongings.querySelector(':scope > .status-subsection-body');
+  if(summary)summary.classList.add('signalment-group-summary');
+  if(body)body.classList.add('signalment-group-body');
+  belongings.dataset.movedToPatientInfo='1';
+  family.insertAdjacentElement('beforebegin',belongings);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',move,{once:true});
+ else move();
+})();
+</script>
 </html>
 
 
