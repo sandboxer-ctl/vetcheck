@@ -118,8 +118,8 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 
 ## 6. Current quality gates
 
-- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.
-- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.
+- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline CSS and JavaScript block.
+- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit reports known CSS debt but fails if any content appears after the closing HTML element.
 - Run `npm run test:e2e` to launch the app in Chromium and WebKit and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it checks the VITALS-to-DIAGNOSTICS gap against the shared token, visible Page One text-size uniformity (excluding the protected reproductive-status section and hidden labels), and horizontal overflow.
 - GitHub Actions runs source tests, responsive browser tests, and the audit on pushes to this branch and pull requests.
 - Passing source checks do not prove clinical workflow correctness, accessibility, or visual behavior outside the tested viewports. Browser evidence is required before claiming a UI fix works.
