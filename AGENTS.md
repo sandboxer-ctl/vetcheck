@@ -1,7 +1,7 @@
 # fetchvet — AI engineering handoff
 
 > Read this file before inspecting, editing, testing, or deploying this repository.
-> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `2be8f675c1ef8b68614b446fd962ee34b247da71`; subsequent commits on this branch add documentation and quality checks. Always re-fetch the branch head before editing.
+> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `bf0d34abc65d84a2e6987673c4b6ce71d96ff832`; subsequent commits on this branch add documentation and quality checks. Always re-fetch the branch head before editing.
 
 ## 1. Mission and product boundaries
 
@@ -34,14 +34,17 @@ This repository is unusually small and the UI is concentrated in one large file.
 
 - `server.js` serves `public/`, returns JSON from `/health`, and falls back to `public/index.html`.
 - `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test test/ui-invariants.test.js`, `npm run audit:ui` as `node scripts/audit-ui.js`, and `npm run test:e2e` as `playwright test`.
-- The inspected `public/index.html` contains 11,073 lines and 766,336 characters of source.
-- The inspected file contains 254 `<style>` tags, 30 `<script>` tags, 76 actual HTML element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
+- The inspected `public/index.html` contains 11,077 lines and 767,066 characters of source.
+- The inspected file contains 253 `<style>` tags, 30 `<script>` tags, 76 actual HTML element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
 - The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
-- There are 9,174 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
-- There are 25 style blocks after the closing `</html>` tag and no script blocks after it. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
+- There are 9,158 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
+- There are 24 style blocks after the closing `</html>` tag and no script blocks after it. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
 - No duplicate HTML IDs were detected. The new test suite checks this on every run using parsed tag boundaries rather than matching arbitrary `id=` text in scripts and data attributes.
 - The Patient Care Plan OTHER markup, selectors, accordion scripts, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
-- GitHub Actions passed all 5 source-integrity tests and the audit on commit `5c0ef5204716b922184f4adb0e68b78c11872d31`. This does not constitute browser or visual QA.
+
+- The care-plan width defect was traced to later `width:100%` and zero-margin overrides that bypassed the existing 22px right inset used by PATIENT NAME. The current fix uses the shared `--fv-nested-right-inset` token for VITALS and DIAGNOSTICS and removes inner horizontal padding around diagnostic-group accordions so IMAGING aligns within 1px.
+- The final typography rule uses high selector specificity to override legacy `!important` declarations. Its inert `:not(#fv-text-size-never-1):not(#fv-text-size-never-2)` specificity boosters are intentional; no elements with those IDs exist. Do not remove them until the legacy font rules have been consolidated.
+- GitHub Actions passed all 6 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `0fd44bda7914342cdc6b44e40b1d79c6a71d150c`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
 
 ## 3. Current architecture and navigation model
 
@@ -73,7 +76,7 @@ Treat these as design invariants, not suggestions:
 
 - Use one shared font family and one shared type-size token across the interface. The user requires equal text sizing; establish hierarchy with weight and color, not arbitrary font-size changes.
 - The root CSS tokens now define `--fv-font-family`, `--fv-text-size: 14px`, `--fv-line-height: 1.4`, `--fv-page-gutter: 20px`, `--fv-page-gutter-mobile: 14px`, `--fv-section-gap: 10px`, `--fv-card-padding: 14px`, `--fv-nested-right-inset: 22px`, `--fv-control-height: 44px`, and `--fv-card-radius: 12px`. The body base font uses the family, size, and line-height tokens.
-- This is only the token foundation: legacy component rules still contain explicit font sizes. Do not claim all visible text is uniform until those declarations have been migrated and browser-tested.
+- The global typography rule now normalizes visible application text to 14px with the shared font family and line height. The approved reproductive-status accordion and intentionally hidden labels are excluded to preserve their approved state. The Playwright audit verified 71 visible admission text elements at 14px in both Chromium and WebKit. Legacy component font declarations remain in source but are overridden by the final shared rule.
 - Do not introduce tiny helper text. Keep controls and labels readable on iPhone.
 - Use the shared spacing tokens above. Do not introduce one-off margins, widths, or padding values without a measured reason.
 - Apply `box-sizing: border-box` consistently.
@@ -164,8 +167,8 @@ Do not combine these phases into one giant pull request.
 
 - Repository: `sandboxer-ctl/vetcheck`
 - Inspected branch: `fetchvet-ui-quality-foundation`
-- Inspected application source commit: `2be8f675c1ef8b68614b446fd962ee34b247da71`
-- Inspected `public/index.html` blob: `49d59a09a1880df3c91fc712c4e28de669cc449d`
+- Inspected application source commit: `bf0d34abc65d84a2e6987673c4b6ce71d96ff832`
+- Inspected `public/index.html` blob: `703dc0de06ee628a71a4a90af3d1973e6da1d6f3`
 - The branch may move. Always re-fetch before editing.
 
 
