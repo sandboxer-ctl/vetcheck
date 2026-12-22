@@ -39,14 +39,14 @@ This repository is unusually small and the UI is concentrated in one large file.
 - The inspected `public/index.html` contains 11,078 lines and 766,863 characters of source.
 - The inspected file contains 253 `<style>` tags, 30 `<script>` tags, 76 actual HTML element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
 - The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
-- There are 9,158 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
+- There are 9,163 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
 - No content remains after the closing `</html>` tag. The audit and regression suite now fail if trailing content returns. The 253 style blocks remain distributed through the document and still need careful consolidation.
 - No duplicate HTML IDs were detected. The new test suite checks this on every run using parsed tag boundaries rather than matching arbitrary `id=` text in scripts and data attributes.
 - The Patient Care Plan OTHER markup, selectors, accordion scripts, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
 
 - The care-plan width defect was traced to later `width:100%` and zero-margin overrides that bypassed the existing 22px right inset used by PATIENT NAME. The current fix uses the shared `--fv-nested-right-inset` token for VITALS and DIAGNOSTICS and removes inner horizontal padding around diagnostic-group accordions so IMAGING aligns within 1px.
 - The final typography rule uses high selector specificity to override legacy `!important` declarations. Its inert `:not(#fv-text-size-never-1):not(#fv-text-size-never-2)` specificity boosters are intentional; no elements with those IDs exist. Do not remove them until the legacy font rules have been consolidated.
-- GitHub Actions passed all 8 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `0fd44bda7914342cdc6b44e40b1d79c6a71d150c`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
+- GitHub Actions passed all 8 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `8f59c1059de2d46c41f599e3a5c5386e76953bc6`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
 
 ## 3. Current architecture and navigation model
 
