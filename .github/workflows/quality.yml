@@ -28,7 +28,7 @@ jobs:
         run: npm test
 
       - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Run responsive layout checks
         run: npm run test:e2e
