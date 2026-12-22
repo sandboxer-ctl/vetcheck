@@ -21,7 +21,7 @@ This repository is unusually small and the UI is concentrated in one large file.
 |---|---|
 | `public/index.html` | Entire browser UI, markup, CSS, and client-side JavaScript. Main implementation file. |
 | `server.js` | Minimal Express static-file server and `/health` endpoint. |
-| `package.json` | Node package metadata; Express 4.21.2 is the runtime dependency and Playwright Test is a development dependency. |
+| `package.json` | Node package metadata; Express 4.21.2 is the runtime dependency; Playwright Test 1.66.1 and PostCSS 8.5.35 are development dependencies. |
 | `README.md` | Current project overview, local run instructions, quality checks, and known technical debt. |
 | `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
 | `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |
@@ -46,7 +46,7 @@ This repository is unusually small and the UI is concentrated in one large file.
 
 - The care-plan width defect was traced to later `width:100%` and zero-margin overrides that bypassed the existing 22px right inset used by PATIENT NAME. The current fix uses the shared `--fv-nested-right-inset` token for VITALS and DIAGNOSTICS and removes inner horizontal padding around diagnostic-group accordions so IMAGING aligns within 1px.
 - The final typography rule uses high selector specificity to override legacy `!important` declarations. Its inert `:not(#fv-text-size-never-1):not(#fv-text-size-never-2)` specificity boosters are intentional; no elements with those IDs exist. Do not remove them until the legacy font rules have been consolidated.
-- GitHub Actions passed all 7 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `0fd44bda7914342cdc6b44e40b1d79c6a71d150c`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
+- GitHub Actions passed all 8 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `0fd44bda7914342cdc6b44e40b1d79c6a71d150c`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
 
 ## 3. Current architecture and navigation model
 
