@@ -11027,14 +11027,21 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
 }
 </style>
 
-<style id="fetchvet-care-plan-accordion-alignment-approved">
+<style id="fetchvet-care-plan-team-parity">
+/* Match PATIENT CARE PLAN directly to PATIENT CARE TEAM's 14px inset. */
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 14px 14px 18px 0 !important;
+  padding: 14px !important;
 }
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  margin: 0 0 0 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-other-section {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 </style>
