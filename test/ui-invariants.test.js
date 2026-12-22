@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const postcss = require('postcss');
 
 const htmlPath = path.resolve(__dirname, '../public/index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
@@ -55,6 +56,17 @@ test('the removed Patient Care Plan OTHER UI and its dead code have not returned
   for (const obsolete of ['treatment-other-section', 'treatment-other-inner', 'fetchvet-other-accordion-mark-sync', 'setupTreatments']) {
     assert.equal(html.includes(obsolete), false, `Obsolete Patient Care Plan code remains: ${obsolete}`);
   }
+});
+
+test('every inline CSS block parses without syntax errors', () => {
+  const blocks = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)];
+  assert.ok(blocks.length > 0, 'No inline style blocks found');
+  blocks.forEach((match, index) => {
+    assert.doesNotThrow(
+      () => postcss.parse(match[1], { from: `public/index.html<style-block-${index + 1}>` }),
+      `Invalid CSS in style block ${index + 1}`
+    );
+  });
 });
 
 test('every inline JavaScript block parses successfully', () => {
