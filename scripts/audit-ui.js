@@ -38,7 +38,7 @@ const report = {
 };
 
 if (duplicateIds.length) report.warnings.push('Duplicate HTML IDs exist.');
-if (trailingStyleBlocks || trailingScriptBlocks) report.warnings.push('CSS or JavaScript remains after the closing HTML element.');
+if (trailingStyleBlocks || trailingScriptBlocks || trailing.trim()) report.warnings.push('Content remains after the closing HTML element.');
 if (styleBlocks > 1) report.warnings.push('Styles are split across multiple style blocks.');
 if (importantDeclarations > 1000) report.warnings.push('The CSS cascade relies heavily on !important declarations.');
 if (otherReferences) report.warnings.push('Obsolete Patient Care Plan OTHER selectors or scripts remain after its markup removal.');
