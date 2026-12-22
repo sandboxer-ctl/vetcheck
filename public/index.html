@@ -2253,19 +2253,25 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
    <details class="treatment-subsection setup-subsection-accordion treatment-other-section">
-    <summary class="treatment-subhead setup-subsection-head"><strong>OTHER</strong><span class="setup-accordion-mark" aria-hidden="true">+</span></summary>
-    <div class="treatment-other-inner">
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
-    <div id="setupTreatments"></div><button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
-   </div>
-
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
-    <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
-   </div>
-   </div>
-   </details>
+  <summary class="treatment-subhead setup-subsection-head">
+    <strong>OTHER</strong>
+    <span class="setup-accordion-mark" aria-hidden="true"></span>
+  </summary>
+  <div class="setup-subsection-body treatment-other-inner">
+    <div class="treatment-subsection">
+      <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
+      <div id="setupTreatments"></div>
+      <button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
+    </div>
+    <div class="treatment-subsection">
+      <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
+      <label class="setup-field">
+        Nurse Notes
+        <textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea>
+      </label>
+    </div>
+  </div>
+</details>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -2792,11 +2798,13 @@ document.addEventListener('click',e=>{
    details.append(summary,body);section.replaceWith(details);
   });
   wrapCard(treatments,false);
-  // Keep OTHER as a direct sibling immediately after TREATMENTS in the care-plan body.
-  const planBody=form.querySelector(':scope > details.setup-treatments-card > .setup-accordion-body');
+  // Place OTHER after the TREATMENTS accordion in the care-plan body.
+  const planBody=form.querySelector('details.setup-treatments-card > .setup-accordion-body');
   if(planBody){
-   const treatmentsAccordion=planBody.querySelector(':scope > details.treatment-work-section');
-   const otherAccordion=planBody.querySelector('details.treatment-other-section');
+   const treatmentsAccordion=[...planBody.querySelectorAll(':scope > details')].find(section=>
+    section.querySelector(':scope > summary strong')?.textContent?.trim()==='TREATMENTS'
+   );
+   const otherAccordion=form.querySelector('details.treatment-other-section');
    if(otherAccordion&&treatmentsAccordion)treatmentsAccordion.after(otherAccordion);
    else if(otherAccordion&&otherAccordion.parentElement!==planBody)planBody.append(otherAccordion);
   }
@@ -10737,6 +10745,18 @@ body.setup-mode #patientSetup details.treatment-other-section > .treatment-other
 })();
 </script>
 
+<style id="cageside-show-other-section">
+body.setup-mode #patientSetup details.treatment-other-section {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border: 1px solid #e5ddec !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
