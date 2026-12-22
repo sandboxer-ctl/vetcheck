@@ -11355,3 +11355,97 @@ html body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
 html body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
 html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:none!important;}
 </style>
+
+<style id="fetchvet-status-and-age-placeholder-final">
+/* Patient Status: let the admission card's own inner padding define the inset.
+   The previous calc-width plus side margins added a second inset and destabilized
+   the right edge of the nested accordions. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0 0 9px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > summary,
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > .status-subsection-body{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > summary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > .status-subsection-body{
+  padding:10px 12px!important;
+  overflow:hidden!important;
+}
+html body.setup-mode #patientSetup .setup-admission-card .progress-update-select-wrap,
+html body.setup-mode #patientSetup .setup-admission-card .setup-admission-select,
+html body.setup-mode #patientSetup .setup-admission-card .setup-admission-select select{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+
+/* Age and reproductive-status prompts share the standard placeholder treatment. */
+html body.setup-mode #patientSetup .signalment-age .age-mode-select,
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-select,
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12pt!important;
+  font-weight:400!important;
+  font-style:normal!important;
+  text-align:left!important;
+  text-transform:lowercase!important;
+  color:#b3b3b3!important;
+  -webkit-text-fill-color:#b3b3b3!important;
+  padding-left:10px!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-select:has(option:checked:not([value=""])),
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-select:has(option:checked:not([value=""])),
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select:has(option:checked:not([value=""])){
+  color:#3f4246!important;
+  -webkit-text-fill-color:#3f4246!important;
+}
+html body.setup-mode #patientSetup .signalment-age .age-mode-select option,
+html body.setup-mode #patientSetup .signalment-sex .sex-gender-select option,
+html body.setup-mode #patientSetup .signalment-sex .sex-status-select option{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12pt!important;
+  font-weight:400!important;
+  text-align:left!important;
+  text-transform:lowercase!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields input[name="ageEstimateValue"],
+html body.setup-mode #patientSetup .signalment-age .dob-fields input{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12pt!important;
+  font-weight:400!important;
+  text-align:left!important;
+}
+html body.setup-mode #patientSetup .signalment-age .estimated-age-fields input[name="ageEstimateValue"]::placeholder,
+html body.setup-mode #patientSetup .signalment-age .dob-fields input::placeholder{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12pt!important;
+  font-weight:400!important;
+  text-align:left!important;
+  text-transform:lowercase!important;
+  color:#b3b3b3!important;
+  -webkit-text-fill-color:#b3b3b3!important;
+  opacity:1!important;
+  letter-spacing:normal!important;
+}
+</style>
