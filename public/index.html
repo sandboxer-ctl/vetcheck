@@ -11116,17 +11116,26 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > detai
 
 <style id="fetchvet-care-plan-spacing-parity-final">
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  padding: 12px 14px 16px 22px !important;
+  padding: 14px !important;
+  margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 10px !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection,
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > * {
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection {
+  display: block !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
   box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+  display: none !important;
 }
 </style>
