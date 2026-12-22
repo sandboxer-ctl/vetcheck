@@ -59,7 +59,7 @@ test('the removed Patient Care Plan OTHER UI and its dead code have not returned
 });
 
 test('every inline CSS block parses without syntax errors', () => {
-  const blocks = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)];
+  const blocks = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
   assert.ok(blocks.length > 0, 'No inline style blocks found');
   blocks.forEach((match, index) => {
     assert.doesNotThrow(
