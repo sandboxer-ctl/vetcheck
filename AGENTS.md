@@ -149,3 +149,19 @@ Do not combine these phases into one giant pull request.
 - Inspected commit: `28030fa2353c6e98a5e25078862148da154852c8`
 - Inspected `public/index.html` blob: `455877b31153800df61a1841b29176ee28b0d651`
 - The branch may move. Always re-fetch before editing.
+
+
+## 10. Research basis and engineering standards
+
+These practices inform this handoff. They are engineering guidance, not claims that this repository already meets the standards.
+
+- **Google Cloud — change safety:** use design → development → qualification → rollout; pair changes with unit/integration tests, presubmit checks, and human review. See https://docs.cloud.google.com/docs/cloud-approach-to-change
+- **Google Cloud — AI coding guardrails (December 12, 2026):** do not trust an agent's self-authored checklist or self-reported passing tests as the sole evidence. Use independent expected outcomes, mutation/fault checks, deterministic gates, and constrained review. Their published experiment reported that many runs passing their own tests failed against an independent grading key. See https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding
+- **Purdue — software testing:** use requirements-based tests, black-box and white-box coverage, unit/integration/regression testing, code inspection, boundary cases, and explicit negative/error cases. See Purdue CS 408: https://www.cs.purdue.edu/homes/pfonseca/teaching/cs408/24spring/
+- **Purdue — AI and software engineering:** Purdue's AI/coding-agent course description emphasizes evaluating reliability, security, effectiveness, and usability rather than treating generated code as inherently correct. See https://cs.purdue.edu/graduate/variable-courses.html
+- **MIT — software construction:** good code should be safe from bugs, understandable, and ready to change; use specifications, tests, code review, immutability, abstract data types, and interfaces. See https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.005.1x+3T2016/about
+- **MDN — layout fundamentals:** use box sizing intentionally and understand that flex items grow/shrink within their parent; choose Grid/Flexbox according to layout needs rather than patching overflow with arbitrary width arithmetic. See https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_sizing and https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout
+
+### Practical consequence for this repository
+
+A prompt is not a quality-control system. The repository must progressively gain deterministic checks: parser/linter, duplicate-ID check, JavaScript syntax check, unit/integration tests, browser end-to-end tests, accessibility checks, and screenshot/geometry regression tests. Expected dimensions and protected-section invariants must be specified independently of the implementation being tested. Keep agent roles specialized when useful (implementation, independent test/review), but do not assume that adding more agents or asking the same agent to "double-check" guarantees correctness.
