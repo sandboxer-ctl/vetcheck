@@ -7946,7 +7946,7 @@ body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
   colorTitle.append(colorHeading,colorMark);
   const colorBody=document.createElement('div');colorBody.className='signalment-group-body patient-color-body';
   const color=document.createElement('div');color.className='setup-field patient-color-field';
-  color.innerHTML='<select name="coatColor" aria-label="coat color" multiple size="1" required></select><label class="setup-field patient-color-other-wrap" hidden>other color<input name="coatColorOther" placeholder="describe other color"></label>';
+  color.innerHTML='<select name="coatColor" aria-label="coat color" multiple size="1" required></select><label class="setup-field patient-color-other-wrap" hidden>other color<input name="coatColorOther" placeholder="Special Markings"></label>';
   const markingsLabel=document.createElement('label');
   markingsLabel.className='patient-special-markings-option';
   markingsLabel.innerHTML='<input type="checkbox" name="hasSpecialMarkings"> <span>Special Markings?</span>';
@@ -10163,7 +10163,14 @@ body.setup-mode #patientSetup .patient-markings-description textarea{
  border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;
  color:#51466c!important;font:14px Arial,Helvetica,sans-serif!important;resize:vertical!important;
 }
-</style>
+
+body.setup-mode #patientSetup .patient-color-other-wrap input[name="coatColorOther"]{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ text-align:left!important;text-align-last:left!important;padding-left:12px!important;
+}
+body.setup-mode #patientSetup .patient-color-other-wrap input[name="coatColorOther"]::placeholder{
+ text-align:left!important;opacity:1!important;
+}</style>
 
 
 <style id="fetchvet-color-accordion-parity-final">
