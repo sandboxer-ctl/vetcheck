@@ -32,7 +32,7 @@ npm run test:e2e
 
 - `npm test` runs source-integrity and regression checks.
 - `npm run audit:ui` reports legacy CSS/document-structure debt without rewriting files.
-- `npm run test:e2e` runs Chromium and WebKit browser checks at iPhone viewport widths. It compares the PATIENT NAME accordion edges with VITALS, DIAGNOSTICS, and IMAGING, and checks horizontal overflow.
+- `npm run test:e2e` runs Chromium and WebKit browser checks at iPhone viewport widths. It compares the PATIENT NAME accordion edges with VITALS, DIAGNOSTICS, and IMAGING, checks the shared vertical gap and horizontal overflow, and verifies uniform 14px visible Page One typography while preserving the protected reproductive-status section.
 - GitHub Actions runs these checks on this branch and pull requests.
 - A passing build or health check is not visual QA. Do not claim a UI change is correct without browser evidence.
 
