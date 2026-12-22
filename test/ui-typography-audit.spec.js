@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('audit visible admission typography before uniform-size migration', async ({ page }) => {
+test('visible admission typography is uniform', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('#patientSetup')).toBeVisible();
