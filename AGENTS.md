@@ -22,13 +22,15 @@ This repository is unusually small and the UI is concentrated in one large file.
 | `public/index.html` | Entire browser UI, markup, CSS, and client-side JavaScript. Main implementation file. |
 | `server.js` | Minimal Express static-file server and `/health` endpoint. |
 | `package.json` | Node package metadata; Express 4.21.2 is the runtime dependency and Playwright Test is a development dependency. |
-| `README.md` | Existing project notes. Some backend/auth statements are stale; compare them with actual code before relying on them. |
+| `README.md` | Current project overview, local run instructions, quality checks, and known technical debt. |
 | `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
 | `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |
 | `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |
-| `test/ui-layout.spec.js` | Playwright browser checks for iPhone accordion geometry and horizontal overflow. |
+| `test/ui-layout.spec.js` | Playwright browser checks for iPhone accordion geometry, fixed spacing, and horizontal overflow. |
+| `test/ui-typography-audit.spec.js` | Verifies uniform 14px visible Page One typography while excluding the protected reproductive-status accordion. |
 | `playwright.config.js` | Browser-test server and runner configuration. |
-| `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
+| `.gitignore` | Excludes local dependencies and generated browser-test artifacts. |
+| `.github/workflows/quality.yml` | Runs source, browser, and audit checks on pushes to this branch and pull requests. |
 
 ### Runtime facts verified from source
 
@@ -118,7 +120,7 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 
 - Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.
 - Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.
-- Run `npm run test:e2e` to launch the app in Chromium and WebKit and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it also checks horizontal overflow.
+- Run `npm run test:e2e` to launch the app in Chromium and WebKit and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it checks the VITALS-to-DIAGNOSTICS gap against the shared token, visible Page One text-size uniformity (excluding the protected reproductive-status section and hidden labels), and horizontal overflow.
 - GitHub Actions runs source tests, responsive browser tests, and the audit on pushes to this branch and pull requests.
 - Passing source checks do not prove clinical workflow correctness, accessibility, or visual behavior outside the tested viewports. Browser evidence is required before claiming a UI fix works.
 
