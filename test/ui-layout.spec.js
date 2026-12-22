@@ -247,8 +247,7 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
   for (const width of mobileWidths) {
     await openAdmission(page, width);
     const age = page.locator('#patientSetup details.signalment-group-accordion[data-group="age"]');
-    await age.locator('summary').click();
-    await age.locator('[data-age-mode="estimate"]').click();
+    await expect(age.locator('[data-age-mode="estimate"]')).toHaveAttribute('aria-pressed', 'true');
     const years = age.locator('input[aria-label="years"]');
     const months = age.locator('input[aria-label="months"]');
 
