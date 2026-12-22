@@ -11425,3 +11425,47 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
   }
 }
 </style>
+
+
+<style id="fetchvet-age-controls-width-balance">
+/* Preserve the approved outer margins, height, and gap; give more of the row to the age value. */
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects input[name="ageEstimateValue"]{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:46px!important;
+  min-height:46px!important;
+  box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
+  flex:0 0 88px!important;
+  width:88px!important;
+  min-width:88px!important;
+  max-width:88px!important;
+  height:46px!important;
+  min-height:46px!important;
+  box-sizing:border-box!important;
+  padding-left:6px!important;
+  padding-right:18px!important;
+}
+@media(max-width:380px){
+  body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
+    flex-basis:80px!important;
+    width:80px!important;
+    min-width:80px!important;
+    max-width:80px!important;
+  }
+}
+</style>
