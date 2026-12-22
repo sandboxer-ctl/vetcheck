@@ -10770,6 +10770,41 @@ body.setup-mode #patientSetup details.setup-treatments-card details.treatment-ot
 }
 </style>
 
+
+<style id="fetchvet-care-plan-nested-box-width-parity">
+/* Keep VITALS and DIAGNOSTICS cards aligned with the Patient Name accordion.
+   Diagnostic-group cards sit inside a 12px padded body, so offset that inset
+   for their outer borders without changing the Patient Information layout. */
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.setup-subsection-accordion {
+  display: block !important;
+  flex: 0 0 100% !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion {
+  display: block !important;
+  width: calc(100% + 24px) !important;
+  max-width: calc(100% + 24px) !important;
+  min-width: 0 !important;
+  margin: 0 -12px !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > summary,
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > .setup-nested-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > .setup-nested-body {
+  display: block !important;
+}
+</style>
+
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
