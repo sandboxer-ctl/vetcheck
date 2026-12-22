@@ -25,7 +25,9 @@ This repository is unusually small and the UI is concentrated in one large file.
 | `README.md` | Existing project notes. Some backend/auth statements are stale; compare them with actual code before relying on them. |
 | `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
 | `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |
-| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |\n| `test/ui-layout.spec.js` | Playwright browser checks for iPhone accordion geometry and horizontal overflow. |\n| `playwright.config.js` | Browser-test server and runner configuration. |
+| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |
+| `test/ui-layout.spec.js` | Playwright browser checks for iPhone accordion geometry and horizontal overflow. |
+| `playwright.config.js` | Browser-test server and runner configuration. |
 | `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
 
 ### Runtime facts verified from source
