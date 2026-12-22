@@ -1,7 +1,7 @@
 # fetchvet — AI engineering handoff
 
 > Read this file before inspecting, editing, testing, or deploying this repository.
-> This document describes the repository as inspected at commit `28030fa2353c6e98a5e25078862148da154852c8` on branch `page-one-care-plan-visibility-parity`. Re-check the branch head before relying on any detail.
+> This handoff applies to the current branch `fetchvet-ui-quality-foundation`. The application source baseline is commit `28030fa2353c6e98a5e25078862148da154852c8`; subsequent commits on this branch add documentation and quality checks, not UI changes. Always re-fetch the branch head before editing.
 
 ## 1. Mission and product boundaries
 
@@ -23,18 +23,19 @@ This repository is unusually small and the UI is concentrated in one large file.
 | `server.js` | Minimal Express static-file server and `/health` endpoint. |
 | `package.json` | Node package metadata; Express 4.21.2 is the only declared dependency. |
 | `README.md` | Existing project notes. Some backend/auth statements are stale; compare them with actual code before relying on them. |
-| `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
+| `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |\n| `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |\n| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |\n| `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
 
 ### Runtime facts verified from source
 
 - `server.js` serves `public/`, returns JSON from `/health`, and falls back to `public/index.html`.
-- `package.json` defines `npm start` as `node server.js`; there is no declared build or test script.
+- `package.json` defines `npm start` as `node server.js`, `npm test` as `node --test`, and `npm run audit:ui` as `node scripts/audit-ui.js`.
 - The inspected `public/index.html` contains 11,165 lines and approximately 771 KB of source.
 - The inspected file contains 254 `<style>` tags, 31 `<script>` tags, 326 unique element IDs, 1 inline event-handler attribute, 8 inline style attributes, 98 buttons, 128 inputs, 38 selects, 4 textareas, and 1 form.
-- The inspected HTML has no Supabase client reference and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
+- The inspected HTML has no Supabase client initialization and no `fetch()` call. Do not infer that database persistence exists because Supabase resources exist outside this repository.
 - There are 9,215 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
-- The inspected file has CSS/JS blocks after the closing `</html>` tag. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
-- No duplicate IDs were detected in the inspected snapshot. Re-run that check after changes.
+- There are 25 style blocks and 1 script block after the closing `</html>` tag. Normalize document structure deliberately and test after moving anything; do not blindly delete trailing blocks.
+- No duplicate IDs were detected in the inspected snapshot. The new test suite checks this on every run.
+- The Patient Care Plan OTHER markup is absent in this snapshot, but 18 stale selector/script references remain. The audit reports this as a warning; do not assume the removal is complete.
 
 ## 3. Current architecture and navigation model
 
@@ -101,7 +102,7 @@ The inspected snapshot contains evidence that the current CSS/DOM state is not y
 
 These findings are why another late CSS patch is not an acceptable long-term fix. Do not append another `!important` override to chase the visual symptom.
 
-## 6. Required workflow for every code change
+## 6. Current quality gates\n\n- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.\n- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.\n- GitHub Actions runs both commands on pushes to this branch and pull requests.\n- These are source-integrity checks only. They do not prove browser behavior, responsive layout, accessibility, or visual alignment. Browser-based QA remains mandatory before claiming a UI fix works.\n\n## 7. Required workflow for every code change
 
 1. **Confirm source of truth.** Fetch the current branch head, working tree status, and target file blob before editing. Do not assume an earlier conversation's commit is still current.
 2. **Reproduce.** Identify the exact screen, viewport, parent/child DOM structure, computed width, padding, margin, box-sizing, and overflow causing the issue. Capture before-state evidence.
@@ -115,7 +116,7 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 10. **Inspect the actual preview.** A successful build or HTTP 200 is not visual QA. Open the exact preview on a real browser viewport and inspect screenshots/computed geometry. Never say alignment is fixed without this evidence.
 11. **Commit and report precisely.** State exact branch, commit, changed files, checks run, checks not run, preview URL, and whether production was untouched. Do not deploy unless explicitly requested.
 
-## 7. AI agent operating rules
+## 8. AI agent operating rules
 
 - Read this file and the relevant source before acting. Do not rely on summaries alone.
 - Never invent a framework, dependency, API, route, database integration, or screen URL.
@@ -128,7 +129,7 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 - If the user's request is ambiguous, ask one focused question. Otherwise act without unnecessary questions.
 - Keep explanations concise and evidence-based. No progress filler.
 
-## 8. Safe modernization path (incremental, not a rewrite)
+## 9. Safe modernization path (incremental, not a rewrite)
 
 Recommended sequence after the user approves a dedicated cleanup phase:
 
@@ -142,7 +143,7 @@ Recommended sequence after the user approves a dedicated cleanup phase:
 
 Do not combine these phases into one giant pull request.
 
-## 9. Verified repository snapshot
+## 10. Verified repository snapshot
 
 - Repository: `sandboxer-ctl/vetcheck`
 - Inspected branch: `page-one-care-plan-visibility-parity`
