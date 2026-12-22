@@ -2252,8 +2252,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
    </div>
-   <details class="treatment-subsection treatment-other-section">
-    <summary class="treatment-subhead"><strong>OTHER</strong></summary>
+   <details class="treatment-subsection setup-subsection-accordion treatment-other-section">
+    <summary class="treatment-subhead setup-subsection-head"><strong>OTHER</strong><span class="setup-accordion-mark" aria-hidden="true">+</span></summary>
     <div class="treatment-other-inner">
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
@@ -10716,6 +10716,17 @@ body.setup-mode #patientSetup details.treatment-other-section > .treatment-other
   padding: 12px 14px !important; border-top: 1px solid #efeaf5 !important; background: #fff !important;
 }
 </style>
+<script id="fetchvet-other-accordion-mark-sync">
+(()=>{
+ const other=document.querySelector('#patientSetup details.treatment-other-section');
+ const mark=other?.querySelector(':scope > summary > .setup-accordion-mark');
+ if(!other||!mark||other.dataset.markSync)return;
+ other.dataset.markSync='1';
+ const sync=()=>{mark.textContent=other.open?'−':'+';};
+ other.addEventListener('toggle',sync);sync();
+})();
+</script>
+
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
@@ -11017,40 +11028,13 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
 </style>
 
 <style id="fetchvet-care-plan-accordion-alignment-approved">
-/* The outer care-plan accordion body must not add a second horizontal inset.
-   Its four direct child accordions use the same 22px inset as the other sections. */
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  box-sizing: border-box !important;
-  padding: 10px 0 12px !important;
+  padding: 14px 14px 18px 0 !important;
 }
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection {
-  display: block !important;
-  box-sizing: border-box !important;
   width: calc(100% - 22px) !important;
   max-width: calc(100% - 22px) !important;
-  min-width: 0 !important;
-  margin: 0 0 10px 22px !important;
-}
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection > summary {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
+  margin: 0 0 0 22px !important;
   box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 44px !important;
-  list-style: none !important;
-}
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection > summary::-webkit-details-marker {
-  display: none !important;
-}
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection > summary > .setup-accordion-mark {
-  display: inline-flex !important;
-  flex: 0 0 22px !important;
-  width: 22px !important;
-  height: 22px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin-left: auto !important;
-  border-radius: 50% !important;
 }
 </style>
