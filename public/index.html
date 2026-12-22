@@ -10680,43 +10680,46 @@ body.setup-mode #patientSetup details.setup-treatments-card details.treatment-su
 
 
 <style id="fetchvet-care-plan-nested-box-width-parity">
-/* Match the outer edges of every care-plan section to the Patient Name accordion.
-   Keep nested diagnostic cards inside their own padded section body. */
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
-  display: block !important;
+/* Use the same 22px right inset as the approved PATIENT NAME accordion.
+   The diagnostics groups stay inside their own card instead of overflowing it. */
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body {
+  display: flex !important;
+  flex-direction: column !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  padding: 14px !important;
+  padding: 14px 14px 18px 0 !important;
+  gap: 10px !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection,
-body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.setup-subsection-accordion {
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection,
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body > details.setup-subsection-accordion {
   display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
   min-width: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.setup-subsection-accordion > .setup-subsection-body,
-body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > .setup-nested-body {
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card details.setup-subsection-accordion:has(> .setup-subsection-body > details.diagnostic-group-accordion) > .setup-subsection-body {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion {
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card details.diagnostic-group-accordion {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  margin: 7px 0 !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > summary {
+body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card details.diagnostic-group-accordion > summary {
   display: flex !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -11026,12 +11029,12 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
 </style>
 
 <style id="fetchvet-care-plan-team-parity">
-/* Match the actual care-plan structure to the full-width care-team content area. */
+/* Keep every direct treatment subsection on the same measured Patient Name inset. */
 body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > details.treatment-subsection,
 body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-subsection {
   display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
   min-width: 0 !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
