@@ -11055,4 +11055,22 @@ body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-b
   min-width: 0;
   box-sizing: border-box;
 }
+
+/* One readable text size throughout the app. Weight and color carry hierarchy.
+   Keep the approved reproductive-status accordion and intentional hidden labels unchanged. */
+html body:not(#fv-text-size-never-1):not(#fv-text-size-never-2) {
+  font-family: var(--fv-font-family) !important;
+  font-size: var(--fv-text-size) !important;
+  line-height: var(--fv-line-height) !important;
+}
+html body:not(#fv-text-size-never-1):not(#fv-text-size-never-2) *:not(.vital-start-time):not(.signalment-group-accordion[data-group="sex"]):not(.signalment-group-accordion[data-group="sex"] *):not(.signalment-group-accordion[data-group="identity"] .setup-field):not(.signalment-group-accordion[data-group="identity"] .signalment-name):not(.signalment-group-accordion[data-group="identity"] .signalment-family):not(.sex-status-select-label) {
+  font-family: var(--fv-font-family) !important;
+  font-size: var(--fv-text-size) !important;
+  line-height: var(--fv-line-height) !important;
+}
+html body #patientSetup .signalment-group-accordion[data-group="sex"] {
+  font-family: var(--fv-font-family) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
 </style>
