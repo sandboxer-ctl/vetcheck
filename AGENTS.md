@@ -23,7 +23,10 @@ This repository is unusually small and the UI is concentrated in one large file.
 | `server.js` | Minimal Express static-file server and `/health` endpoint. |
 | `package.json` | Node package metadata; Express 4.21.2 is the only declared dependency. |
 | `README.md` | Existing project notes. Some backend/auth statements are stale; compare them with actual code before relying on them. |
-| `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |\n| `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |\n| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |\n| `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
+| `AGENTS.md` | This file: repository-specific instructions for AI coding agents. |
+| `scripts/audit-ui.js` | Source-structure audit; reports known legacy issues without changing files. |
+| `test/ui-invariants.test.js` | Node built-in regression checks for source invariants and inline JavaScript syntax. |
+| `.github/workflows/quality.yml` | Runs source-integrity checks on pushes to this branch and pull requests. |
 
 ### Runtime facts verified from source
 
@@ -102,7 +105,14 @@ The inspected snapshot contains evidence that the current CSS/DOM state is not y
 
 These findings are why another late CSS patch is not an acceptable long-term fix. Do not append another `!important` override to chase the visual symptom.
 
-## 6. Current quality gates\n\n- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.\n- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.\n- GitHub Actions runs both commands on pushes to this branch and pull requests.\n- These are source-integrity checks only. They do not prove browser behavior, responsive layout, accessibility, or visual alignment. Browser-based QA remains mandatory before claiming a UI fix works.\n\n## 7. Required workflow for every code change
+## 6. Current quality gates
+
+- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline JavaScript block.
+- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit intentionally reports known debt rather than failing on every legacy warning.
+- GitHub Actions runs both commands on pushes to this branch and pull requests.
+- These are source-integrity checks only. They do not prove browser behavior, responsive layout, accessibility, or visual alignment. Browser-based QA remains mandatory before claiming a UI fix works.
+
+## 7. Required workflow for every code change
 
 1. **Confirm source of truth.** Fetch the current branch head, working tree status, and target file blob before editing. Do not assume an earlier conversation's commit is still current.
 2. **Reproduce.** Identify the exact screen, viewport, parent/child DOM structure, computed width, padding, margin, box-sizing, and overflow causing the issue. Capture before-state evidence.
