@@ -1952,7 +1952,7 @@ html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
 <style id="fetchvet-sex-status-full-width-v3">
 /* Give the reproductive-status control the full width of the Sex section. */
 html body.setup-mode #patientSetup .setup-signalment-grid .signalment-group-accordion[data-group="sex"]{
- width:100%!important;min-width:0!important;max-width:none!important;
+ min-width:0!important;
 }
 html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
  display:grid!important;
@@ -2285,8 +2285,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
    </div>
-   <div class="treatment-subsection treatment-other-section">
-    <div class="treatment-subhead"><strong>OTHER</strong></div>
+   <details class="treatment-subsection treatment-other-section">
+    <summary class="treatment-subhead"><strong>OTHER</strong></summary>
     <div class="treatment-other-inner">
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
@@ -2298,7 +2298,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     <label class="setup-field">Nurse Notes<textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea></label>
    </div>
    </div>
-   </div>
+   </details>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -7805,7 +7805,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
 html body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion[data-group="sex"],
 html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]{
  display:block!important;grid-column:1 / -1!important;
- width:100%!important;min-width:0!important;max-width:none!important;
+ min-width:0!important;
  box-sizing:border-box!important;
 }
 html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"]>.signalment-group-body{
@@ -8567,27 +8567,25 @@ body.setup-mode #patientSetup .setup-intro{
  flex-wrap:nowrap!important;gap:8px!important;position:relative!important;
 }
 body.setup-mode #patientSetup .setup-intro .cageside-time-format{display:none!important}
-body.setup-mode #patientSetup .setup-treatments-card:not([open])>.setup-accordion-head .cageside-time-format{display:none!important}
-body.setup-mode #patientSetup .setup-treatments-card>.setup-accordion-head,
-body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head{position:relative!important}
-body.setup-mode #patientSetup .setup-treatments-card[open]>.setup-accordion-head .cageside-time-format,
-body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head .cageside-time-format{
- display:inline-flex!important;visibility:visible!important;opacity:1!important;
- position:absolute!important;left:54%!important;top:50%!important;transform:translate(-50%,-50%)!important;
- flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;
- align-self:center!important;z-index:5!important;pointer-events:auto!important;
+body.setup-mode #patientSetup .treatment-vitals-section > .cageside-time-format-slot{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ position:static!important;transform:none!important;width:100%!important;margin:0 0 10px!important;
 }
-body.setup-mode #patientSetup .setup-treatments-card .cageside-time-format button{
+body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ position:static!important;transform:none!important;z-index:auto!important;pointer-events:auto!important;
+}
+body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format button{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
  min-width:42px!important;width:auto!important;height:30px!important;pointer-events:auto!important;
-}</style>
+}
+</style>
 <script id="ensure-care-plan-clock-toggle">
 (()=>{
  const root=document.getElementById('patientSetup'),card=root?.querySelector('.setup-treatments-card');
- if(!root||!card)return;
- const head=card.querySelector(':scope > summary.setup-accordion-head, :scope > .setup-card-head');
- if(!head)return;
- let toggle=head.querySelector('.cageside-time-format');
+ const slot=card?.querySelector('.treatment-vitals-section > .cageside-time-format-slot');
+ if(!root||!card||!slot)return;
+ let toggle=card.querySelector('.cageside-time-format');
  if(!toggle){
   toggle=document.createElement('div');toggle.className='cageside-time-format';
   toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');
@@ -8607,9 +8605,7 @@ body.setup-mode #patientSetup .setup-treatments-card .cageside-time-format butto
   };
   draw();
  }
- if(toggle.parentElement!==head)head.append(toggle);
- let mark=head.querySelector(':scope > .setup-accordion-mark');
- if(!mark){mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');head.append(mark);}
+ if(toggle.parentElement!==slot)slot.append(toggle);
 })();
 </script>
 
@@ -10696,12 +10692,11 @@ body.setup-mode #patientSetup input[type="checkbox"] {
 </style>
 <style id="cageside-step2b-fixes">
 /* Keep the reproductive-status accordion aligned with every sibling signalment card. */
-body.setup-mode #patientSetup .setup-signalment-grid details.signalment-group-accordion[data-group="sex"],
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] {
+html body.setup-mode #patientSetup .setup-signalment-grid > details.signalment-group-accordion[data-group="sex"] {
   width: calc(100% - 22px) !important;
   max-width: calc(100% - 22px) !important;
-  min-width: 0 !important;
   margin-left: 22px !important;
+  margin-right: 0 !important;
 }
 
 /* The time-format control belongs inside VITALS, never in the care-plan title bar. */
@@ -10745,6 +10740,59 @@ body.setup-mode #patientSetup details.patient-current-status > summary {
 }
 body.setup-mode #patientSetup details.patient-current-status > .status-subsection-body {
   display: block !important;
+}
+/* Standardize every Patient Status sub-accordion to the nested-card offset. */
+body.setup-mode #patientSetup .setup-admission-card > details.status-subsection {
+  display: block !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  margin: 0 0 10px 22px !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup .setup-admission-card > details.status-subsection > summary {
+  min-height: 48px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup .setup-admission-card > details.status-subsection > .status-subsection-body {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+/* OTHER is a native collapsible sub-accordion immediately after TREATMENTS. */
+body.setup-mode #patientSetup details.treatment-other-section {
+  display: block !important;
+  width: calc(100% - 22px) !important;
+  max-width: calc(100% - 22px) !important;
+  margin: 0 0 0 22px !important;
+  border: 1px solid #e5ddec !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+body.setup-mode #patientSetup details.treatment-other-section > summary.treatment-subhead {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  background: linear-gradient(110deg, #f1e8fb 0%, #e9e9fb 52%, #e3f1fb 100%) !important;
+}
+body.setup-mode #patientSetup details.treatment-other-section > summary::-webkit-details-marker { display: none !important; }
+body.setup-mode #patientSetup details.treatment-other-section > summary::after {
+  content: "+" !important; display: inline-grid !important; place-items: center !important;
+  flex: 0 0 24px !important; width: 24px !important; height: 24px !important;
+  border-radius: 50% !important; border: 1px solid #e2d8ed !important;
+  background: #f5f0fa !important; color: #6f4d91 !important;
+  font: 400 16px/1 Arial, Helvetica, sans-serif !important;
+}
+body.setup-mode #patientSetup details.treatment-other-section[open] > summary::after { content: "−" !important; }
+body.setup-mode #patientSetup details.treatment-other-section > .treatment-other-inner {
+  padding: 12px 14px !important; border-top: 1px solid #efeaf5 !important; background: #fff !important;
 }
 </style>
 </body>
