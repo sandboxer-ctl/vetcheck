@@ -2114,7 +2114,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  <form id="patientSetupForm">
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2><p>Weight, age, sex, and patient name are required.</p></div></div>
    <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0" max="999.99" step="0.01" required placeholder="00.00" aria-label="current weight, 00.00 to 999.99" data-unit="kg"></div></div>
+    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="lb" aria-pressed="true">lb</button><button type="button" data-setup-weight="kg" aria-pressed="false">kg</button></div></div><input name="weight" type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}(\\.[0-9]{0,2})?" required placeholder="00.00" aria-label="current weight, maximum 999.99, up to five digits" data-unit="lb" autocomplete="off"></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button><button type="button" data-age-mode="known" aria-pressed="false">DOB</button></div></div><div class="estimated-age-fields age-estimate-selects"><input name="ageEstimateValue" type="text" inputmode="decimal" pattern="(?:0|[0-9]{1,2})(?:\.[05])?" placeholder="00.0" aria-label="estimated age" autocomplete="off"><div class="age-unit-picker"><button type="button" class="age-unit-trigger" aria-label="age unit: years" aria-haspopup="listbox" aria-expanded="false" hidden><span class="age-unit-abbreviation">yr</span><span class="age-unit-chevron" aria-hidden="true">▾</span></button><div class="age-unit-menu" role="listbox" aria-label="choose age unit" hidden><button type="button" role="option" data-age-unit="days">days</button><button type="button" role="option" data-age-unit="months">months</button><button type="button" role="option" data-age-unit="years" aria-selected="true">years</button></div><select name="ageEstimateUnit" aria-label="estimated age unit"><option value="days">days</option><option value="months">months</option><option value="years" selected>years</option></select><span class="age-unit-closed-label" aria-hidden="true">yr</span></div><input name="ageYears" type="hidden" value=""><input name="ageMonths" type="hidden" value=""><input name="ageDays" type="hidden" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="text" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" placeholder="MM" aria-label="Birth month" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobDay" type="text" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" placeholder="DD" aria-label="Birth date" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobYear" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="YY" aria-label="Birth year (two digits)" autocomplete="off"></label><span class="dob-age-result" aria-live="polite" hidden></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><div class="sex-gender-stack"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">M</button><button type="button" data-gender="F" aria-pressed="false">F</button></div><label class="sex-unknown"><input type="checkbox" name="sexUnknown" checked><span>unknown</span></label></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
@@ -2747,6 +2747,19 @@ document.addEventListener('click',e=>{
  });
  // Bind directly to the two unit buttons after the admission form is available.
  const weightInput=form.elements.namedItem('weight');
+ if(weightInput){
+  weightInput.addEventListener('input',()=>{
+   const before=weightInput.value;
+   let cleaned=before.replace(/,/g,'.').replace(/[^0-9.]/g,'');
+   const dot=cleaned.indexOf('.');
+   if(dot!==-1)cleaned=cleaned.slice(0,dot+1)+cleaned.slice(dot+1).replace(/\\./g,'');
+   let [whole='',fraction]=cleaned.split('.');
+   whole=whole.slice(0,3);
+   if(fraction!==undefined)fraction=fraction.slice(0,2);
+   cleaned=whole+(fraction!==undefined?'.'+fraction:'');
+   if(cleaned!==before)weightInput.value=cleaned;
+  });
+ }
  form.querySelectorAll('[data-setup-weight]').forEach(button=>{
   button.type='button';
   button.style.pointerEvents='auto';
@@ -2754,11 +2767,11 @@ document.addEventListener('click',e=>{
    event.preventDefault();
    event.stopPropagation();
    const nextUnit=button.dataset.setupWeight;
-   const currentUnit=weightInput.dataset.unit||'kg';
+   const currentUnit=weightInput.dataset.unit||'lb';
    const value=Number(weightInput.value);
    if(weightInput.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
     const converted=nextUnit==='kg'?value/2.2046226218:value*2.2046226218;
-    weightInput.value=String(Number(converted.toFixed(3)));
+    weightInput.value=String(Number(converted.toFixed(2)));
     weightInput.dispatchEvent(new Event('input',{bubbles:true}));
     weightInput.dispatchEvent(new Event('change',{bubbles:true}));
    }
@@ -11376,6 +11389,22 @@ select.addEventListener('change',sync);sync();
 })();
 </script>
 
+
+<style id="fetchvet-belongings-patient-info-plus-control">
+/* Belongings was moved into Patient Information, so give its accordion the same visible plus control. */
+body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ list-style:none!important;cursor:pointer!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::-webkit-details-marker{display:none!important}
+body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::after{
+ content:"+";display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;
+ border:1px solid #b9acd2!important;background:linear-gradient(135deg,#fff,#eee8fa)!important;
+ color:#51466c!important;font:700 17px/1 Arial,Helvetica,sans-serif!important;margin-left:10px!important;
+}
+body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"][open]>summary::after{content:"−"}
+</style>
 </body>
 
 <style id="fetchvet-estimated-age-control-fit">
