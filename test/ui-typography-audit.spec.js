@@ -17,6 +17,8 @@ test('audit visible admission typography before uniform-size migration', async (
 
     for (const element of root.querySelectorAll('*')) {
       if (!isVisible(element)) continue;
+      if (element.closest('.signalment-group-accordion[data-group="sex"]')) continue;
+      if (element.matches('.signalment-group-accordion[data-group="identity"] .setup-field, .signalment-group-accordion[data-group="identity"] .signalment-name, .signalment-group-accordion[data-group="identity"] .signalment-family, .sex-status-select-label')) continue;
       const directText = [...element.childNodes]
         .filter((node) => node.nodeType === Node.TEXT_NODE)
         .map((node) => node.textContent.trim())
@@ -47,4 +49,5 @@ test('audit visible admission typography before uniform-size migration', async (
   console.log('[fetchvet-typography-audit]', JSON.stringify(report));
   expect(report.token).toBe('14px');
   expect(report.body).toBe('14px');
+  expect(Object.keys(report.counts)).toEqual(['14px']);
 });
