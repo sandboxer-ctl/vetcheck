@@ -2109,7 +2109,36 @@ body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
 }
 body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
 </style>
-</head>
+<style id="fetchvet-repro-status-margin-and-stacked-menu-final">
+/* Match the age scroller's inner margins and keep the second picker on its own row. */
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:8px!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:0 8px 12px!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-gender-select-wrap,
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select-wrap{
+ display:block!important;position:relative!important;flex:0 0 auto!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select-wrap[hidden]{display:none!important;}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-gender-select,
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select{
+ display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ margin:0!important;padding:0 10px!important;box-sizing:border-box!important;
+ border:1px solid #e2d8eb!important;border-radius:9px!important;
+ background:#fff!important;color:#31273b!important;
+ font:400 13px Arial,Helvetica,sans-serif!important;
+}
+html body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex .sex-status-select-wrap{
+ margin-top:0!important;
+}
+</style></head>
 <body>
 <script id="fetchvet-page-one-startup">document.body.classList.add("setup-mode");</script>
 <script id="fetchvet-clean-stray-newline-markers">
@@ -5717,7 +5746,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown{display:flex!importan
 body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!important;height:16px!important;min-height:16px!important;accent-color:#9299eb}
 </style>
 
-<script id="admission-sex-state-sync">(()=>{const root=document.getElementById("patientSetup");if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady="1";const field=root.querySelector(".signalment-sex");if(!field)return;const hidden=field.querySelector('input[name="sex"]'),gender=field.querySelector(".sex-gender-select"),statusWrap=field.querySelector(".sex-status-select-wrap"),status=field.querySelector(".sex-status-select");const choices={M:[["neutered","neutered","MN"],["intact","intact","MI"],["unknown","unknown","U"]],F:[["spayed","spayed","FS"],["intact","intact","FI"],["unknown","unknown","U"]]};function resetStatus(){status.replaceChildren();const prompt=document.createElement("option");prompt.value="";prompt.textContent="select status";prompt.disabled=true;prompt.hidden=true;prompt.selected=true;status.append(prompt);(choices[gender.value]||[]).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});status.value="";status.disabled=!gender.value;status.required=!!gender.value;statusWrap.hidden=!gender.value;hidden.value="";}gender.addEventListener("change",resetStatus);status.addEventListener("change",()=>{const selected=(choices[gender.value]||[]).find(item=>item[0]===status.value);hidden.value=selected?selected[2]:"";});resetStatus();})();</script>
+<script id="admission-sex-state-sync">(()=>{const root=document.getElementById("patientSetup");if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady="1";const field=root.querySelector(".signalment-sex");if(!field)return;const hidden=field.querySelector('input[name="sex"]'),gender=field.querySelector(".sex-gender-select"),statusWrap=field.querySelector(".sex-status-select-wrap"),status=field.querySelector(".sex-status-select");const choices={M:[["neutered","neutered","MN"],["intact","intact","MI"],["unknown","unknown","U"]],F:[["spayed","spayed","FS"],["intact","intact","FI"],["unknown","unknown","U"]]};function resetStatus(){status.replaceChildren();const prompt=document.createElement("option");prompt.value="";prompt.textContent="select status";prompt.disabled=true;prompt.hidden=true;status.append(prompt);(choices[gender.value]||[]).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});status.disabled=!gender.value;status.required=!!gender.value;statusWrap.hidden=!gender.value;if(gender.value){status.value="unknown";hidden.value="U";}else{status.value="";hidden.value="";}}gender.addEventListener("change",resetStatus);status.addEventListener("change",()=>{const selected=(choices[gender.value]||[]).find(item=>item[0]===status.value);hidden.value=selected?selected[2]:"";});resetStatus();})();</script>
 
 <style id="home-page-spacing-and-surface-reset">
 /* Home screen: one spacing system and a quiet, consistent lavender/blue surface palette. */
