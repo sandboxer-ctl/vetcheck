@@ -114,3 +114,85 @@ for (const width of mobileWidths) {
     ).toBeLessThanOrEqual(overflow.viewport);
   });
 }
+
+test('admission accordion headers share typography without changing reproductive-status body geometry', async ({ page }) => {
+  await openAdmission(page, 390);
+
+  const measurements = await page.evaluate(() => {
+    const root = document.querySelector('#patientSetup');
+    const normalized = (value) => value.replace(/\\s+/g, ' ').trim().toUpperCase();
+    const findText = (selector, label) => [...root.querySelectorAll(selector)]
+      .find((element) => normalized(element.textContent) === label);
+    const headers = [
+      ['PATIENT ID', findText('summary.signalment-group-summary', 'PATIENT ID')],
+      ['PATIENT NAME', findText('summary.signalment-group-summary', 'PATIENT NAME')],
+      ['REPRODUCTIVE STATUS', findText('summary.signalment-group-summary', 'REPRODUCTIVE STATUS')],
+      ['CURRENT STATUS', findText('.status-subsection > summary', 'CURRENT STATUS')],
+      ['CODE STATUS', findText('.status-subsection > summary', 'CODE STATUS')],
+      ['ADMITTING DVM', findText('.care-team-subsection > summary', 'ADMITTING DVM')],
+      ['VITALS', root.querySelector('.treatment-vitals-section > .treatment-subhead')]
+    ];
+    const styles = headers.map(([label, element]) => {
+      if (!element) return { label, missing: true };
+      const css = getComputedStyle(element);
+      return {
+        label,
+        fontSize: css.fontSize,
+        fontWeight: css.fontWeight,
+        textTransform: css.textTransform,
+        letterSpacing: css.letterSpacing,
+        lineHeight: css.lineHeight
+      };
+    });
+    const sex = root.querySelector('.signalment-group-accordion[data-group="sex"]');
+    const body = sex?.querySelector(':scope > .signalment-group-body');
+    const geometry = () => {
+      if (!body) return null;
+      const rect = body.getBoundingClientRect();
+      const css = getComputedStyle(body);
+      const bodyMetrics = {
+        width: rect.width, height: rect.height,
+        padding: css.padding, margin: css.margin,
+        boxSizing: css.boxSizing, display: css.display
+      };
+      const controls = [...body.querySelectorAll('input, select, button, .setup-role-toggle')].map((element) => {
+        const box = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName,
+          name: element.getAttribute('name') || element.getAttribute('aria-label') || String(element.className),
+          x: box.x, width: box.width, height: box.height,
+          margin: style.margin, padding: style.padding
+        };
+      });
+      return { body: bodyMetrics, controls };
+    };
+    const styleTag = document.querySelector('#fetchvet-care-plan-spacing-parity-final');
+    const sheet = styleTag?.sheet;
+    const index = sheet ? [...sheet.cssRules].findIndex((rule) =>
+      rule.selectorText?.includes('summary.signalment-group-summary') &&
+      rule.selectorText?.includes('.treatment-vitals-section > .treatment-subhead')
+    ) : -1;
+    if (index < 0) throw new Error('Shared admission header typography rule was not found');
+    const rule = sheet.cssRules[index].cssText;
+    const withRule = geometry();
+    sheet.deleteRule(index);
+    const withoutRule = geometry();
+    sheet.insertRule(rule, index);
+    return { styles, withRule, withoutRule };
+  });
+
+  for (const header of measurements.styles) {
+    expect(header.missing, `Missing header: ${header.label}`).toBeFalsy();
+    expect(header.fontSize, header.label).toBe('14px');
+    expect(header.fontWeight, header.label).toBe('700');
+    expect(header.textTransform, header.label).toBe('uppercase');
+    expect(header.letterSpacing, header.label).toBe('0.7px');
+    expect(header.lineHeight, header.label).toBe('17.5px');
+  }
+
+  expect(measurements.withRule).not.toBeNull();
+  expect(measurements.withoutRule).not.toBeNull();
+  expect(measurements.withRule.body).toEqual(measurements.withoutRule.body);
+  expect(measurements.withRule.controls).toEqual(measurements.withoutRule.controls);
+});
