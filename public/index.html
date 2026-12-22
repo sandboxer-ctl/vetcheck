@@ -10772,31 +10772,44 @@ body.setup-mode #patientSetup details.setup-treatments-card details.treatment-ot
 
 
 <style id="fetchvet-care-plan-nested-box-width-parity">
-/* Keep every care-plan accordion inside the same content width as Patient Name.
-   Do not expand nested diagnostic cards beyond their parent accordion. */
+/* Match the outer edges of every care-plan section to the Patient Name accordion.
+   Keep nested diagnostic cards inside their own padded section body. */
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.treatment-subsection,
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > details.setup-subsection-accordion {
   display: block !important;
-  flex: 0 0 100% !important;
-  align-self: stretch !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.setup-subsection-accordion > .setup-subsection-body,
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > .setup-nested-body {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   box-sizing: border-box !important;
 }
 body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion {
   display: block !important;
-  flex: 0 0 100% !important;
-  align-self: stretch !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  margin: 0 !important;
+  margin: 7px 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > summary,
-body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > .setup-nested-body {
-  display: block !important;
+body.setup-mode #patientSetup details.setup-treatments-card details.diagnostic-group-accordion > summary {
+  display: flex !important;
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
