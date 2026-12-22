@@ -9,6 +9,14 @@ const vm = require('node:vm');
 const htmlPath = path.resolve(__dirname, '../public/index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
 
+test('project metadata and runtime remain correctly scoped', () => {
+  const packageJson = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+  const server = fs.readFileSync(path.resolve(__dirname, '../server.js'), 'utf8');
+  assert.equal(packageJson.name, 'fetchvet');
+  assert.match(server, /app\.get\(["']\/health["']/);
+  assert.doesNotMatch(html, /supabase-js|createClient\s*\(/i);
+});
+
 test('the application document has a single root form and core admission sections', () => {
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html\b[^>]*lang=["']en["']/i);
