@@ -11093,3 +11093,21 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details
   opacity: 1 !important;
 }
 </style>
+
+<style id="fetchvet-care-plan-spacing-parity-final">
+/* Keep care-plan content aligned with the patient care team card above it. */
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body{
+  padding:14px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  box-sizing:border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection,
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section{
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+</style>
