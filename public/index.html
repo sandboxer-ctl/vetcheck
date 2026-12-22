@@ -2072,6 +2072,43 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
  }
 }
 </style>
+<style id="fetchvet-dob-full-width-soft-layout">
+/* DOB expands across the full patient-information content width. */
+body.setup-mode #patientSetup .signalment-age .dob-fields{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)!important;
+ grid-column:1 / -1!important;grid-row:auto!important;align-items:center!important;
+ gap:clamp(8px,2.5vw,16px)!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{
+ width:100%!important;max-width:none!important;height:48px!important;min-height:48px!important;
+ padding:0 6px!important;box-sizing:border-box!important;text-align:center!important;
+ border:1px solid #ded3ee!important;border-radius:12px!important;
+ background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%)!important;
+ color:#51466c!important;font:500 15px Arial,Helvetica,sans-serif!important;
+ box-shadow:0 2px 7px rgba(112,91,145,.07)!important;
+}
+body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{
+ color:#a99bbd!important;font-size:16px!important;font-weight:600!important;text-align:center!important;
+}
+body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-column:1 / -1!important;}
+body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
+</style>
+<style id="fetchvet-breed-type-native-dropdowns">
+body.setup-mode #patientSetup .signalment-breed .breed-control-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
+ display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;
+ min-height:40px!important;max-height:40px!important;box-sizing:border-box!important;
+ padding:0 8px!important;border:1px solid #ded3ee!important;border-radius:9px!important;
+ background:#fff!important;color:#31273b!important;font:400 13px Arial,Helvetica,sans-serif!important;
+}
+body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
+</style>
 </head>
 <body>
 <script id="fetchvet-page-one-startup">document.body.classList.add("setup-mode");</script>
@@ -2120,7 +2157,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
     <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
-    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select Breed</option></select></div></div>
+    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breedType" aria-label="breed type"><option value="" selected disabled hidden>select breed type</option><option value="mix">mix</option><option value="purebred">purebred</option></select><select name="breed" aria-label="breed" disabled hidden><option value="" selected disabled>select breed</option></select></div></div>
     
     
     <label class="setup-field signalment-id"><input name="record" aria-label="Patient ID" placeholder="optional"></label>
@@ -2695,7 +2732,7 @@ document.addEventListener('click',e=>{
    options[index].click();
   });
  });
- const breedSelect=form.elements.breed,speciesSelect=form.elements.species;
+ const breedSelect=form.elements.breed,speciesSelect=form.elements.species,breedTypeSelect=form.elements.breedType;
  const breedOptions={
   Canine:[
    'Small Mix (SmX)','Medium Mix (MdX)','Large Mix (LX)','XLarge Mix (XLX)',
@@ -2710,9 +2747,26 @@ document.addEventListener('click',e=>{
   Exotic:['Bearded Dragon','Chameleon','Ferret','Gecko','Guinea Pig','Hamster','Hedgehog','Rabbit','Rat','Snake','Tortoise','Turtle','Other / Unknown'],
   Other:['Other / Unknown']
  };
- function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="" selected disabled>Select Breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
-
+ const mixedBreedOptions={
+  Canine:['Small Mix (SmX)','Medium Mix (MdX)','Large Mix (LX)','XLarge Mix (XLX)','Mixed Breed','All-American Dog','American Shelter Dog','Unknown / Not Listed'],
+  Feline:['Domestic Shorthair (DSH)','Domestic Mediumhair (DMH)','Domestic Longhair (DLH)','Domestic Shorthair','Domestic Mediumhair','Domestic Longhair','Mixed Breed','Unknown / Not Listed'],
+  Avian:['Other / Unknown'],
+  Exotic:['Other / Unknown'],
+  Other:['Other / Unknown']
+ };
+ function refreshBreeds(){
+  const previous=breedSelect.value,type=breedTypeSelect.value,species=speciesSelect.value;
+  breedSelect.innerHTML='<option value="" selected disabled>select breed</option>';
+  const mixed=mixedBreedOptions[species]||['Unknown / Not Listed'];
+  const source=type==='mix'?mixed:type==='purebred'?(breedOptions[species]||[]).filter(name=>!mixed.includes(name)):[];
+  source.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});
+  const ready=Boolean(species&&type);
+  breedSelect.hidden=!ready;breedSelect.disabled=!ready;
+  if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;
+ }
+ breedTypeSelect.addEventListener('change',()=>{refreshBreeds();});
  speciesSelect.selectedIndex=0;
+ breedTypeSelect.value='';
  refreshBreeds();
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').trim().toLowerCase();
@@ -2728,7 +2782,7 @@ document.addEventListener('click',e=>{
    if(sound){bubble.classList.remove('sound-pop');void bubble.offsetWidth;bubble.classList.add('sound-pop');}
   });
  }
- speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
+ speciesSelect.addEventListener('change',()=>{breedTypeSelect.value='';refreshBreeds();applySpeciesColorway();});
  applySpeciesColorway();
  // Optional custom-unit control: this legacy field is not present in the current admission form.
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>{
