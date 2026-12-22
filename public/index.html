@@ -10769,6 +10769,31 @@ body.setup-mode #patientSetup details.treatment-other-section {
   overflow: hidden !important;
 }
 </style>
+<style id="cageside-care-plan-exact-parity">
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
+  padding: 14px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body > * {
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+  display: none !important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
@@ -11086,11 +11111,6 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > detai
   max-width: 100% !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-}
-body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-other-section {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 </style>
 
