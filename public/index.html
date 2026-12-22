@@ -2116,7 +2116,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" class="active" data-setup-weight="lb" aria-pressed="true">lb</button><button type="button" data-setup-weight="kg" aria-pressed="false">kg</button></div></div><input name="weight" type="text" inputmode="decimal" maxlength="6" pattern="[0-9]{1,3}(\\.[0-9]{0,2})?" required placeholder="00.00" aria-label="current weight, maximum 999.99, up to five digits" data-unit="lb" autocomplete="off"></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button><button type="button" data-age-mode="known" aria-pressed="false">DOB</button></div></div><div class="estimated-age-fields age-estimate-selects"><input name="ageEstimateValue" type="text" inputmode="decimal" pattern="(?:0|[0-9]{1,2})(?:\.[05])?" placeholder="00.0" aria-label="estimated age" autocomplete="off"><div class="age-unit-picker"><button type="button" class="age-unit-trigger" aria-label="age unit: years" aria-haspopup="listbox" aria-expanded="false" hidden><span class="age-unit-abbreviation">yr</span><span class="age-unit-chevron" aria-hidden="true">▾</span></button><div class="age-unit-menu" role="listbox" aria-label="choose age unit" hidden><button type="button" role="option" data-age-unit="days">days</button><button type="button" role="option" data-age-unit="months">months</button><button type="button" role="option" data-age-unit="years" aria-selected="true">years</button></div><select name="ageEstimateUnit" aria-label="estimated age unit"><option value="days">days</option><option value="months">months</option><option value="years" selected>years</option></select><span class="age-unit-closed-label" aria-hidden="true">yr</span></div><input name="ageYears" type="hidden" value=""><input name="ageMonths" type="hidden" value=""><input name="ageDays" type="hidden" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="text" inputmode="numeric" pattern="0?[1-9]|1[0-2]" maxlength="2" placeholder="MM" aria-label="Birth month" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobDay" type="text" inputmode="numeric" pattern="0?[1-9]|[12][0-9]|3[01]" maxlength="2" placeholder="DD" aria-label="Birth date" autocomplete="off"></label><span class="dob-separator" aria-hidden="true">/</span><label class="dob-unit-field"><input name="dobYear" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" placeholder="YY" aria-label="Birth year (two digits)" autocomplete="off"></label><span class="dob-age-result" aria-live="polite" hidden></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
-    <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">M</button><button type="button" data-gender="F" aria-pressed="false">F</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>select status</option><option value="spayed">spayed</option><option value="neutered">neutered</option></select></label><input type="hidden" name="sex" required value=""></div>
+    <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">M</button><button type="button" data-gender="F" aria-pressed="false">F</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="U" selected>unknown</option><option value="spayed">spayed</option><option value="neutered">neutered</option></select></label><input type="hidden" name="sex" required value=""></div>
     <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
     <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
     <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
@@ -11391,17 +11391,23 @@ select.addEventListener('change',sync);sync();
 
 
 <style id="fetchvet-belongings-patient-info-plus-control">
-/* Belongings was moved into Patient Information, so give its accordion the same visible plus control. */
+/* Match Belongings header and plus indicator to the Patient ID accordion control. */
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;min-height:44px!important;width:100%!important;
+ padding:10px 12px!important;box-sizing:border-box!important;
  list-style:none!important;cursor:pointer!important;
+ background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
+ color:#51466c!important;font:700 12px/1.2 Arial,Helvetica,sans-serif!important;
+ letter-spacing:.06em!important;text-transform:uppercase!important;
 }
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::-webkit-details-marker{display:none!important}
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::after{
- content:"+";display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;
- border:1px solid #b9acd2!important;background:linear-gradient(135deg,#fff,#eee8fa)!important;
- color:#51466c!important;font:700 17px/1 Arial,Helvetica,sans-serif!important;margin-left:10px!important;
+ content:"+";display:grid!important;place-items:center!important;
+ flex:0 0 25px!important;width:25px!important;height:25px!important;
+ border:0!important;border-radius:50%!important;background:#f5f1fa!important;
+ color:#80669a!important;font:400 19px/1 Arial,Helvetica,sans-serif!important;
+ margin:0 0 0 auto!important;
 }
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"][open]>summary::after{content:"−"}
 </style>
@@ -11456,6 +11462,18 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
 @media(max-width:360px){
  body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{grid-template-columns:96px minmax(0,1fr)!important;column-gap:6px!important}
  body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{width:96px!important;min-width:96px!important;max-width:96px!important;flex-basis:96px!important}
+}
+</style>
+
+<style id="fetchvet-age-unit-light-border">
+/* Keep the age unit picker border as light as the other patient selectors. */
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
+ border:1px solid #e1d6eb!important;border-radius:9px!important;
+ outline:0!important;box-shadow:none!important;background-color:#fff!important;
+}
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]:focus,
+body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]:focus-visible{
+ border-color:#e1d6eb!important;outline:0!important;box-shadow:none!important;
 }
 </style>
 </body>
