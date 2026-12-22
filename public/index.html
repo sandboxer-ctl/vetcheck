@@ -2792,6 +2792,14 @@ document.addEventListener('click',e=>{
    details.append(summary,body);section.replaceWith(details);
   });
   wrapCard(treatments,false);
+  // Keep OTHER as a direct sibling immediately after TREATMENTS in the care-plan body.
+  const planBody=form.querySelector(':scope > details.setup-treatments-card > .setup-accordion-body');
+  if(planBody){
+   const treatmentsAccordion=planBody.querySelector(':scope > details.treatment-work-section');
+   const otherAccordion=planBody.querySelector('details.treatment-other-section');
+   if(otherAccordion&&treatmentsAccordion)treatmentsAccordion.after(otherAccordion);
+   else if(otherAccordion&&otherAccordion.parentElement!==planBody)planBody.append(otherAccordion);
+  }
  }
  // Make the initially present IVF and CRI orders independently collapsible.
  form.querySelectorAll('.fluid-order-block').forEach(block=>{
@@ -10637,9 +10645,10 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format {
 body.setup-mode #patientSetup .setup-treatments-card > .setup-accordion-body > .treatment-other-section,
 body.setup-mode #patientSetup .setup-treatments-card .treatment-other-section {
   display: block !important;
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  margin-left: 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
   visibility: visible !important;
   opacity: 1 !important;
 }
@@ -10683,9 +10692,10 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 /* OTHER is a native collapsible sub-accordion immediately after TREATMENTS. */
 body.setup-mode #patientSetup details.treatment-other-section {
   display: block !important;
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  margin: 0 0 0 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
   border: 1px solid #e5ddec !important;
   border-radius: 12px !important;
   overflow: hidden !important;
