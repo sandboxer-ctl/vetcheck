@@ -10567,6 +10567,124 @@ body.setup-mode #patientSetup summary .setup-nested-mark {
   font: 400 16px/1 Arial, Helvetica, sans-serif !important;
 }
 </style>
+<style id="cageside-step2-uniform-inputs">
+/* 1. Consistent 44px Touch Inputs & Dropdowns Across All 4 Cards */
+body.setup-mode #patientSetup input[type="text"],
+body.setup-mode #patientSetup input[type="number"],
+body.setup-mode #patientSetup input[type="tel"],
+body.setup-mode #patientSetup input[type="email"],
+body.setup-mode #patientSetup input[type="time"],
+body.setup-mode #patientSetup input[type="date"],
+body.setup-mode #patientSetup select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border: 1px solid #e1d6eb !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  color: #39264c !important;
+  font: 400 16px/1.25 Arial, Helvetica, sans-serif !important; /* 16px prevents iOS Safari zoom */
+  box-shadow: none !important;
+}
+
+body.setup-mode #patientSetup textarea {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 76px !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid #e1d6eb !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  color: #39264c !important;
+  font: 400 16px/1.35 Arial, Helvetica, sans-serif !important;
+  resize: vertical !important;
+}
+
+body.setup-mode #patientSetup input:focus,
+body.setup-mode #patientSetup select:focus,
+body.setup-mode #patientSetup textarea:focus {
+  border-color: #b383e4 !important;
+  box-shadow: 0 0 0 3px #f3e9fc !important;
+  outline: none !important;
+}
+
+/* 2. Unified Segmented Pill Toggles (Mix/Purebred, Male/Female, DOB/Estimate, CPR/DNR) */
+body.setup-mode #patientSetup :is(
+  .setup-role-toggle, .dob-toggle, .sex-gender-toggle,
+  .breed-type-toggle, .cpr-toggle, .age-mode-toggle
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  box-sizing: border-box !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+  border: 1px solid #c9c2e8 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg, #f8f2fd 0%, #f1f0fc 55%, #eef7fc 100%) !important;
+  overflow: hidden !important;
+}
+
+body.setup-mode #patientSetup :is(
+  .setup-role-toggle, .dob-toggle, .sex-gender-toggle,
+  .breed-type-toggle, .cpr-toggle, .age-mode-toggle
+) > button {
+  display: flex !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #766b87 !important;
+  font: 650 11px/1 Arial, Helvetica, sans-serif !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+body.setup-mode #patientSetup :is(
+  .setup-role-toggle, .dob-toggle, .sex-gender-toggle,
+  .breed-type-toggle, .cpr-toggle, .age-mode-toggle
+) > button.active {
+  background: linear-gradient(110deg, #e6d5fa 0%, #d9dcf7 52%, #cfe8f8 100%) !important;
+  color: #51466c !important;
+  font-weight: 750 !important;
+  box-shadow: 0 1px 3px rgba(92, 85, 140, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.72) !important;
+}
+
+/* 3. Consistent Field Labels & Checkboxes */
+body.setup-mode #patientSetup .setup-field > span,
+body.setup-mode #patientSetup .family-contact-field > span {
+  font: 600 12px/1.25 Arial, Helvetica, sans-serif !important;
+  color: #625271 !important;
+  margin-bottom: 4px !important;
+}
+
+body.setup-mode #patientSetup input[type="checkbox"] {
+  width: 17px !important;
+  height: 17px !important;
+  min-height: 17px !important;
+  accent-color: #9299eb !important;
+}
+</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
