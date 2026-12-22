@@ -76,6 +76,7 @@ Treat these as design invariants, not suggestions:
 - Use one spacing scale and one shared page gutter. Proposed baseline tokens for a deliberate system-wide normalization: 8px small gap, 12px standard inner gap, 16px section/card padding; 12px mobile page gutter and 20px wider-screen gutter. Confirm these against approved screenshots before applying globally.
 - Apply `box-sizing: border-box` consistently.
 - Every card and accordion header must fit inside its parent content box. Child width must never exceed the parent content width. No negative-margin or `calc(100% + Npx)` width compensation.
+- PATIENT NAME is the geometry reference for the VITALS, DIAGNOSTICS, and IMAGING boxes. Their left and right edges must match PATIENT NAME within 1 CSS pixel at 320, 375, 390, 402, and 430 CSS-pixel viewport widths.
 - Use a shared container and reusable card/accordion classes. Do not give VITALS, DIAGNOSTICS, IMAGING, PATIENT NAME, or PATIENT CARE TEAM one-off width arithmetic.
 - Prefer normal document flow and CSS Grid for two-dimensional layouts; use Flexbox for one-dimensional alignment. Always include `min-width: 0` on shrinkable grid/flex children where content can overflow.
 - Keep touch targets usable on iPhone; do not reduce hit areas to make a layout fit.
