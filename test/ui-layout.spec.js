@@ -270,6 +270,22 @@ test('AGE estimate uses blank side-by-side years and months fields with digit li
     expect(geometry.months.left).toBeGreaterThan(geometry.years.right);
     expect(Math.abs(geometry.years.top - geometry.months.top)).toBeLessThanOrEqual(1);
     expect(geometry.document, `Horizontal overflow at ${width}px: ${JSON.stringify(geometry)}`).toBeLessThanOrEqual(geometry.viewport);
+    const inlineLayout = await page.evaluate(() => {
+      const years = document.querySelector('#patientSetup input[aria-label="years"]');
+      const months = document.querySelector('#patientSetup input[aria-label="months"]');
+      const y = years.getBoundingClientRect(), m = months.getBoundingClientRect();
+      const yl = years.parentElement.querySelector('span').getBoundingClientRect();
+      const ml = months.parentElement.querySelector('span').getBoundingClientRect();
+      return { years: y.toJSON(), months: m.toJSON(), yearsLabel: yl.toJSON(), monthsLabel: ml.toJSON() };
+    });
+    expect(inlineLayout.years.width).toBe(50);
+    expect(inlineLayout.months.width).toBe(38);
+    expect(inlineLayout.yearsLabel.left).toBeGreaterThanOrEqual(inlineLayout.years.right);
+    expect(inlineLayout.monthsLabel.left).toBeGreaterThanOrEqual(inlineLayout.months.right);
+    for (const rect of [inlineLayout.years, inlineLayout.months, inlineLayout.yearsLabel, inlineLayout.monthsLabel]) {
+      expect(Math.abs(rect.top - inlineLayout.years.top)).toBeLessThanOrEqual(1);
+      expect(rect.bottom).toBeLessThanOrEqual(age.locator('.signalment-group-body').evaluate(el => el.getBoundingClientRect().bottom));
+    }
 
     await years.fill('1234a');
     await expect(years).toHaveValue('123');
