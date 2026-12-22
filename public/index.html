@@ -10621,11 +10621,23 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format {
   align-items: center !important;
   gap: 3px !important;
 }
- body.setup-mode #patientSetup details.patient-current-status {
+body.setup-mode #patientSetup details.setup-admission-card > .setup-accordion-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 12px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+body.setup-mode #patientSetup details.patient-current-status {
   display: block !important;
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  margin: 0 0 0 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
 }
 body.setup-mode #patientSetup details.patient-current-status > summary {
   display: flex !important;
@@ -10635,23 +10647,13 @@ body.setup-mode #patientSetup details.patient-current-status > summary {
 body.setup-mode #patientSetup details.patient-current-status > .status-subsection-body {
   display: block !important;
 }
-/* Standardize every Patient Status sub-accordion to the nested-card offset. */
-body.setup-mode #patientSetup .setup-admission-card > details.status-subsection {
+body.setup-mode #patientSetup .setup-admission-card details.status-subsection {
   display: block !important;
-  width: calc(100% - 22px) !important;
-  max-width: calc(100% - 22px) !important;
-  margin: 0 0 10px 22px !important;
-  box-sizing: border-box !important;
-}
-body.setup-mode #patientSetup .setup-admission-card > details.status-subsection > summary {
-  min-height: 48px !important;
-  height: auto !important;
-  box-sizing: border-box !important;
-}
-body.setup-mode #patientSetup .setup-admission-card > details.status-subsection > .status-subsection-body {
-  box-sizing: border-box !important;
   width: 100% !important;
+  max-width: 100% !important;
   min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 </style>
 
