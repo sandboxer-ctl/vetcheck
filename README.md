@@ -39,7 +39,7 @@ npm run test:e2e
 ## Current known technical debt
 
 - The main HTML file still contains many inline style blocks and inline scripts.
-- Twenty-five style blocks remain after the closing HTML element.
+- Twenty-four style blocks remain after the closing HTML element.
 - The stylesheet cascade contains more than 9,000 `!important` declarations.
 - Visible application text is normalized to 14px with one shared font family and line height. The approved reproductive-status accordion and intentionally hidden labels are preserved as explicit exceptions.
 - The root CSS defines shared typography, spacing, control-height, and inset tokens. Legacy spacing declarations still need gradual consolidation.
