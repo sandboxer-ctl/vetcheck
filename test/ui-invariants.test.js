@@ -20,7 +20,9 @@ test('the application document has a single root form and core admission section
 });
 
 test('HTML element IDs are unique', () => {
-  const ids = [...html.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gs)].map((match) => match[2]);
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  const tags = markup.match(/<[a-z][^>]*>/gi) || [];
+  const ids = tags.flatMap((tag) => [...tag.matchAll(/\s+id\s*=\s*(["'])(.*?)\1/gi)].map((match) => match[2]));
   const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   assert.deepEqual(duplicates, []);
 });
