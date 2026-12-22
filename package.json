@@ -12,6 +12,7 @@
     "express": "4.21.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "postcss": "8.5.35"
   }
 }
