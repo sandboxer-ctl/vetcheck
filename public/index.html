@@ -4120,6 +4120,18 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
    if(head)convert(section,head.querySelector('strong')?.textContent?.trim()||'SECTION','subsection',head);
   });
  }
+ // The first accordion pass may already have converted the care-plan card,
+ // so resolve the live details/body directly and enforce the sibling order here.
+ const liveCarePlan=form.querySelector('details.setup-treatments-card');
+ const liveCarePlanBody=liveCarePlan?.querySelector(':scope > .setup-accordion-body');
+ const liveOther=form.querySelector('details.treatment-other-section');
+ if(liveCarePlanBody&&liveOther){
+  const liveTreatments=[...liveCarePlanBody.querySelectorAll(':scope > details')].find(section=>
+   section.querySelector(':scope > summary strong')?.textContent?.trim()==='TREATMENTS'
+  );
+  if(liveTreatments)liveTreatments.after(liveOther);
+  else if(liveOther.parentElement!==liveCarePlanBody)liveCarePlanBody.append(liveOther);
+ }
  // Fluid Orders is its own independent collapsible section within Treatments.
  const fluidLists=[...form.querySelectorAll('#ivfOrderList, #criOrderList')];
  if(fluidLists.length){
