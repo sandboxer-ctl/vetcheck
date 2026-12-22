@@ -11278,25 +11278,25 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
 <style id="fetchvet-estimated-age-single-unit-control">
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[type="hidden"]{display:none!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields{
- display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:7px!important;
+ display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:5px!important;
  width:auto!important;min-width:0!important;max-width:none!important;flex-wrap:nowrap!important;
 }
+body.setup-mode #patientSetup .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"],
+body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{
+ display:block!important;flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+ height:40px!important;min-height:40px!important;box-sizing:border-box!important;
+}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{
- display:block!important;flex:1 1 112px!important;width:100%!important;min-width:0!important;
- max-width:150px!important;height:40px!important;min-height:40px!important;
- box-sizing:border-box!important;padding:0 26px 0 9px!important;font-size:12px!important;
+ padding:0 22px 0 7px!important;font-size:12px!important;
 }
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{
- display:block!important;flex:0 1 76px!important;width:76px!important;min-width:0!important;
- max-width:76px!important;height:40px!important;min-height:40px!important;
- box-sizing:border-box!important;padding:0 5px!important;text-align:center!important;font-size:13px!important;
+ padding:0 5px!important;text-align:center!important;font-size:13px!important;
 }
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="ageEstimateValue"][hidden]{display:none!important;}
 @media(max-width:380px){
  body.setup-mode #patientSetup .age-entry-row{grid-template-columns:96px minmax(0,1fr)!important;gap:6px!important;}
  body.setup-mode #patientSetup .age-entry-row .age-mode-toggle{width:96px!important;min-width:96px!important;max-width:96px!important;}
  body.setup-mode #patientSetup .age-entry-row .estimated-age-fields{gap:5px!important;}
- body.setup-mode #patientSetup .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{font-size:11px!important;padding-left:6px!important;padding-right:20px!important;}
- body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{flex-basis:66px!important;width:66px!important;max-width:66px!important;}
+ body.setup-mode #patientSetup .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{font-size:11px!important;padding-left:5px!important;padding-right:16px!important;}
 }
 </style>
