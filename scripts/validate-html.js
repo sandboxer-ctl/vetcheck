@@ -4,8 +4,8 @@ const vm = require("node:vm");
 
 const file = path.join(__dirname, "..", "public", "index.html");
 const html = fs.readFileSync(file, "utf8");
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
-const styles = [...html.matchAll(/<style\\b([^>]*)>([\\s\\S]*?)<\\/style>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const styles = [...html.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -34,7 +34,7 @@ function balancedCss(source) {
         escaped = false;
         continue;
       }
-      if (char === "\\\\") {
+      if (char === "\\") {
         escaped = true;
         continue;
       }
@@ -60,8 +60,8 @@ function balancedCss(source) {
 }
 
 assert(scripts.length > 0, "No inline JavaScript blocks found.");
-assert((html.match(/<script\\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
-assert((html.match(/<style\\b/gi) || []).length === styles.length, "Unclosed or malformed style tag.");
+assert((html.match(/<script\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
+assert((html.match(/<style\b/gi) || []).length === styles.length, "Unclosed or malformed style tag.");
 
 const syntaxErrors = [];
 scripts.forEach((match, index) => {
@@ -71,21 +71,21 @@ scripts.forEach((match, index) => {
     syntaxErrors.push(`Script ${index + 1}: ${error.message}`);
   }
 });
-assert(syntaxErrors.length === 0, syntaxErrors.join("\\n"));
+assert(syntaxErrors.length === 0, syntaxErrors.join("\n"));
 
 const cssErrors = styles
   .map((match, index) => balancedCss(match[2]) ? null : `Style block ${index + 1} has unbalanced CSS.`)
   .filter(Boolean);
-assert(cssErrors.length === 0, cssErrors.join("\\n"));
+assert(cssErrors.length === 0, cssErrors.join("\n"));
 
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert(duplicateIds.length === 0, `Duplicate HTML IDs: ${duplicateIds.join(", ")}`);
 
 const bodyClose = html.lastIndexOf("</body>");
 const htmlClose = html.lastIndexOf("</html>");
 assert(bodyClose >= 0 && htmlClose > bodyClose, "Document closing tags are missing or out of order.");
-assert(/^\\s*<\\/html>\\s*$/.test(html.slice(bodyClose + "</body>".length)), "Unexpected content appears after </body>.");
+assert(/^\s*<\/html>\s*$/.test(html.slice(bodyClose + "</body>".length)), "Unexpected content appears after </body>.");
 assert(styles.every((match) => match.index + match[0].length < bodyClose), "A style block appears outside the document body.");
 assert(scripts.every((match) => match.index + match[0].length < bodyClose), "A script block appears outside the document body.");
 
