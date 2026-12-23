@@ -1813,7 +1813,7 @@ html body.setup-mode #patientSetup #patientSetupForm{
   
 
   <section class="setup-card setup-team-card">
-   <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
+   <div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
   </section>
   
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span></button></div>
@@ -7126,7 +7126,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
  // Rename and move the complete Care Team accordion to its own section after Patient Status.
  const team=root.querySelector('.setup-team-accordion');
  if(team){
-  const title=team.querySelector('.signalment-group-summary strong');if(title)title.textContent='PATIENT CARE TEAM';
+  const title=team.querySelector('.signalment-group-summary strong');if(title)title.textContent='PATIENT INFORMATION';
   const statusCard=root.querySelector('.setup-admission-card');
   if(statusCard)statusCard.insertAdjacentElement('afterend',team);
   const wrap=team.querySelector('.setup-team-wrap');
