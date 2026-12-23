@@ -1728,6 +1728,12 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
 
+/* When any setup accordion expands, move the complete setup stack together.
+   GO HOME, all patient sections, and GO fetch share the same downward shift. */
+html body.setup-mode #patientSetup:has(#patientSetupForm details[open]) #patientSetupForm {
+  margin-top:24px!important;
+}
+
 </style>
 </head>
 <body>
