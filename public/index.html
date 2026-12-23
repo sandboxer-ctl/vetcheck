@@ -2028,143 +2028,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
     <label class="setup-field">Other Members<input name="additionalMembers" placeholder="e.g. Specialist(s)"></label>
    </div></div>
   </section>
-  <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>PATIENT CARE</h2><p>Vitals, diagnostics, and notes.</p></div></div>
-   <div class="treatment-subsection treatment-vitals-section">
-    <div class="treatment-subhead"><strong>VITALS</strong></div>
-    <div class="cageside-time-format-slot" aria-label="Time format"></div>
-    <div class="diagnostic-vitals" aria-label="Vitals">
-     <div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
-     <div class="vitals-entry">
-      <div class="vitals-weight-row">
-       <div class="vital-measure vital-weight-measure"><div class="vital-title-line"><div class="vital-name">Weight <span class="vital-unit-static">kg</span><input type="hidden" name="vitalWeight" data-vital-weight-unit="kg"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Weight frequency interval"><input type="text" name="vitalWeightUnit" aria-label="Weight frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalWeightStartTime" aria-label="Weight start time" step="900" lang="en-US"></label></div></div>
-</div>
-      <div class="setup-grid vitals-grid">
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">Temp <span class="vital-unit-static">°F</span><input type="hidden" name="vitalTemperature" data-vital-temp-unit="F"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Temperature frequency interval"><input type="text" name="vitalTemperatureUnit" aria-label="Temperature frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalTemperatureStartTime" aria-label="Temperature start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">HR <span class="vital-unit-static">(bpm)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalPulseEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="P (bpm) frequency interval"><input type="text" name="vitalPulseUnit" aria-label="P (bpm) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalPulseStartTime" aria-label="Heart rate start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">RR <span class="vital-unit-static">(/min)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalRespirationEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="1" placeholder="1" aria-label="R (/min) frequency interval"><input type="text" name="vitalRespirationUnit" aria-label="R (/min) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalRespirationStartTime" aria-label="Respiratory rate start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">BP Systolic <span class="vital-unit-static">(mmHg)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalBloodPressureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Blood pressure frequency interval"><input type="text" name="vitalBloodPressureUnit" aria-label="Blood pressure frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalBloodPressureStartTime" aria-label="Blood pressure start time" step="900" lang="en-US"></label></div><div class="bp-details"><label class="setup-field">Cuff size<input type="text" name="vitalBPCuff" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Extremity<input type="text" name="vitalBPExtremity" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Position<input type="text" name="vitalBPPosition" value="" placeholder="Enter value" autocomplete="off"></label></div></div>
- </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>DIAGNOSTICS</strong></div>
-    <div class="diagnostic-group">
-     <div class="diagnostic-group-title">BLOODWORK</div>
-     <div class="fetchvet-static-clock" data-fetchvet-static-clock="bloodwork">
-      <label class="fetchvet-static-master">◷ Start time<input type="time" step="900" name="bloodworkSharedStartTime" aria-label="Bloodwork shared start time"></label>
-      <label class="fetchvet-static-apply"><input type="checkbox" name="bloodworkApplyStartTimeToAll" checked>Apply to all</label>
-     </div>
-     <div id="bloodworkOrderList" class="bloodwork-order-list"></div>
-     <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field bloodwork-option-field">Option<input type="text" name="bloodworkType" aria-label="Bloodwork option" value="" placeholder="Enter value" autocomplete="off"></label>
-       <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
-       <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="bloodworkUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
-       <label class="setup-field bloodwork-row-start" hidden>Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
-      </div></template>
-     <button type="button" class="setup-add" id="addBloodworkOrder">+</button>
-    </div>
-    <div class="diagnostic-group">
-     <div class="diagnostic-group-title">IMAGING</div>
-     <div class="fetchvet-static-clock" data-fetchvet-static-clock="imaging">
-      <label class="fetchvet-static-master">◷ Start time<input type="time" step="900" name="imagingSharedStartTime" aria-label="Imaging shared start time"></label>
-      <label class="fetchvet-static-apply"><input type="checkbox" name="imagingApplyStartTimeToAll" checked>Apply to all</label>
-     </div>
-     <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
-     <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
-       <div class="setup-field bloodwork-option-field imaging-cascade">
-        <label class="setup-field">Image modality<input type="text" name="imagingCategory" aria-label="Image modality" value="" placeholder="Enter value" autocomplete="off"></label>
-        <label class="setup-field imaging-body-wrap">Body part<input type="text" name="imagingBodyPart" aria-label="Body part" value="" placeholder="Enter value" autocomplete="off"></label>
-        <label class="setup-field imaging-detail-wrap">Views / study<input type="text" name="imagingDetail" aria-label="Views or study" value="" placeholder="Enter value" autocomplete="off"></label>
-        <input type="hidden" name="imagingType" value="">
-       </div>
-       <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="imagingUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
-       <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
-       <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
-      </div></template>
-     <button type="button" class="setup-add" id="addImagingOrder">+</button>
-    </div>
-    <div class="diagnostic-group ekg-order">
-     <div class="diagnostic-group-title">EKG</div>
-     <div class="ekg-frequency-row">
-      <div class="ekg-continuous-label">Continuous telemetry</div><input type="hidden" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" value="true">
-      <div class="ekg-scheduled-fields" id="ekgScheduledFields">
-       <label class="setup-field ekg-interval-field">Frequency
-        <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
-       </label>
-      </div>
-      <div class="ekg-start-time-area" id="ekgStartTimeArea"></div>
-     </div>
-    </div>
-    </div>
-   <div class="treatment-subsection treatment-work-section">
-    <div class="treatment-subhead"><strong>CARE ORDERS</strong></div>
-    <div class="treatment-work-inner">
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
-    <div class="fluid-kind-section">
-     <div class="fluid-kind-heading"><strong>IVF</strong><button type="button" class="setup-add fluid-add-order" id="addIVFOrder" aria-label="Add IVF order">+</button></div>
-     <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order fluid-order-seed">
-     <div class="fluid-order-title">IVF</div>
-     <div class="setup-grid">
-      <label class="setup-field">Type<input type="text" name="ivfType" value="None" placeholder="Enter value" autocomplete="off"></label>
-      <label class="setup-field" id="customIVFWrap" hidden>Custom type<input name="customIVF" placeholder="Enter fluid type"></label>
-      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="ivfRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
-      <label class="setup-field">Additives<input type="text" name="ivfAdditive" value="None" placeholder="Enter value" autocomplete="off"></label>
-      <label class="setup-field" id="customIVFAdditiveWrap" hidden>Custom additive<input name="customIVFAdditive" placeholder="Enter additive"></label>
-      <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
-      <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<input type="text" name="ivfAdditiveUnit" value="%" placeholder="unit" autocomplete="off"></label>
-      <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
-      <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="ivfStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="ivfUnit" value="hr" placeholder="unit" autocomplete="off"></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
-     </div>
-    </div></div>
-    </div>
-    <div class="fluid-kind-section">
-     <div class="fluid-kind-heading"><strong>SQ</strong><button type="button" class="setup-add fluid-add-order" id="addSQOrder" aria-label="Add SQ order">+</button></div>
-     <div class="fluid-order-list" id="sqOrderList"><div class="fluid-order-block sq-order fluid-order-seed">
-      <div class="fluid-order-title">SQ</div>
-      <div class="setup-grid">
-       <label class="setup-field">Type<input type="text" name="sqType" value="None" placeholder="Enter value" autocomplete="off"></label>
-       <label class="setup-field" id="customSQWrap" hidden>Custom type<input name="customSQ" placeholder="Enter fluid type"></label>
-       <label class="setup-field">Volume<div class="setup-fluid-rate"><input name="sqVolume" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Volume"><span>mL</span></div></label>
-       <label class="setup-field">Site<input type="text" name="sqSite" value="" placeholder="Enter value" autocomplete="off"></label>
-       <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="sqStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="sqEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="sqUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
-       <label class="setup-field">Notes<input name="sqNotes" placeholder="Optional notes"></label>
-      </div>
-     </div></div>
-    </div>
-    <div class="fluid-kind-section">
-     <div class="fluid-kind-heading"><strong>CRI</strong><button type="button" class="setup-add fluid-add-order" id="addCRIOrder" aria-label="Add CRI order">+</button></div>
-     <div class="fluid-order-list" id="criOrderList"><div class="fluid-order-block cri-order fluid-order-seed">
-     <div class="fluid-order-title">CRI</div>
-     <div class="setup-grid">
-      <label class="setup-field">Type<input type="text" name="criType" value="None" placeholder="Enter value" autocomplete="off"></label>
-      <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
-      <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label><label class="setup-field">Dose<input name="criDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Dose"></label><label class="setup-field">Dose units<input name="criDoseUnits" placeholder="e.g. mcg/kg/min"></label>
-      <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="criStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="criUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
-     </div>
-    </div></div>
   
-
-   </div>
-   <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>FLUID BALANCE</strong></div>
-    <div class="setup-grid fluid-balance-grid">
-     <label class="setup-field">Intake (mL)<input name="fluidBalanceIntake" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-     <label class="setup-field">Output (mL)<input name="fluidBalanceOutput" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-     <label class="setup-field">Intake details<input name="fluidBalanceIntakeDetails" placeholder="IVF, SQ, PO…"></label>
-     <label class="setup-field">Output details<input name="fluidBalanceOutputDetails" placeholder="Urine, vomit, drains…"></label>
-     <label class="setup-field" style="grid-column:1/-1">Notes<textarea name="fluidBalanceNotes" rows="2" placeholder="Additional fluid balance notes"></textarea></label>
-    </div>
-   </div>
-   </div>
-   </div>
-  </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Continue →</button></div>
  </form>
 </section>
@@ -2407,54 +2271,8 @@ document.addEventListener('click',e=>{
  const field=(row,key)=>{const el=row.querySelector('[data-key="'+key+'"]');return clockValue(el).trim()};
  function val(n){const el=form.elements.namedItem(n);return clockValue(el)||''}
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
- function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
 
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
- function bindFluidBlock(block,type){
-  block.querySelectorAll('input,select').forEach(el=>{
-   const paint=()=>el.classList.toggle('fluid-entered',el.tagName==='SELECT'?el.dataset.touched==='1':el.value.trim()!=='');
-   el.addEventListener('change',()=>{if(el.tagName==='SELECT')el.dataset.touched='1';paint();});
-   el.addEventListener('input',paint);paint();
-  });
-  const field=n=>block.querySelector('[name="'+n+'"]');
-  const pairs=type==='ivf'?[['ivfType','customIVFWrap'],['ivfAdditive','customIVFAdditiveWrap'],['ivfAdditiveUnit','customIVFAdditiveUnitWrap']]:type==='sq'?[['sqType','customSQWrap']]:[['criType','customCRIWrap']];
-  pairs.forEach(([name,id])=>{const el=field(name),wrap=block.querySelector('#'+id);if(el&&wrap)el.addEventListener('change',()=>wrap.hidden=el.value!=='Other');});
-  if(type==='ivf'){
-   const select=field('ivfAdditive'),amount=block.querySelector('#ivfAdditiveAmountWrap'),unit=block.querySelector('#ivfAdditiveUnitWrap'),custom=block.querySelector('#customIVFAdditiveWrap'),customUnit=block.querySelector('#customIVFAdditiveUnitWrap');
-   const update=()=>{const has=select.value!=='None';amount.hidden=!has;unit.hidden=!has;if(!has){field('ivfAdditiveAmount').value='';field('ivfAdditiveUnit').selectedIndex=0;field('ivfAdditiveCustomUnit').value='';custom.hidden=true;customUnit.hidden=true;}else custom.hidden=select.value!=='Other';};
-   select.addEventListener('change',update);field('ivfAdditiveUnit').addEventListener('change',()=>customUnit.hidden=field('ivfAdditiveUnit').value!=='Other');update();
-  }
- }
- function markFluidOrder(block){
-  if(block.querySelector(':scope > .fluid-crossout'))return;
-  const btn=document.createElement('button');btn.type='button';btn.className='fluid-crossout';btn.textContent='×';btn.setAttribute('aria-label','Cross out fluid order');btn.setAttribute('aria-pressed','false');
-  btn.addEventListener('click',()=>{const crossed=block.classList.toggle('fluid-order-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.setAttribute('aria-label',crossed?'Restore fluid order':'Cross out fluid order');btn.textContent=crossed?'↶':'×';});
-  const head=block.querySelector(':scope > summary, :scope > .fluid-order-title');if(head){head.appendChild(btn);}else block.appendChild(btn);
- }
- function addFluidBlock(type){
-  const id=type==='ivf'?'ivfOrderList':type==='cri'?'criOrderList':'sqOrderList';
-  const list=document.getElementById(id),first=list?.querySelector('.fluid-order-block');
-  if(!first)return;
-  const block=first.cloneNode(true);block.classList.remove('fluid-order-seed','fluid-order-crossed');
-  block.querySelectorAll('input').forEach(x=>{x.value='';});
-  block.querySelectorAll('select').forEach(x=>{x.selectedIndex=0;});
-  block.querySelectorAll('[hidden]').forEach(x=>x.hidden=true);
-  block.querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);
-  block.querySelectorAll('.fluid-crossout').forEach(x=>x.remove());
-  list.appendChild(block);bindFluidBlock(block,type);markFluidOrder(block);
- }
- document.querySelectorAll('#ivfOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'ivf');markFluidOrder(b);});
- document.querySelectorAll('#criOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'cri');markFluidOrder(b);});
- document.querySelectorAll('#sqOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'sq');markFluidOrder(b);});
- document.getElementById('addIVFOrder').addEventListener('click',()=>addFluidBlock('ivf'));
- document.getElementById('addCRIOrder').addEventListener('click',()=>addFluidBlock('cri'));
- document.getElementById('addSQOrder').addEventListener('click',()=>addFluidBlock('sq'));
- document.querySelectorAll('#patientSetup .fluid-kind-section').forEach(section=>{
-  const heading=section.querySelector(':scope > .fluid-kind-heading');if(!heading||heading.querySelector('.fluid-kind-crossout'))return;
-  const btn=document.createElement('button');btn.type='button';btn.className='fluid-kind-crossout';btn.textContent='×';btn.setAttribute('aria-label','Cross out this fluid category');btn.setAttribute('aria-pressed','false');
-  btn.addEventListener('click',()=>{const crossed=section.classList.toggle('fluid-kind-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.textContent=crossed?'↶':'×';btn.setAttribute('aria-label',crossed?'Restore fluid category':'Cross out this fluid category');});
-  heading.appendChild(btn);
- });
  // CPR: Unknown is a separate checkbox, checked by default.
  // Uncheck Unknown to enable Yes/No; choosing either answer clears Unknown.
  const cprButtons=[...form.querySelectorAll('[data-cpr-status]')];
@@ -2603,17 +2421,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
   document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Care Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
- // Make the initially present IVF and CRI orders independently collapsible.
- form.querySelectorAll('.fluid-order-block').forEach(block=>{
-  const head=block.querySelector(':scope > .fluid-order-title');if(!head||block.tagName==='DETAILS')return;
-  const summary=document.createElement('summary');summary.className='fluid-order-summary';
-  const title=document.createElement('strong');title.textContent=head.textContent.trim();summary.append(title,mark('setup-nested-mark'));
-  const body=document.createElement('div');body.className='fluid-order-body';
-  [...block.children].forEach(n=>{if(n!==head)body.append(n)});
-  const details=document.createElement('details');details.className=block.className;details.open=false;
-  details.append(summary,body);block.replaceWith(details);
- });
-})();
+
 </script>
 
 <style>
@@ -3606,18 +3414,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden]{display:none!important}
 
 </style>
-<script id="bloodwork-free-entry-behavior">
-(function(){
- document.addEventListener('click',e=>{
-  if(e.target.closest('#addBloodworkOrder')){
-   const t=document.getElementById('bloodworkOrderTemplate'),list=document.getElementById('bloodworkOrderList');
-   if(t&&list)list.append(t.content.firstElementChild.cloneNode(true));
-  }
-  const remove=e.target.closest('#bloodworkOrderList .bloodwork-remove');
-  if(remove)remove.closest('[data-bloodwork-order]')?.remove();
- });
-})();
-</script>
+
 
 
 <style>
@@ -3642,24 +3439,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 @media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-order .bloodwork-remove{width:30px}#patientSetup .bloodwork-order .ampm-switch{flex-basis:82px;min-width:82px}}
 
 </style>
-<script id="imaging-free-entry-behavior">
-(function(){
- const sync=row=>{
-  const parts=['imagingCategory','imagingBodyPart','imagingDetail'].map(name=>row.querySelector('[name="'+name+'"]')?.value.trim()).filter(Boolean);
-  const hidden=row.querySelector('[name="imagingType"]');if(hidden)hidden.value=parts.join(' · ');
- };
- document.addEventListener('input',e=>{const row=e.target.closest('#imagingOrderList [data-imaging-order]');if(row)sync(row);});
- document.addEventListener('change',e=>{const row=e.target.closest('#imagingOrderList [data-imaging-order]');if(row)sync(row);});
- document.addEventListener('click',e=>{
-  if(e.target.closest('#addImagingOrder')){
-   const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');
-   if(t&&list)list.append(t.content.firstElementChild.cloneNode(true));
-  }
-  const remove=e.target.closest('#imagingOrderList .imaging-remove');
-  if(remove)remove.closest('[data-imaging-order]')?.remove();
- });
-})();
-</script>
+
 
 <style>
 
@@ -3729,133 +3509,25 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 
 </style>
 
-<script id="quarter-hour-vital-time-normalizer">
-(()=>{
- const root=document.getElementById('patientSetup');if(!root)return;
- const fields=[...root.querySelectorAll('input[type="time"][name^="vital"][name$="StartTime"],input[type="time"][name="vitalsBulkStartTime"]')];
- let clockMode='12h';
- const makeSwitch=(initial,values,cls,label,onChange)=>{
-  const box=document.createElement('span');box.className=cls;box.setAttribute('role','group');box.setAttribute('aria-label',label);
-  let current=initial;const buttons={};
-  values.forEach(value=>{const btn=document.createElement('button');btn.type='button';btn.className=cls+'-option';btn.textContent=value;btn.setAttribute('aria-pressed',String(value===current));btn.addEventListener('click',()=>{current=value;sync();onChange?.(current);});buttons[value]=btn;box.append(btn);});
-  function sync(){Object.entries(buttons).forEach(([value,btn])=>{btn.classList.toggle('active',value===current);btn.setAttribute('aria-pressed',String(value===current));});}
-  return {box,get:()=>current,set:value=>{current=value;sync();}};
- };
- const formatSwitch=makeSwitch(clockMode,['12h','24h'],'time-format-switch','Clock display format',next=>{clockMode=next;fields.forEach(input=>input._vitalTime?.refresh());});
- const formatRow=document.createElement('div');formatRow.className='vitals-format-row';
- formatRow.append(formatSwitch.box);
- const carePlan=root.querySelector('.setup-treatments-card');
- const formatSlot=carePlan?.querySelector('.treatment-vitals-section > .cageside-time-format-slot');
- if(formatSlot){
-  const toggle=document.createElement('div');
-  toggle.className='cageside-time-format';
-  toggle.setAttribute('role','group');
-  toggle.setAttribute('aria-label','Time format');
-  formatSlot.append(toggle);
-  const draw=()=>{
-   toggle.replaceChildren();
-   ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
-  };draw();
- }
-})();
-</script>
+
 
 <!-- Reliable collapsible controls for all patient setup sections -->
 <script id="reliable-setup-accordions">
 (function(){
- const form=document.getElementById('patientSetupForm');
- if(!form)return;
+ const form=document.getElementById('patientSetupForm');if(!form)return;
  const makeMark=()=>{const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.setAttribute('aria-hidden','true');return mark;};
- function convert(node,title,kind,headNode){
+ function convert(node,title,headNode){
   if(!node||node.tagName==='DETAILS')return node;
-  const summary=document.createElement('summary');
-  summary.className=kind==='card'?'setup-card-head setup-accordion-head':kind==='subsection'?'treatment-subhead setup-subsection-head':'setup-nested-summary';
-  const label=document.createElement('strong');label.textContent=title;
-  summary.append(label,makeMark());
-  const body=document.createElement('div');
-  body.className=kind==='card'?'setup-accordion-body':kind==='subsection'?'setup-subsection-body':'setup-nested-body';
+  const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';
+  const label=document.createElement('strong');label.textContent=title;summary.append(label,makeMark());
+  const body=document.createElement('div');body.className='setup-accordion-body';
   [...node.children].forEach(child=>{if(child!==headNode)body.append(child);});
-  const details=document.createElement('details');
-  details.className=(node.className||'')+(kind==='card'?' setup-card':kind==='subsection'?' setup-subsection-accordion':'');
-  details.open=false;
-  details.append(summary,body);
-  node.replaceWith(details);
-  return details;
+  const details=document.createElement('details');details.className=(node.className||'')+' setup-card';details.open=false;
+  details.append(summary,body);node.replaceWith(details);return details;
  }
- // Main patient-information cards.
  [...form.querySelectorAll(':scope > .setup-card')].forEach(card=>{
   const head=card.querySelector(':scope > .setup-card-head');
-  if(head)convert(card,head.querySelector('h2')?.textContent?.trim()||'PATIENT INFORMATION','card',head);
- });
- // Treatment sections, including Diagnostics, Fluid Orders, Care items, DVM To Do and Nurse Notes.
- const treatment=form.querySelector(':scope > .setup-treatments-card');
- if(treatment){
-  // Convert every treatment subsection, including nested sections under Treatments and Other.
-  // Work deepest-first so each child gets its own independent minimize control.
-  [...treatment.querySelectorAll('.treatment-subsection')].reverse().forEach(section=>{
-   const head=section.querySelector(':scope > .treatment-subhead');
-   if(head)convert(section,head.querySelector('strong')?.textContent?.trim()||'SECTION','subsection',head);
-  });
- }
-  // Fluid Orders is its own independent collapsible section within Treatments.
- const fluidLists=[...form.querySelectorAll('#ivfOrderList, #criOrderList')];
- if(fluidLists.length){
-  const fluidSection=fluidLists[0].closest('.treatment-subsection');
-  if(fluidSection){
-   const fluidHead=fluidSection.querySelector(':scope > .treatment-subhead');
-   if(fluidSection.tagName!=='DETAILS'&&fluidHead){
-    const details=convert(fluidSection,'FLUID ORDERS','subsection',fluidHead);
-    details.classList.add('fluid-orders-accordion');
-   }else if(fluidSection.tagName==='DETAILS'){
-    fluidSection.classList.add('fluid-orders-accordion');
-    const summary=fluidSection.querySelector(':scope > summary');
-    if(summary)summary.classList.add('fluid-orders-summary');
-   }
-  }
- }
- // Vitals and diagnostic subsections.
- form.querySelectorAll('.diagnostic-vitals').forEach(node=>{
-  const standalone=node.closest('.treatment-subsection')?.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='VITALS';
-  if(node.tagName!=='DETAILS'&&!standalone)convert(node,'VITALS','nested',node.querySelector(':scope > .diagnostic-group-title, :scope > .setup-field-label'));
- });
- form.querySelectorAll('.diagnostic-group').forEach(node=>{
-  if(node.tagName!=='DETAILS'){
-   const h=node.querySelector(':scope > .diagnostic-group-title');
-   convert(node,h?.textContent?.trim()||'DIAGNOSTICS','nested',h);
-  }
- });
- // Every IVF/CRI order can independently expand and collapse.
- form.querySelectorAll('.fluid-order-block').forEach(node=>{
-  if(node.tagName==='DETAILS')return;
-  const h=node.querySelector(':scope > .fluid-order-title');
-  if(h)convert(node,h.textContent.trim(),'nested',h);
- });
- // Each vital measurement has its own independent minimizer.
- form.querySelectorAll('.diagnostic-vitals .vital-measure').forEach(node=>{
-  if(node.tagName==='DETAILS')return;
-  const heading=node.querySelector(':scope > .vital-title-line');
-  if(!heading)return;
-  const details=document.createElement('details');
-  details.className=(node.className||'')+' vital-measure-accordion';
-  details.open=false;
-  const summary=document.createElement('summary');
-  summary.className='setup-nested-summary vital-measure-summary';
-  [...heading.childNodes].forEach(child=>summary.append(child));
-  summary.append(makeMark());
-  const body=document.createElement('div');
-  body.className='setup-nested-body vital-measure-body';
-  [...node.children].forEach(child=>{if(child!==heading)body.append(child);});
-  details.append(summary,body);
-  node.replaceWith(details);
- });
- // BP settings remain a separate nested accordion.
- form.querySelectorAll('.bp-details').forEach(node=>{
-  if(node.closest('details.bp-settings-accordion'))return;
-  const details=document.createElement('details');details.className='bp-settings-accordion';details.open=false;
-  const summary=document.createElement('summary');summary.className='setup-nested-summary';
-  const label=document.createElement('strong');label.textContent='BP DETAILS';summary.append(label,makeMark());
-  const body=document.createElement('div');body.className='setup-nested-body bp-settings-body';
-  node.replaceWith(details);details.append(summary,body);body.append(node);
+  if(head)convert(card,head.querySelector('h2')?.textContent?.trim()||'PATIENT INFORMATION',head);
  });
 })();
 </script>
@@ -4592,23 +4264,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 }
 
 </style>
-<script id="cageside-vitals-shared-clock-visibility-v3">
-(()=>{
- const root=document.getElementById('patientSetup');if(!root)return;
- const apply=root.querySelector('#applyVitalsStartTime');
- const bulk=root.querySelector('[name="vitalsBulkStartTime"]');
- const bulkLabel=bulk?.closest('label.setup-field');
- const sync=()=>{
-   const shared=!!apply?.checked;
-   if(bulkLabel){bulkLabel.hidden=!shared;bulkLabel.style.display=shared?'grid':'none';}
-   root.querySelectorAll('.vital-measure>.vital-start-time').forEach(label=>{
-     label.hidden=shared;label.style.display=shared?'none':'flex';
-   });
- };
- apply?.addEventListener('change',sync);
- sync();
-})();
-</script>
+
 
 <style>
 
@@ -4711,222 +4367,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 }
 
 </style>
-<script id="cageside-start-time-controls-v4">
-(()=>{
- const root=document.getElementById('patientSetup'),form=document.getElementById('patientSetupForm');
- if(!root||!form||form.dataset.startTimeV4)return;form.dataset.startTimeV4='1';
- let mode='12h';
- const timeOptions=()=>{
-  const out=[];
-  for(let h=0;h<24;h++)for(let m=0;m<60;m+=15){
-   const hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0');
-   const label=mode==='24h'?hh+':'+mm:(String(h%12||12).padStart(2,'0')+':'+mm);
-   out.push({value:hh+':'+mm,label,period:h<12?'AM':'PM'});
-  }
-  return out;
- };
- const addClock=(host,name,label,fieldName=name)=>{
-  if(!host||host.querySelector('[data-start-time-name="'+name+'"]'))return null;
-  const field=document.createElement('div');field.className='cageside-start-time-field';field.dataset.startTimeName=name;
-  const caption=document.createElement('label');caption.className='cageside-start-time-caption';caption.textContent='◷  Start time';caption.htmlFor=name+'Picker';
-  const controls=document.createElement('div');controls.className='cageside-start-time-controls';
-  const picker=document.createElement('select');picker.id=name+'Picker';picker.className='cageside-start-time-picker';picker.setAttribute('aria-label',label+' start time');
-  const period=document.createElement('div');period.className='cageside-start-time-period';period.setAttribute('role','group');period.setAttribute('aria-label','AM or PM');
-  const am=document.createElement('button');am.type='button';am.textContent='AM';am.dataset.period='AM';
-  const pm=document.createElement('button');pm.type='button';pm.textContent='PM';pm.dataset.period='PM';
-  period.append(am,pm);
-  const setPeriod=(next)=>{period.dataset.value=next;[am,pm].forEach(button=>{const active=button.dataset.period===next;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});};
-  const value=document.createElement('input');value.type='hidden';value.name=fieldName;
-  const now=new Date();
-  now.setMinutes(Math.round(now.getMinutes()/15)*15,0,0);
-  const initialTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  value.value=initialTime;
-  const refresh=()=>{
-   const old=value.value;picker.replaceChildren(new Option('Select',''));
-   timeOptions().forEach(o=>picker.add(new Option(o.label,o.value)));
-   if(old){picker.value=old.slice(0,2)+':'+old.slice(3);setPeriod(Number(old.slice(0,2))>=12?'PM':'AM');}
-   period.hidden=mode==='24h';
-  };
-  const sync=()=>{
-   if(!picker.value){value.value='';return;}
-   let [h,m]=picker.value.split(':').map(Number);
-   if(mode==='12h'){h=(h%12)+(period.dataset.value==='PM'?12:0);}
-   value.value=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-   value.dispatchEvent(new Event('change',{bubbles:true}));
-  };
-  picker.addEventListener('change',sync);
-  am.addEventListener('click',()=>{setPeriod('AM');sync();});
-  pm.addEventListener('click',()=>{setPeriod('PM');sync();});
-  setPeriod('AM');
-  controls.append(picker,period);field.append(caption,controls,value);if(host.matches('summary,.diagnostic-group-title'))host.insertAdjacentElement('afterend',field);else host.append(field);refresh();picker.value=initialTime;setPeriod(now.getHours()>=12?'PM':'AM');sync();
-  field._refresh=refresh;field._value=value;field._setPeriod=setPeriod;return field;
- };
- window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
- const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
- const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection')];
- const ensureGroup=(section,key,childSpecs)=>{
-  if(!section)return;
-  const head=section.querySelector(':scope > .treatment-subhead');
-  const host=document.createElement('div');host.className='cageside-section-start-time';host.dataset.startGroup=key;
-  if(head)head.insertAdjacentElement('afterend',host);else section.prepend(host);
-  const master=addClock(host,key+'SectionStartTime',key+' section');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));host.append(applyWrap);
-  const children=[];
-  childSpecs.forEach(spec=>{
-   if(!spec.host)return;
-   const field=addClock(spec.host,spec.name,spec.label);if(field){field.classList.add('cageside-subsection-start-time');children.push(field);}
-  });
-  const sync=()=>{
-   children.forEach(field=>{
-    field.hidden=apply.checked;
-    if(apply.checked&&master?._value?.value){field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;}
-   });
-  };
-  apply.addEventListener('change',sync);
-  master?._value?.addEventListener('change',()=>{
-   if(apply.checked)children.forEach(field=>{field._value.value=master._value.value;const p=field.querySelector('select');if(p)p.value=master._value.value;});
-  });
-  sync();
- };
- // Vitals: mirror the proven Diagnostics shared clock and Apply to all interaction.
- const vitalsSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='VITALS');
- if(vitalsSection&&!vitalsSection.querySelector('[data-start-group="vitals"]')){
-  vitalsSection.querySelector('.vitals-bulk-start')?.remove();
-  vitalsSection.querySelectorAll('.vital-start-time').forEach(label=>{
-   label.querySelector('.vital-time-control')?.remove();
-   label.remove();
-  });
-  const measures=[...vitalsSection.querySelectorAll('.vital-measure')];
-  const specs=measures.map((measure,index)=>{
-   const frequency=measure.querySelector(':scope > .vital-frequency');
-   const raw=(measure.querySelector('.vital-name')?.textContent||('Vital'+index)).trim().split(/\\s+/)[0];
-   const name=raw.replace(/[^a-z0-9]/gi,'')||('Vital'+index);
-   return {host:frequency||measure,name:'vitals'+name+'StartTime',label:raw};
-  });
-  ensureGroup(vitalsSection,'vitals',specs);
- }
- // Diagnostics reuse the exact Vitals clock builder and global 12h/24h switch.
- const diagnosticSpecs=[
-  {key:'bloodwork',list:form.querySelector('#bloodworkOrderList'),row:'.bloodwork-order',field:'bloodworkStartTime'},
-  {key:'imaging',list:form.querySelector('#imagingOrderList'),row:'.imaging-order',field:'imagingStartTime'}
- ];
- diagnosticSpecs.forEach(spec=>{
-  const panel=root.querySelector('[data-fetchvet-static-clock="'+spec.key+'"]');
-  if(!panel||panel.dataset.vitalsClockReady)return;
-  panel.dataset.vitalsClockReady='1';
-  panel.replaceChildren();
-  const master=addClock(panel,spec.key+'SharedStartTime',spec.key+' shared',spec.key+'SharedStartTime');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name=spec.key+'ApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));master?.querySelector('.cageside-start-time-controls')?.append(applyWrap);
-  const sync=()=>{
-   const shared=!!apply.checked;
-   spec.list?.querySelectorAll(spec.row).forEach(row=>{
-    const legacy=row.querySelector('label.bloodwork-row-start,label.imaging-row-start');
-    const previous=legacy?.querySelector('input')?.value||'';
-    legacy?.remove();
-    let backing=row.querySelector('input[name="'+spec.field+'"]');
-    let individual=row.querySelector('.cageside-start-time-field');
-    if(!individual){
-     const rowClock=addClock(row,spec.key+'Order'+[...row.parentElement.children].indexOf(row)+'StartTime',spec.key+' order',spec.field);
-     if(rowClock){rowClock.classList.add('cageside-individual-start-time');individual=rowClock;if(previous)rowClock._value.value=previous;}
-    }
-    backing=individual?.querySelector('input[type="hidden"][name="'+spec.field+'"]')||backing;
-    if(!backing){
-     backing=document.createElement('input');backing.type='hidden';backing.name=spec.field;row.append(backing);
-    }
-    individual=row.querySelector('.cageside-start-time-field');
-    if(individual)individual.hidden=shared;
-    if(shared&&master?._value?.value){
-     backing.value=master._value.value;
-     const hidden=row.querySelector('input[type="hidden"][name="'+spec.field+'"]');
-     if(hidden)hidden.value=master._value.value;
-     const picker=individual?.querySelector('select');
-     if(picker){const h=Number(master._value.value.slice(0,2));picker.value=mode==='24h'?master._value.value:String(h%12||12).padStart(2,'0')+master._value.value.slice(2);}
-     const period=individual?.querySelector('.cageside-start-time-period');
-     if(period)individual?._setPeriod?.(Number(master._value.value.slice(0,2))>=12?'PM':'AM');
-    }
-   });
-  };
-  apply.addEventListener('change',sync);
-  master?._value?.addEventListener('change',()=>{
-   if(apply.checked){
-    spec.list?.querySelectorAll(spec.row).forEach(row=>{
-     let backing=row.querySelector('input[name="'+spec.field+'"]');
-     if(!backing){backing=document.createElement('input');backing.type='hidden';backing.name=spec.field;row.append(backing);}
-     backing.value=master._value.value;
-     const individual=row.querySelector('.cageside-start-time-field');
-     const hidden=individual?.querySelector('input[type="hidden"]');if(hidden)hidden.value=master._value.value;
-    });
-   }
-  });
-  spec.list&&new MutationObserver(sync).observe(spec.list,{childList:true,subtree:true});
-  sync();
- });
- // EKG has one always-visible start clock with AM/PM, regardless of telemetry mode.
- // EKG telemetry remains in its fixed continuous mode; no mode selector is rendered.
- // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Care items and Other each have their own.
- const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
- if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
-  const head=fluidSection.querySelector(':scope > .treatment-subhead');
-  const group=document.createElement('div');group.className='cageside-section-start-time';group.dataset.startGroup='fluidorders';
-  const master=addClock(group,'fluidordersSectionStartTime','Fluid Orders');
-  const applyWrap=document.createElement('label');applyWrap.className='cageside-start-time-apply';
-  const apply=document.createElement('input');apply.type='checkbox';apply.checked=true;apply.name='fluidordersApplyStartTimeToAll';
-  applyWrap.append(apply,document.createTextNode('Apply to all'));group.append(applyWrap);head?.append(group);
-  const lists=[...fluidSection.querySelectorAll('.fluid-order-list')];let index=0;
-  const attach=row=>{
-   if(!row||row.classList.contains('fluid-order-seed')||row.dataset.fluidordersClock==='1')return;
-   const kind=row.classList.contains('ivf-order')?'ivf':row.classList.contains('cri-order')?'cri':'sq';
-   const backing=row.querySelector('input[name="'+kind+'StartTime"]');if(!backing)return;
-   row.dataset.fluidordersClock='1';
-   const field=addClock(row,'fluidordersOrder'+(++index)+'StartTime','Fluid '+kind.toUpperCase(),backing.name);
-   if(!field)return;field.classList.add('cageside-individual-start-time');
-   backing.closest('label')?.setAttribute('hidden','');
-   const set=value=>{field._value.value=value||'';const p=field.querySelector('select');if(p)p.value=value||'';backing.value=value||'';};
-   field._set=set;field._value.addEventListener('change',()=>{backing.value=field._value.value;backing.dispatchEvent(new Event('change',{bubbles:true}));});
-   if(apply.checked&&master?._value?.value)set(master._value.value);
-  };
-  const sync=()=>{lists.forEach(list=>list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach));lists.forEach(list=>list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);}));};
-  apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
-  const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
- }
-  // Keep all existing order-level start times visible and selectable.
- form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
- // Move section-level start-time boxes below the section content.
- form.querySelectorAll('.cageside-section-start-time').forEach(group=>{
-  const section=group.closest('.treatment-subsection');
-  if(section)section.append(group);
- });
- // Place diagnostic shared start-time boxes after the diagnostic order list.
- form.querySelectorAll('.fetchvet-static-clock').forEach(clock=>{
-  const panel=clock.closest('.diagnostic-group');
-  if(panel)panel.append(clock);
- });
- // On submit, fill any remaining untouched start time with the device's current time.
- form.addEventListener('submit',()=>{
-  const d=new Date();let minutes=Math.round((d.getHours()*60+d.getMinutes())/15)*15;
-  if(minutes>=1440)minutes=0;
-  const now=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
-  form.querySelectorAll('input[type="time"],input[data-key="startTime"]').forEach(el=>{if(!el.value)el.value=now;});
-  form.querySelectorAll('.cageside-start-time-field').forEach(field=>{
-   const hidden=field._value,picker=field.querySelector('select');
-   if(hidden&&!hidden.value&&picker){picker.value=now;field._setPeriod?.(Number(now.slice(0,2))>=12?'PM':'AM');picker.dispatchEvent(new Event('change',{bubbles:true}));}
-  });
- },true);
- const intro=root.querySelector('.setup-intro');
- if(intro){
-  let toggle=intro.querySelector('.cageside-time-format');
-  if(!toggle){toggle=document.createElement('div');toggle.className='cageside-time-format';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');intro.append(toggle);}
-  const draw=()=>{
-   toggle.replaceChildren();
-   ['12h','24h'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=mode===v?'active':'';b.setAttribute('aria-pressed',String(mode===v));b.addEventListener('click',()=>{mode=v;draw();form.querySelectorAll('input[type="time"]').forEach(x=>x.lang=mode==='12h'?'en-US':'en-GB');form.querySelectorAll('.cageside-start-time-field').forEach(x=>x._refresh?.());});toggle.append(b);});
-  };draw();
- }
-})();
-</script>
+
 
 <!-- fetchvet-diagnostics-clock-hard-fix-v2 -->
 
@@ -5301,71 +4742,9 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 
 </style>
 
-<script id="cageside-nested-section-accordions-v1">
-(()=>{
- const root=document.getElementById('patientSetup');if(!root)return;
- root.querySelectorAll('.treatment-work-inner > .treatment-subsection').forEach(section=>{
-  if(section.tagName==='DETAILS')return;
-  const head=section.querySelector(':scope > .treatment-subhead');if(!head)return;
-  const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
-  const details=document.createElement('details');details.className='setup-subsection-accordion treatment-inner-accordion';details.open=false;
-  const summary=document.createElement('summary');summary.className='setup-subsection-head';
-  const label=document.createElement('strong');label.textContent=title;
-  const mark=document.createElement('span');mark.className='setup-accordion-mark';mark.textContent='+';
-  summary.append(label,mark);
-  const body=document.createElement('div');body.className='setup-subsection-body';
-  [...section.children].forEach(child=>{if(child!==head)body.append(child)});
-  details.append(summary,body);section.replaceWith(details);
- });
- root.querySelectorAll('details.treatment-inner-accordion').forEach(details=>{
-  const mark=details.querySelector('.setup-accordion-mark');
-  details.addEventListener('toggle',()=>{if(mark)mark.textContent=details.open?'−':'+'});
- });
-})();
-</script>
 
-<script id="cageside-diagnostic-multiselect-dropdowns-v1">
-(()=>{
- const root=document.getElementById('patientSetup');if(!root)return;
- const enhance=select=>{
-  if(!select||select.dataset.dropdownReady)return;select.dataset.dropdownReady='1';
-  const details=document.createElement('details');details.className='diagnostic-multi-dropdown';
-  details.open=false;
-  const summary=document.createElement('summary');summary.className='diagnostic-multi-trigger';
-  const text=document.createElement('span');text.className='diagnostic-multi-summary';
-  const chevron=document.createElement('span');chevron.className='diagnostic-multi-chevron';chevron.textContent='⌄';summary.append(text,chevron);
-  const panel=document.createElement('div');panel.className='diagnostic-multi-options';
-  const refresh=()=>{
-   const chosen=[...select.selectedOptions].map(o=>o.textContent);
-   text.textContent=chosen.length?chosen.join(', '):'Select';
-  };
-  [...select.options].forEach(option=>{
-   const label=document.createElement('label');label.className='diagnostic-multi-option';
-   const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.selected;
-   checkbox.addEventListener('change',()=>{
-    option.selected=checkbox.checked;
-    select.dispatchEvent(new Event('change',{bubbles:true}));
-    refresh();
-   });
-   const name=document.createElement('span');name.textContent=option.textContent;label.append(checkbox,name);panel.append(label);
-  });
-  select.classList.add('diagnostic-multi-native');
-  select.before(details);details.append(summary,panel);details.after(select);refresh();
-  select.addEventListener('change',()=>{
-   [...panel.querySelectorAll('input[type="checkbox"]')].forEach((checkbox,index)=>{checkbox.checked=!!select.options[index]?.selected;});
-   refresh();
-  });
- };
- const scan=scope=>scope.querySelectorAll('select[multiple][name="imagingType"]').forEach(enhance);
- scan(root);
- document.addEventListener('click',event=>{
-  if(event.target.closest('#addImagingOrder')){
-   const row=root.querySelector('#imagingOrderList [data-imaging-order]:last-child');
-   if(row)scan(row);
-  }
- });
-})();
-</script>
+
+
 
 <style>
 
@@ -7067,13 +6446,6 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
   };
   belongings?.addEventListener('change',syncBelongingsOther);
   syncBelongingsOther();
-  // Always show one blank order when Bloodwork or Imaging is first opened.
-  const seed=(listId,templateId,selector)=>{
-   const list=root.querySelector('#'+listId),template=root.querySelector('#'+templateId);
-   if(list&&template&&!list.querySelector(selector)){const row=template.content.firstElementChild.cloneNode(true);list.append(row);}
-  };
-  seed('bloodworkOrderList','bloodworkOrderTemplate','[data-bloodwork-order]');
-  seed('imagingOrderList','imagingOrderTemplate','[data-imaging-order]');
   // Remove stray literal newline markers and whitespace nodes before the FetchVet toolbar.
   const toolbar=document.querySelector('body > .cageside-toolbar');
   if(toolbar){let n=toolbar.previousSibling;while(n&&(n.nodeType===3)&&(!n.nodeValue.trim()||/^(?:\\n|\/n|n\/){2,}$/i.test(n.nodeValue.trim()))){const prev=n.previousSibling;n.remove();n=prev;}}
@@ -7128,8 +6500,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
-   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Care Tech','Other Team Members','Team Notes'],
-   'Patient Care':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Care Orders','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Notes']
+   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Care Tech','Other Team Members','Team Notes']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
@@ -7144,7 +6515,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
   const makeSOAP=()=>{
    const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','ID NUMBER'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
-   const subjective=[textField('nurseNotes','Nurse notes'),textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
+   const subjective=[textField('nurseNotes','Nurse notes')].filter(Boolean);
    const objective=[];
    const sheet=document.getElementById('flowSheet');
    if(sheet){
@@ -7155,36 +6526,22 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
      if(values.length)objective.push(label+' — '+values.join('; '));
     });
    }
-   const diag=[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order],#imagingOrderList [data-imaging-order]')].map(row=>[...row.querySelectorAll('select,input')].map(el=>el.value).filter(Boolean).join(' · ')).filter(Boolean);
-   if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
-   const plan=[];
-   const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
-          plan.push(...collectRows('.fluid-order-block','Fluid order'));
-   const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
-   plan.push(...fluid);
    const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
    const now=new Date().toLocaleString();
-   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the patient care sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nCARE SUMMARY\n'+(plan.join('\n')||'No care details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
+   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the patient care sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
   };
-  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):root.querySelector('.setup-treatments-card');
+  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):null;
   const appendEntry=(text,blob,url)=>{
    const card=targetCard();if(!card)throw new Error('The selected patient section could not be found.');
    const label=subsection.value;
    let details=[...card.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.trim().toLowerCase()===label.toLowerCase());
-   if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap,.treatment-subsection-body')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
-   let subsectionBlock=[...card.querySelectorAll('.treatment-subsection')].find(el=>el.querySelector('.treatment-subhead strong')?.textContent.trim().toLowerCase()===label.toLowerCase());
-   if(!subsectionBlock&&category.value==='Patient Care'){
-    subsectionBlock=[...card.querySelectorAll('.diagnostic-group')].find(el=>el.querySelector('.diagnostic-group-title')?.textContent.trim().toLowerCase()===label.toLowerCase());
-    if(!subsectionBlock&&label==='Fluid Orders')subsectionBlock=card.querySelector('.treatment-work-inner');
-    if(!subsectionBlock&&label==='Care Orders')subsectionBlock=card.querySelector('.treatment-work-section');
-   }
-   if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
+   if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
    details=document.createElement('details');details.open=false;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
   };
   const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
   const open=(nextMode)=>{
    resetDialog();mode=nextMode;setCategoryOptions();content.value='';content.readOnly=false;contentLabel.hidden=false;
-   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and patient-care entries. Review before adding.';content.value=makeSOAP();category.value='Patient Care';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
+   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and patient-care entries. Review before adding.';content.value=makeSOAP();category.value='Patient Information';setSubsections();subsection.value='General Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
    else if(mode==='voice'){title.textContent='Dictation & Recording';subtitle.textContent='Speak or record a note, then choose where it belongs.';content.placeholder='Dictated text appears here. You can also type or edit it.';contentLabel.firstChild.textContent='Dictation / note';save.textContent='Save note to patient record';extra.innerHTML='<div class="fr-voice-tools"><button type="button" class="fr-action" data-voice-dictate>Start dictation</button><button type="button" class="fr-action" data-voice-record>Start recording</button><button type="button" class="fr-action" data-voice-stop disabled>Stop recording</button></div><p class="fr-hint">Dictation availability depends on browser speech-recognition support. Audio recording requires microphone permission. You can review the transcript or recording before saving.</p><div class="fr-audio-preview"></div>';}
    else{title.textContent='Add to Patient Record';subtitle.textContent='Choose a section and subsection for the new information.';content.placeholder='Enter information to add…';contentLabel.firstChild.textContent='Information';save.textContent='Add to patient record';}
    dialog.showModal?dialog.showModal():dialog.setAttribute('open','');
@@ -7880,34 +7237,7 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format bu
 }
 
 </style>
-<script id="ensure-care-plan-clock-toggle">
-(()=>{
- const root=document.getElementById('patientSetup'),card=root?.querySelector('.setup-treatments-card');
- const slot=card?.querySelector('.treatment-vitals-section > .cageside-time-format-slot');
- if(!root||!card||!slot)return;
- let toggle=card.querySelector('.cageside-time-format');
- if(!toggle){
-  toggle=document.createElement('div');toggle.className='cageside-time-format';
-  toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');
-  let mode='12h';
-  const draw=()=>{
-   toggle.replaceChildren();
-   ['12h','24h'].forEach(value=>{
-    const button=document.createElement('button');button.type='button';button.textContent=value;
-    button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));
-    button.addEventListener('click',event=>{
-     event.preventDefault();event.stopPropagation();mode=value;draw();
-     root.querySelectorAll('input[type="time"]').forEach(input=>input.lang=mode==='12h'?'en-US':'en-GB');
-     root.querySelectorAll('.cageside-start-time-field').forEach(field=>field._refresh?.());
-    });
-    toggle.append(button);
-   });
-  };
-  draw();
- }
- if(toggle.parentElement!==slot)slot.append(toggle);
-})();
-</script>
+
 
 
 
