@@ -2130,7 +2130,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
        <label class="setup-field bloodwork-option-field">Option<input type="text" name="bloodworkType" aria-label="Bloodwork option" value="" placeholder="Enter value" autocomplete="off"></label>
        <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
-       <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
+       <label class="setup-field bloodwork-custom-wrap">Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
        <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="bloodworkUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
        <label class="setup-field bloodwork-row-start" hidden>Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
       </div></template>
@@ -2146,11 +2146,11 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <div class="setup-field bloodwork-option-field imaging-cascade">
         <label class="setup-field">Image modality<input type="text" name="imagingCategory" aria-label="Image modality" value="" placeholder="Enter value" autocomplete="off"></label>
-        <label class="setup-field imaging-body-wrap" hidden>Body part<input type="text" name="imagingBodyPart" aria-label="Body part" value="" placeholder="Enter value" autocomplete="off"></label>
-        <label class="setup-field imaging-detail-wrap" hidden>Views / study<input type="text" name="imagingDetail" aria-label="Views or study" value="" placeholder="Enter value" autocomplete="off"></label>
+        <label class="setup-field imaging-body-wrap">Body part<input type="text" name="imagingBodyPart" aria-label="Body part" value="" placeholder="Enter value" autocomplete="off"></label>
+        <label class="setup-field imaging-detail-wrap">Views / study<input type="text" name="imagingDetail" aria-label="Views or study" value="" placeholder="Enter value" autocomplete="off"></label>
         <input type="hidden" name="imagingType" value="">
        </div>
-       <label class="setup-field imaging-custom-wrap" hidden>Custom type<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
+       <label class="setup-field imaging-custom-wrap">Custom type<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
        <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="imagingUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
        <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
