@@ -70,6 +70,12 @@ details[open]>summary .chevron::before{content:"−"}
 .section .chevron{width:26px;height:26px;flex:0 0 26px;font-size:17px;font-weight:400;line-height:1;background:#F0F5FF}
 .section-body{padding:0 15px 16px}
 .input-stack{display:grid;gap:10px;padding-top:2px}
+.location-picker{position:relative}
+.location-options{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:30;display:grid;overflow:hidden;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 8px 20px rgba(35,72,130,.12)}
+.location-option{width:100%;min-height:43px;padding:10px 14px;border:0;border-bottom:1px solid #E5EAF2;background:var(--canvas);color:#43516A;text-align:left;font-size:14px}
+.location-option:last-child{border-bottom:0}
+.location-option:focus,.location-option:hover{background:#E7F0FF;outline:none}
+.location-option[hidden]{display:none!important}
 .option-list{display:grid;gap:8px;padding-top:3px}
 .option{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:#46536A;font-size:13px;cursor:pointer}
 .option:has(input:checked){border-color:#A9C5FF;background:var(--canvas);color:var(--forest)}
@@ -168,14 +174,16 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">patient location</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
               <div class="input-stack">
-                <input class="text-input" id="patientLocation" name="location" type="text" list="patientLocationOptions" placeholder="select or type patient location" aria-label="Patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done">
-                <datalist id="patientLocationOptions">
-                  <option value="lobby"></option>
-                  <option value="exam room"></option>
-                  <option value="treatment"></option>
-                  <option value="ICU"></option>
-                  <option value="other"></option>
-                </datalist>
+                <div class="location-picker" id="locationPicker">
+                  <input class="text-input" id="patientLocation" name="location" type="text" placeholder="select or type patient location" aria-label="Patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-haspopup="listbox" aria-expanded="false" aria-controls="patientLocationOptions">
+                  <div class="location-options" id="patientLocationOptions" role="listbox" aria-label="Patient location options" hidden>
+                    <button class="location-option" type="button" role="option">lobby</button>
+                    <button class="location-option" type="button" role="option">exam room</button>
+                    <button class="location-option" type="button" role="option">treatment</button>
+                    <button class="location-option" type="button" role="option">ICU</button>
+                    <button class="location-option" type="button" role="option">other</button>
+                  </div>
+                </div>
               </div>
               <div class="conditional" id="otherLocation" hidden>
                 <input class="text-input" id="otherPatientLocation" type="text" placeholder="enter patient location" aria-label="Other patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done">
@@ -293,14 +301,51 @@ loginForm.addEventListener("submit", (event) => {
 });
 const patientLocation = document.getElementById("patientLocation");
 const otherLocation = document.getElementById("otherLocation");
-patientLocation.addEventListener("input", () => {
+const locationOptions = document.getElementById("patientLocationOptions");
+const locationOptionButtons = Array.from(locationOptions.querySelectorAll(".location-option"));
+function openLocationOptions() {
+  locationOptions.hidden = false;
+  patientLocation.setAttribute("aria-expanded", "true");
+  filterLocationOptions();
+}
+function closeLocationOptions() {
+  locationOptions.hidden = true;
+  patientLocation.setAttribute("aria-expanded", "false");
+}
+function filterLocationOptions() {
+  const query = patientLocation.value.trim().toLowerCase();
+  locationOptionButtons.forEach((option) => {
+    option.hidden = Boolean(query) && !option.textContent.toLowerCase().includes(query);
+  });
+}
+function updateOtherLocation() {
   const isOther = patientLocation.value.trim().toLowerCase() === "other";
   otherLocation.hidden = !isOther;
   if (!isOther) document.getElementById("otherPatientLocation").value = "";
+}
+patientLocation.addEventListener("focus", openLocationOptions);
+patientLocation.addEventListener("click", openLocationOptions);
+patientLocation.addEventListener("input", () => {
+  openLocationOptions();
+  updateOtherLocation();
 });
-patientLocation.addEventListener("change", () => {
-  otherLocation.hidden = patientLocation.value.trim().toLowerCase() !== "other";
+locationOptionButtons.forEach((option) => {
+  option.addEventListener("mousedown", (event) => event.preventDefault());
+  option.addEventListener("click", () => {
+    patientLocation.value = option.textContent.trim();
+    updateOtherLocation();
+    closeLocationOptions();
+    patientLocation.focus();
+  });
 });
+patientLocation.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeLocationOptions();
+  if (event.key === "ArrowDown" && locationOptions.hidden) openLocationOptions();
+});
+document.addEventListener("click", (event) => {
+  if (!document.getElementById("locationPicker").contains(event.target)) closeLocationOptions();
+});
+patientLocation.addEventListener("change", updateOtherLocation);
 const initialExaminer = document.getElementById("initialExaminer");
 const teamPicker = document.getElementById("teamPicker");
 initialExaminer.addEventListener("focus", () => { teamPicker.hidden = false; });
