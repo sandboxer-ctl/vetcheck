@@ -1720,10 +1720,6 @@ body.setup-mode #patientSetup #patientSetupForm{
 }
 
 
-/* Give the GO HOME and GO fetch actions more visual separation from the patient cards. */
-html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
-  margin-bottom:10px!important;
-}
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
@@ -1759,7 +1755,6 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
 
 <section id="patientSetup">
  <form id="patientSetupForm">
-  <button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-vet">go</span><span class="brand-fetch">home</span></span></button>
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
@@ -10147,8 +10142,7 @@ body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!imp
 
 /* Match the GO fetch button's color and overall height to the top-level accordion headers.
    Keep the existing fetchvet wordmark and its typography untouched. */
-body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary,
-body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
+body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary {
   min-height:50px!important;
   height:50px!important;
   padding:0 16px!important;
