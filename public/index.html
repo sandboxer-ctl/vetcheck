@@ -5830,24 +5830,37 @@ body.setup-mode #patientSetup .bloodwork-order .imaging-custom-wrap[hidden]{
 /* The served landing view is #patientSetup (not the unused #homePage selectors). */
 html,body{min-height:100%!important}
 body.setup-mode{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:safe center!important;
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ width:100%!important;
+ margin:0!important;
  background:#f5f7fb!important;
  color:#3f4246!important;
 }
 body.setup-mode .cageside-toolbar.setup-toolbar{
- position:sticky!important;top:0!important;z-index:500!important;
+ position:relative!important;top:auto!important;z-index:500!important;
+ display:flex!important;flex:0 0 auto!important;
+ width:100%!important;max-width:560px!important;margin:0 auto!important;
  min-height:66px!important;padding:9px 16px!important;
+ box-sizing:border-box!important;
  background:linear-gradient(105deg,#f0e9fa 0%,#edf0fb 55%,#eaf4fb 100%)!important;
  border-bottom:1px solid #e2e6f0!important;
  box-shadow:0 2px 9px rgba(49,57,82,.045)!important;
 }
 body.setup-mode .shell{
- width:100%!important;max-width:none!important;margin:0!important;
+ display:block!important;
+ flex:0 1 auto!important;
+ width:100%!important;max-width:560px!important;margin:0 auto!important;
  padding:0 0 calc(28px + env(safe-area-inset-bottom))!important;
  background:transparent!important;
 }
 body.setup-mode #patientSetup{
- display:block!important;width:100%!important;max-width:820px!important;
- margin:0 auto!important;padding:18px 16px 32px!important;
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:18px 16px 32px!important;
  box-sizing:border-box!important;background:transparent!important;
 }
 body.setup-mode #patientSetupForm{
@@ -10065,14 +10078,14 @@ html body :is(.setup-timing, .setup-q) {
   display: none !important;
 }
 
-/* original style block: fetchvet-brand-align-patient-care-margins-v1 */
-
-/* Align the fetchvet wordmark and toolbar actions to the same centered 980px column as the PATIENT CARE cards. */
+/* Toolbar shares the same centered page column as the patient form. */
 html body .cageside-toolbar.setup-toolbar {
-  /* Match the outer left/right edges of the centered 820px patient setup column,
-     including the final 12px inset applied to #patientSetup. */
-  padding-left: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
-  padding-right: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
+  width:100%!important;
+  max-width:560px!important;
+  margin:0 auto!important;
+  padding-left:16px!important;
+  padding-right:16px!important;
+  box-sizing:border-box!important;
 }
 
 /* original style block: fetchvet-go-fetch-brand-match */
