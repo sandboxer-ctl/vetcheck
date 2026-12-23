@@ -22,7 +22,7 @@ test('the application document has a single root form and core admission section
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html\b[^>]*lang=["']en["']/i);
   assert.equal((html.match(/<form\b[^>]*id=["']patientSetupForm["']/gi) || []).length, 1);
-  for (const section of ['PATIENT INFORMATION', 'PATIENT CARE TEAM', 'PATIENT CARE PLAN']) {
+  for (const section of ['PATIENT INFORMATION', 'PATIENT CARE TEAM']) {
     assert.ok(html.includes(section), `Missing required admission section: ${section}`);
   }
   assert.match(html, /name=["']name["']/);
@@ -52,9 +52,17 @@ test('the approved reproductive-status choices remain in the admission form', ()
   assert.match(html, /data-gender=["']F["']/);
 });
 
-test('the removed Patient Care Plan OTHER UI and its dead code have not returned', () => {
-  for (const obsolete of ['treatment-other-section', 'treatment-other-inner', 'fetchvet-other-accordion-mark-sync', 'setupTreatments']) {
-    assert.equal(html.includes(obsolete), false, `Obsolete Patient Care Plan code remains: ${obsolete}`);
+test('the removed Patient Care setup card and its actions have not returned', () => {
+  for (const obsolete of [
+    'setup-treatments-card', 'treatment-subsection', 'treatment-vitals-section',
+    'treatment-subhead', 'treatment-work-inner', 'treatment-work-section',
+    'fluid-order-block', 'fluid-order-list', 'fluid-kind-section', 'fluid-add-order',
+    'diagnostic-group-accordion', 'diagnostic-vitals-accordion', 'bp-settings-accordion',
+    'treatment-other-section', 'treatment-other-inner', 'fetchvet-other-accordion-mark-sync',
+    'setupTreatments', 'PATIENT CARE PLAN'
+  ]) {
+    assert.equal(html.toLowerCase().includes(obsolete.toLowerCase()), false,
+      \`Removed Patient Care setup code remains: \${obsolete}\`);
   }
 });
 
