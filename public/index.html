@@ -2545,28 +2545,8 @@ document.addEventListener('click',e=>{
  });
  // CPR: Unknown is a separate checkbox, checked by default.
  // Uncheck Unknown to enable Yes/No; choosing either answer clears Unknown.
- const cprButtons=[...form.querySelectorAll('[data-cpr-status]')];
  const cprValue=form.elements.namedItem('cprStatus');
- const cprUnknown=form.querySelector('#cprUnknown');
- function syncCprStatus(){
-  const unknown=cprUnknown.checked;
-  cprButtons.forEach(option=>{
-   option.disabled=unknown;
-   option.classList.toggle('active',!unknown&&option.dataset.cprStatus===cprValue.value);
-   option.setAttribute('aria-pressed',String(!unknown&&option.dataset.cprStatus===cprValue.value));
-  });
-  cprValue.value=unknown?'unknown':(cprValue.value==='yes'||cprValue.value==='no'?cprValue.value:'');
- }
- cprUnknown.addEventListener('change',()=>{
-  if(!cprUnknown.checked&&cprValue.value==='unknown')cprValue.value='';
-  syncCprStatus();
- });
- cprButtons.forEach(button=>button.addEventListener('click',()=>{
-  if(cprUnknown.checked)return;
-  cprValue.value=button.dataset.cprStatus;
-  syncCprStatus();
- }));
- syncCprStatus();
+ if(cprValue)cprValue.value='unknown';
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  // Make the complete segmented control a hit target, including its outer
  // padding/border. Taps on either half select that half; button taps retain
