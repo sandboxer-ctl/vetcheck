@@ -1779,7 +1779,7 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
   </section>
   <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>PATIENT TREATMENT PLAN</h2></div></div>
+   <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span></button></div>
  </form>
@@ -10176,7 +10176,7 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-p
 /* Match the gap above GO fetch to the GO home-to-Patient Information gap.
    The empty status slot must not add its own 15px minimum height. */
 html body.setup-mode #patientSetup #patientSetupForm {
-  gap:14px!important;
+  gap:22px!important;
 }
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > #setupStatus:empty {
   display:none!important;
@@ -10232,35 +10232,6 @@ html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #pat
   padding-top:12px!important;
   padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;
  }
-}
-
-
-/* Keep both setup actions fixed at opposite edges while a top-level menu is open. */
-html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
-  padding-top:72px!important;
-  padding-bottom:76px!important;
-  box-sizing:border-box!important;
-}
-html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-home-visual{
-  position:fixed!important;
-  top:calc(66px + env(safe-area-inset-top) + 8px)!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  z-index:600!important;
-  width:min(780px,calc(100vw - 40px))!important;
-  margin:0!important;
-}
-html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-actions{
-  position:fixed!important;
-  left:50%!important;
-  bottom:calc(12px + env(safe-area-inset-bottom))!important;
-  transform:translateX(-50%)!important;
-  z-index:600!important;
-  width:min(780px,calc(100vw - 40px))!important;
-  margin:0!important;
-  padding:0!important;
-  box-sizing:border-box!important;
-  background:transparent!important;
 }
 
 </style>
