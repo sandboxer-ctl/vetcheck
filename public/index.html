@@ -1809,19 +1809,7 @@ html body.setup-mode #patientSetup #patientSetupForm{
 <section id="patientSetup">
  <form id="patientSetupForm">
   <button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-fetch">admit</span><span class="brand-vet">pet</span></span></button>
-  <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
-   <div class="setup-grid setup-signalment-grid">
-    <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
-    <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><label class="age-entry-single"><select name="ageYears" aria-label="Estimated age"><option value="" selected disabled>Select Age</option><option value="unit:wk">Weeks</option><option value="unit:mo">Months</option><option value="unit:yr">Years</option></select></label><input type="hidden" name="ageUnit" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
-    <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
-    <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
-    <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select Breed</option></select></div></div>
-    
-    
-    <label class="setup-field signalment-id"><input name="record" aria-label="Patient ID" placeholder="optional"></label>
 
-   </div>
-  </section>
   
 
   <section class="setup-card setup-team-card">
@@ -1915,25 +1903,28 @@ html body.setup-mode #patientSetup #patientSetupForm{
   Exotic:['Bearded Dragon','Chameleon','Ferret','Gecko','Guinea Pig','Hamster','Hedgehog','Rabbit','Rat','Snake','Tortoise','Turtle','Other / Unknown'],
   Other:['Other / Unknown']
  };
- function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="" selected disabled>Select Breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
-
- speciesSelect.selectedIndex=0;
- refreshBreeds();
- function applySpeciesColorway(){
-  const value=String(speciesSelect.value||'').trim().toLowerCase();
-  const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeak!',other:'uh oh!'};
-  document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name').forEach(brand=>{
-   let bubble=brand.querySelector('.species-sound-bubble');
-   if(!bubble){bubble=document.createElement('span');bubble.className='species-sound-bubble';bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');brand.appendChild(bubble);}
-   const sound=sounds[value]||'';
-   bubble.textContent=sound;
-   bubble.hidden=!sound;
-   bubble.dataset.sound=value;
-   bubble.setAttribute('aria-label',sound?('Selected species sound: '+sound):'');
-   if(sound){bubble.classList.remove('sound-pop');void bubble.offsetWidth;bubble.classList.add('sound-pop');}
-  });
- }
- speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();});
+  if(breedSelect&&speciesSelect){
+  function refreshBreeds(){const previous=breedSelect.value;breedSelect.innerHTML='<option value="" selected disabled>Select Breed</option>';(breedOptions[speciesSelect.value]||[]).forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;breedSelect.appendChild(o)});if([...breedSelect.options].some(o=>o.value===previous))breedSelect.value=previous;}
+ 
+  speciesSelect.selectedIndex=0;
+  refreshBreeds();
+  function applySpeciesColorway(){
+   const value=String(speciesSelect.value||'').trim().toLowerCase();
+   const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeak!',other:'uh oh!'};
+   document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name').forEach(brand=>{
+    let bubble=brand.querySelector('.species-sound-bubble');
+    if(!bubble){bubble=document.createElement('span');bubble.className='species-sound-bubble';bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');brand.appendChild(bubble);}
+    const sound=sounds[value]||'';
+    bubble.textContent=sound;
+    bubble.hidden=!sound;
+    bubble.dataset.sound=value;
+    bubble.setAttribute('aria-label',sound?('Selected species sound: '+sound):'');
+    if(sound){bubble.classList.remove('sound-pop');void bubble.offsetWidth;bubble.classList.add('sound-pop');}
+   });
+  }
+  speciesSelect.addEventListener('change',()=>{refreshBreeds();applySpeciesColorway();
+  }
+});
  applySpeciesColorway();
  // Optional custom-unit control: this legacy field is not present in the current admission form.
  [['diagnosticUnit','diagnosticCustomUnit']].forEach(([u,c])=>{
@@ -1941,47 +1932,52 @@ html body.setup-mode #patientSetup #patientSetupForm{
   if(unitControl&&customControl)unitControl.addEventListener('change',()=>customControl.hidden=unitControl.value!=='other');
  });
  // Bind directly to the two unit buttons after the admission form is available.
- const weightInput=form.elements.namedItem('weight');
- form.querySelectorAll('[data-setup-weight]').forEach(button=>{
-  button.type='button';
-  button.style.pointerEvents='auto';
-  button.addEventListener('click',event=>{
-   event.preventDefault();
-   event.stopPropagation();
-   const nextUnit=button.dataset.setupWeight;
-   const currentUnit=weightInput.dataset.unit||'kg';
-   const value=Number(weightInput.value);
-   if(weightInput.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
-    const converted=nextUnit==='kg'?value/2.2046226218:value*2.2046226218;
-    weightInput.value=String(Number(converted.toFixed(3)));
-    weightInput.dispatchEvent(new Event('input',{bubbles:true}));
-    weightInput.dispatchEvent(new Event('change',{bubbles:true}));
-   }
-   weightInput.dataset.unit=nextUnit;
-   form.querySelectorAll('[data-setup-weight]').forEach(option=>{
-    const active=option===button;
-    option.classList.toggle('active',active);
-    option.setAttribute('aria-pressed',String(active));
-   });
-  },{capture:true});
- });
- const ageYears=form.elements.namedItem('ageYears'),ageUnit=form.elements.namedItem('ageUnit');
- const dobKnown=form.elements.namedItem('dobKnown'),dobFields=form.querySelector('.dob-fields'),estimateFields=form.querySelector('.estimated-age-fields');
- const dobInputs=['dobMonth','dobDay','dobYear'].map(n=>form.elements.namedItem(n));
- const dobAgeResult=form.querySelector('.dob-age-result');
- const resolveDobYear=raw=>{const yy=Number(raw);return yy<=new Date().getFullYear()%100?2000+yy:1900+yy;};
- const calculateDobAge=()=>{const [m,d,rawY]=dobInputs.map(x=>x.value.trim());if(!m||!d||!rawY)return '';const y=resolveDobYear(rawY),birth=new Date(y,Number(m)-1,Number(d)),today=new Date();if(birth.getFullYear()!==y||birth.getMonth()!==Number(m)-1||birth.getDate()!==Number(d)||birth>today)return '';let years=today.getFullYear()-birth.getFullYear(),months=today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<0){years--;months+=12;}return [years?years+' yr':'',months?months+' mo':''].filter(Boolean).join(' ')||'0 mo';};
- const ageModeButtons=[...form.querySelectorAll('[data-age-mode]')];
- const ageEstimated=form.elements.namedItem('ageEstimated');
- const setDobMode=known=>{dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=known;ageEstimated.value=known?'no':'yes';ageModeButtons.forEach(button=>{const active=button.dataset.ageMode===(known?'known':'estimate');button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});validateAge();};
- ageModeButtons.forEach(button=>button.addEventListener('click',()=>setDobMode(button.dataset.ageMode==='known')));
- const ageUnitOptions='<option value="unit:wk">Weeks</option><option value="unit:mo">Months</option><option value="unit:yr">Years</option>';
- const showAgeUnits=()=>{ageUnit.value='';ageYears.innerHTML='<option value="" selected disabled>Select Age</option>'+ageUnitOptions;ageYears.value='';};
- const showAgeAmounts=unit=>{ageUnit.value=unit;const max=unit==='wk'?4:unit==='mo'?11:33,step=0.5,label=unit==='wk'?'weeks':unit==='mo'?'months':'years';let html='<option value="back:units">‹ Change unit</option><option value="" selected disabled>Select '+label+'</option>';for(let n=0;n<=max+0.001;n+=step){const v=Number(n.toFixed(1));html+='<option value="'+v+'">'+v+' '+label+'</option>';}ageYears.innerHTML=html;ageYears.value='';};
- ageYears.addEventListener('change',()=>{if(ageYears.value.startsWith('unit:')){showAgeAmounts(ageYears.value.slice(5));}else if(ageYears.value==='back:units'){showAgeUnits();}validateAge();});
- const parseEstimatedAge=()=>{const n=Number(ageYears.value),unit=ageUnit.value;if(ageYears.value===''||ageYears.value.startsWith('unit:')||ageYears.value==='back:units'||!unit||!Number.isFinite(n)||n<0)return{valid:false};return{valid:true,display:n+' '+(unit==='wk'?'wk':unit==='mo'?'mo':'yr')};};
- const validateAge=()=>{ageYears.setCustomValidity('');dobInputs.forEach(x=>x.setCustomValidity(''));if(dobKnown.value==='yes'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else{dobAgeResult.textContent='';const parsed=parseEstimatedAge();ageYears.setCustomValidity(parsed.valid?'':'Choose a unit and age amount.');}};
- [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});showAgeUnits();setDobMode(false);
+  const weightInput=form.elements.namedItem('weight');
+  if(weightInput){
+  form.querySelectorAll('[data-setup-weight]').forEach(button=>{
+   button.type='button';
+   button.style.pointerEvents='auto';
+   button.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    const nextUnit=button.dataset.setupWeight;
+    const currentUnit=weightInput.dataset.unit||'kg';
+    const value=Number(weightInput.value);
+    if(weightInput.value!==''&&Number.isFinite(value)&&value>0&&currentUnit!==nextUnit){
+     const converted=nextUnit==='kg'?value/2.2046226218:value*2.2046226218;
+     weightInput.value=String(Number(converted.toFixed(3)));
+     weightInput.dispatchEvent(new Event('input',{bubbles:true}));
+     weightInput.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    weightInput.dataset.unit=nextUnit;
+    form.querySelectorAll('[data-setup-weight]').forEach(option=>{
+     const active=option===button;
+     option.classList.toggle('active',active);
+     option.setAttribute('aria-pressed',String(active));
+    });
+   },{capture:true});
+  });
+  }
+  let validateAge=()=>{};
+  if(ageYears&&ageUnit&&dobKnown&&dobFields&&estimateFields&&ageEstimated&&dobInputs.every(Boolean)&&dobAgeResult){
+  const ageYears=form.elements.namedItem('ageYears'),ageUnit=form.elements.namedItem('ageUnit');
+  const dobKnown=form.elements.namedItem('dobKnown'),dobFields=form.querySelector('.dob-fields'),estimateFields=form.querySelector('.estimated-age-fields');
+  const dobInputs=['dobMonth','dobDay','dobYear'].map(n=>form.elements.namedItem(n));
+  const dobAgeResult=form.querySelector('.dob-age-result');
+  const resolveDobYear=raw=>{const yy=Number(raw);return yy<=new Date().getFullYear()%100?2000+yy:1900+yy;};
+  const calculateDobAge=()=>{const [m,d,rawY]=dobInputs.map(x=>x.value.trim());if(!m||!d||!rawY)return '';const y=resolveDobYear(rawY),birth=new Date(y,Number(m)-1,Number(d)),today=new Date();if(birth.getFullYear()!==y||birth.getMonth()!==Number(m)-1||birth.getDate()!==Number(d)||birth>today)return '';let years=today.getFullYear()-birth.getFullYear(),months=today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<0){years--;months+=12;}return [years?years+' yr':'',months?months+' mo':''].filter(Boolean).join(' ')||'0 mo';};
+  const ageModeButtons=[...form.querySelectorAll('[data-age-mode]')];
+  const ageEstimated=form.elements.namedItem('ageEstimated');
+  const setDobMode=known=>{dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=known;ageEstimated.value=known?'no':'yes';ageModeButtons.forEach(button=>{const active=button.dataset.ageMode===(known?'known':'estimate');button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});validateAge();};
+  ageModeButtons.forEach(button=>button.addEventListener('click',()=>setDobMode(button.dataset.ageMode==='known')));
+  const ageUnitOptions='<option value="unit:wk">Weeks</option><option value="unit:mo">Months</option><option value="unit:yr">Years</option>';
+  const showAgeUnits=()=>{ageUnit.value='';ageYears.innerHTML='<option value="" selected disabled>Select Age</option>'+ageUnitOptions;ageYears.value='';};
+  const showAgeAmounts=unit=>{ageUnit.value=unit;const max=unit==='wk'?4:unit==='mo'?11:33,step=0.5,label=unit==='wk'?'weeks':unit==='mo'?'months':'years';let html='<option value="back:units">‹ Change unit</option><option value="" selected disabled>Select '+label+'</option>';for(let n=0;n<=max+0.001;n+=step){const v=Number(n.toFixed(1));html+='<option value="'+v+'">'+v+' '+label+'</option>';}ageYears.innerHTML=html;ageYears.value='';};
+  ageYears.addEventListener('change',()=>{if(ageYears.value.startsWith('unit:')){showAgeAmounts(ageYears.value.slice(5));}else if(ageYears.value==='back:units'){showAgeUnits();}validateAge();});
+  const parseEstimatedAge=()=>{const n=Number(ageYears.value),unit=ageUnit.value;if(ageYears.value===''||ageYears.value.startsWith('unit:')||ageYears.value==='back:units'||!unit||!Number.isFinite(n)||n<0)return{valid:false};return{valid:true,display:n+' '+(unit==='wk'?'wk':unit==='mo'?'mo':'yr')};};
+  validateAge=()=>{ageYears.setCustomValidity('');dobInputs.forEach(x=>x.setCustomValidity(''));if(dobKnown.value==='yes'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else{dobAgeResult.textContent='';const parsed=parseEstimatedAge();ageYears.setCustomValidity(parsed.valid?'':'Choose a unit and age amount.');}};
+  [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});showAgeUnits();setDobMode(false);
+  }
  form.addEventListener('submit',e=>{e.preventDefault();validateAge();['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;document.getElementById('setupStatus').textContent='Patient information validated.';});
 })();
 
@@ -9707,58 +9703,7 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 </script>
 
 
-<script id="fetchvet-patient-information-patient-id-only">
-(()=>{
- const apply=()=>{
-  const form=document.getElementById('patientSetupForm');
-  const card=form?.querySelector(':scope > .setup-patient-info-card');
-  const cardBody=card?.querySelector(':scope > .setup-accordion-body');
-  const grid=cardBody?.querySelector(':scope > .setup-signalment-grid')||card?.querySelector(':scope > .setup-signalment-grid');
-  if(!card||!grid)return;
 
-  let patientId=grid.querySelector(':scope > .signalment-group-accordion[data-group="patient-id"],:scope > .patient-extra-accordion[data-group="patient-id"]');
-  const field=grid.querySelector(':scope > .signalment-id')||grid.querySelector('.signalment-id');
-
-  if(!patientId&&field){
-   patientId=document.createElement('details');
-   patientId.className='signalment-group-accordion patient-extra-accordion';
-   patientId.dataset.group='patient-id';
-   const summary=document.createElement('summary');
-   summary.className='signalment-group-summary';
-   const label=document.createElement('strong');
-   label.textContent='PATIENT ID';
-   const mark=document.createElement('span');
-   mark.className='setup-accordion-mark';
-   mark.setAttribute('aria-hidden','true');
-   summary.append(label,mark);
-   const body=document.createElement('div');
-   body.className='signalment-group-body';
-   body.append(field);
-   patientId.append(summary,body);
-  }
-
-  if(patientId){
-   const idBody=patientId.querySelector(':scope > .signalment-group-body');
-   const retained=idBody?.querySelector('.signalment-id')||field;
-   if(idBody){
-    idBody.replaceChildren();
-    if(retained)idBody.append(retained);
-   }
-   patientId.open=false;
-   grid.replaceChildren(patientId);
-  }else{
-   grid.replaceChildren();
-  }
-
-  // Keep the same outer details/summary/body structure as Patient Status.
-  // Only the Patient ID disclosure remains inside the Patient Information body.
-  const outerBody=card.querySelector(':scope > .setup-accordion-body');
-  if(outerBody&&outerBody!==grid.parentElement)outerBody.replaceChildren(grid);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});
- else apply();
-})();
-</script>
 <style id="fetchvet-style-group-22">
 /* original style block: fetchvet-patient-id-client-family-sections */
 
