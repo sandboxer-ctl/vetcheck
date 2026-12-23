@@ -1712,7 +1712,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">GO <span class="setup-primary-fetch brand-fetch">fetch</span></button></div>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="setup-primary-go">GO</span> <span class="setup-primary-fetch brand-fetch">fetch</span></button></div>
  </form>
 </section>
 </main>
@@ -10041,4 +10041,35 @@ body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
  vertical-align:baseline!important;
 }
 @media(max-width:480px){body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}}
+</style>
+
+
+<style id="fetchvet-go-fetch-exact-typography">
+/* GO matches the PATIENT CARE card-heading typography; fetch matches the fetchvet wordmark. */
+body.setup-mode #patientSetup .setup-primary .setup-primary-go{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:1.3!important;
+  letter-spacing:.035em!important;
+  color:#505365!important;
+  -webkit-text-fill-color:#505365!important;
+  text-transform:uppercase!important;
+  vertical-align:baseline!important;
+}
+body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
+  display:inline-block!important;
+  font-family:"Cooper Black",Georgia,serif!important;
+  font-size:27px!important;
+  font-weight:900!important;
+  letter-spacing:-1.15px!important;
+  line-height:1!important;
+  background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+  vertical-align:baseline!important;
+}
+@media(max-width:480px){
+  body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}
+}
 </style>
