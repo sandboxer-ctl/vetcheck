@@ -10234,6 +10234,35 @@ html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #pat
  }
 }
 
+
+/* Keep both setup actions fixed at opposite edges while a top-level menu is open. */
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
+  padding-top:72px!important;
+  padding-bottom:76px!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-home-visual{
+  position:fixed!important;
+  top:calc(66px + env(safe-area-inset-top) + 8px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  z-index:600!important;
+  width:min(780px,calc(100vw - 40px))!important;
+  margin:0!important;
+}
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-actions{
+  position:fixed!important;
+  left:50%!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;
+  z-index:600!important;
+  width:min(780px,calc(100vw - 40px))!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  background:transparent!important;
+}
+
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
 </body>
