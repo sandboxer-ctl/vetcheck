@@ -6,6 +6,7 @@ on:
       - "fetchvet-*"
     paths:
       - "public/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/fetchvet-preview.yml"
