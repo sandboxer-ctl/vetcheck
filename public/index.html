@@ -1707,7 +1707,9 @@ body.setup-mode .shell > .setup-home-visual{
   flex:0 0 auto!important;
   width:calc(100% - 24px)!important;
   max-width:820px!important;
-  margin:auto auto 14px!important;
+  position:relative!important;
+  top:24px!important;
+  margin:auto auto 38px!important;
   box-sizing:border-box!important;
 }
 body.setup-mode #patientSetup{
@@ -1723,14 +1725,14 @@ body.setup-mode #patientSetup #patientSetupForm{
 }
 @media(max-height:700px){
   body.setup-mode .shell{justify-content:flex-start!important}
-  body.setup-mode .shell > .setup-home-visual{margin:0 auto 14px!important}
+  body.setup-mode .shell > .setup-home-visual{margin:0 auto 38px!important}
   body.setup-mode #patientSetup{margin:0 auto!important}
 }
 
 
 /* Give the GO HOME and GO fetch actions more visual separation from the patient cards. */
 html body.setup-mode .shell > .setup-home-visual {
-  margin-bottom:10px!important;
+  margin-bottom:34px!important;
 }
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
