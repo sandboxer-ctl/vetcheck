@@ -46,11 +46,9 @@ test('HTML element IDs are unique', () => {
 test('the approved reproductive-status choices remain in the admission form', () => {
   assert.match(html, /class=["'][^"']*signalment-sex[^"']*["']/);
   assert.match(html, /aria-label=["']reproductive status["']/i);
-  for (const value of ['spayed', 'neutered', 'U']) {
-    assert.match(html, new RegExp(`<option\\s+value=["']${value}["']`, 'i'));
-  }
-  assert.match(html, /data-gender=["']M["']/);
-  assert.match(html, /data-gender=["']F["']/);
+  assert.match(html, /choices=\{M:\[\["neutered","neutered","MN"\]/);
+  assert.match(html, /F:\[\["spayed","spayed","FS"\]/);
+  assert.match(html, /hidden\.value="U"/);
 });
 
 test('the removed Patient Care setup card and its actions have not returned', () => {
