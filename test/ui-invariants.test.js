@@ -22,9 +22,10 @@ test('the application document has a single root form and core admission section
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html\b[^>]*lang=["']en["']/i);
   assert.equal((html.match(/<form\b[^>]*id=["']patientSetupForm["']/gi) || []).length, 1);
-  for (const section of ['PATIENT INFORMATION', 'PATIENT CARE TEAM']) {
-    assert.ok(html.includes(section), `Missing required admission section: ${section}`);
-  }
+  assert.ok(html.includes('PATIENT INFORMATION'), 'Missing required admission section: PATIENT INFORMATION');
+  assert.match(html, /Patient Care Team/i, 'The Care Team record destination must remain available');
+  assert.match(html, /setup-team/i, 'The Care Team section must remain in the admission form');
+  assert.equal(html.includes('setup-treatments-card'), false, 'The removed Patient Care card must stay absent');
   assert.match(html, /name=["']name["']/);
 });
 
