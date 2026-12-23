@@ -2038,7 +2038,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
     <div class="status-subsection-body">
      <label class="progress-update-select-wrap">
       <select name="progressUpdate" aria-label="Progress update">
-       <option value="waiting_for_treatment" data-keep-lowercase="true" selected>waiting for treatment</option>
+       <option value="waiting_for_treatment" data-keep-lowercase="true" selected>awaiting care</option>
        <option value="preparing_for_admission" data-keep-lowercase="true">preparing for admission</option>
        <option value="ready_for_discharge" data-keep-lowercase="true">ready for discharge</option>
        <option value="in_limbo" data-keep-lowercase="true">in limbo</option>
@@ -2418,7 +2418,7 @@ function buildHandoff(){
   if(dashOnly.test(input.value||''))input.value='';
   input.removeAttribute('placeholder');
   input.setAttribute('autocomplete','off');
-  input.setAttribute('aria-label',input.getAttribute('aria-label')||'Blank treatment entry. Tap to choose an option.');
+  input.setAttribute('aria-label',input.getAttribute('aria-label')||'Blank care entry. Tap to choose an option.');
  };
  document.querySelectorAll('#flowSheet input:not([type=checkbox])').forEach(cleanField);
  const oldMenu=()=>document.querySelector('.cageside-cell-menu')?.remove();
@@ -2688,7 +2688,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
   const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Treatment Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
+  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Care Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
  function insertRows(){
   const body=document.querySelector('#flowSheet tbody');if(!body)return;
@@ -7302,7 +7302,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
-   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
+   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Care Tech','Other Team Members','Team Notes'],
    'Patient Care':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Care Orders','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Notes']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9208,7 +9208,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    team.append(assignedSection.details);
    syncAssigned();
 
-   const caregiverSection=subsection('TREATMENT TECH');
+   const caregiverSection=subsection('Care Tech');
    const line=make('div',{class:'team-role-row'});
    const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
    const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
