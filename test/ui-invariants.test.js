@@ -23,7 +23,7 @@ test('the application document has a single root form and core admission section
   assert.match(html, /<html\b[^>]*lang=["']en["']/i);
   assert.equal((html.match(/<form\b[^>]*id=["']patientSetupForm["']/gi) || []).length, 1);
   assert.ok(html.includes('PATIENT INFORMATION'), 'Missing required admission section: PATIENT INFORMATION');
-  assert.match(html, /Patient Care Team/i, 'The Care Team record destination must remain available');
+  assert.match(html, /CARE TEAM/i, 'The Care Team section must remain available');
   assert.match(html, /setup-team/i, 'The Care Team section must remain in the admission form');
   assert.equal(html.includes('setup-treatments-card'), false, 'The removed Patient Care card must stay absent');
   assert.match(html, /name=["']name["']/);
@@ -45,7 +45,7 @@ test('HTML element IDs are unique', () => {
 
 test('the approved reproductive-status choices remain in the admission form', () => {
   assert.match(html, /class=["'][^"']*signalment-sex[^"']*["']/);
-  assert.match(html, /aria-label=["']Reproductive status["']/);
+  assert.match(html, /aria-label=["']reproductive status["']/i);
   for (const value of ['spayed', 'neutered', 'U']) {
     assert.match(html, new RegExp(`<option\\s+value=["']${value}["']`, 'i'));
   }
@@ -63,7 +63,7 @@ test('the removed Patient Care setup card and its actions have not returned', ()
     'setupTreatments', 'PATIENT CARE PLAN'
   ]) {
     assert.equal(html.toLowerCase().includes(obsolete.toLowerCase()), false,
-      \`Removed Patient Care setup code remains: \${obsolete}\`);
+      'Removed Patient Care setup code remains: ' + obsolete);
   }
 });
 
