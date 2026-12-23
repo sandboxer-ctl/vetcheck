@@ -2252,26 +2252,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </div>
    </div>
    </div>
-   <details class="treatment-subsection setup-subsection-accordion treatment-other-section">
-  <summary class="treatment-subhead setup-subsection-head">
-    <strong>OTHER</strong>
-    <span class="setup-accordion-mark" aria-hidden="true"></span>
-  </summary>
-  <div class="setup-subsection-body treatment-other-inner">
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>DVM TO DO</strong></div>
-      <div id="setupTreatments"></div>
-      <button type="button" class="setup-add setup-add-below" id="addSetupTreatment">+</button>
-    </div>
-    <div class="treatment-subsection">
-      <div class="treatment-subhead"><strong>NURSE NOTES</strong></div>
-      <label class="setup-field">
-        Nurse Notes
-        <textarea name="nurseNotes" rows="3" placeholder="Enter observations, interventions, patient response…"></textarea>
-      </label>
-    </div>
-  </div>
-</details>
   </section>
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
  </form>
@@ -2511,7 +2491,7 @@ document.addEventListener('click',e=>{
 
 /* Page 1 admission workflow and handoff into the live ICU sheet. */
 (function(){
- const form=document.getElementById('patientSetupForm'),list=document.getElementById('setupTreatments');if(!form||!list)return;
+ const form=document.getElementById('patientSetupForm');if(!form)return;
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();if(!el.matches('input[type="time"]')||!v)return v;const m=v.match(/^(\\d{2}):(\\d{2})$/);if(!m)return v;const h=Number(m[1]);return (h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')};
@@ -2531,14 +2511,6 @@ document.addEventListener('click',e=>{
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
  }
  document.getElementById('addSetupMedication').addEventListener('click',addMedication);
- function addOrder(data={}){
-  const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>day</option><option selected>hr</option><option>min</option><option>other</option><option>sec</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
-  const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
- }
- document.getElementById('addSetupTreatment').addEventListener('click',()=>addOrder());
- form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  function bindFluidBlock(block,type){
   block.querySelectorAll('input,select').forEach(el=>{
    const paint=()=>el.classList.toggle('fluid-entered',el.tagName==='SELECT'?el.dataset.touched==='1':el.value.trim()!=='');
@@ -2708,7 +2680,7 @@ document.addEventListener('click',e=>{
   let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
-  [...document.querySelectorAll('#setupMedications .setup-medication, #setupTreatments .setup-treatment')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
+  [...document.querySelectorAll('#setupMedications .setup-medication')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
   const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');if(!el)return '';if(el.multiple)return [...el.selectedOptions].map(option=>option.value).join(', ');return clockValue(el).trim()};
   document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
   document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
@@ -2798,18 +2770,6 @@ document.addEventListener('click',e=>{
    details.append(summary,body);section.replaceWith(details);
   });
   wrapCard(treatments,false);
-  // Place OTHER after the TREATMENTS accordion in the care-plan body.
-  const planBody=form.querySelector('details.setup-treatments-card > .setup-accordion-body');
-  if(planBody){
-   const treatmentsAccordion=[...planBody.querySelectorAll(':scope > details')].find(section=>
-    section.querySelector(':scope > summary strong')?.textContent?.trim()==='TREATMENTS'
-   );
-   const otherAccordion=form.querySelector('details.treatment-other-section');
-   if(otherAccordion&&treatmentsAccordion)treatmentsAccordion.after(otherAccordion);
-   else if(otherAccordion&&otherAccordion.parentElement!==planBody)planBody.append(otherAccordion);
-  }
- }
- // Make the initially present IVF and CRI orders independently collapsible.
  form.querySelectorAll('.fluid-order-block').forEach(block=>{
   const head=block.querySelector(':scope > .fluid-order-title');if(!head||block.tagName==='DETAILS')return;
   const summary=document.createElement('summary');summary.className='fluid-order-summary';
@@ -4120,19 +4080,6 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
    if(head)convert(section,head.querySelector('strong')?.textContent?.trim()||'SECTION','subsection',head);
   });
  }
- // The first accordion pass may already have converted the care-plan card,
- // so resolve the live details/body directly and enforce the sibling order here.
- const liveCarePlan=form.querySelector('details.setup-treatments-card');
- const liveCarePlanBody=liveCarePlan?.querySelector(':scope > .setup-accordion-body');
- const liveOther=form.querySelector('details.treatment-other-section');
- if(liveCarePlanBody&&liveOther){
-  const liveTreatments=[...liveCarePlanBody.querySelectorAll(':scope > details')].find(section=>
-   section.querySelector(':scope > summary strong')?.textContent?.trim()==='TREATMENTS'
-  );
-  if(liveTreatments)liveTreatments.after(liveOther);
-  else if(liveOther.parentElement!==liveCarePlanBody)liveCarePlanBody.append(liveOther);
- }
- // Fluid Orders is its own independent collapsible section within Treatments.
  const fluidLists=[...form.querySelectorAll('#ivfOrderList, #criOrderList')];
  if(fluidLists.length){
   const fluidSection=fluidLists[0].closest('.treatment-subsection');
@@ -5111,7 +5058,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  };
  window.cagesideCreateStartClock=(host,name,label,fieldName)=>addClock(host,name,label,fieldName);
  const subhead=(el)=>el?.querySelector(':scope > .treatment-subhead strong')?.textContent.trim().toUpperCase()||'';
- const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection, :scope > .treatment-other-inner > .treatment-subsection')];
+ const directSubs=(el)=>[...el.querySelectorAll(':scope > .treatment-work-inner > .treatment-subsection')];
  const ensureGroup=(section,key,childSpecs)=>{
   if(!section)return;
   const head=section.querySelector(':scope > .treatment-subhead');
@@ -5267,12 +5214,6 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   const list=medicationSection.querySelector('#setupMedications');
   if(list)configureRows(medicationSection.querySelector(':scope > .treatment-subhead'),'medications',list,'[data-key="startTime"]','Medications');
  }
- const otherSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>x.classList.contains('treatment-other-section'));
- if(otherSection){
-  const list=otherSection.querySelector('#setupTreatments');
-  if(list)configureRows(otherSection.querySelector(':scope > .treatment-subhead'),'other',list,'[data-key="startTime"]','Other');
- }
- // Keep all existing order-level start times visible and selectable.
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
  // Move section-level start-time boxes below the section content.
  form.querySelectorAll('.cageside-section-start-time').forEach(group=>{
@@ -5663,7 +5604,6 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 }
 #patientSetup .setup-treatments-card .treatment-subsection{padding:0!important;border:0!important;margin:0!important}
 #patientSetup .setup-treatments-card .setup-footnote{margin:8px 0 0!important}
-#patientSetup .setup-treatments-card textarea[name="nurseNotes"],
 #patientSetup .setup-treatments-card textarea[name="otherTreatmentNotes"]{width:100%;min-height:92px}
 </style>
 
@@ -5675,10 +5615,10 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 </style>
 
 <style id="cageside-section-groups-and-multiselect-v1">
-#patientSetup .treatment-work-section>.setup-subsection-head,#patientSetup .treatment-other-section>.setup-subsection-head{background:linear-gradient(105deg,rgba(240,225,255,.76),rgba(240,224,255,.82) 55%,rgba(241,231,250,.68))!important}
-#patientSetup .treatment-work-inner,#patientSetup .treatment-other-inner{padding:0 10px 8px}
-#patientSetup .treatment-work-inner>.treatment-subsection,#patientSetup .treatment-other-inner>.treatment-subsection{margin:8px 0!important;border:1px solid rgba(174,153,195,0.42)!important;border-radius:11px!important;padding:10px!important;background:rgba(255,255,255,.7)!important}
-#patientSetup .treatment-work-inner .treatment-subhead,#patientSetup .treatment-other-inner .treatment-subhead{margin:0 0 9px!important}
+#patientSetup .treatment-work-section>.setup-subsection-head{background:linear-gradient(105deg,rgba(240,225,255,.76),rgba(240,224,255,.82) 55%,rgba(241,231,250,.68))!important}
+#patientSetup .treatment-work-inner{padding:0 10px 8px}
+#patientSetup .treatment-work-inner>.treatment-subsection{margin:8px 0!important;border:1px solid rgba(174,153,195,0.42)!important;border-radius:11px!important;padding:10px!important;background:rgba(255,255,255,.7)!important}
+#patientSetup .treatment-work-inner .treatment-subhead{margin:0 0 9px!important}
 #patientSetup select[multiple]{min-height:46px!important;height:46px!important;width:100%!important;border-radius:10px!important;background-color:#fff!important;padding:8px 32px 8px 10px!important;font:500 13px Arial,sans-serif!important}
 #patientSetup .setup-intro .vitals-format-row>span:first-child{display:none!important}
 #patientSetup .fluid-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -5687,7 +5627,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 <script id="cageside-nested-section-accordions-v1">
 (()=>{
  const root=document.getElementById('patientSetup');if(!root)return;
- root.querySelectorAll('.treatment-work-inner > .treatment-subsection,.treatment-other-inner > .treatment-subsection').forEach(section=>{
+ root.querySelectorAll('.treatment-work-inner > .treatment-subsection').forEach(section=>{
   if(section.tagName==='DETAILS')return;
   const head=section.querySelector(':scope > .treatment-subhead');if(!head)return;
   const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
@@ -7607,7 +7547,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
    'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
-   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
+   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','General Plan']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
@@ -7622,7 +7562,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
   const makeSOAP=()=>{
    const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
-   const subjective=[textField('nurseNotes','Nurse notes'),textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
+   const subjective=[textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
    const objective=[];
    const sheet=document.getElementById('flowSheet');
    if(sheet){
@@ -7638,7 +7578,6 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    const plan=[];
    const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
    plan.push(...collectRows('#setupMedications .setup-medication','Medication'));
-   plan.push(...collectRows('#setupTreatments .setup-treatment','DVM to do'));
    plan.push(...collectRows('.fluid-order-block','Fluid order'));
    const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
    plan.push(...fluid);
@@ -10662,22 +10601,6 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format {
   align-items: center !important;
   gap: 3px !important;
 }
-body.setup-mode #patientSetup .setup-treatments-card > .setup-accordion-body > .treatment-other-section,
-body.setup-mode #patientSetup .setup-treatments-card .treatment-other-section {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-body.setup-mode #patientSetup .treatment-other-section > summary,
-body.setup-mode #patientSetup details.treatment-other-section > .treatment-subhead,
-body.setup-mode #patientSetup .treatment-other-section > .setup-subsection-body {
-  visibility: visible !important;
-}
-body.setup-mode #patientSetup details.patient-current-status {
   display: block !important;
   width: calc(100% - 22px) !important;
   max-width: calc(100% - 22px) !important;
@@ -10709,66 +10632,8 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
   width: 100% !important;
   min-width: 0 !important;
 }
-/* OTHER is a native collapsible sub-accordion immediately after TREATMENTS. */
-body.setup-mode #patientSetup details.treatment-other-section {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
-  border: 1px solid #e5ddec !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-  background: #fff !important;
-}
-body.setup-mode #patientSetup details.treatment-other-section > summary.treatment-subhead {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  min-height: 48px !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 14px !important;
-  cursor: pointer !important;
-  list-style: none !important;
-  background: linear-gradient(110deg, #f1e8fb 0%, #e9e9fb 52%, #e3f1fb 100%) !important;
-}
-body.setup-mode #patientSetup details.treatment-other-section > summary::-webkit-details-marker { display: none !important; }
-body.setup-mode #patientSetup details.treatment-other-section > summary::after {
-  content: "+" !important; display: inline-grid !important; place-items: center !important;
-  flex: 0 0 24px !important; width: 24px !important; height: 24px !important;
-  border-radius: 50% !important; border: 1px solid #e2d8ed !important;
-  background: #f5f0fa !important; color: #6f4d91 !important;
-  font: 400 16px/1 Arial, Helvetica, sans-serif !important;
-}
-body.setup-mode #patientSetup details.treatment-other-section[open] > summary::after { content: "−" !important; }
-body.setup-mode #patientSetup details.treatment-other-section > .treatment-other-inner {
-  padding: 12px 14px !important; border-top: 1px solid #efeaf5 !important; background: #fff !important;
-}
 </style>
-<script id="fetchvet-other-accordion-mark-sync">
-(()=>{
- const other=document.querySelector('#patientSetup details.treatment-other-section');
- const mark=other?.querySelector(':scope > summary > .setup-accordion-mark');
- if(!other||!mark||other.dataset.markSync)return;
- other.dataset.markSync='1';
- const sync=()=>{mark.textContent=other.open?'−':'+';};
- other.addEventListener('toggle',sync);sync();
-})();
-</script>
 
-<style id="cageside-show-other-section">
-body.setup-mode #patientSetup details.treatment-other-section {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  border: 1px solid #e5ddec !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-</style>
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
@@ -11087,11 +10952,6 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card > detai
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup #patientSetupForm > .setup-treatments-card details.treatment-other-section {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
 </style>
 
 <style id="fetchvet-care-plan-spacing-parity-final">
@@ -11102,8 +10962,7 @@ body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-b
   gap: 10px !important;
   box-sizing: border-box !important;
 }
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection,
-body.setup-mode #patientSetup details.setup-treatments-card details.treatment-other-section {
+body.setup-mode #patientSetup details.setup-treatments-card details.treatment-subsection {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
