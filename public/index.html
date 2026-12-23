@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="application-name" content="fetchvet"><meta name="apple-mobile-web-app-title" content="fetchvet">
 <title>fetchvet · Veterinary Patient Care</title>
 <style>
+
 :root{--blue:#c1a8d9;--ink:#3a3440;--muted:#81778b;--line:#e4dfe9;--bg:#f9f7fa;--white:#fff;--dodgerblue:#8b4fc7;--amber:#a66a13;--red:#b64c4c;--fv-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--fv-text-size:14px;--fv-line-height:1.4;--fv-page-gutter:20px;--fv-page-gutter-mobile:14px;--fv-section-gap:10px;--fv-card-padding:14px;--fv-nested-right-inset:22px;--fv-control-height:44px;--fv-card-radius:12px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fv-text-size)/var(--fv-line-height) var(--fv-font-family)}.shell{max-width:1320px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.app-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px;margin:0 0 14px}.nav-item{border:0;background:transparent;padding:9px 12px;border-radius:7px;color:#70657b;font-size:12px;font-weight:650}.nav-item.active{background:#f2edf7;color:#744a9d}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#a39aab;padding:0 9px 0 5px;font-weight:750}.brand{font-size:25px;font-weight:780;letter-spacing:-1.2px}.brand span{color:var(--blue)}.top-actions{display:flex;gap:8px;align-items:center}.muted,.meta{color:var(--muted)}button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:#44295e;font-weight:650}.patient{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;align-items:center}.patient-compact{justify-content:flex-start;gap:28px}.weight-edit{display:grid;gap:3px;color:var(--muted);font-size:10px;font-weight:700}.weight-edit span{display:flex;align-items:center;gap:5px}.weight-edit strong{font-size:16px;color:var(--ink);font-weight:700}.weight-edit b{font-size:11px;color:var(--muted)}.patient h1{font-size:25px;line-height:1.1;margin:0 0 5px;letter-spacing:-.7px}.signal{color:var(--muted)}.status{border-radius:24px;padding:5px 10px;background:#f2edf7;color:#744a9d;font-size:11px;font-weight:750;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:11px}.metric{padding:10px 12px}.metric label{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.metric strong{font-size:19px}.unit{font-size:11px;color:var(--muted);font-weight:500}.panel{padding:14px;margin-bottom:12px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.panel h2{font-size:15px;margin:0}.section-note{font-size:11px;color:var(--muted)}.time-format-control{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}.time-format-control select{border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff;color:var(--ink);font:inherit}.sheet .section-time-row td{background:#f5f3f7!important;color:#60566a!important;font-size:10px;font-weight:750;text-align:center;padding:6px 7px;white-space:nowrap}.sheet .section-time-row td:first-child{background:#f5f3f7!important;color:#60566a!important;text-align:left;font-size:10px;position:sticky;left:0;z-index:2}.sticky-timebar{position:sticky;top:0;z-index:50;overflow:hidden;background:#f5f3f7;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:0 2px 5px rgba(35,25,45,.06)}.screen-fixed{position:fixed!important;z-index:1000!important;margin:0!important;border-radius:0!important;box-shadow:0 2px 8px rgba(35,25,45,.12)!important}.patient-pin{display:none;position:fixed;z-index:1002;background:#fff;border:1px solid var(--line);border-bottom:0;padding:7px 12px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 5px rgba(35,25,45,.08);font-size:12px}.patient-pin strong{font-size:15px}.patient-pin .pin-signal{color:var(--muted);font-size:11px}.patient-pin .pin-status{font-size:9px;font-weight:800;color:#744a9d;background:#f2edf7;border-radius:20px;padding:4px 7px;white-space:nowrap}
 .sticky-time-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.sticky-time-scroll::-webkit-scrollbar{display:none}.sticky-timebar .sheet{margin:0;min-width:950px}.sticky-sectionbar{position:relative;top:0;z-index:19;min-height:26px;padding:6px 9px;background:#f2eef6;color:#64596e;border:1px solid var(--line);border-top:0;border-bottom:0;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;box-shadow:0 2px 4px rgba(35,25,45,.04)}.sticky-sectionbar:empty{display:none}.sheet-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:0 0 9px 9px;max-width:100%;overscroll-behavior-x:contain}.sheet thead{visibility:hidden}.sticky-timebar .sheet thead{visibility:visible}.sheet th{position:static}.sheet{border-collapse:separate;border-spacing:0;width:100%;min-width:950px;background:#fff;font-size:12px}.sheet th,.sheet td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 7px;text-align:center;min-width:92px}.sheet th{background:#f5f3f7;color:#60566a;font-weight:700;position:sticky;top:0}.sheet th:first-child,.sheet td:first-child{position:sticky;left:0;text-align:left;min-width:175px;width:175px;background:#f9f8fa;font-weight:650;z-index:3}.sheet th:first-child{z-index:4}.sheet tr:last-child td{border-bottom:0}.sheet th:last-child,.sheet td:last-child{border-right:0}.sheet td input{width:100%;min-width:55px;border:0;outline:0;background:transparent;text-align:center;font:inherit;color:var(--ink);padding:2px}.sheet td input:focus{background:#f7eeff;border-radius:4px}.sheet .rowgroup td{background:#f2eef6;color:#64596e;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:6px 8px;text-align:left}.sheet .rowgroup td:first-child{position:static;left:auto;width:auto;z-index:auto}.sheet .label-sub{display:block;color:var(--muted);font-weight:400;font-size:10px}.sheet .addcell{color:var(--blue);font-weight:700;cursor:pointer}.custom-panel{display:none;background:#fcf8ff;border:1px solid #e6dcef;border-radius:10px;padding:12px;margin:0 0 10px}.custom-panel.open{display:block}.custom-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}.custom-grid label{display:grid;gap:4px;color:#70657b;font-size:11px;font-weight:650}.custom-grid input,.custom-grid select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fff;color:var(--ink);font:inherit}.row-remove{font-size:10px;color:#9a5960;border:0;background:transparent;padding:2px 5px;margin-left:5px}.custom-hint{font-size:11px;color:var(--muted);margin-top:8px}.sheet .check{width:16px;height:16px;accent-color:var(--blue)}.due-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 2px 9px;font-size:10px;color:#64596e}.due-key{display:inline-flex;align-items:center;gap:5px}.due-swatch{width:10px;height:10px;border-radius:3px;display:inline-block}.due-overdue{background:#fde2e2!important;color:#8f2020!important}.due-now{background:#fff1bf!important;color:#785500!important}.due-soon{background:#eae2f2!important;color:#532383!important}.due-legend .due-overdue{background:#fde2e2!important}.due-legend .due-now{background:#fff1bf!important}.due-legend .due-soon{background:#eae2f2!important}.lower-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.entry-list{display:grid;gap:7px}.entry{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f1eff3;padding:8px 0}.entry:first-child{border-top:0}.entry strong{font-size:12px}.entry small{display:block;color:var(--muted);font-size:11px}.entry button{font-size:11px;padding:4px 7px}.note{width:100%;min-height:75px;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;resize:vertical}.note-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:7px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:8px}.toast{color:var(--blue);font-size:11px;min-height:16px;margin-top:5px}
@@ -450,9 +451,8 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
  height:32px!important;min-height:32px!important;flex:0 0 100px!important;
 }
 
-</style>
 
-<style>
+
 /* Global typography: Arial only, with a restrained 12px / 10px scale. */
 html,body,button,input,select,textarea{
   font-family:Arial,Helvetica,sans-serif!important;
@@ -506,10 +506,8 @@ button,.nav-item,.section-note,.meta,.muted,
   .sheet td input{font-size:12px!important}
   #patientSetup input::placeholder{font-size:10px!important}
 }
-</style>
 
 
-<style>
 /* Refined type scale: Arial only; 12px primary, 10px supporting text. */
 html,body,button,input,select,textarea,*{
   font-family:Arial,Helvetica,sans-serif!important;
@@ -549,11 +547,8 @@ button,.nav-item,.sheet,.sheet th,.sheet td,
   #patientSetup input,#patientSetup select,#patientSetup textarea,
   .sheet td input:not([type=checkbox]){font-size:12px!important}
 }
-</style>
 
 
-
-<style>
 /* cageside admission redesign: clinical clarity, calm hierarchy, responsive form. */
 body.setup-mode{
   background:#f8f4fc!important;color:#372746!important;
@@ -793,10 +788,8 @@ body.setup-mode #patientSetup #setupStatus{font-size:12px!important;color:#a66a3
  body.setup-mode #patientSetup .signalment-age .setup-inline{gap:5px!important}
  body.setup-mode #patientSetup .signalment-age .age-part input{width:52px!important;min-width:52px!important}
 }
-</style>
 
 
-<style>
 /* Simplified ICU ordering-style admission screen. */
 body.setup-mode{background:#f9f7fb!important;color:#2a1f35!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
 body.setup-mode .cageside-toolbar.setup-toolbar{
@@ -903,11 +896,9 @@ body.setup-mode .cageside-bottom-actions{display:none!important}
 @media(max-width:360px){
  body.setup-mode #patientSetup .signalment-age .age-part input{width:47px!important;min-width:47px!important}
 }
-</style>
 
-<style>body:not(.setup-mode) #setupCategoryNav{display:none!important}</style>
+body:not(.setup-mode) #setupCategoryNav{display:none!important}
 
-<style>
 body.setup-mode #setupCategoryNav{display:none!important}
 body.setup-mode #patientSetupForm{gap:9px!important}
 body.setup-mode #patientSetup details.setup-card{padding:0!important;overflow:hidden!important}
@@ -936,10 +927,8 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#faf5ff!import
  body.setup-mode #patientSetup .setup-accordion-head{min-height:51px!important;padding:13px!important}
  body.setup-mode #patientSetup .setup-accordion-body{padding:0 13px 13px!important}
 }
-</style>
 
 
-<style>
 /* Clear, horizontal workspace navigation: brand row, then a single-line scrollable menu. */
 #homePage .home-top{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:5px 16px 8px!important;margin:0!important;border-bottom:0!important}
 #homePage .home-brand{display:block!important;font-family:"Cooper Black","Cooper Black Std",Georgia,serif!important;font-size:29px!important;font-weight:900!important;letter-spacing:-1.5px!important;line-height:1!important;color:#362646!important}
@@ -952,9 +941,8 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#faf5ff!import
 #homePage .home-category-nav .nav-symbol{display:none!important}
 #homePage .home-heading{margin-top:20px!important}
 @media(max-width:420px){#homePage .home-top{padding-left:13px!important;padding-right:13px!important}#homePage .home-brand{font-size:27px!important}#homePage .home-category-nav{padding-left:9px!important;padding-right:9px!important}#homePage .home-category-nav button{padding:8px 12px!important;font-size:12px!important}}
-</style>
 
-<style>
+
 /* Brand correction: preserve the blue-gradient identity and compact iPhone header. */
 .cageside-toolbar.setup-toolbar{
   min-height:68px!important;
@@ -1006,9 +994,8 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#faf5ff!import
  .cageside-toolbar .cageside-tools{gap:5px!important}
  .cageside-toolbar .cageside-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
 }
-</style>
 
-<style>
+
 /* Align patient signalment fields into predictable, balanced rows. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   display:grid!important;
@@ -1052,21 +1039,16 @@ body.setup-mode #patientSetup .signalment-breed select{width:100%!important;min-
  body.setup-mode #patientSetup .signalment-weight .setup-weight-control{gap:3px!important}
  body.setup-mode #patientSetup .signalment-age .setup-inline{gap:3px!important}
 }
-</style>
 
-<style>
+
 /* Empty prompts across patient setup stay light gray; actual selections use dark text. */
 body.setup-mode #patientSetup select{color:#372746!important}
 body.setup-mode #patientSetup select:has(option:checked[value=""]){color:#aaa2b2!important}
 body.setup-mode #patientSetup select option[value=""]{color:#aaa2b2!important}
 body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!important}
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
-</style>
 
 
-
-
-<style id="cageside-treatments-styles">
 #treatmentsPage{display:none;position:fixed;inset:0;z-index:2100;overflow:auto;background:#f9f7fb;color:#362546;padding:calc(10px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
 body.treatments-mode #treatmentsPage{display:block}
 body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treatments-mode>.shell,body.treatments-mode>.cageside-bottom-actions{display:none!important}
@@ -1096,9 +1078,8 @@ body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treat
 .treatment-row:last-child{border-bottom:0}
 .treatment-note{margin:13px 0 0;color:#a095aa;font-size:10px;line-height:1.45}
 @media(max-width:390px){.treatment-fields{gap:8px}.treatment-field input,.treatment-field select{font-size:13px}}
-</style>
 
-<style id="cageside-home-care-polish">
+
 /* Final home and care-team alignment pass */
 #homePage{
  background:
@@ -1179,10 +1160,8 @@ body.setup-mode #patientSetup .setup-team input{
   height:22px!important;min-height:22px!important;padding:2px 6px!important;font-size:9px!important;
  }
 }
-</style>
 
 
-<style id="cageside-care-team-baseline-fix">
 /* Match the Primary and Other Members label/input baselines exactly. */
 body.setup-mode #patientSetup .setup-team>.setup-field{
  display:grid!important;
@@ -1218,9 +1197,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
   grid-template-rows:27px 46px!important;
  }
 }
-</style>
 
-<style id="treatments-unified-layout">
+
 #patientSetup .setup-treatments-card{border-color:#e5dcee}
 #patientSetup .treatment-subsection{padding:13px 0;border-top:1px solid #ede8f2}
 #patientSetup .treatment-subsection:first-of-type{border-top:0;padding-top:0}
@@ -1235,14 +1213,14 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .setup-treatments-card .setup-treatment-grid .setup-remove{align-self:end}
 #patientSetup .setup-treatments-card .setup-footnote{font-size:10px;color:#9589a1;margin:8px 0 0}
 @media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:1fr 1fr}}
-</style>
-<style id="multiple-fluid-orders">
+
+
 #patientSetup .fluid-add-order{margin-top:8px}
 #patientSetup .fluid-order-block{position:relative}
 #patientSetup .fluid-remove-order{display:inline-flex;margin-top:10px}
 #patientSetup .fluid-order-list .fluid-order-block+.fluid-order-block{margin-top:10px}
-</style>
-<style id="fluid-default-muted">
+
+
 #patientSetup .fluid-order-block input,
 #patientSetup .fluid-order-block select{color:#aba1b5}
 #patientSetup .fluid-order-block input::placeholder{color:#aba1b5;opacity:1}
@@ -1250,8 +1228,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .fluid-order-block select.fluid-entered{color:#31273b}
 #patientSetup .fluid-order-block input[type="time"]{color:#aba1b5}
 #patientSetup .fluid-order-block input[type="time"].fluid-entered{color:#31273b}
-</style>
-<style id="cageside-vitals-individual-start-click-v1">
+
+
 #patientSetup .vital-frequency .cageside-subsection-start-time{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
  width:100%!important;min-width:0!important;margin:5px 0 0!important;padding:0!important;
@@ -1269,9 +1247,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
  min-height:30px!important;font-size:14px!important;
 }
 #patientSetup .vital-frequency .cageside-subsection-start-time[hidden]{display:none!important}
-</style>
 
-<style id="vital-start-time-inline-quarter-hour">
+
 #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(96px,1fr) 26px!important;align-items:start!important}
 #patientSetup .vital-title-line{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:flex-start!important;gap:6px!important;min-width:0!important;flex-wrap:nowrap!important}
 #patientSetup .vital-title-line>.setup-field{flex:1 1 54px!important;min-width:0!important;gap:5px!important}
@@ -1291,9 +1268,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .vitals-bulk-start .ampm-option.active{background:#fff!important;color:#673599!important;box-shadow:0 1px 2px rgba(59,35,82,.14)!important}
 #patientSetup .vital-time-value{display:none!important}
 @media(max-width:390px){#patientSetup .vital-title-line{gap:4px!important}#patientSetup .vital-title-line .vital-time-text{width:52px!important;min-width:52px!important;max-width:52px!important}#patientSetup .vital-title-line .ampm-switch{flex-basis:54px!important;width:54px!important;min-width:54px!important}}
-</style>
 
-<style id="vitals-create-clean-stacked">
+
 /* Create-patient vitals are schedules, not blank measurement-entry fields. */
 #patientSetup .vital-measure{
  display:grid!important;
@@ -1349,15 +1325,16 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
  grid-row:auto!important;
  margin-top:4px!important;
 }
-</style>
 
-<style id="vital-units-and-toggle">
+
 #patientSetup .vital-name{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
 #patientSetup .vital-unit-toggle{display:inline-flex!important;align-items:center!important;gap:2px!important;padding:2px!important;border:1px solid #e4dcec!important;border-radius:8px!important;background:#f4f1f8!important}
 #patientSetup .vital-unit-toggle button{min-width:30px!important;height:25px!important;padding:3px 8px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#827192!important;font-size:11px!important;font-weight:700!important}
 #patientSetup .vital-unit-toggle button.active{background:#fff!important;color:#673599!important;box-shadow:0 1px 2px rgba(59,35,82,.14)!important}
 #patientSetup .vital-unit-static{color:#857496!important;font-size:11px!important;font-weight:600!important}
-</style><style id="vitals-start-time-layout">#patientSetup .vitals-bulk-start{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:10px!important}#patientSetup .vitals-apply-toggle{display:flex!important;align-items:center!important;gap:6px!important;min-height:36px!important;padding:0 3px 5px!important;color:#645275!important;font-size:11px!important;font-weight:700!important;white-space:nowrap!important}#patientSetup .vitals-apply-toggle input{width:17px!important;height:17px!important;accent-color:#894fc2!important}#patientSetup .vital-start-time{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin-top:3px!important;font-size:10px!important;color:#867596!important}#patientSetup .vital-start-time[hidden]{display:none!important}#patientSetup .vital-start-time .vital-time-control{width:auto!important}#patientSetup .vital-start-time .vital-time-text{width:64px!important;min-width:64px!important}</style><style id="cageside-aura-gradient-and-collapsed-accordions">
+
+#patientSetup .vitals-bulk-start{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:10px!important}#patientSetup .vitals-apply-toggle{display:flex!important;align-items:center!important;gap:6px!important;min-height:36px!important;padding:0 3px 5px!important;color:#645275!important;font-size:11px!important;font-weight:700!important;white-space:nowrap!important}#patientSetup .vitals-apply-toggle input{width:17px!important;height:17px!important;accent-color:#894fc2!important}#patientSetup .vital-start-time{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin-top:3px!important;font-size:10px!important;color:#867596!important}#patientSetup .vital-start-time[hidden]{display:none!important}#patientSetup .vital-start-time .vital-time-control{width:auto!important}#patientSetup .vital-start-time .vital-time-text{width:64px!important;min-width:64px!important}
+
 /* Soft pastel aura gradient, with every admission section tucked away by default. */
 body.setup-mode{
  background:
@@ -1449,7 +1426,8 @@ body.setup-mode #patientSetup details:not([open])>.setup-accordion-head,
 body.setup-mode #patientSetup details:not([open])>.setup-subsection-head,
 body.setup-mode #patientSetup details:not([open])>.setup-nested-summary,
 body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bottom:0!important}
-</style><style id="vitals-frequency-cleanup">
+
+
 /* Compact frequency controls: the q interval is self-explanatory. */
 #patientSetup .vital-frequency{gap:5px!important;margin-top:7px!important}
 #patientSetup .vital-frequency>span{display:none!important}
@@ -1462,7 +1440,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
  box-shadow:none!important
 }
 #patientSetup .vital-frequency .vital-start-time{margin-top:3px!important}
-</style><style id="vitals-roomier-layout-and-larger-clock">
+
+
 /* More breathing room: each vital reads as its own clear row. */
 #patientSetup .vital-measure{
  padding:16px 2px!important;
@@ -1539,8 +1518,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
   flex-basis:64px!important;width:64px!important;min-width:64px!important;
  }
 }
-</style>
-<style id="fluid-order-add-controls">
+
+
 /* Fluid order section: dark, clear labels and explicit add actions. */
 #patientSetup .fluid-order-seed{display:none!important}
 #patientSetup .fluid-order-title,
@@ -1570,9 +1549,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 }
 #patientSetup .fluid-add-order:active{background:#3a3044!important}
 #patientSetup #ivfOrderList,#patientSetup #criOrderList{margin-top:0!important}
-</style>
 
-<style id="fluid-order-subsections-sizing">
+
 #patientSetup .fluid-kind-section{
  display:block!important;
  margin:0!important;
@@ -1616,9 +1594,8 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 #patientSetup .fluid-kind-section .fluid-order-block{margin:0 0 8px!important}
 #patientSetup .fluid-kind-section .fluid-order-block:last-child{margin-bottom:0!important}
 #patientSetup .fluid-order-seed{display:none!important}
-</style>
 
-<style id="fetchvet-brand-lockup-v1">
+
 .cageside-logo .brand-name{display:flex!important;align-items:baseline!important;gap:0!important;font-family:"Cooper Black",Georgia,serif!important;letter-spacing:-1.15px!important;line-height:1!important}
 .cageside-logo .brand-fetch,#homePage .home-brand .brand-fetch,.treatments-brand .brand-fetch{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
@@ -1632,16 +1609,16 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  -webkit-text-fill-color:transparent!important;color:transparent!important;
  text-transform:uppercase!important;
 }
-</style>
-<style id="fetchvet-lavender-restore-v1">
+
+
 :root{--blue:#ccb9df}
 .cageside-toolbar .cageside-logo .brand-fetch{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;color:transparent!important;
 }
-</style>
-<style id="fetchvet-ekg-frequency-style">
+
+
 #patientSetup .ekg-order{margin-top:10px!important}
 #patientSetup .ekg-frequency-row{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 #patientSetup .ekg-continuous-choice{display:flex;align-items:center;gap:6px;min-height:40px;color:#665379;font-size:14px;font-weight:650}
@@ -1656,16 +1633,16 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 #patientSetup .ekg-hour-unit{color:#78658a;font-size:13px}
 #patientSetup .ekg-start-time-area{width:100%;min-width:0}
 #patientSetup .ekg-start-time-area .cageside-start-time-apply{margin-top:7px}
-</style>
 
-<style id="fetchvet-imaging-cascade-compact">
+
 #patientSetup .imaging-cascade{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;grid-column:1 / -2;min-width:0}
 #patientSetup .imaging-cascade>.setup-field{display:flex;flex-direction:column;min-width:0;width:100%;gap:4px;font-size:12px;white-space:normal}
 #patientSetup .imaging-cascade select{display:block;min-width:0;width:100%;max-width:100%;height:39px;min-height:39px;padding:6px 30px 6px 10px;font-size:12px;white-space:normal;text-overflow:clip;overflow:visible}
 #patientSetup .imaging-cascade select option{white-space:normal}
 #patientSetup .imaging-cascade [hidden]{display:none!important}
 @media(max-width:420px){#patientSetup .imaging-cascade{gap:6px}#patientSetup .imaging-cascade>.setup-field{font-size:11px}#patientSetup .imaging-cascade select{height:38px;min-height:38px;font-size:12px;padding-left:9px;padding-right:28px}}
-</style><style id="fetchvet-age-unit-labels-below-inputs">
+
+
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
  display:flex!important;flex-direction:row!important;align-items:flex-start!important;
  justify-content:flex-start!important;gap:12px!important;min-height:0!important;
@@ -1685,7 +1662,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields .age-unit-fi
  font-size:12px!important;line-height:1.2!important;color:#625271!important;
  white-space:nowrap!important;
 }
-</style><style id="fetchvet-age-layout-correction">
+
+
 body.setup-mode #patientSetup .signalment-age .age-entry-heading{
  display:flex!important;flex-direction:row!important;align-items:center!important;
  justify-content:space-between!important;gap:8px!important;width:100%!important;
@@ -1716,7 +1694,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields{
 }
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
 body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
-</style><style id="fetchvet-dob-unit-labels-below-inputs">
+
+
 body.setup-mode #patientSetup .signalment-age .dob-fields{
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
  align-items:start!important;justify-content:stretch!important;gap:10px!important;
@@ -1740,7 +1719,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{
  grid-column:1 / -1!important;font-size:11px!important;color:#625271!important;
 }
 body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
-</style><style id="fetchvet-age-toggle-left-layout">
+
+
 body.setup-mode #patientSetup .signalment-age .age-entry-row{
  display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
  align-items:start!important;gap:8px!important;width:100%!important;min-width:0!important;
@@ -1787,7 +1767,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-age-result{
  body.setup-mode #patientSetup .signalment-age .age-entry-row .age-mode-toggle{width:92px!important;min-width:92px!important;max-width:92px!important;}
  body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{gap:4px!important;}
 }
-</style><style id="fetchvet-four-section-equal-widths">
+
+
 /* Patient Information, Patient Status, Patient Care Team and Care Plan share one exact outer width. */
 body.setup-mode #patientSetup,
 body.setup-mode #patientSetup #patientSetupForm{
@@ -1826,7 +1807,8 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion > .signa
 body.setup-mode #patientSetup #patientSetupForm > .setup-card > .setup-accordion-body{
  width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
 }
-</style><style id="fetchvet-care-team-card-alignment">
+
+
 /* Keep Patient Care Team in the same card column and visual frame as the other sections. */
 body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion{
  position:relative!important;inset:auto!important;float:none!important;transform:none!important;
@@ -1862,19 +1844,14 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
  width:100%!important;max-width:none!important;min-width:0!important;
  margin:0!important;box-sizing:border-box!important;
 }
-</style>
 
 
-
-
-<style id="fetchvet-species-brand-toys-v1">
 .cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy,.treatments-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;width:25px!important;height:25px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(2px)!important;min-width:25px!important;color:#9a79b8!important}
 .cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}
 @media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{width:23px!important;height:23px!important;min-width:23px!important;margin-left:6px!important}}
 .species-brand-toy svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
-</style>
 
-<style id="fetchvet-species-sound-bubbles-v1">
+
 .species-sound-bubble{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;vertical-align:middle!important;margin:0 0 0 9px!important;padding:5px 10px!important;min-height:25px!important;border:1px solid #d9c7ee!important;border-radius:13px 13px 13px 4px!important;background:#f8f2ff!important;color:#673b91!important;font:700 11px/1 Arial,Helvetica,sans-serif!important;letter-spacing:.15px!important;white-space:nowrap!important;box-shadow:0 2px 7px rgba(65,35,90,.09)!important;transform-origin:left center!important;animation:speciesBubbleFloat 2.8s ease-in-out infinite!important}
 .species-sound-bubble[hidden]{display:none!important}
 .species-sound-bubble.sound-pop{animation:speciesBubblePop .38s cubic-bezier(.2,.8,.2,1),speciesBubbleFloat 2.8s ease-in-out .38s infinite!important}
@@ -1882,16 +1859,15 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 @keyframes speciesBubbleFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.species-sound-bubble,.species-sound-bubble.sound-pop{animation:none!important}}
 @media(max-width:480px){.species-sound-bubble{margin-left:6px!important;padding:5px 8px!important;font-size:10px!important}}
-</style>
-<style id="fetchvet-main-accordion-subtitle-hide">
+
+
 body.setup-mode #patientSetup summary.setup-accordion-head p,
 body.setup-mode #patientSetup summary.setup-accordion-head small,
 body.setup-mode #patientSetup .setup-card-head p {
   display: none !important;
 }
-</style>
 
-<style id="fetchvet-age-estimate-inline-final">
+
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:none!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects input[name="ageEstimateValue"]{display:block!important;flex:1 1 0!important;width:100%!important;min-width:0!important;max-width:none!important;height:46px!important;min-height:46px!important;box-sizing:border-box!important;text-align:center!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{display:block!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:46px!important;min-height:46px!important;box-sizing:border-box!important;}
@@ -1900,8 +1876,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{displa
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;height:48px!important;min-height:48px!important;padding:0 4px!important;box-sizing:border-box!important;font-size:15px!important;text-align:center!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{font-size:15px!important;align-self:center!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-column:1 / -1!important;}
-</style>
-<style id="fetchvet-age-native-mobile-selector">
+
+
 /* Use the browser's native select control so mobile devices open their system picker. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker{
  position:relative!important;display:block!important;flex:0 0 104px!important;
@@ -1919,9 +1895,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  height:40px!important;min-height:40px!important;max-height:40px!important;
  box-sizing:border-box!important;padding:0 8px!important;
 }
-</style>
 
-<style id="fetchvet-dob-full-width-soft-layout">
+
 /* DOB expands across the full patient-information content width. */
 body.setup-mode #patientSetup .signalment-age .dob-fields{
  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)!important;
@@ -1943,8 +1918,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{
 }
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-column:1 / -1!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
-</style>
-<style id="fetchvet-breed-type-native-dropdowns">
+
+
 body.setup-mode #patientSetup .signalment-breed .breed-control-row{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
  gap:8px!important;width:100%!important;min-width:0!important;
@@ -1957,8 +1932,8 @@ body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
  background:#fff!important;color:#31273b!important;font:400 13px Arial,Helvetica,sans-serif!important;
 }
 body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
-</style>
-<style id="fetchvet-repro-status-margin-and-stacked-menu-final">
+
+
 /* Match the age scroller's inner margins and keep the second picker on its own row. */
 html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -1987,6 +1962,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
 html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-status-select-wrap{
  margin-top:0!important;
 }
+
 </style></head>
 <body>
 <script id="fetchvet-page-one-startup">document.body.classList.add("setup-mode");</script>
@@ -2844,6 +2820,7 @@ document.addEventListener('click',e=>{
 </script>
 
 <style>
+
 /* Admission entry hierarchy: title, admission category, then patient information. */
 #patientSetup .setup-intro{margin:18px 0 12px}
 #patientSetup .setup-intro .setup-title{margin:0}
@@ -2852,8 +2829,8 @@ document.addEventListener('click',e=>{
 #patientSetup .setup-admission-card .setup-admission-select{max-width:100%;margin:0}
 #patientSetup .setup-admission-card .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
 #patientSetup .setup-signalment-grid{margin-top:2px}
-</style>
-<style>
+
+
 #patientSetup .setup-intro{margin:14px 0 12px}#patientSetup .setup-title{margin:0;font-size:19px;font-weight:700}
 #patientSetup .setup-admission-card{padding:14px 16px!important}#patientSetup .setup-admission-card .setup-card-head{margin:0 0 8px!important}#patientSetup .setup-admission-card h2{font-size:12px;letter-spacing:.08em}
 #patientSetup .setup-admission-select{margin:0!important;max-width:none!important}#patientSetup .setup-admission-select select{width:100%;min-height:46px;font-size:16px}
@@ -2861,6 +2838,7 @@ document.addEventListener('click',e=>{
 #patientSetup .setup-accordion-copy{display:flex;flex-direction:column;gap:3px}#patientSetup .setup-accordion-copy strong{font:700 12px Arial,sans-serif;letter-spacing:.06em;color:#46305b}#patientSetup .setup-accordion-copy small{font:400 11px Arial,sans-serif;color:#8f819c}
 #patientSetup .setup-accordion-mark{width:8px;height:8px;border-right:2px solid #846d9a;border-bottom:2px solid #846d9a;transform:rotate(45deg);transition:transform .15s;flex:none}#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark{transform:rotate(225deg)}#patientSetup .setup-accordion-body{padding:0 16px 16px}
 #patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #ece5f3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#68537d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
+
 </style>
 <script>
 
@@ -2894,7 +2872,8 @@ document.addEventListener('click',e=>{
 
 
 
-<style id="cageside-patient-info-spacing-fix">
+<style>
+
 /* Remove the oversized gap between the signalment row and Sex. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   row-gap:10px!important;
@@ -2902,10 +2881,8 @@ body.setup-mode #patientSetup .setup-signalment-grid{
 @media(max-width:560px){
   body.setup-mode #patientSetup .setup-signalment-grid{row-gap:10px!important}
 }
-</style>
 
 
-<style id="cageside-family-breed-width">
 /* Give Family Name and Breed more room than their paired fields. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
@@ -2919,10 +2896,8 @@ body.setup-mode #patientSetup .signalment-species{grid-column:1 / span 5!importa
 body.setup-mode #patientSetup .signalment-breed{grid-column:6 / span 7!important}
 body.setup-mode #patientSetup .signalment-id{grid-column:1 / span 6!important}
 body.setup-mode #patientSetup .signalment-client-id{grid-column:7 / span 6!important}
-</style>
 
 
-<style id="cageside-patient-family-breed-widths">
 /* Patient/Client IDs stay equal; Family Name and Breed get the wider column. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
@@ -2938,10 +2913,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-species{grid-co
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-breed{grid-column:6 / span 7!important;grid-row:4!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-id{grid-column:1 / span 6!important;grid-row:5!important}
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-column:7 / span 6!important;grid-row:5!important}
-</style>
 
 
-<style id="cageside-patient-grid-final">
 /* Final patient intake grid: wide family/breed fields; equal ID fields. */
 #patientSetup .setup-signalment-grid{
   display:grid!important;
@@ -2970,28 +2943,24 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
 #patientSetup .setup-signalment-grid > .signalment-breed{grid-column:6 / span 7!important;grid-row:4!important}
 #patientSetup .setup-signalment-grid > .signalment-id{grid-column:1 / span 6!important;grid-row:5!important}
 #patientSetup .setup-signalment-grid > .signalment-client-id{grid-column:7 / span 6!important;grid-row:5!important}
-</style>
 
-<style>
+
 /* Age is entered as two optional blank numeric fields. */
 .setup-signalment-grid .signalment-age .setup-inline{display:flex;align-items:flex-start;gap:8px;flex-wrap:nowrap}
 .setup-signalment-grid .signalment-age .age-part{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
 .setup-signalment-grid .signalment-age .age-part input{width:58px;min-width:0;min-height:44px;padding:8px 5px;border:1px solid #e4dfe9;border-radius:7px;background:#fff;color:#3a3440;font:inherit;text-align:center}
 .setup-signalment-grid .signalment-age .age-unit{font-size:10px;color:#81778b;white-space:nowrap}
 @media(max-width:560px){.setup-signalment-grid .signalment-age .setup-inline{gap:6px}.setup-signalment-grid .signalment-age .age-part input{width:48px;min-height:44px;padding:6px 3px}}
-</style>
 
-<style>
+
 /* Final age layout: each blank numeric entry is followed by its unit. */
 #patientSetup .signalment-age .setup-inline{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;min-height:44px}
 #patientSetup .signalment-age .age-part{display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px!important;min-width:0}
 #patientSetup .signalment-age .age-part input{display:block;width:54px;min-width:0;height:44px;min-height:44px;padding:7px 5px;border:1px solid #e4dfe9;border-radius:7px;background:#fff;color:#3a3440;font:inherit;text-align:center}
 #patientSetup .signalment-age .age-unit{font-size:11px;white-space:nowrap;color:#81778b}
 @media(max-width:560px){#patientSetup .signalment-age .setup-inline{gap:6px!important}#patientSetup .signalment-age .age-part{gap:3px!important}#patientSetup .signalment-age .age-part input{width:40px;height:44px}#patientSetup .signalment-age .age-unit{font-size:10px}}
-</style>
 
 
-<style>
 /* Compact signalment: weight uses a narrow column so age sits beside it. */
 #patientSetup .setup-signalment-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;column-gap:12px}
 #patientSetup .setup-signalment-grid .signalment-weight{grid-column:1!important;min-width:0}
@@ -3034,10 +3003,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-diagnostics label:nth-child(4){grid-column:1 / -1}
  #patientSetup .setup-diagnostics + .setup-timing{gap:8px}
 }
-</style>
 
 
-<style>
 /* Admission form refinements: equal signalment columns and compact caregiver role. */
 #patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important}
 #patientSetup .setup-signalment-grid .signalment-weight,
@@ -3058,9 +3025,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .signalment-age .setup-inline{gap:5px!important}
  #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:38px!important;min-width:38px!important}
 }
-</style>
 
-<style>
+
 /* Admission field order: weight, age, sex, then patient identity. */
 #patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row;}
 #patientSetup .setup-signalment-grid .signalment-weight,
@@ -3080,17 +3046,15 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .signalment-id,
  #patientSetup .setup-signalment-grid .signalment-client-id{grid-column:1!important;}
 }
-</style>
 
-<style>
+
 /* Keep the LVT / Assistant choice inline with the Primary label. */
 #patientSetup .setup-primary-line{display:flex;align-items:center;gap:10px;min-height:30px}
 #patientSetup .setup-primary-line>span:first-child{font-size:12px;font-weight:650;color:#625271}
 #patientSetup .setup-primary-line .setup-role-toggle{margin:0}
 #patientSetup .setup-team .setup-primary-line+input{margin-top:2px}
-</style>
 
-<style>
+
 /* Keep Weight and Age side by side; Sex follows beneath them. */
 #patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
 #patientSetup .setup-signalment-grid .signalment-weight{grid-column:1!important;min-width:0}
@@ -3107,18 +3071,16 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .signalment-age .setup-inline{gap:5px!important}
  #patientSetup .setup-signalment-grid .signalment-age .age-part input{width:38px!important;min-width:38px!important}
 }
-</style>
 
-<style>
+
 /* Clearer signalment typography and full age-unit labels. */
 #patientSetup .setup-signalment-grid>.setup-field{font-size:13px!important;gap:7px!important}
 #patientSetup .setup-signalment-grid>.setup-field input,
 #patientSetup .setup-signalment-grid>.setup-field select{font-size:15px!important}
 #patientSetup .signalment-age .age-unit{font-size:12px!important;font-weight:600;white-space:nowrap}
 #patientSetup .signalment-weight .setup-weight-control>input::placeholder{font-size:13px;color:#9487a2}
-</style>
 
-<style>
+
 /* Keep patient first and family names together on one row on every screen. */
 #patientSetup .setup-signalment-grid .signalment-name,
 #patientSetup .setup-signalment-grid .signalment-family{grid-column:span 1!important;min-width:0}
@@ -3126,9 +3088,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .signalment-name{grid-column:1!important}
  #patientSetup .setup-signalment-grid .signalment-family{grid-column:2!important}
 }
-</style>
 
-<style>
+
 /* iPhone layout: larger touch targets, no page-level sideways drift, compact two-column admission fields. */
 @media(max-width:600px){
  html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -3191,9 +3152,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  .panel,.patient,.metric{min-width:0;max-width:100%}
  input,select,textarea,button{max-width:100%;touch-action:manipulation}
 }
-</style>
 
-<style>
+
 /* iPhone admission polish: keep paired identity fields together and avoid Safari focus zoom. */
 @media(max-width:720px){
  #patientSetup .setup-signalment-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:10px;row-gap:13px}
@@ -3211,9 +3171,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .signalment-name input,
  #patientSetup .setup-signalment-grid .signalment-family input{padding-left:6px;padding-right:6px}
 }
-</style>
 
-<style>
+
 /* Keep paired admission fields aligned and the primary role selector beside its label. */
 #patientSetup .setup-signalment-grid .signalment-species,
 #patientSetup .setup-signalment-grid .signalment-breed,
@@ -3231,10 +3190,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-team .setup-primary-line{gap:7px!important;min-height:40px}
  #patientSetup .setup-team .setup-primary-line .setup-role-toggle button{min-height:36px;padding:5px 9px;font-size:12px}
 }
-</style>
 
 
-<style>
 /* Clear, high-contrast button treatment for the primary caregiver role. */
 #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
   display:inline-flex!important;align-items:center;gap:5px!important;
@@ -3258,10 +3215,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
   min-height:38px!important;min-width:62px!important;padding:8px 11px!important;font-size:12px!important;
  }
 }
-</style>
 
 
-<style>
 /* Primary caregiver role: restrained, clinical segmented control. */
 #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
   display:inline-flex!important;align-items:stretch!important;gap:0!important;
@@ -3285,10 +3240,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
   min-height:34px!important;min-width:60px!important;padding:6px 9px!important;font-size:12px!important;
  }
 }
-</style>
 
 
-<style>
 /* Give the weight entry enough room to display its Required placeholder. */
 @media(max-width:720px){
  #patientSetup .setup-signalment-grid{
@@ -3305,10 +3258,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-signalment-grid .setup-segment{flex:0 0 auto!important}
  #patientSetup .setup-signalment-grid .setup-segment button{padding-left:7px!important;padding-right:7px!important}
 }
-</style>
 
 
-<style>
 /* Exact admission signalment order on desktop, tablet, and iPhone. */
 #patientSetup .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important}
 #patientSetup .setup-signalment-grid .signalment-weight{grid-column:1!important;grid-row:1!important}
@@ -3316,10 +3267,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
 #patientSetup .setup-signalment-grid .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
 #patientSetup .setup-signalment-grid .signalment-name{grid-column:1!important;grid-row:3!important}
 #patientSetup .setup-signalment-grid .signalment-family{grid-column:2!important;grid-row:3!important}
-</style>
 
 
-<style>
 /* Rounded, compact primary caregiver toggle. */
 #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
  display:inline-flex!important;align-items:center!important;gap:2px!important;
@@ -3342,10 +3291,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
   padding:4px 9px!important;font-size:11px!important;
  }
 }
-</style>
 
 
-<style id="cageside-final-unified">
 /* One authoritative iPhone patient-intake layout and control theme. */
 .cageside-logo .brand-subtitle{
   font-family:Arial,sans-serif!important;
@@ -3499,10 +3446,8 @@ body.setup-mode #patientSetup .signalment-age .setup-inline{gap:6px!important}
   body.setup-mode #patientSetup .setup-weight-control>input{min-width:108px!important}
   body.setup-mode #patientSetup .signalment-age .setup-inline{gap:4px!important}
 }
-</style>
 
 
-<style id="cageside-care-team-final">
 /* Care team: consistent two-column field alignment on phone and desktop. */
 body.setup-mode #patientSetup .setup-team-wrap{
   width:100%!important;min-width:0!important;
@@ -3587,10 +3532,8 @@ body.setup-mode #patientSetup .setup-team .setup-primary-line+input{
     min-height:22px!important;height:22px!important;padding:2px 6px!important;font-size:9px!important;
   }
 }
-</style>
 
 
-<style id="cageside-home-refresh">
 /* Modern blue-gradient patient census home */
 #homePage{
  background:
@@ -3698,10 +3641,8 @@ body.setup-mode #patientSetup .setup-team .setup-primary-line+input{
  #homePage .home-category-nav{overflow-x:auto!important;scrollbar-width:none!important}
  #homePage .home-category-nav button{padding:8px 11px!important}
 }
-</style>
 
 
-<style id="cageside-patient-grid-authoritative">
 /* Authoritative admission grid. Kept last so no legacy rules can override it. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   display:grid!important;
@@ -3727,9 +3668,8 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-species{grid-
 body.setup-mode #patientSetup .setup-signalment-grid > .signalment-breed{grid-column:6 / span 7!important;grid-row:4!important}
 body.setup-mode #patientSetup .setup-signalment-grid > .signalment-id{grid-column:1 / span 5!important;grid-row:5!important}
 body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{grid-column:6 / span 7!important;grid-row:5!important}
-</style>
 
-<style id="cageside-age-inline-polish">
+
 /* Keep age units visually attached to their inputs; remove the awkward stacked labels. */
 body.setup-mode #patientSetup .signalment-age .setup-inline{
   display:grid!important;
@@ -3767,6 +3707,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   body.setup-mode #patientSetup .signalment-age .age-part{gap:4px!important}
   body.setup-mode #patientSetup .signalment-age .age-unit{font-size:10px!important}
 }
+
 </style>
 
 <datalist id="quarterHourTimes">
@@ -3888,7 +3829,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  document.querySelectorAll('[data-vital-temp]').forEach(b=>b.addEventListener('click',()=>{const from=temp.dataset.vitalTempUnit||'F',to=b.dataset.vitalTemp;if(from===to)return;const n=Number(temp.value);if(temp.value.trim()!==''&&Number.isFinite(n))temp.value=(to==='C'?(n-32)*5/9:(n*9/5)+32).toFixed(1);temp.dataset.vitalTempUnit=to;temp.placeholder=to==='F'?'°F':'°C';document.querySelectorAll('[data-vital-temp]').forEach(x=>x.classList.toggle('active',x.dataset.vitalTemp===to));}));
 })();</script>
 
-<style id="bloodwork-clock-polish">
+<style>
+
 #patientSetup .bloodwork-order-list{display:grid;gap:8px;margin:9px 0}
 #patientSetup .bloodwork-order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:8px;align-items:end;padding:10px;border:1px solid #ebe5f0;border-radius:10px;background:#fcfbfd}
 #patientSetup .bloodwork-order .setup-field{min-width:0}
@@ -3898,14 +3840,17 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .ampm-toggle{min-width:48px;padding:0 9px;border:1px solid #e3dceb;border-radius:8px;background:#f6f1fb;color:#6a478d;font-size:12px;font-weight:750}
 #patientSetup .ampm-toggle:active{background:#ebdcf9}
 @media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-remove{width:30px}}
+
 </style>
 <script id="native-simple-clock-behavior">
 /* Use the phone's native time picker. No separate AM/PM controls or typed clock parsing. */
 </script>
 
-<style id="bloodwork-other-option-style">
+<style>
+
 #patientSetup .bloodwork-order .bloodwork-custom-wrap{grid-column:1 / -2}
 #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden]{display:none!important}
+
 </style>
 <script id="bloodwork-other-option-behavior">
 (function(){
@@ -3919,7 +3864,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </script>
 
 
-<style id="imaging-order-style">
+<style>
+
 /* One shared diagnostic-order layout for Bloodwork and Imaging. */
 #patientSetup .bloodwork-order-list{display:grid;gap:8px;margin:9px 0}
 #patientSetup .bloodwork-order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:8px;align-items:end;padding:10px;border:1px solid #ebe5f0;border-radius:10px;background:#fcfbfd}
@@ -3938,6 +3884,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden],
 #patientSetup .bloodwork-order .imaging-custom-wrap[hidden]{display:none!important}
 @media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-order .bloodwork-remove{width:30px}#patientSetup .bloodwork-order .ampm-switch{flex-basis:82px;min-width:82px}}
+
 </style>
 <script id="imaging-order-behavior">
 (function(){
@@ -4000,7 +3947,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 })();
 </script>
 
-<style id="cageside-add-and-collapse-controls">
+<style>
+
 /* Consistent add controls sit beneath the items they create. */
 #patientSetup .setup-add-below{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin:9px 0 4px;padding:8px 12px;border:1px dashed #c9b9d9!important;border-radius:9px!important;background:#fbf7fe!important;color:#73479e!important;font-size:13px!important;font-weight:700!important}
 #patientSetup .setup-add-below span{font-size:19px;line-height:1;font-weight:400}
@@ -4014,18 +3962,16 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup details>.setup-accordion-head .setup-accordion-mark,
 #patientSetup details>.setup-subsection-head .setup-accordion-mark{margin-left:auto}
 #patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{position:relative}
-</style>
 
-<style id="vitals-frequency-style">
+
 #patientSetup .vitals-frequency{margin-top:12px;padding-top:12px;border-top:1px solid #eee8f3;display:grid;grid-template-columns:1fr;gap:8px}
 #patientSetup .vitals-frequency .setup-field{max-width:240px}
 #patientSetup .vitals-frequency .setup-q{display:flex;align-items:center;gap:6px}
 #patientSetup .vitals-frequency .setup-q>span{color:#857396;font-weight:700}
 #patientSetup .vitals-frequency .setup-q input{flex:1;min-width:0}
 #patientSetup .vitals-frequency .setup-q select{width:88px;flex:0 0 88px}
-</style>
 
-<style id="individual-vitals-frequency-style">
+
 #patientSetup .vital-measure{min-width:0;display:flex;flex-direction:column;gap:7px}
 #patientSetup .vital-frequency{display:flex;flex-direction:column;gap:4px;min-width:0}
 #patientSetup .vital-frequency>span{font:600 10px Arial,sans-serif;color:#8f819c}
@@ -4037,9 +3983,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vital-weight-measure{max-width:190px}
 #patientSetup .vitals-grid .vital-measure .setup-field{margin:0}
 @media(max-width:390px){#patientSetup .vital-frequency .setup-q select{width:64px;min-width:64px}}
-</style>
 
-<style id="inline-frequency-right-layout">
+
 /* Keep each vital measurement on the left and its schedule on the right. */
 #patientSetup .vitals-weight-row{display:block!important}
 #patientSetup .vital-measure{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(116px,42%)!important;align-items:end!important;gap:10px!important;width:100%;max-width:none!important;padding:7px 0;border-bottom:1px solid #f1edf4}
@@ -4059,8 +4004,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(108px,44%)!important;gap:7px!important}
  #patientSetup .vital-frequency .setup-q select{width:54px!important;min-width:54px!important;flex-basis:54px!important}
 }
-</style>
-<style id="bloodwork-frequency-right">
+
+
 #patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 34px!important}
 #patientSetup .bloodwork-order .setup-q{display:flex;align-items:center;gap:4px;min-width:0}
 #patientSetup .bloodwork-order .setup-q input{width:42px;min-width:0;flex:1 1 42px;padding:7px 5px}
@@ -4071,6 +4016,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  #patientSetup .bloodwork-order .bloodwork-remove{grid-column:3;grid-row:1 / span 2}
  #patientSetup .bloodwork-order .setup-q select{width:54px;min-width:54px;flex-basis:54px}
 }
+
 </style>
 
 <script id="quarter-hour-vital-time-normalizer">
@@ -4203,14 +4149,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  });
 })();
 </script>
-<style id="vitals-independent-accordion-style">
+<style>
+
 #patientSetup details.vital-measure-accordion{display:block!important;min-width:0!important;overflow:hidden!important;width:100%!important}
 #patientSetup details.vital-measure-accordion>.vital-measure-summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-height:46px!important;padding:11px 12px!important;box-sizing:border-box!important;list-style:none!important}
 #patientSetup details.vital-measure-accordion>.vital-measure-summary::-webkit-details-marker{display:none!important}
 #patientSetup details.vital-measure-accordion>.vital-measure-summary .vital-name{flex:1!important;min-width:0!important}
 #patientSetup details.vital-measure-accordion>.vital-measure-body{padding:10px 12px 12px!important}
-</style>
-<style id="reliable-setup-accordion-visibility">
+
+
 #patientSetup details.setup-card,
 #patientSetup details.setup-subsection-accordion,
 #patientSetup details.diagnostic-vitals-accordion,
@@ -4250,9 +4197,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .setup-subsection-body,
 #patientSetup .setup-nested-body,
 #patientSetup .fluid-order-body{min-width:0!important}
-</style>
 
-<style id="bp-details-below-vital-info">
+
 /* Keep BP details on their own full-width row beneath the BP measurement info. */
 #patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.bp-settings-accordion{
  grid-column:1 / -1!important;
@@ -4269,10 +4215,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  width:100%!important;
  margin:8px 0 0!important;
 }
-</style>
 
 
-<style id="vitals-quarter-hour-popup-layout">
 #patientSetup .vital-measure{
  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
  grid-template-rows:auto auto!important;column-gap:12px!important;row-gap:7px!important;
@@ -4314,8 +4258,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  #patientSetup .vital-start-time .vital-time-text{width:72px!important;min-width:72px!important;max-width:72px!important}
  #patientSetup .vital-start-time .ampm-switch{width:56px!important;min-width:56px!important;flex-basis:56px!important}
 }
-</style>
-<style id="fluid-orders-own-accordion">
+
+
 #patientSetup details.fluid-orders-accordion{
  display:block!important;width:100%!important;overflow:hidden!important;
  margin:12px 0!important;padding:0!important;
@@ -4333,10 +4277,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup details.fluid-orders-accordion>summary::-webkit-details-marker{display:none!important}
 #patientSetup details.fluid-orders-accordion:not([open])>.setup-subsection-body{display:none!important}
 #patientSetup details.fluid-orders-accordion[open]>.setup-subsection-body{display:block!important;padding:12px!important}
-</style>
 
 
-<style id="vitals-time-below-frequency">
 /* Shared clock is prominent at the top; individual clocks stack below each vital when needed. */
 #patientSetup .vitals-bulk-start{
  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
@@ -4402,6 +4344,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  #patientSetup .vitals-bulk-start>.setup-field{max-width:none!important}
  #patientSetup .vitals-bulk-start .vitals-apply-toggle{justify-self:start!important}
 }
+
 </style>
 <script id="vitals-time-layout-correction">
 (()=>{
@@ -4426,7 +4369,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </script>
 
 
-<style id="cageside-patient-info-grid-v2">
+<style>
+
 /* Patient Info only: consistent iPhone-first alignment and control sizing. */
 body.setup-mode #patientSetup .setup-signalment-grid{
   display:grid!important;
@@ -4514,10 +4458,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   body.setup-mode #patientSetup .signalment-age .age-part{gap:3px!important}
   body.setup-mode #patientSetup .signalment-age .age-unit{font-size:9px!important}
 }
-</style>
 
 
-<style id="vitals-left-align-x-right">
 /* Keep every vital control flush-left and pin the skip X to the far right. */
 #patientSetup .vital-measure{
  display:grid!important;
@@ -4548,6 +4490,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 }
 #patientSetup .vital-measure>.bp-details{grid-column:1/-1!important;grid-row:4!important;width:100%!important}
 #patientSetup .vital-start-time[hidden]{display:none!important}
+
 </style>
 <script id="vitals-individual-clock-visibility">
 (()=>{
@@ -4566,7 +4509,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </script>
 
 
-<style id="vitals-clock-readability">
+<style>
+
 /* Slightly enlarge the time controls so the selected time is easy to read on iPhone. */
 #patientSetup .vitals-bulk-start input[type="time"],
 #patientSetup .vital-start-time input[type="time"]{
@@ -4585,10 +4529,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vitals-bulk-start .ampm-switch{
  min-height:34px!important;height:34px!important;font-size:12px!important;
 }
-</style>
 
 
-<style id="vitals-clock-visible-time">
 /* Keep the actual selected time readable instead of letting the select collapse or clip. */
 #patientSetup .vitals-bulk-start .vital-time-text,
 #patientSetup .vital-start-time .vital-time-text{
@@ -4609,10 +4551,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  min-height:48px!important;width:max-content!important;max-width:100%!important;
  padding:4px 7px!important;gap:7px!important;
 }
-</style>
 
 
-<style id="vitals-clock-eight-o-clock">
 #patientSetup .vitals-bulk-start .vital-time-text,
 #patientSetup .vital-start-time .vital-time-text{
  box-sizing:border-box!important;
@@ -4627,10 +4567,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vital-time-control{
  min-height:52px!important;padding:4px 8px!important;gap:8px!important;
 }
-</style>
 
 
-<style id="vitals-12-24-hour-toggle">
 #patientSetup .vital-time-control{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
 #patientSetup .time-format-switch{display:inline-flex!important;flex:0 0 auto!important;gap:2px!important;padding:2px!important;border:1px solid #e4dcec!important;border-radius:8px!important;background:#f4f1f8!important}
 #patientSetup .time-format-switch-option{min-width:34px!important;height:28px!important;padding:3px 5px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#827192!important;font:700 10px Arial,sans-serif!important}
@@ -4641,9 +4579,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vital-start-time .vital-time-control{min-height:38px!important;width:max-content!important;max-width:100%!important;padding:3px 5px!important;gap:4px!important}
 #patientSetup .vital-start-time .vital-time-text{flex:0 0 88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;height:32px!important;min-height:32px!important;padding:3px 5px!important;font-size:14px!important;letter-spacing:0!important}
 #patientSetup .vital-start-time .ampm-switch{flex:0 0 58px!important;width:58px!important;min-width:58px!important;height:26px!important;min-height:26px!important}
-</style>
 
-<style id="cageside-unified-subsection-style">
+
 #patientSetup details.setup-card,
 #patientSetup details.setup-subsection-accordion,
 #patientSetup details.diagnostic-vitals-accordion,
@@ -4711,8 +4648,8 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .time-format-switch-option.active{background:linear-gradient(120deg,#ece5f2,#ebe4f2)!important;color:#6b4592!important}
 #patientSetup .vital-time-control{display:flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
 #patientSetup .ampm-switch[hidden]{display:none!important}
-</style>
-<style id="fluid-sq-and-crossout">
+
+
 #patientSetup .fluid-kind-section{position:relative}
 #patientSetup .fluid-kind-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
 #patientSetup .fluid-kind-heading>strong{color:#68527e!important;font:700 11px Arial,sans-serif!important;letter-spacing:.07em!important}
@@ -4734,22 +4671,22 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
  background:#efeaf4!important;color:#6f548a!important;border-color:#d6cbe2!important;
 }
 #patientSetup .fluid-order-title{display:flex!important;align-items:center!important;gap:8px!important}
-</style>
-<style id="fluid-category-crossout">
+
+
 #patientSetup .fluid-kind-heading{display:flex!important;align-items:center!important;gap:7px!important}
 #patientSetup .fluid-kind-heading .fluid-add-order{margin-left:auto!important}
 #patientSetup .fluid-kind-crossout{display:grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;padding:0!important;border:1px solid #e6e0ec!important;border-radius:50%!important;background:#f7f5f9!important;color:#877895!important;font:400 18px/1 Arial,sans-serif!important}
 #patientSetup .fluid-kind-crossed>.fluid-order-list{opacity:.4!important;text-decoration:line-through!important}
 #patientSetup .fluid-kind-crossed>.fluid-kind-heading>strong{text-decoration:line-through!important;opacity:.5!important}
-</style>
-<style id="cageside-fluid-time-and-site-cleanup">
+
+
 #patientSetup .fluid-start-time-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;min-width:0!important}
 #patientSetup .fluid-start-time-label{display:flex!important;align-items:center!important;gap:6px!important;color:#77648a!important;font:700 11px/1.3 Arial,sans-serif!important}
 #patientSetup .fluid-clock-mark{display:inline-grid!important;place-items:center!important;width:20px!important;height:20px!important;border-radius:7px!important;background:linear-gradient(135deg,#ece5f2,#ebe4f2 55%,#ece1f7)!important;color:#705a85!important;font:20px/1 Arial,sans-serif!important}
 #patientSetup .fluid-start-time-field input[type="time"]{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;min-height:44px!important;padding:8px 10px!important;border:1px solid #e2d9ea!important;border-radius:9px!important;background:#fff!important;color:#46305b!important;-webkit-appearance:auto!important;appearance:auto!important;font:14px Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}
 #patientSetup .fluid-start-time-field input[type="time"]::-webkit-calendar-picker-indicator{display:block!important;opacity:.85!important}
-</style>
-<style id="cageside-dropdown-placeholder-colors-cleanup">
+
+
 /* All unselected dropdown prompts stay muted until a real choice is made. */
 body.setup-mode #patientSetup select:has(option:checked[value=""]),
 body.setup-mode #patientSetup select:has(option:checked[value="None"]){
@@ -4762,8 +4699,8 @@ body.setup-mode #patientSetup select option[value="None"]{
 body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([value="None"])){
   color:#31273b!important;
 }
-</style>
-<style>
+
+
 #patientSetup .setup-accordion-head,#patientSetup .setup-subsection-head{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;user-select:none}
 #patientSetup .setup-accordion-head::-webkit-details-marker,#patientSetup .setup-subsection-head::-webkit-details-marker{display:none}
 #patientSetup .setup-accordion-mark{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:#f5f1fa;color:#80669a}
@@ -4774,9 +4711,8 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 #patientSetup .setup-subsection-head>strong{font:700 12px Arial,sans-serif;letter-spacing:.06em;color:#46305b}
 #patientSetup .setup-subsection-body{padding:12px;border-top:1px solid #f1edf4}
 #patientSetup .setup-treatments-card>.setup-card-head{margin-bottom:12px}
-</style>
 
-<style id="cageside-plus-and-native-time">
+
 #patientSetup .setup-add,
 #patientSetup .setup-add-below{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
@@ -4796,9 +4732,8 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 #patientSetup .time-entry input[type="time"]{width:100%;flex:none}
 #patientSetup .bloodwork-order .time-entry{display:block!important}
 #patientSetup .bloodwork-order .time-entry input[type="time"]{width:100%;min-height:42px}
-</style>
 
-<style id="iphone-dropdown-layout">
+
 #patientSetup details.setup-card,
 #patientSetup details.setup-subsection-accordion,
 #patientSetup details.diagnostic-vitals-accordion,
@@ -4850,16 +4785,14 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
  #patientSetup .setup-subsection-body{padding:0 9px 9px!important}
  #patientSetup .setup-nested-body,#patientSetup .fluid-order-body{padding:9px!important}
 }
-</style>
 
-<style id="vitals-one-per-line">
+
 /* Give every vital its own full-width row on iPhone. */
 #patientSetup .diagnostic-vitals .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:0!important;width:100%!important}
 #patientSetup .diagnostic-vitals .vitals-grid>.vital-measure{grid-column:1/-1!important;width:100%!important;min-width:0!important}
 #patientSetup .diagnostic-vitals .vitals-weight-row{width:100%!important}
-</style>
 
-<style id="vital-skip-and-bp-details">
+
 #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(96px,1fr) 26px!important;align-items:center!important}
 #patientSetup .vital-skip{width:25px;height:25px;padding:0;border:1px solid #e0d8e7;border-radius:50%;background:#f6f4f8;color:#817191;font-size:17px;line-height:1;display:grid;place-items:center;align-self:center}
 #patientSetup .vital-skip[aria-pressed="true"]{background:#ede8f1;color:#817191}
@@ -4871,6 +4804,7 @@ body.setup-mode #patientSetup select:has(option:checked:not([value=""]):not([val
 @media(max-width:390px){#patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(88px,1fr) 24px!important;gap:5px!important}#patientSetup .bp-details{gap:4px}}
 #patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.vital-skip{grid-column:3!important;grid-row:1!important;align-self:start!important;margin-top:20px!important}
 #patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.bp-details{grid-column:1/-1!important;grid-row:2!important}
+
 </style>
 <script id="vital-skip-controls">
 document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
@@ -4889,9 +4823,9 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 });
 </script>
 
-<style id="bp-frequency-top-alignment">#patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.vital-frequency{align-self:start!important;margin-top:0!important}</style>
+<style>
+#patientSetup .vital-measure:has(input[name="vitalBloodPressure"])>.vital-frequency{align-self:start!important;margin-top:0!important}
 
-<style id="age-and-compact-vital-time">
 #patientSetup .signalment-age{position:relative}
 #patientSetup .signalment-age>.age-unit{position:absolute;left:42px;top:0;font-size:10px!important;font-weight:400;color:#9589a1}
 #patientSetup .vitals-bulk-start .setup-field{max-width:150px!important}
@@ -4899,15 +4833,13 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 #patientSetup .vital-start-time input[type="time"]{min-height:32px!important;height:32px!important;padding:4px 6px!important;font-size:12px!important}
 #patientSetup .vitals-bulk-start{align-items:end}
 #patientSetup .vital-start-time{font-size:10px!important}
-</style>
 
-<style id="vitals-bulk-control-alignment">
+
 #patientSetup .vitals-bulk-start{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:end!important;gap:10px!important;width:100%!important}
 #patientSetup .vitals-bulk-start .setup-field{max-width:none!important;width:100%!important;min-width:0!important}
 #patientSetup .vitals-bulk-start button{width:100%!important;min-width:0!important;height:32px!important;min-height:32px!important;align-self:end!important;margin:0!important;padding:4px 8px!important}
-</style>
 
-<style id="cageside-fluid-orders-cleanup-v3">
+
 /* Keep the Fluid Orders card consistent with the other patient setup cards. */
 #patientSetup .fluid-order-block{
   border:1px solid #e7dfef!important;
@@ -4948,6 +4880,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
   width:100%!important;min-width:0!important;min-height:44px!important;
   font-size:16px!important;font-weight:650!important;
 }
+
 </style>
 <script id="cageside-vitals-shared-clock-visibility-v3">
 (()=>{
@@ -4967,7 +4900,8 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
 })();
 </script>
 
-<style id="cageside-shared-time-next-to-apply-v4">
+<style>
+
 #patientSetup .vitals-bulk-start{
  display:grid!important;
  grid-template-columns:minmax(0,1fr) auto!important;
@@ -5018,10 +4952,8 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  #patientSetup .vitals-bulk-start>.vitals-apply-toggle{font-size:11px!important}
  #patientSetup .vitals-bulk-start .ampm-switch{flex-basis:62px!important;width:62px!important;min-width:62px!important}
 }
-</style>
 
 
-<style id="fetchvet-purple-page-no-blue-v1">
 :root{--blue:#ccb9df!important;--dodgerblue:#ccb9df!important}
 .cageside-toolbar.setup-toolbar{
  background:linear-gradient(112deg,#f0eafb 0%,#d9cbed 48%,#c5b2e4 100%)!important;
@@ -5067,6 +4999,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 #patientSetup .diagnostic-group-title>.cageside-section-start-time{
  background:linear-gradient(105deg,rgba(245,241,251,.94),rgba(239,233,248,.86) 55%,rgba(248,246,252,.92))!important;
 }
+
 </style>
 <script id="cageside-start-time-controls-v4">
 (()=>{
@@ -5319,10 +5252,11 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 <!-- fetchvet-static-diagnostic-clocks-v1 -->
 
 
-<style id="fetchvet-native-clock-controls-v1">
+<style>
+
 #patientSetup input[type="time"]{display:block;width:100%;min-width:0;min-height:42px;padding:8px 10px;border:1px solid #ddcbef;border-radius:9px;background:#fff;color:#452862;font:16px Arial,sans-serif}
-</style>
-<style id="fetchvet-mobile-fit-v1">
+
+
 #patientSetup,#patientSetup *{box-sizing:border-box}
 #patientSetup .diagnostic-group,#patientSetup .treatment-subsection,#patientSetup .setup-card{min-width:0;max-width:100%}
 #patientSetup .fetchvet-static-clock{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;min-width:0;width:100%;max-width:100%;margin:8px 0 12px;padding:9px;border:1px solid #e3dce9;border-radius:12px;background:linear-gradient(110deg,#f2edf7 0%,#eee7f4 100%)}
@@ -5337,9 +5271,8 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 #patientSetup .setup-field select,#patientSetup .setup-field input{min-width:0;width:100%}
 #patientSetup .diagnostic-group-title{white-space:normal;line-height:1.3}
 @media(max-width:430px){#patientSetup .fetchvet-static-clock{gap:7px;padding:8px}#patientSetup .fetchvet-static-clock .cageside-start-time-field{flex-basis:140px}#patientSetup .fetchvet-static-clock .cageside-start-time-apply{font-size:11px}}
-</style>
 
-<style id="fetchvet-diagnostics-contained-vitals-clock-v1">
+
 /* Keep diagnostic cards and their shared clock controls within the card. */
 #patientSetup .diagnostic-group,
 #patientSetup details.diagnostic-group-accordion{
@@ -5411,6 +5344,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  #patientSetup .fetchvet-static-clock .cageside-start-time-picker{flex-basis:92px!important;width:92px!important;max-width:92px!important}
  #patientSetup .fetchvet-static-clock .cageside-start-time-apply{font-size:10px!important;gap:4px!important}
 }
+
 </style>
 
 <script id="fetchvet-default-all-start-times-to-phone-now">
@@ -5452,13 +5386,13 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
 })();
 </script>
 
-<style id="fetchvet-age-unit-dropdowns">
+<style>
+
 body.setup-mode #patientSetup .signalment-age .age-part{grid-template-columns:minmax(0,1fr) auto!important;gap:5px!important}
 body.setup-mode #patientSetup .signalment-age .age-unit-select{width:auto!important;min-width:76px!important;max-width:84px!important;height:46px!important;min-height:46px!important;padding:6px 18px 6px 7px!important;font-size:11px!important;color:#625271!important;background-color:#fff!important;border:1px solid #e2d8eb!important;border-radius:8px!important}
 @media(max-width:560px){body.setup-mode #patientSetup .signalment-age .age-unit-select{min-width:68px!important;max-width:74px!important;padding-left:5px!important;padding-right:14px!important;font-size:10px!important}}
-</style>
 
-<style id="fetchvet-known-dob-age-layout">
+
 #patientSetup .signalment-age{display:flex;flex-direction:column;gap:7px;min-width:0}
 #patientSetup .dob-toggle{display:flex;gap:5px;align-self:flex-start}
 #patientSetup .dob-toggle button{min-width:54px;min-height:34px;padding:6px 13px;border:1px solid #d9cbe6;border-radius:9px;background:#fff;color:#625271;font-size:13px;font-weight:600}
@@ -5472,23 +5406,20 @@ body.setup-mode #patientSetup .signalment-age .age-unit-select{width:auto!import
 #patientSetup .signalment-sex{max-width:100%;}
 #patientSetup .signalment-sex select{font-size:13px!important;min-height:40px!important;padding:7px 9px!important;}
 @media(max-width:560px){#patientSetup .dob-fields{gap:3px}#patientSetup .dob-fields input{width:45px;font-size:13px}#patientSetup .dob-fields input[name="dobYear"]{width:48px}#patientSetup .estimated-age-fields{gap:4px}#patientSetup .estimated-age-fields input{width:40px;padding:7px 3px}#patientSetup .signalment-sex select{font-size:12px!important;padding-left:7px!important}}
-</style>
 
-<style id="fetchvet-dob-calculated-age">
+
 #patientSetup .dob-toggle{align-items:center;flex-wrap:wrap}
 #patientSetup .dob-age-result{font-size:12px;font-weight:650;color:#60249b;white-space:nowrap;margin-left:3px}
-</style>
 
-<style id="fetchvet-single-estimated-age-field">
+
 #patientSetup .estimated-age-fields{gap:7px}
 #patientSetup .estimated-age-fields input{width:74px;max-width:42%;text-align:left}
 #patientSetup .estimated-age-fields select{width:104px;min-width:104px;min-height:42px;padding:7px 9px;font-size:13px}
 @media(max-width:560px){#patientSetup .estimated-age-fields input{width:64px}#patientSetup .estimated-age-fields select{width:94px;min-width:94px}}
-</style>
-<style id="fetchvet-estimated-age-either-field">#patientSetup .estimated-age-fields{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}#patientSetup .estimated-age-fields input{width:58px;min-width:0}#patientSetup .estimated-age-fields span{font-size:12px;white-space:nowrap}</style>
-<style id="fetchvet-dob-numeric-field-sizing">#patientSetup .dob-fields input[name="dobMonth"],#patientSetup .dob-fields input[name="dobDay"]{width:54px}#patientSetup .dob-fields input[name="dobYear"]{width:54px}#patientSetup .dob-fields input{text-align:center}</style>
 
-<style id="fetchvet-dob-toggle-match-care-team">
+#patientSetup .estimated-age-fields{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}#patientSetup .estimated-age-fields input{width:58px;min-width:0}#patientSetup .estimated-age-fields span{font-size:12px;white-space:nowrap}
+#patientSetup .dob-fields input[name="dobMonth"],#patientSetup .dob-fields input[name="dobDay"]{width:54px}#patientSetup .dob-fields input[name="dobYear"]{width:54px}#patientSetup .dob-fields input{text-align:center}
+
 /* DOB Yes/No uses the exact same segmented-pill geometry as LVT/Assistant. */
 body.setup-mode #patientSetup .dob-toggle{
  display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;
@@ -5511,8 +5442,8 @@ body.setup-mode #patientSetup .dob-toggle button.active{
   min-height:22px!important;height:22px!important;padding:2px 6px!important;font-size:9px!important;
  }
 }
-</style>
-<style id="fetchvet-dob-question-inline">
+
+
 #patientSetup .signalment-age .dob-question-row{
  display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;
 }
@@ -5522,8 +5453,8 @@ body.setup-mode #patientSetup .dob-toggle button.active{
 #patientSetup .signalment-age .dob-question-row .dob-toggle{
  flex:0 0 auto;align-self:center!important;
 }
-</style>
-<style id="admission-toggle-consistency-final">
+
+
 
 /* Admission signalment + care-team controls: one consistent segmented-toggle system. */
 body.setup-mode #patientSetup .signalment-weight .weight-heading,
@@ -5587,9 +5518,8 @@ body.setup-mode #patientSetup .signalment-age .dob-toggle-wrap{
 }
 body.setup-mode #patientSetup .setup-team .setup-primary-line{min-height:32px!important}
 
-</style>
 
-<style id="admission-weight-and-sex-controls">
+
 body.setup-mode #patientSetup .signalment-weight{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-weight .weight-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;width:100%!important;margin:0!important;min-height:30px!important}
 body.setup-mode #patientSetup .signalment-weight .weight-heading>span{font-size:13px!important;font-weight:600!important;color:#3f4246!important;white-space:nowrap!important}
@@ -5604,11 +5534,13 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-label{font-size:12px!i
 body.setup-mode #patientSetup .signalment-sex .sex-status-toggle{width:100px!important;min-width:100px!important;max-width:100px!important;flex:0 0 100px!important}
 body.setup-mode #patientSetup .signalment-sex .sex-unknown{display:flex!important;align-items:center!important;gap:6px!important;font-size:12px!important;color:#555!important}
 body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!important;height:16px!important;min-height:16px!important;accent-color:#9299eb}
+
 </style>
 
 <script id="admission-sex-state-sync">(()=>{const root=document.getElementById("patientSetup");if(!root||root.dataset.sexSyncReady)return;root.dataset.sexSyncReady="1";const field=root.querySelector(".signalment-sex");if(!field)return;const hidden=field.querySelector('input[name="sex"]'),gender=field.querySelector(".sex-gender-select"),statusWrap=field.querySelector(".sex-status-select-wrap"),status=field.querySelector(".sex-status-select");const choices={M:[["neutered","neutered","MN"],["intact","intact","MI"],["unknown","unknown","U"]],F:[["spayed","spayed","FS"],["intact","intact","FI"],["unknown","unknown","U"]]};function resetStatus(){status.replaceChildren();const prompt=document.createElement("option");prompt.value="";prompt.textContent="select status";prompt.disabled=true;prompt.hidden=true;status.append(prompt);(choices[gender.value]||[]).forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});status.disabled=!gender.value;status.required=!!gender.value;statusWrap.hidden=!gender.value;if(gender.value){status.value="unknown";hidden.value="U";}else{status.value="";hidden.value="";}}gender.addEventListener("change",resetStatus);status.addEventListener("change",()=>{const selected=(choices[gender.value]||[]).find(item=>item[0]===status.value);hidden.value=selected?selected[2]:"";});resetStatus();})();</script>
 
-<style id="home-page-spacing-and-surface-reset">
+<style>
+
 /* Home screen: one spacing system and a quiet, consistent lavender/blue surface palette. */
 #homePage{background:#f7f8fc!important;color:#3f4246!important;min-height:100dvh!important;padding:calc(8px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
 #homePage .home-inner{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:0 18px!important;box-sizing:border-box!important}
@@ -5639,9 +5571,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 #homePage .home-empty p{color:#818795!important;font-size:11px!important;line-height:1.5!important}
 #homePage .home-session-note{width:100%!important;margin:14px 0 0!important;padding:0!important;color:#8b909b!important;font-size:10px!important;line-height:1.45!important}
 @media(max-width:420px){#homePage .home-inner{padding-left:16px!important;padding-right:16px!important}#homePage .home-category-nav{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}#homePage .home-heading{font-size:23px!important}#homePage .home-tools{gap:7px!important}#homePage .home-sort button{padding-left:9px!important;padding-right:9px!important}}
-</style>
 
-<style id="cageside-treatment-sections-match-vitals-v1">
+
 /* Treatment subsections use the same independent accordion-card treatment as Vitals. */
 #patientSetup details.setup-treatments-card{padding:0!important}
 #patientSetup details.setup-treatments-card>.setup-accordion-head{
@@ -5669,16 +5600,14 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 #patientSetup .setup-treatments-card .setup-footnote{margin:8px 0 0!important}
 #patientSetup .setup-treatments-card textarea[name="nurseNotes"],
 #patientSetup .setup-treatments-card textarea[name="otherTreatmentNotes"]{width:100%;min-height:92px}
-</style>
 
-<style id="cageside-time-format-admission-heading">
+
 #patientSetup .setup-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
 #patientSetup .setup-intro .vitals-format-row{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;white-space:nowrap!important}
 #patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:10px!important;font-weight:750!important;letter-spacing:.06em!important;color:#89789a!important}
 @media(max-width:420px){#patientSetup .setup-intro{gap:6px!important}#patientSetup .setup-intro .vitals-format-row{gap:5px!important}#patientSetup .setup-intro .vitals-format-row>span:first-child{font-size:9px!important}}
-</style>
 
-<style id="cageside-section-groups-and-multiselect-v1">
+
 #patientSetup .treatment-work-section>.setup-subsection-head{background:linear-gradient(105deg,rgba(240,225,255,.76),rgba(240,224,255,.82) 55%,rgba(241,231,250,.68))!important}
 #patientSetup .treatment-work-inner{padding:0 10px 8px}
 #patientSetup .treatment-work-inner>.treatment-subsection{margin:8px 0!important;border:1px solid rgba(174,153,195,0.42)!important;border-radius:11px!important;padding:10px!important;background:rgba(255,255,255,.7)!important}
@@ -5686,6 +5615,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 #patientSetup select[multiple]{min-height:46px!important;height:46px!important;width:100%!important;border-radius:10px!important;background-color:#fff!important;padding:8px 32px 8px 10px!important;font:500 13px Arial,sans-serif!important}
 #patientSetup .setup-intro .vitals-format-row>span:first-child{display:none!important}
 #patientSetup .fluid-balance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
 </style>
 
 <script id="cageside-nested-section-accordions-v1">
@@ -5754,13 +5684,14 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 })();
 </script>
 
-<style id="diagnostic-imaging-visible-options-style">
+<style>
+
 #patientSetup .diagnostic-imaging-options{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-height:280px;overflow-y:auto;border:1px solid #e3dceb;border-radius:10px;background:#fff;margin-top:6px}
 #patientSetup .diagnostic-imaging-option{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px;border-bottom:1px solid #f3f0f6;color:#372747;font:600 14px/1.35 Arial,sans-serif}
 #patientSetup .diagnostic-imaging-option:last-child{border-bottom:0}
 #patientSetup .diagnostic-imaging-option input{width:18px;height:18px;flex:0 0 auto;accent-color:#aa8bc8}
-</style>
-<style id="cageside-diagnostic-multiselect-dropdown-style">
+
+
 #patientSetup .diagnostic-multi-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
 #patientSetup .diagnostic-multi-dropdown{position:relative;min-width:0;width:100%}
 #patientSetup .diagnostic-multi-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 10px;border:1px solid #e3dceb;border-radius:8px;background:#fff;color:#31273b;font:inherit;font-size:13px;list-style:none;cursor:pointer}
@@ -5772,8 +5703,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 #patientSetup .diagnostic-multi-option{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px;border-top:1px solid #f3f0f6;color:#372747;font:600 15px/1.35 Arial,sans-serif}
 #patientSetup .diagnostic-multi-option input{width:17px;height:17px;accent-color:#aa8bc8;flex:0 0 auto}
 #patientSetup .bloodwork-order .diagnostic-multi-dropdown{grid-column:1 / -2}
-</style>
-<style id="cageside-bloodwork-vitals-style-v1">
+
+
 /* Stack each bloodwork control on its own full-width line. */
 #patientSetup .bloodwork-order{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -5809,18 +5740,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
  width:30px!important;height:30px!important;margin:0!important;
 }
 #patientSetup .bloodwork-order>.bloodwork-option-field{padding-right:38px!important}
-</style>
 
 
-
-
-
-
-
-
-
-
-<style id="cageside-start-time-controls-v4-style">
 #patientSetup .setup-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
 #patientSetup .cageside-time-format{display:flex!important;flex:0 0 auto!important;gap:3px!important;padding:3px!important;border:1px solid #e6dfed!important;border-radius:10px!important;background:linear-gradient(120deg,#f2edf7,#f7eeff)!important}
 #patientSetup .cageside-time-format button{min-width:42px!important;height:30px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#827192!important;font:700 11px Arial,sans-serif!important}
@@ -5840,6 +5761,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 #patientSetup .cageside-subsection-start-time[hidden]{display:none!important}
 #patientSetup .cageside-individual-start-time[hidden]{display:none!important}
 @media(max-width:390px){#patientSetup .cageside-section-start-time{gap:7px!important;padding:8px!important}#patientSetup .cageside-start-time-controls{max-width:100%!important}}
+
 </style>
 
 <!-- fetchvet-diagnostics-clock-and-aura-fix-v1 -->
@@ -5848,7 +5770,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 <!-- fetchvet-blue-dodgerblue-wordmark-v1 -->
 <!-- fetchvet-full-page-aura-v3 -->
 <!-- fetchvet-blue-lavender-cohesive-aura-v1 -->
-<style id="fetchvet-blue-dodgerblue-aura-theme-v2">
+<style>
+
 :root{
  color-scheme:light!important;
  --blue:#a157ea!important;--dodgerblue:#9b78bd!important;--accent:#a157ea!important;
@@ -6208,9 +6131,8 @@ body.setup-mode #patientSetup .setup-primary-line>span:first-child{
 }
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control{margin-top:6px!important}
 
-</style>
 
-<style id="cageside-home-and-admission-final">
+
 /* One consistent iPhone layout layer for Home and Patient Status. */
 #homePage{
  box-sizing:border-box!important;width:100%!important;min-height:100dvh!important;
@@ -6288,10 +6210,8 @@ body.setup-mode #patientSetup .setup-admission-select select{
  display:block!important;width:100%!important;min-height:44px!important;margin:0!important;
  box-sizing:border-box!important;
 }
-</style>
 
 
-<style id="cageside-global-segmented-toggle-system">
 /* GLOBAL TOGGLE SYSTEM: one shared geometry, typography, and gradient treatment. */
 :root{
  --toggle-gradient:linear-gradient(110deg,#e9dcfb 0%,#d9dafa 52%,#d1e8fb 100%);
@@ -6372,10 +6292,8 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
 /* Time period selectors share the same gradient without changing clock dimensions. */
 #patientSetup .ampm-toggle{height:32px!important;min-height:32px!important;padding:2px!important}
 #patientSetup .ampm-toggle button{height:26px!important;min-height:26px!important}
-</style>
 
 
-<style id="cageside-toggle-coverage-complete">
 /* Include every separately implemented toggle family in the shared gradient system. */
 :is(.ekg-continuous-choice,.time-format-switch,.ampm-switch,.vitals-format-row,.vital-time-control) button,
 #patientSetup .vital-skip,
@@ -6416,10 +6334,8 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button{
 .panel-head .time-toggle button{min-width:42px!important;height:28px!important;padding:0 10px!important}
 .cageside-patient .unit-toggle{padding:2px!important;border-radius:999px!important;background:#f7f3fc!important}
 .cageside-patient .unit-toggle button{min-width:42px!important;height:28px!important;padding:0 10px!important}
-</style>
 
 
-<style id="cageside-cpr-unselected-neutral">
 /* CPR is intentionally unanswered on a new admission. Keep both choices neutral
    until the user explicitly selects Yes or No; only the chosen option gradients. */
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
@@ -6435,10 +6351,8 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active{
  color:var(--toggle-text)!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
  font-weight:750!important;
 }
-</style>
 
 
-<style id="cageside-one-toggle-system-final">
 /* One source of truth for every segmented/two-state control across the app. */
 :root{
  --cs-toggle-bg:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%);
@@ -6511,10 +6425,8 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button.active{
 #patientSetup .vital-unit-toggle button{min-width:0!important}
 #patientSetup .ekg-continuous-choice button{min-width:42px!important}
 :is(.time-format-switch,.ampm-switch) button{min-width:42px!important}
-</style>
 
 
-<style id="cageside-cpr-three-choice-layout">
 /* CPR remains a two-button toggle; Unknown is a separate checkbox. */
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
  width:100px!important;min-width:100px!important;max-width:100px!important;
@@ -6539,9 +6451,8 @@ body.setup-mode #patientSetup .cpr-unknown-option input{
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{
  opacity:.42!important;cursor:not-allowed!important;
 }
-</style>
 
-<style id="weight-unit-toggle-width">
+
 /* Slightly wider lb/kg controls for easier tapping and clearer spacing. */
 body.setup-mode #patientSetup .weight-heading .setup-role-toggle[aria-label="Weight unit"],
 body.setup-mode #patientSetup .vital-unit-toggle,
@@ -6549,9 +6460,8 @@ body.setup-mode #patientSetup .vital-unit-toggle,
  width:112px!important;min-width:112px!important;max-width:112px!important;
  flex:0 0 112px!important;
 }
-</style>
 
-<style id="lvt-assistant-toggle-width">
+
 /* Give only the Primary LVT/Assistant toggle a little more horizontal room. */
 body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
  width:116px!important;min-width:116px!important;max-width:116px!important;
@@ -6561,9 +6471,8 @@ body.setup-mode #patientSetup .setup-team .setup-primary-line .setup-role-toggle
  flex:1 1 50%!important;width:50%!important;max-width:50%!important;
  min-width:0!important;padding-left:7px!important;padding-right:7px!important;
 }
-</style>
 
-<style id="signalment-toggle-label-visibility-fix">
+
 /* Keep Weight and DOB labels fully visible; controls sit beside them without covering text. */
 body.setup-mode #patientSetup .signalment-weight .weight-heading,
 body.setup-mode #patientSetup .signalment-age .dob-question-row{
@@ -6603,9 +6512,8 @@ body.setup-mode #patientSetup .signalment-weight .setup-weight-control,
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control>input{
  width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
 }
-</style>
 
-<style id="signalment-weight-sex-age-order">
+
 /* Admission order: Current Weight and Sex share the first row; Age sits directly below. */
 body.setup-mode #patientSetup .setup-signalment-grid{
  display:grid!important;
@@ -6629,9 +6537,8 @@ body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .estimated-
 body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields{
  max-width:100%!important;flex-wrap:wrap!important;
 }
-</style>
 
-<style id="cageside-card-width-and-signalment-layout">
+
 /* Make Patient Information and Patient Care Plan use the exact same card width. */
 body.setup-mode #patientSetup,
 body.setup-mode #patientSetupForm{
@@ -6734,9 +6641,8 @@ body.setup-mode #patientSetup .bloodwork-order .imaging-custom-wrap[hidden]{
  body.setup-mode #patientSetup{padding-left:10px!important;padding-right:10px!important}
  body.setup-mode #patientSetup .setup-card{width:100%!important}
 }
-</style>
 
-<style id="fetchvet-live-admission-home-layout">
+
 /* The served landing view is #patientSetup (not the unused #homePage selectors). */
 html,body{min-height:100%!important}
 body.setup-mode{
@@ -6855,10 +6761,8 @@ body.setup-mode #patientSetup textarea:focus{
  }
  body.setup-mode #patientSetup .setup-title{font-size:19px!important}
 }
-</style>
 
 
-<style id="admission-weight-estimate-unknown-final">
 /* Keep lb/kg below the weight input; align both optional checkboxes on one baseline. */
 body.setup-mode #patientSetup .signalment-weight,
 body.setup-mode #patientSetup .signalment-sex{
@@ -6898,10 +6802,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-toggle button{
  flex:0 0 16px!important;margin:0!important;padding:0!important;
  accent-color:#9299eb!important;box-sizing:border-box!important;
 }
-</style>
 
 
-<style id="admission-age-dob-layout-final">
 body.setup-mode #patientSetup .signalment-age{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
  gap:7px!important;min-width:0!important;
@@ -6953,10 +6855,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields input{
 body.setup-mode #patientSetup .signalment-age .dob-age-result{
  font-size:11px!important;color:#777!important;white-space:nowrap!important;
 }
-</style>
 
 
-<style id="fetchvet-weight-toggle-and-home-gradient-final">
 /* Weight units: a compact, balanced segmented control beneath the number field. */
 body.setup-mode #patientSetup .signalment-weight .weight-unit-row{
  display:flex!important;align-items:center!important;justify-content:flex-start!important;
@@ -7004,13 +6904,8 @@ body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-to
  background:linear-gradient(135deg,#f3e9fc 0%,#eae9fa 55%,#e6f3fb 100%)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 9px rgba(126,91,174,.08)!important;
 }
-</style>
 
 
-
-
-
-<style id="cageside-admission-information-layout-v2">
 /* Admission information order and compact control rows. */
 body.setup-mode #patientSetup .setup-signalment-grid{
  display:grid!important;
@@ -7049,6 +6944,7 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  body.setup-mode #patientSetup .signalment-sex .sex-status-toggle{flex:0 0 100px!important;width:100px!important;min-width:100px!important;}
  body.setup-mode #patientSetup .signalment-weight .setup-role-toggle{flex:0 0 100px!important;width:100px!important;min-width:100px!important;}
 }
+
 </style>
 
 <script id="all-admission-groups-minimize">
@@ -7095,7 +6991,8 @@ body.setup-mode #patientSetup .setup-signalment-grid > .signalment-client-id{gri
  }
 })();
 </script>
-<style id="all-admission-groups-minimize-style">
+<style>
+
 body.setup-mode #patientSetup .setup-signalment-grid{
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
  row-gap:9px!important;column-gap:0!important;align-items:stretch!important;
@@ -7157,9 +7054,8 @@ body.setup-mode #patientSetup .setup-team-accordion{
 body.setup-mode #patientSetup .setup-team-accordion>.signalment-group-summary{
  background:linear-gradient(110deg,#f1e8fb 0%,#e9e9fb 52%,#e3f1fb 100%)!important;
 }
-</style>
 
-<style id="age-toggle-inline-with-label">
+
 body.setup-mode #patientSetup .signalment-age .age-entry-heading{
  display:flex!important;flex-direction:row!important;align-items:center!important;
  justify-content:flex-start!important;gap:12px!important;width:100%!important;
@@ -7171,8 +7067,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggl
  flex:0 0 154px!important;width:154px!important;min-width:154px!important;
  align-self:center!important;margin:0!important;
 }
-</style>
-<style id="unified-admission-segmented-toggles">
+
+
 /* Every patient-admission segmented toggle uses the exact lb/kg control treatment. */
 body.setup-mode #patientSetup .setup-role-toggle{
  display:inline-flex!important;align-items:center!important;justify-content:stretch!important;
@@ -7205,9 +7101,8 @@ body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
 }
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
 body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:7px 0 0!important;}
-</style>
 
-<style id="fetchvet-patient-block-parity-final">
+
 /* Make every patient-information accordion a consistent, full-width block. */
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-group-accordion{
  box-sizing:border-box!important;
@@ -7286,9 +7181,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .
  min-width:0!important;
  box-sizing:border-box!important;
 }
-</style>
 
-<style id="fetchvet-weight-input-and-compact-admission-header">
+
 /* Weight: unit segmented control first, entry field immediately to its right. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .signalment-weight{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -7343,9 +7237,8 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button.active{
  color:#51466c!important;font-weight:750!important;
  box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
-</style>
 
-<style id="fetchvet-admission-layout-cleanup">
+
 /* Consistent compact admission heading and the same segmented-control treatment. */
 body.setup-mode #patientSetup .setup-intro{
  display:flex!important;flex-direction:row!important;align-items:center!important;
@@ -7413,9 +7306,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-ac
  padding:9px 11px!important;background:#fff!important;
  color:#31273b!important;font:14px Arial,Helvetica,sans-serif!important;
 }
-</style>
 
-<style id="fetchvet-requested-admission-refinements">
+
 /* One consistent select treatment, matching the Age unit selector. */
 body.setup-mode #patientSetup select:not([multiple]){
  min-height:44px!important;height:44px!important;padding:9px 34px 9px 12px!important;
@@ -7474,6 +7366,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
  body.setup-mode #patientSetup .status-code-location-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
  body.setup-mode #patientSetup .status-code-location-row .cpr-toggle{width:100%!important}
 }
+
 </style>
 <script id="fetchvet-patient-admission-final-refinements">
 (()=>{
@@ -7521,7 +7414,8 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
-<style id="fetchvet-compact-team-and-status-final">
+<style>
+
 body.setup-mode #patientSetup .setup-team-accordion .setup-team-wrap{max-width:520px!important;margin:0 auto!important}
 body.setup-mode #patientSetup .setup-team-accordion .setup-team{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 10px!important}
 body.setup-mode #patientSetup .setup-team-accordion .setup-team>.setup-field{min-width:0!important}
@@ -7533,8 +7427,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
  margin-top:0!important;padding-top:0!important;border-top:0!important
 }
-</style>
-<style id="fetchvet-record-tools-style">
+
+
 .fetchvet-record-dialog{width:min(680px,calc(100vw - 28px));max-height:88vh;border:1px solid #ded6eb;border-radius:20px;padding:0;color:#51466c;background:#fff;box-shadow:0 24px 80px rgba(34,22,55,.25)}
 .fetchvet-record-dialog::backdrop{background:rgba(30,23,44,.48);backdrop-filter:blur(3px)}
 .fetchvet-record-dialog .fr-head{padding:18px 20px;background:linear-gradient(110deg,#eee5fb,#e4e8fb 55%,#e0eff9);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -7556,6 +7450,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 .fetchvet-record-entry time{display:block;margin-top:8px;color:#8a8099;font-size:10px}
 .fetchvet-record-entry audio{display:block;width:100%;margin-top:8px}
 @media(max-width:520px){.fetchvet-record-dialog .fr-destination{grid-template-columns:1fr}.fetchvet-record-dialog .fr-body{padding:14px}.fetchvet-record-dialog .fr-head{padding:14px}}
+
 </style>
 <script id="fetchvet-soap-add-dictation-tools">
 (()=>{
@@ -7660,18 +7555,15 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 })();
 </script>
 
-<style id="fetchvet-admission-dropdown-consistency">
+<style>
+
 /* Keep reproductive status visually identical to the other admission dropdowns. */
 body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;}
 body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:10px 12px!important;border:1px solid #e1d6eb!important;border-radius:9px!important;background:#fff!important;color:#39264c!important;font-family:inherit!important;font-size:14px!important;font-weight:450!important;line-height:1.3!important;box-shadow:none!important;outline:none!important;box-sizing:border-box!important;}
 /* Native select menus inherit lowercase presentation without changing stored values. */
 body.setup-mode #patientSetup select,body.setup-mode #patientSetup select option{text-transform:lowercase!important;}
-</style>
 
 
-
-
-<style id="fetchvet-patient-fields-horizontal-centering">
 /* Center field contents horizontally throughout every Patient Admission section. */
 body.setup-mode #patientSetup input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 body.setup-mode #patientSetup select,
@@ -7704,11 +7596,8 @@ body.setup-mode #patientSetup .setup-patient-info-card input::placeholder,
 body.setup-mode #patientSetup .setup-patient-info-card textarea::placeholder{
  text-align:left!important;
 }
-</style>
 
 
-
-<style id="fetchvet-admission-final-dropdown-overrides">
 /* Weight remains a single native numeric input. */
 body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{
  display:flex!important;align-items:stretch!important;align-self:stretch!important;
@@ -7728,26 +7617,18 @@ body.setup-mode #patientSetup select,
 body.setup-mode #patientSetup select option{
  text-transform:lowercase!important;
 }
-</style>
 
 
-
-
-<style id="age-estimate-known-gradient-toggle">
 body.setup-mode #patientSetup .age-entry-heading{align-items:center!important;justify-content:space-between!important;gap:8px!important;}
 body.setup-mode #patientSetup .signalment-age .age-mode-toggle{display:inline-flex!important;flex:0 0 154px!important;width:154px!important;min-width:154px!important;height:32px!important;min-height:32px!important;max-height:32px!important;align-items:center!important;gap:2px!important;padding:3px!important;border:1px solid #c9c2e8!important;border-radius:999px!important;background:linear-gradient(110deg,#f8f2fd 0%,#f1f0fc 55%,#eef7fc 100%)!important;box-sizing:border-box!important;}
 body.setup-mode #patientSetup .signalment-age .age-mode-toggle button{display:flex!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;height:24px!important;min-height:24px!important;max-height:24px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0 5px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#766b87!important;font:650 11px/1 Arial,Helvetica,sans-serif!important;white-space:nowrap!important;box-shadow:none!important;}
 body.setup-mode #patientSetup .signalment-age .age-mode-toggle button.active{background:linear-gradient(110deg,#e6d5fa 0%,#d9dcf7 52%,#cfe8f8 100%)!important;color:#51466c!important;box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;}
-</style>
 
-<style id="age-toggle-below-entry-fields">
+
 body.setup-mode #patientSetup .signalment-age .age-entry-heading{justify-content:flex-start!important;}
 body.setup-mode #patientSetup .signalment-age .age-mode-toggle{align-self:flex-start!important;margin-top:0!important;}
-</style>
 
 
-
-<style id="fetchvet-matching-gradient-section-headers">
 /* Match all three major admission sections to the Fetch toggle gradient. */
 body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head,
 body.setup-mode #patientSetup .setup-admission-card>.setup-card-head,
@@ -7766,10 +7647,8 @@ body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head p,
 body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head p{
  color:#665d7c!important;
 }
-</style>
 
 
-<style id="age-toggle-next-to-label-final">
 body.setup-mode #patientSetup .signalment-age .age-entry-heading{
  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
  align-items:center!important;justify-content:space-between!important;gap:8px!important;
@@ -7783,9 +7662,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggl
  min-width:142px!important;max-width:142px!important;align-self:center!important;
  margin:0!important;
 }
-</style>
 
-<style id="fetchvet-distinct-section-gradients">
+
 /* Give the three primary admission sections distinct, coordinated pastel gradients. */
 body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head{
  background:linear-gradient(110deg,#eee3fb 0%,#e5e4fb 52%,#e0edfc 100%)!important;
@@ -7808,9 +7686,8 @@ body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head p,
 body.setup-mode #patientSetup .setup-treatments-card>.setup-card-head p{
  color:#625b70!important;
 }
-</style>
 
-<style id="admission-subsection-controls-right-fit">
+
 /* Keep each subsection's choice/unit toggle at the far right without overflow. */
 body.setup-mode #patientSetup .signalment-group-body,
 body.setup-mode #patientSetup .signalment-group-body *{box-sizing:border-box!important;}
@@ -7858,9 +7735,8 @@ body.setup-mode #patientSetup .signalment-group-summary .setup-accordion-mark{
   flex-basis:132px!important;width:132px!important;min-width:132px!important;max-width:132px!important;
  }
 }
-</style>
 
-<style id="subsection-chevron-right-alignment">
+
 body.setup-mode #patientSetup .signalment-group-summary{
  display:flex!important;justify-content:space-between!important;
  align-items:center!important;width:100%!important;min-width:0!important;
@@ -7873,6 +7749,7 @@ body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
  flex:0 0 22px!important;width:22px!important;height:22px!important;
  margin-left:auto!important;
 }
+
 </style>
 
 
@@ -8216,7 +8093,8 @@ body.setup-mode #patientSetup .signalment-group-summary>.setup-accordion-mark{
  else apply();
 })();
 </script>
-<style id="patient-admission-layout-refresh-style">
+<style>
+
 /* Horizontal, distinct section gradients: Patient Info, Status, Care Team, Care Plan. */
 body.setup-mode #patientSetup .setup-patient-info-card>.setup-card-head{
  background:linear-gradient(to right,#eee3fb 0%,#e5e4fb 52%,#e0edfc 100%)!important;border-color:#d5c9ee!important;
@@ -8271,9 +8149,8 @@ body.setup-mode #patientSetup .setup-team{display:grid!important;grid-template-c
  body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input{width:34px!important;}
  body.setup-mode #patientSetup .age-entry-row .dob-fields input{width:31px!important;}
 }
-</style>
 
-<style id="patient-admission-toggle-parity-final">
+
 /* One canonical segmented control: lb/kg, DOB/Estimate, Male/Female and Mix/Purebred. */
 body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle,
 body.setup-mode #patientSetup .age-mode-toggle,
@@ -8316,9 +8193,8 @@ body.setup-mode #patientSetup .signalment-species .breed-type-toggle{
 }
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle{gap:2px!important;}
 body.setup-mode #patientSetup .signalment-species .breed-type-toggle{margin:0!important;}
-</style>
 
-<style id="restore-admission-clock-toggle-top-right">
+
 body.setup-mode #patientSetup .setup-intro{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
  flex-wrap:nowrap!important;gap:8px!important;position:relative!important;
@@ -8336,6 +8212,7 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format bu
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
  min-width:42px!important;width:auto!important;height:30px!important;pointer-events:auto!important;
 }
+
 </style>
 <script id="ensure-care-plan-clock-toggle">
 (()=>{
@@ -8368,7 +8245,8 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format bu
 
 
 
-<style id="patient-admission-toggle-layout-final-repair">
+<style>
+
 /* Final override: keep every two-choice control on one clean, non-overlapping row. */
 body.setup-mode #patientSetup .weight-unit-row .setup-role-toggle,
 body.setup-mode #patientSetup .age-mode-toggle,
@@ -8430,9 +8308,8 @@ body.setup-mode #patientSetup .sex-gender-toggle button::before,
 body.setup-mode #patientSetup .sex-gender-toggle button::after,
 body.setup-mode #patientSetup .breed-type-toggle button::before,
 body.setup-mode #patientSetup .breed-type-toggle button::after{content:none!important;display:none!important}
-</style>
 
-<style id="fetchvet-current-weight-visibility-final">
+
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"]{
  display:block!important;visibility:visible!important;opacity:1!important;
 }
@@ -8469,9 +8346,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .
  display:block!important;visibility:visible!important;opacity:1!important;
  flex:1 1 auto!important;width:0!important;min-width:0!important;
 }
-</style>
 
-<style id="fetchvet-unified-admission-cards">
+
 /* All four admission sections are direct, equal-width siblings in one form column. */
 body.setup-mode #patientSetup{
  width:100%!important;max-width:980px!important;min-width:0!important;
@@ -8542,9 +8418,8 @@ body.setup-mode #patientSetup #patientSetupForm .setup-team .setup-primary-line{
  body.setup-mode #patientSetup #patientSetupForm{gap:10px!important;}
  body.setup-mode #patientSetup #patientSetupForm .setup-team{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
 }
-</style>
 
-<style id="fetchvet-single-decimal-age">
+
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
  width:100%!important;max-width:100%!important;min-width:0!important;gap:0!important;
@@ -8556,23 +8431,13 @@ body.setup-mode #patientSetup .signalment-age .age-entry-single input{
  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
  box-sizing:border-box!important;
 }
-</style>
 
 
-
-
-
-
-
-
-<style id="fetchvet-age-entry-full-width-like-weight">
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields{display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;}
 body.setup-mode #patientSetup .signalment-age .age-entry-single{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;}
 body.setup-mode #patientSetup .signalment-age .age-entry-single input{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;text-align:left!important;}
-</style>
 
 
-<style id="fetchvet-species-toggle-position-structural-fix">
 /* Keep Mix/Purebred immediately to the left of the Species dropdown. */
 body.setup-mode #patientSetup .signalment-species{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -8602,10 +8467,8 @@ body.setup-mode #patientSetup .signalment-species .species-control-row select{
   flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
  }
 }
-</style>
 
 
-<style id="fetchvet-breed-toggle-belongs-to-breed">
 /* Species is only the species selector. Mix/Purebred belongs to Breed. */
 body.setup-mode #patientSetup .signalment-species{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -8644,10 +8507,8 @@ body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
   flex-basis:96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;
  }
 }
-</style>
 
 
-<style id="fetchvet-age-entry-wide-field">
 /* Give the Age entry the full patient-information row so the type box is longer. */
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
  grid-column:1 / -1!important;
@@ -8660,10 +8521,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-single input{
  width:100%!important;min-width:0!important;max-width:100%!important;
  box-sizing:border-box!important;
 }
-</style>
 
 
-<style id="fetchvet-age-input-match-weight-width">
 /* The Age text input fills the same usable field width as Current Weight. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"]{
  width:100%!important;min-width:0!important;
@@ -8688,10 +8547,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
  display:block!important;width:100%!important;min-width:0!important;
  max-width:none!important;box-sizing:border-box!important;
 }
-</style>
 
 
-<style id="fetchvet-age-field-match-weight-final">
 /* Keep Age in the same column width as Current Weight; fill that column completely. */
 body.setup-mode #patientSetup .setup-signalment-grid>.signalment-age{
  grid-column:auto!important;
@@ -8707,10 +8564,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-single input{
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields{
  display:flex!important;flex-direction:row!important;align-items:stretch!important;
 }
-</style>
 
 
-<style id="fetchvet-patient-name-row-symmetry">
 /* Keep Pet Name and Family Name on one balanced, even row. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  display:flex!important;flex-direction:column!important;
@@ -8735,11 +8590,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  margin:0!important;padding:0 12px!important;
  box-sizing:border-box!important;font:400 14px/1.2 Arial,Helvetica,sans-serif!important;
 }
-</style>
 
 
-
-<style id="fetchvet-patient-name-spacing-uniform-final">
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  display:flex!important;flex-direction:column!important;
  align-items:stretch!important;gap:10px!important;padding:12px!important;
@@ -8759,10 +8611,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  padding:0 12px!important;box-sizing:border-box!important;
  font:400 14px/1.2 Arial,Helvetica,sans-serif!important;
 }
-</style>
 
 
-<style id="fetchvet-patient-info-spacing-symmetry-final">
 /* One consistent spacing and control rhythm across patient information. */
 body.setup-mode #patientSetup .signalment-group-accordion>.signalment-group-body{
  display:flex!important;flex-direction:column!important;
@@ -8811,10 +8661,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
  height:44px!important;min-height:44px!important;max-height:44px!important;
  box-sizing:border-box!important;
 }
-</style>
 
 
-<style id="fetchvet-uniform-patient-info-layout-v2">
 /* Normalize every patient-information accordion to one consistent spacing and control system. */
 body.setup-mode #patientSetup .signalment-group-accordion>.signalment-group-body{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
@@ -8878,24 +8726,19 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="age"] .age
   
  }
 }
-</style>
 
 
-
-<style id="fetchvet-age-unit-and-value-dropdowns">
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects{display:flex!important;flex-wrap:nowrap!important;flex-direction:row!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects .age-unit-field{display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:4px!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;white-space:nowrap!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects input[name="ageYears"]{display:block!important;flex:0 0 auto!important;width:44px!important;min-width:0!important;max-width:44px!important;height:40px!important;min-height:40px!important;padding:0 6px!important;box-sizing:border-box!important;text-align:center!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects input[name="ageMonths"]{display:block!important;flex:0 0 auto!important;width:44px!important;min-width:0!important;max-width:44px!important;height:40px!important;min-height:40px!important;padding:0 6px!important;box-sizing:border-box!important;text-align:center!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields.age-estimate-selects .age-unit-field span{display:inline!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important;font-family:var(--fv-font-family)!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;}
-</style>
 
-<style id="fetchvet-first-last-name-labels">
+
 /* Keep the two identity fields prompt-only, with no captions above the inputs. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .name-field-label{display:none!important;}
-</style>
 
-<style id="fetchvet-admission-title-small-left-lowercase">
+
 body.setup-mode #patientSetup .setup-intro{
  width:100%!important;margin:0 0 12px!important;padding:0!important;text-align:left!important;
 }
@@ -8905,17 +8748,15 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  font-size:15px!important;line-height:1.3!important;font-weight:600!important;
  letter-spacing:0!important;
 }
-</style>
 
-<style id="fetchvet-identity-top-gap-fix">
+
 /* Remove excess space above First Name / Last Name in Patient Information. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  padding:12px!important;
  margin-top:0!important;
 }
-</style>
 
-<style id="fetchvet-admission-heading-final-override">
+
 body.setup-mode #patientSetup .setup-intro{
  display:block!important;width:100%!important;max-width:none!important;
  margin:0 0 10px!important;padding:0!important;text-align:left!important;
@@ -8932,9 +8773,8 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;color:transparent!important;
 }
-</style>
 
-<style id="fetchvet-remove-identity-divider-line">
+
 /* Keep the Patient Name accordion header visually connected to the name fields. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-summary{
  border:0!important;border-bottom:0!important;box-shadow:none!important;
@@ -8947,9 +8787,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body:after{
  content:none!important;display:none!important;border:0!important;
 }
-</style>
 
-<style id="fetchvet-match-patient-name-spacing-to-weight">
+
 /* Match the Patient Name accordion's interior spacing to Current Weight. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  padding:12px!important;margin:0!important;gap:10px!important;
@@ -8958,10 +8797,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
  margin:0!important;padding:0!important;gap:6px!important;
 }
-</style>
 
 
-<style id="fetchvet-admission-heading-and-clock-alignment">
 /* Match the Fetch wordmark: clean sans-serif with its cool purple-to-blue gradient. */
 body.setup-mode #patientSetup .setup-intro{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
@@ -8982,19 +8819,8 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format{
  display:flex!important;flex:0 0 auto!important;align-items:center!important;
  justify-content:flex-end!important;margin:0 0 0 auto!important;
 }
-</style>
 
 
-
-
-
-
-
-
-
-
-
-<style id="fetchvet-sex-toggle-lbkg-final-parity">
 /* Keep the Male/Female segmented toggle identical in size and styling to lb/kg. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-gender-toggle{
  display:inline-flex!important;flex:0 0 104px!important;
@@ -9021,29 +8847,21 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
  color:#51466c!important;font-weight:750!important;
  box-shadow:0 1px 3px rgba(92,85,140,.16),inset 0 0 0 1px rgba(255,255,255,.72)!important;
 }
-</style>
 
-<style id="fetchvet-admission-accordion-plus-minus-final">
+
 body.setup-mode #patientSetup details.signalment-group-accordion[open]>.signalment-group-summary .setup-accordion-mark:before,
 body.setup-mode #patientSetup details.setup-team-accordion[open]>.signalment-group-summary .setup-accordion-mark:before{content:"−"!important}
 body.setup-mode #patientSetup details.signalment-group-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before,
 body.setup-mode #patientSetup details.setup-team-accordion:not([open])>.signalment-group-summary .setup-accordion-mark:before{content:"+"!important}
-</style>
 
-<style id="fetchvet-code-status-unknown-checkbox">
+
 body.setup-mode #patientSetup .setup-cpr-field .setup-primary-line{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{display:inline-flex!important;align-items:center!important;gap:4px!important}
 body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0!important;padding:5px 8px!important;font:600 12px/1.2 Arial,Helvetica,sans-serif!important;color:#625271!important;white-space:nowrap!important}
 body.setup-mode #patientSetup .setup-cpr-field .cpr-unknown-option input{display:inline-block!important;width:16px!important;height:16px!important;min-height:16px!important;margin:0!important;accent-color:#9876c7!important}
 body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{opacity:.42!important;cursor:not-allowed!important}
-</style>
 
 
-
-
-
-
-<style id="fetchvet-age-sex-breed-uniform-layout">
 /* Age and Sex use the same control row geometry as Breed: 104px toggle + 8px gap + full-width field. */
 body.setup-mode #patientSetup .signalment-age{
  display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
@@ -9151,11 +8969,8 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select{
   grid-template-columns:96px minmax(0,1fr)!important;column-gap:6px!important;
  }
 }
-</style>
 
 
-
-<style id="fetchvet-remove-sex-inner-heading">
 /* Use the accordion title as the only Sex label; no duplicate inner "Sex *". */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .signalment-sex{
  grid-template-rows:40px!important;
@@ -9170,9 +8985,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="sex"] .sex-status-select-label{
  grid-column:2!important;grid-row:1!important;
 }
-</style>
 
-<style id="fetchvet-sex-label-hard-remove">
+
 /* Remove every inner Sex label source; retain the accordion's section heading. */
 html body.setup-mode #patientSetup .signalment-sex::before,
 html body.setup-mode #patientSetup .signalment-sex::after,
@@ -9184,9 +8998,8 @@ html body.setup-mode #patientSetup .signalment-sex label[for="sex"]{
 html body.setup-mode #patientSetup .signalment-sex{
  grid-template-rows:34px!important;
 }
-</style>
 
-<style id="fetchvet-color-markings-controls">
+
 body.setup-mode #patientSetup .patient-color-field select{
  display:block;width:100%;min-height:44px;height:44px;box-sizing:border-box;
  padding:10px 12px;border:1px solid #e1d6eb;border-radius:9px;
@@ -9202,13 +9015,8 @@ body.setup-mode #patientSetup .patient-markings-check input{
 }
 body.setup-mode #patientSetup .patient-markings-description{margin-top:10px;}
 body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important;}
-</style>
 
 
-
-
-
-<style id="fetchvet-special-markings-control">
 body.setup-mode #patientSetup .patient-special-markings-option{
  display:inline-flex!important;align-items:center!important;gap:5px!important;
  margin:12px 0 0 2px!important;padding:0!important;
@@ -9226,11 +9034,10 @@ body.setup-mode #patientSetup .patient-markings-description textarea{
  background:#fff;color:#51466c;font:14px Arial,Helvetica,sans-serif;resize:vertical;
 }
 body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none!important;}
-</style>
 
 
-<style id="fetchvet-species-colorways-v1">
 /* Species colorways: change visual accents only; preserve clinical status colors and form geometry. */
+
 </style>
 
 
@@ -9262,7 +9069,8 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 
 
 
-<style id="fetchvet-admission-contact-team-refresh">
+<style>
+
 /* Match the nested Patient Status subsections to the established accordion headers. */
 body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
@@ -9306,6 +9114,7 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
  body.setup-mode #patientSetup .family-address-bottom{grid-template-columns:minmax(0,1fr) 66px 78px!important;gap:5px!important}
  body.setup-mode #patientSetup .family-contact-grid{column-gap:7px!important}
 }
+
 </style>
 <script id="fetchvet-admission-defaults-and-family-team-refresh">
 (()=>{
@@ -9602,16 +9411,16 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
 })();
 </script>
 
-<style id="fetchvet-reproductive-label-capitalization">
+<style>
+
 /* Keep reproductive choices in title-style capitalization despite legacy lowercase rules. */
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button,
 body.setup-mode #patientSetup .signalment-sex .sex-status-select,
 body.setup-mode #patientSetup .signalment-sex .sex-status-select option{
  text-transform:capitalize!important;
 }
-</style>
 
-<style id="fetchvet-family-contact-uniform-accordions">
+
 body.setup-mode #patientSetup .family-contact-grid>.family-contact-subsection{grid-column:1/-1!important;display:block!important;min-width:0!important;margin:0!important;border:1px solid #e2d8eb!important;border-radius:10px!important;background:#fff!important;overflow:hidden!important}
 body.setup-mode #patientSetup .family-contact-grid>.family-contact-subsection>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;padding:10px 12px!important;list-style:none!important;cursor:pointer!important;color:#51466c!important;font:600 13px Arial,Helvetica,sans-serif!important;background:#f7f4fa!important}
 body.setup-mode #patientSetup .family-contact-grid>.family-contact-subsection>summary::-webkit-details-marker{display:none!important}
@@ -9625,17 +9434,15 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-add-button
 body.setup-mode #patientSetup .family-contact-address-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 body.setup-mode #patientSetup .family-contact-address-fields .family-street{grid-column:1/-1!important}
 body.setup-mode #patientSetup .family-contact-address-fields .family-address-bottom{grid-column:1/-1!important}
-</style>
 
-<style id="fetchvet-family-contact-plus-and-single-column">
+
 body.setup-mode #patientSetup .family-contact-grid>.family-contact-subsection{grid-column:1/-1!important;width:100%!important}
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list,
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-row input{display:block!important;width:100%!important;grid-column:1/-1!important}
 body.setup-mode #patientSetup .family-contact-subsection-body .family-add-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin-top:8px!important;font-size:22px!important;line-height:1!important}
-</style>
 
-<style id="patient-status-accordion-match">
+
 /* Match Patient Status subsection headers to the Patient Information accordion headers. */
 body.setup-mode #patientSetup .setup-admission-card .status-subsection{
  border:1px solid #e5ddec!important;border-radius:12px!important;background:rgba(255,255,255,.78)!important;
@@ -9650,9 +9457,8 @@ body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary{
  letter-spacing:.045em!important;text-transform:uppercase!important;
 }
 body.setup-mode #patientSetup .setup-admission-card .status-subsection>summary::-webkit-details-marker{display:none!important}
-</style>
 
-<style id="family-primary-client-id-layout">
+
 body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{
  grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
  align-items:end!important;gap:10px!important;width:100%!important;min-width:0!important;
@@ -9667,9 +9473,8 @@ body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field
  width:100%!important;min-width:0!important;
 }
 @media(max-width:360px){body.setup-mode #patientSetup .family-contact-grid>.family-primary-client-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
-</style>
 
-<style id="fetchvet-location-dropdown-visibility-fix">
+
 /* Location uses the exact Patient Status accordion pattern used by Code Status. */
 body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field{
  display:block!important;width:100%!important;
@@ -9688,18 +9493,16 @@ body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admis
 body.setup-mode #patientSetup .setup-admission-card .location-field .setup-admission-select select{
  display:block!important;width:100%!important;max-width:none!important;min-height:46px!important;box-sizing:border-box!important;
 }
-</style>
 
-<style id="fetchvet-location-title-case">
+
 /* Keep Location's placeholder and option labels in title case despite the global lowercase select rule. */
 body.setup-mode #patientSetup select[name="admissionType"],
 body.setup-mode #patientSetup select[name="admissionType"] option{
  text-transform:capitalize!important;
  -webkit-text-transform:capitalize!important;
 }
-</style>
 
-<style id="patient-status-dropdown-style">
+
 body.setup-mode #patientSetup .patient-status-final{display:grid!important;grid-template-columns:max-content minmax(88px,.8fr) max-content minmax(132px,1.2fr)!important;direction:ltr!important;align-items:center!important;justify-content:stretch!important;gap:6px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;margin:14px 0 2px;padding:0;border:0;background:transparent}
 body.setup-mode #patientSetup .patient-status-final-label{display:inline-block!important;grid-column:1!important;margin:0!important;font-size:10px!important;font-weight:750!important;letter-spacing:.04em!important;color:#51466c!important;white-space:nowrap!important}
 body.setup-mode #patientSetup .patient-status-select-wrap{display:block!important;grid-column:2!important;width:100%!important;min-width:0!important;margin:0!important}
@@ -9709,8 +9512,8 @@ body.setup-mode #patientSetup select[name="waitingReason"]{grid-column:4!importa
 body.setup-mode #patientSetup .patient-status-final select{display:block!important;width:100%!important;min-width:0!important;min-height:38px!important;box-sizing:border-box!important;border:1px solid #d7c9e8!important;border-radius:10px!important;padding:0 24px 0 9px!important;background:linear-gradient(110deg,#fff 0%,#faf7ff 100%)!important;color:#51466c!important;font:inherit!important;font-size:12px!important;font-weight:650!important}
 body.setup-mode #patientSetup select[name="waitingReason"]{font-size:12px!important;letter-spacing:0!important}
 body.setup-mode #patientSetup .patient-waiting-reason-wrap[hidden]{display:none!important}
-</style>
-<style id="cageside-step1-uniform-cards">
+
+
 /* 1. Page & Main Form Container */
 body.setup-mode {
   background: #f5f7fb !important;
@@ -9858,8 +9661,8 @@ body.setup-mode #patientSetup summary .setup-nested-mark {
   color: #6f4d91 !important;
   font: 400 16px/1 Arial, Helvetica, sans-serif !important;
 }
-</style>
-<style id="cageside-step2-uniform-inputs">
+
+
 /* 1. Consistent 44px Touch Inputs & Dropdowns Across All 4 Cards */
 body.setup-mode #patientSetup input[type="text"],
 body.setup-mode #patientSetup input[type="number"],
@@ -9976,8 +9779,8 @@ body.setup-mode #patientSetup input[type="checkbox"] {
   min-height: 17px !important;
   accent-color: #9299eb !important;
 }
-</style>
-<style id="cageside-step2b-fixes">
+
+
 /* The time-format control belongs inside VITALS, never in the care-plan title bar. */
 body.setup-mode #patientSetup .treatment-vitals-section > .cageside-time-format-slot {
   display: flex !important;
@@ -10026,9 +9829,8 @@ body.setup-mode #patientSetup .setup-admission-card details.status-subsection {
   margin: 0 !important;
   box-sizing: border-box !important;
 }
-</style>
 
-<style id="cageside-care-plan-exact-parity">
+
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
   padding: 14px !important;
   margin: 0 !important;
@@ -10049,10 +9851,8 @@ body.setup-mode #patientSetup details.setup-treatments-card details.treatment-su
   margin: 0 !important;
   box-sizing: border-box !important;
 }
-</style>
 
 
-<style id="fetchvet-care-plan-nested-box-width-parity">
 /* Use the same 22px right inset as the approved PATIENT NAME accordion.
    The diagnostics groups stay inside their own card instead of overflowing it. */
 body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card > .setup-accordion-body {
@@ -10099,10 +9899,8 @@ body.setup-mode #patientSetup #patientSetupForm > details.setup-treatments-card 
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
-</style>
 
 
-<style id="fetchvet-patient-id-client-family-sections">
 body.setup-mode #patientSetup .setup-signalment-grid>.patient-extra-accordion{
  display:block!important;grid-column:1 / -1!important;width:100%!important;min-width:0!important;
  margin:0!important;border:1px solid #e5ddec!important;border-radius:12px!important;
@@ -10135,9 +9933,8 @@ body.setup-mode #patientSetup .patient-extra-accordion .signalment-client-id inp
 body.setup-mode #patientSetup .patient-extra-accordion .patient-client-field-label{
  color:#625271!important;font:600 12px Arial,Helvetica,sans-serif!important;
 }
-</style>
 
-<style id="fetchvet-color-accordion-final">
+
 /* COLOR uses the same admission accordion shell and header as every other patient section. */
 body.setup-mode #patientSetup .patient-color-accordion{box-sizing:border-box!important;margin:0!important;}
 body.setup-mode #patientSetup .patient-color-body{display:flex!important;flex-direction:column!important;gap:10px!important;padding:12px!important;min-width:0!important;}
@@ -10170,10 +9967,8 @@ body.setup-mode #patientSetup .patient-color-other-wrap input[name="coatColorOth
 }
 body.setup-mode #patientSetup .patient-color-other-wrap input[name="coatColorOther"]::placeholder{
  text-align:left!important;opacity:1!important;
-}</style>
+}
 
-
-<style id="fetchvet-color-accordion-parity-final">
 /* Match COLOR's outer shell and header exactly to the other admission accordions. */
 body.setup-mode #patientSetup .setup-signalment-grid>.patient-color-accordion{
  display:block!important;grid-column:1 / -1!important;width:100%!important;min-width:0!important;
@@ -10192,9 +9987,8 @@ body.setup-mode #patientSetup .patient-color-accordion>.patient-color-title{
 body.setup-mode #patientSetup .patient-color-accordion>.patient-color-title::-webkit-details-marker{display:none!important}
 body.setup-mode #patientSetup .patient-color-accordion:not([open])>.patient-color-body{display:none!important}
 body.setup-mode #patientSetup .patient-color-accordion[open]>.patient-color-body{display:flex!important}
-</style>
 
-<style id="fetchvet-species-breed-color-select-repair">
+
 /* Keep Species, Breed and Color controls visibly available in admission order. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="species"],
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="breed"],
@@ -10213,20 +10007,16 @@ body.setup-mode #patientSetup .patient-color-field select[name="coatColor"]{disp
 body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:none!important;}
 body.setup-mode #patientSetup .patient-color-accordion{margin-top:0!important;}
 body.setup-mode #patientSetup .patient-color-field{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
-</style>
 
 
-<style id="fetchvet-special-markings-hidden-state-fix">
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description:not([hidden]){display:grid!important;visibility:visible!important}
-</style>
 
-<style id="fetchvet-markings-description-full-width">
+
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description{display:grid!important;grid-column:1 / -1!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;}
 body.setup-mode #patientSetup .patient-color-accordion .patient-markings-description textarea{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
-</style>
 
-<style id="fetchvet-reproductive-label-capitalization-final">
+
 /* Override the later global lowercase rule on reproductive controls. Source labels are already title-cased. */
 body.setup-mode #patientSetup .signalment-sex .sex-gender-toggle button,
 body.setup-mode #patientSetup .signalment-sex .sex-status-select,
@@ -10234,66 +10024,59 @@ body.setup-mode #patientSetup .signalment-sex .sex-status-select option {
   text-transform: none !important;
   -webkit-text-transform: none !important;
 }
-</style>
 
-<style id="fetchvet-age-placeholder-capitalization-final">
+
 body.setup-mode #patientSetup select[name="ageYears"],
 body.setup-mode #patientSetup select[name="ageYears"] option:first-child {
   text-transform: none !important;
 }
-</style>
 
-<style id="fetchvet-species-color-prompt-capitals">
+
 body.setup-mode #patientSetup select[name="species"],
 body.setup-mode #patientSetup select[name="species"] option,
 body.setup-mode #patientSetup select[name="coatColor"],
 body.setup-mode #patientSetup select[name="coatColor"] option { text-transform:none!important; -webkit-text-transform:none!important; }
-</style>
 
-<style id="fetchvet-reproductive-status-prompt-capital">
+
 body.setup-mode #patientSetup .signalment-sex .sex-status-select,
 body.setup-mode #patientSetup .signalment-sex .sex-status-select option { text-transform:none!important; -webkit-text-transform:none!important; }
-</style>
 
-<style id="fetchvet-breed-prompt-capital">
+
 body.setup-mode #patientSetup select[name="breed"],
 body.setup-mode #patientSetup select[name="breed"] option { text-transform:none!important; -webkit-text-transform:none!important; }
+
 </style>
 
 <!-- fetchvet-special-markings-capitalization-fix -->
-<style id="fetchvet-special-markings-capitalization-fix">
+<style>
+
 body.setup-mode #patientSetup .patient-special-markings-option,
 body.setup-mode #patientSetup .patient-special-markings-option span {
   text-transform: none !important;
 }
-</style>
 
-<style id="fetchvet-breed-toggle-capitalization">
+
 body.setup-mode #patientSetup [data-breed-type="mix"],
 body.setup-mode #patientSetup [data-breed-type="purebred"] { text-transform: none !important; }
-</style>
 
-<style id="fetchvet-breed-toggle-capitalization-final">
+
 html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button[data-breed-type="mix"],
 html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button[data-breed-type="purebred"] {
   text-transform: capitalize !important;
 }
-</style>
 
-<style id="fetchvet-family-multiple-contacts">
+
 body.setup-mode #patientSetup .family-contact-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
 body.setup-mode #patientSetup .family-contact-entry{min-width:0;width:100%;padding:10px;border:1px solid #e6deed;border-radius:12px;background:#fff}
 body.setup-mode #patientSetup .family-contact-entry-title{font:600 13px Arial,Helvetica,sans-serif;color:#675579;margin:0 0 8px}
 body.setup-mode #patientSetup .family-primary-row[hidden]{display:none!important}
 body.setup-mode #patientSetup .family-add-contact-button{display:flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;margin:10px auto 0!important;font-size:22px!important;line-height:1!important}
-</style>
 
-<style id="fetchvet-family-remove-contact">
+
 body.setup-mode #patientSetup .family-remove-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:10px 0 0;padding:6px 12px;border:1px solid #e5dce9;border-radius:9px;background:#fff;color:#765f82;font:600 12px Arial,Helvetica,sans-serif;cursor:pointer}
 body.setup-mode #patientSetup .family-remove-contact-button[hidden]{display:none!important}
-</style>
 
-<style id="fetchvet-family-phone-email-format">
+
 body.setup-mode #patientSetup .family-phone-row{grid-template-columns:minmax(0,1fr)!important}
 body.setup-mode #patientSetup .family-phone-row input{text-align:left!important;letter-spacing:.4px!important}
 body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(105px,.9fr)!important;gap:5px!important}
@@ -10302,17 +10085,15 @@ body.setup-mode #patientSetup .family-email-row input,
 body.setup-mode #patientSetup .family-email-row select{min-width:0!important;width:100%!important}
 body.setup-mode #patientSetup .family-email-row input[hidden]{display:none!important}
 @media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
-</style>
 
-<style id="fetchvet-family-phone-email-format-fix">
+
 body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(105px,.9fr)!important;gap:5px!important}
 body.setup-mode #patientSetup .family-email-row .family-email-at{align-self:center;color:#625271;font:700 15px Arial,sans-serif}
 body.setup-mode #patientSetup .family-email-row .family-email-custom{grid-column:1/-1!important}
 body.setup-mode #patientSetup .family-email-row .family-email-custom[hidden]{display:none!important}
 @media(max-width:390px){body.setup-mode #patientSetup .family-email-row{grid-template-columns:minmax(0,1fr) auto minmax(95px,.85fr)!important;gap:4px!important}}
-</style>
 
-<style id="fetchvet-family-remove-x-alignment">
+
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row{
  display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important
 }
@@ -10331,8 +10112,8 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-lis
  display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#806a91!important;font:16px Arial,sans-serif!important;line-height:1!important
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-remove-button:active{background:#f1eaf5!important;border-radius:50%!important}
-</style>
-<style id="fetchvet-email-domain-inline-fix">
+
+
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row.family-email-row{
  display:grid!important;grid-template-columns:minmax(0,1fr) 28px!important;align-items:center!important;gap:5px!important;width:100%!important
 }
@@ -10347,13 +10128,11 @@ body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-lis
 }
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields select[hidden],
 body.setup-mode #patientSetup .family-contact-subsection-body .family-repeat-list .family-repeat-row>.family-email-fields input[hidden]{display:none!important}
-</style>
 
-<style id="fetchvet-location-placeholder-case-final">
+
 body.setup-mode #patientSetup select[name="admissionType"] option[value=""]{text-transform:none!important;-webkit-text-transform:none!important;}
-</style>
 
-<style id="fetchvet-care-team-accordion-cleanup">
+
 body.setup-mode #patientSetup .setup-team-card .setup-team{
  display:flex!important;flex-direction:column!important;gap:10px!important;
  width:100%!important;max-width:100%!important;min-width:0!important;
@@ -10384,10 +10163,8 @@ body.setup-mode #patientSetup .setup-team-card .care-team-subsection .team-selec
 body.setup-mode #patientSetup .setup-team-card .care-team-subsection .team-role-row{
  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:9px!important;width:100%!important;
 }
-</style>
 
 
-<style id="fetchvet-final-toggle-consistency">
 /* Bring the sex and breed selectors into the same shared toggle system. */
 body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle){
  display:inline-flex!important;align-items:center!important;gap:2px!important;
@@ -10406,9 +10183,8 @@ body.setup-mode #patientSetup :is(.sex-gender-toggle,.breed-type-toggle) button.
  background:var(--cs-toggle-active)!important;color:var(--cs-toggle-ink)!important;
  font-weight:750!important;box-shadow:inset 0 0 0 1px rgba(166,155,218,.22)!important;
 }
-</style>
 
-<style id="fetchvet-care-plan-spacing-parity-final">
+
 /* Use the same 12px content inset and border-box sizing as Patient Name and Care Team. */
 body.setup-mode #patientSetup details.setup-treatments-card > .setup-accordion-body {
   padding: 12px;
@@ -10454,9 +10230,8 @@ html body #patientSetup .treatment-vitals-section > .treatment-subhead {
   letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
 }
-</style>
 
-<style id="fetchvet-patient-name-stacked-final">
+
 /* Only the PATIENT NAME layout changes here. Preserve native sizing everywhere else. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] > .signalment-group-body{
  display:flex!important;
@@ -10488,9 +10263,8 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  box-sizing:border-box!important;
 }
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .name-field-label{display:none!important;}
-</style>
 
-<style id="fetchvet-dob-box-dimensions-match-estimate">
+
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{
  display:flex!important;flex:0 0 44px!important;flex-direction:column!important;align-items:stretch!important;
  width:44px!important;min-width:44px!important;max-width:44px!important;margin:0!important;
@@ -10503,8 +10277,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobYear"]{
  box-sizing:border-box!important;text-align:center!important;line-height:normal!important;
  appearance:textfield!important;-webkit-appearance:none!important;
 }
-</style>
-<style id="fetchvet-dob-mm-dd-yy-layout">
+
+
 body.setup-mode #patientSetup .signalment-age .dob-fields{
  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
  flex-wrap:wrap!important;gap:5px!important;width:100%!important;min-width:0!important;
@@ -10523,9 +10297,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{
  color:#625271!important;font:14px/1 Arial,Helvetica,sans-serif!important;
 }
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{flex:1 0 100%!important;width:100%!important;}
-</style>
 
-<style id="fetchvet-dob-final-format">
+
 /* DOB is a compact numeric date row: MM / DD / YY. */
 body.setup-mode #patientSetup .signalment-age .dob-fields{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:5px!important;width:100%!important;min-width:0!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{display:flex!important;flex:0 0 44px!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:44px!important;min-width:44px!important;max-width:44px!important;margin:0!important;padding:0!important;}
@@ -10534,9 +10307,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input[
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input[name="dobDay"],
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input[name="dobYear"]{display:block!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 2px!important;box-sizing:border-box!important;text-align:center!important;font-variant-numeric:tabular-nums!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{display:block!important;flex:0 0 8px!important;width:8px!important;text-align:center!important;color:#625271!important;font:14px/1 Arial,Helvetica,sans-serif!important;}
-</style>
 
-<style id="fetchvet-age-dob-cleanup">
+
 body.setup-mode #patientSetup .signalment-age input[name="ageEstimateValue"]::placeholder{color:#8f849b!important;opacity:1!important;letter-spacing:.04em!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;min-width:0!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field{flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
@@ -10544,9 +10316,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{flex:0 0 16px!important;width:16px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#625271!important;font:14px/1 Arial,Helvetica,sans-serif!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{flex:1 0 100%!important;width:100%!important;}
 @media(max-width:380px){body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field,body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{flex-basis:40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;}body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{flex-basis:12px!important;width:12px!important;}}
-</style>
 
-<style id="fetchvet-dob-and-estimate-final-alignment">
+
 /* Keep the age mode control fixed on the left; align DOB fields and estimate unit/value beside it. */
 body.setup-mode #patientSetup .signalment-age .age-entry-row .dob-fields{
  display:grid!important;
@@ -10623,10 +10394,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{gap:5px!important}
  body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select{padding-left:5px!important;padding-right:16px!important;font-size:11px!important}
 }
-</style>
 
 
-<style id="fetchvet-age-native-select-visible-final">
 /* Visible native selector: abbreviated closed state, full labels in the phone picker. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker{
  display:block!important;position:relative!important;flex:1 1 0!important;
@@ -10648,10 +10417,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  background:#fff!important;color:#35283d!important;
  font:inherit!important;font-size:14px!important;
 }
-</style>
 
 
-<style id="fetchvet-age-abbreviation-overlay">
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker{position:relative!important;}
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
  color:transparent!important;position:relative!important;z-index:1!important;
@@ -10665,6 +10432,7 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  color:#35283d!important;font:inherit!important;font-size:14px!important;
  line-height:1!important;pointer-events:none!important;
 }
+
 </style>
 <script id="fetchvet-age-unit-abbreviation-sync">
 (()=>{const root=document.querySelector('#patientSetup');if(!root)return;
@@ -10677,7 +10445,8 @@ select.addEventListener('change',sync);sync();
 </script>
 
 
-<style id="fetchvet-belongings-patient-info-plus-control">
+<style>
+
 /* Use the same real accordion mark as Patient ID, not a separate pseudo-element imitation. */
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary{
  display:flex!important;align-items:center!important;justify-content:space-between!important;
@@ -10687,11 +10456,8 @@ body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection
 }
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::-webkit-details-marker{display:none!important}
 body.setup-mode #patientSetup .setup-patient-info-card details.status-subsection[data-moved-to-patient-info="1"]>summary::after{content:none!important;display:none!important}
-</style>
 
 
-
-<style id="fetchvet-age-unit-light-border">
 /* Keep the age unit picker border as light as the other patient selectors. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]{
  border:1px solid #e1d6eb!important;border-radius:9px!important;
@@ -10701,11 +10467,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects select[name="ageEstimateUnit"]:focus-visible{
  border-color:#e1d6eb!important;outline:0!important;box-shadow:none!important;
 }
-</style>
 
 
-
-<style id="fetchvet-age-scroller-and-breed-toggle-weight-parity">
 /* Match the age native picker to the reproductive-status picker without a dark native outline. */
 html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker select[name="ageEstimateUnit"]{
  border:1px solid #e1d6eb!important;
@@ -10724,12 +10487,8 @@ html body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-est
  box-shadow:none!important;
 }
 
-</style>
 
 
-
-
-<style id="fetchvet-progress-update-native-select">
 body.setup-mode #patientSetup .progress-update-select-wrap{display:block!important;width:100%!important;min-width:0!important;margin:0!important}
 body.setup-mode #patientSetup .progress-update-subsection select[name="progressUpdate"]{
  display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;
@@ -10740,9 +10499,8 @@ body.setup-mode #patientSetup .progress-update-subsection select[name="progressU
  background:#fff!important;color:#51466c!important;
  font:inherit!important;font-size:12px!important;font-weight:650!important;
 }
-</style>
 
-<style id="fetchvet-age-mode-dropdown-final">
+
 /* Age mode matches the native phone menu used by Progress Update. */
 body.setup-mode #patientSetup .signalment-age{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-width:0!important;}
 body.setup-mode #patientSetup .signalment-age .age-mode-select-wrap{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;}
@@ -10758,10 +10516,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields .dob-unit-field input{
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-separator{display:block!important;text-align:center!important;color:#625271!important;}
 body.setup-mode #patientSetup .signalment-age .dob-fields .dob-age-result{grid-column:1/-1!important;font-size:11px!important;color:#625271!important;}
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;}
-</style>
 
 
-<style id="fetchvet-weight-input-left-toggle-right">
 /* Weight row: keep the amount entry on the left and unit selector on the right. */
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="weight"] .setup-weight-control,
 body.setup-mode #patientSetup .signalment-weight .setup-weight-control{
@@ -10784,10 +10540,8 @@ body.setup-mode #patientSetup .signalment-weight .weight-unit-row .setup-role-to
  display:flex!important;flex:0 0 104px!important;width:104px!important;
  min-width:104px!important;max-width:104px!important;
 }
-</style>
 
 
-<style id="fetchvet-age-dob-visibility-and-sex-scrollers">
 /* Keep the unselected age mode empty; the unused input row must never occupy space. */
 html body.setup-mode #patientSetup .signalment-age .estimated-age-fields[hidden],
 html body.setup-mode #patientSetup .signalment-age .dob-fields[hidden]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;}
@@ -10798,9 +10552,8 @@ html body.setup-mode #patientSetup .signalment-sex .sex-status-select-wrap{displ
 html body.setup-mode #patientSetup .signalment-sex .sex-status-select-wrap[hidden]{display:none!important;}
 html body.setup-mode #patientSetup .signalment-sex .sex-gender-select,
 html body.setup-mode #patientSetup .signalment-sex .sex-status-select{display:block!important;appearance:auto!important;-webkit-appearance:menulist!important;width:100%!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;box-sizing:border-box!important;padding:0 8px!important;margin:0!important;border:1px solid #d7c9e8!important;border-radius:10px!important;background:#fff!important;color:#51466c!important;font:inherit!important;font-size:12px!important;font-weight:650!important;}
-</style>
 
-<style id="fetchvet-patient-status-secondary-menu-width-fix">
+
 /* The card's direct-child inset is 14px on each side. Keep each nested status
    accordion inside that inset instead of letting width:100% add 28px overflow. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection{
@@ -10823,10 +10576,12 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > d
 html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > details.status-subsection > .status-subsection-body{
  overflow:hidden!important;
 }
+
 </style>
 </body>
 
-<style id="fetchvet-estimated-age-control-fit">
+<style>
+
 /* Keep both estimate controls comfortably sized while staying inside the age row. */
 body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
   display:flex!important;
@@ -10868,10 +10623,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
   body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields input[name="ageEstimateValue"]{min-width:70px!important;}
   body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{flex-basis:60px!important;width:60px!important;min-width:60px!important;max-width:60px!important;padding-left:5px!important;padding-right:16px!important;}
 }
-</style>
 
 
-<style id="fetchvet-age-unit-single-native-scroller">
 /* One native mobile picker. Show only the abbreviated value when closed. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker{
  display:block!important;position:relative!important;flex:1 1 0!important;
@@ -10905,6 +10658,7 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;font-weight:400!important;
  line-height:1!important;pointer-events:none!important;
 }
+
 </style>
 
 <script id="fetchvet-move-belongings-into-patient-information">
@@ -10944,7 +10698,8 @@ ve();
 
 
 
-<style id="fetchvet-universal-menu-option-standard">
+<style>
+
 /* Uniform typography for native and custom menu choices. */
 body.setup-mode #patientSetup select option,
 body.setup-mode #patientSetup [role="option"],
@@ -10961,10 +10716,8 @@ body.setup-mode #patientSetup .diagnostic-multi-dropdown label {
   text-indent: 0 !important;
   text-decoration: none !important;
 }
-</style>
 
 
-<style id="fetchvet-universal-placeholder-standard">
 /* Apply the same typography and alignment standard to every visible placeholder. */
 body.setup-mode #patientSetup input::placeholder,
 body.setup-mode #patientSetup textarea::placeholder,
@@ -10979,11 +10732,13 @@ body.setup-mode #patientSetup [contenteditable="true"][data-placeholder]::before
   text-indent: 0 !important;
   text-decoration: none !important;
 }
+
 </style>
 </html>
 
 
-<style id="fetchvet-estimated-age-control-width">
+<style>
+
 /* Keep the estimate value and years/months/days selector compact inside the age section. */
 body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fields{
   width:180px!important;
@@ -11005,9 +10760,8 @@ body.setup-mode #patientSetup .signalment-age .age-entry-row .estimated-age-fiel
     flex-basis:160px!important;
   }
 }
-</style>
 
-<style id="fetchvet-estimated-age-single-unit-control">
+
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[type="hidden"]{display:none!important;}
 body.setup-mode #patientSetup .age-entry-row .estimated-age-fields{
  display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:5px!important;
@@ -11031,14 +10785,11 @@ body.setup-mode #patientSetup .age-entry-row .estimated-age-fields input[name="a
  body.setup-mode #patientSetup .age-entry-row .estimated-age-fields{gap:5px!important;}
  body.setup-mode #patientSetup .age-entry-row .estimated-age-fields select[name="ageEstimateUnit"]{font-size:11px!important;padding-left:5px!important;padding-right:16px!important;}
 }
-</style>
 
-<style id="fetchvet-hide-dob-age-result">
+
 body.setup-mode #patientSetup .signalment-age .dob-age-result{display:none!important;}
-</style>
 
 
-<style id="fetchvet-age-controls-fit-margins-final">
 /* Keep both age controls comfortably sized while containing the pair inside the card margins. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects{
   display:flex!important;
@@ -11086,10 +10837,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
     max-width:128px!important;
   }
 }
-</style>
 
 
-<style id="fetchvet-age-controls-width-balance">
 /* Preserve the approved outer margins, height, and gap; give more of the row to the age value. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects{
   display:flex!important;
@@ -11130,9 +10879,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
     max-width:80px!important;
   }
 }
-</style>
 
-<style id="fetchvet-age-unit-picker-equal-controls">
+
 /* Equal-size age value and unit controls; preserve the established row gap and card margins. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects{
  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;
@@ -11165,9 +10913,8 @@ body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate
  text-align:left!important;font:inherit!important;font-size:14px!important;
 }
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-menu button[aria-selected="true"]{background:#eee8f1!important;}
-</style>
 
-<style id="fetchvet-estimate-height-and-dob-width-only">
+
 /* Match estimated-age controls to the existing 40px DOB inputs. */
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects input[name="ageEstimateValue"],
 body.setup-mode #patientSetup .signalment-age .estimated-age-fields.age-estimate-selects .age-unit-picker,
@@ -11192,10 +10939,8 @@ body.setup-mode #patientSetup .signalment-age .dob-fields input[name="dobYear"]{
  min-width:46px!important;
  max-width:46px!important;
 }
-</style>
 
 
-<style id="fetchvet-patient-controls-centered-parity">
 /* Center the four patient selectors in their available card width and use one shared control geometry. */
 body.setup-mode #patientSetup .signalment-weight,
 body.setup-mode #patientSetup .signalment-age,
@@ -11296,10 +11041,8 @@ body.setup-mode #patientSetup .signalment-breed .breed-type-toggle button{
  flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;height:26px!important;min-height:26px!important;max-height:26px!important;
  margin:0!important;padding:0 4px!important;border:0!important;border-radius:999px!important;
 }
-</style>
 
 
-<style id="fetchvet-admission-heading-theme-final">
 /* The admission title shares the section-header type and charcoal-gray color, at a slightly larger size. */
 body.setup-mode #patientSetup .setup-intro #setupHeading,
 body.setup-mode #patientSetup .setup-intro .setup-title{
@@ -11309,9 +11052,8 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  color:#3f4246!important;-webkit-text-fill-color:#3f4246!important;
  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
 }
-</style>
 
-<style id="fetchvet-repro-and-breed-authoritative-layout">
+
 /* Final layout authority: reproductive status and breed are dependent native dropdowns. */
 html body.setup-mode #patientSetup .signalment-sex{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
@@ -11354,9 +11096,8 @@ html body.setup-mode #patientSetup .signalment-breed .breed-control-row select{
 }
 html body.setup-mode #patientSetup .signalment-breed .breed-control-row select[hidden]{display:none!important;}
 html body.setup-mode #patientSetup .signalment-breed .breed-type-toggle{display:none!important;}
-</style>
 
-<style id="fetchvet-status-and-age-placeholder-final">
+
 /* Patient Status: let the admission card's own inner padding define the inset.
    The previous calc-width plus side margins added a second inset and destabilized
    the right edge of the nested accordions. */
@@ -11448,4 +11189,5 @@ html body.setup-mode #patientSetup .signalment-age .dob-fields input::placeholde
   opacity:1!important;
   letter-spacing:normal!important;
 }
+
 </style>
