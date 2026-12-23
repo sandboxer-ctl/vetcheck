@@ -1712,7 +1712,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">GO FETCH</button></div>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">GO <span class="setup-primary-fetch brand-fetch">FETCH</span></button></div>
  </form>
 </section>
 </main>
@@ -10024,4 +10024,21 @@ html body .cageside-toolbar.setup-toolbar {
   padding-left: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
   padding-right: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
 }
+</style>
+
+<style id="fetchvet-go-fetch-brand-match">
+/* Match only FETCH in the GO FETCH action to the fetch wordmark. */
+body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
+ display:inline-block!important;
+ font-family:"Cooper Black",Georgia,serif!important;
+ font-size:27px!important;
+ font-weight:900!important;
+ letter-spacing:-1.15px!important;
+ line-height:1!important;
+ background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+ vertical-align:baseline!important;
+}
+@media(max-width:480px){body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}}
 </style>
