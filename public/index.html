@@ -2770,6 +2770,7 @@ document.addEventListener('click',e=>{
    details.append(summary,body);section.replaceWith(details);
   });
   wrapCard(treatments,false);
+ }
  form.querySelectorAll('.fluid-order-block').forEach(block=>{
   const head=block.querySelector(':scope > .fluid-order-title');if(!head||block.tagName==='DETAILS')return;
   const summary=document.createElement('summary');summary.className='fluid-order-summary';
