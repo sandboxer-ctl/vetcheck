@@ -10426,11 +10426,10 @@ html body .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
 
 
 <style id="fetchvet-remove-clock-format-toggle">
-/* Remove the 12h/24h format controls while retaining the existing 12-hour default. */
-body.setup-mode #patientSetup .cageside-time-format,
-body.setup-mode #patientSetup .time-format-switch,
-body.setup-mode #patientSetup .vitals-format-row,
-body.setup-mode #patientSetup .cageside-time-format-slot {
+/* These controls are created dynamically by multiple legacy time-picker scripts. Hide the actual generated control classes globally. */
+.cageside-time-format,
+.time-format-switch,
+.vitals-format-row {
   display: none !important;
 }
 </style>
