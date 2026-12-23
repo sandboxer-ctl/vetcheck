@@ -50,7 +50,7 @@ body{background:#fff}
 }
 
 /* Cageside UI revision styles */
-/* Compact branded header and blank, selectable treatment cells */
+/* Compact branded header and blank, selectable patient cells */
 
 /* Remove the legacy text header and workspace tabs so the compact brand bar is the only header. */
 .shell>.top,.shell>.app-nav{display:none!important}
@@ -408,8 +408,7 @@ body.setup-mode #patientSetup .dob-question-row .dob-toggle{
 }
 .brand-fetch,
 .cageside-toolbar .cageside-logo .brand-fetch,
-#homePage .home-brand .brand-fetch,
-.treatments-brand .brand-fetch{
+#homePage .home-brand .brand-fetch{
  background:linear-gradient(105deg,#b88be9 0%,#a99be9 28%,#929feb 56%,#79b9ed 82%,#70c9ec 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;
@@ -1066,38 +1065,6 @@ body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!im
 
 
 
-<style id="cageside-treatments-styles">
-#treatmentsPage{display:none;position:fixed;inset:0;z-index:2100;overflow:auto;background:#f9f7fb;color:#362546;padding:calc(10px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
-body.treatments-mode #treatmentsPage{display:block}
-body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treatments-mode>.shell,body.treatments-mode>.cageside-bottom-actions{display:none!important}
-.treatments-inner{max-width:760px;margin:0 auto;padding:0 16px}
-.treatments-brand{font-family:"Cooper Black",Georgia,serif;font-size:29px;letter-spacing:-1px;color:#32174d;padding:6px 2px 14px}
-.treatments-brand span{color:#9870bf}
-.treatments-nav{display:flex;gap:0;overflow:auto;white-space:nowrap;border-bottom:1px solid #ebe7ef;margin:0 -16px;padding:0 10px 10px}
-.treatments-nav button{flex:0 0 auto;border:0;background:transparent;padding:10px 13px;color:#5c4c6c;font:600 12px Arial}
-.treatments-nav button.active{color:#7236ae;border-bottom:2px solid #9870bf}
-.treatments-title{margin:22px 2px 4px;font-size:22px;color:#322044}
-.treatments-intro{margin:0 2px 16px;color:#92879d;font-size:12px}
-.treatment-card{margin:9px 0;border:1px solid #ebe5f0;border-radius:13px;background:#fff;overflow:hidden}
-.treatment-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:13px 15px;list-style:none;cursor:pointer}
-.treatment-card summary::-webkit-details-marker{display:none}
-.treatment-card summary strong{font-size:13px;color:#47315c}
-.treatment-card summary small{display:block;margin-top:3px;color:#968aa3;font-size:11px;font-weight:400}
-.treatment-card summary:after{content:"+";display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ece5f2,#ebe2f3 55%,#ece1f7);color:#6f4d91;font:400 18px/1 Arial,sans-serif}
-.treatment-card[open] summary:after{content:"−"}
-.treatment-body{padding:0 15px 16px;border-top:1px solid #f3f0f5}
-.treatment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
-.treatment-field{display:grid;gap:5px;min-width:0;color:#796889;font-size:11px;font-weight:650}
-.treatment-field.full{grid-column:1/-1}
-.treatment-field input,.treatment-field select,.treatment-field textarea{width:100%;min-width:0;min-height:42px;padding:9px 10px;border:1px solid #e6dfed;border-radius:8px;background:#fff;color:#3a294a;font:14px Arial}
-.treatment-field textarea{min-height:74px;resize:vertical}
-.treatment-add{margin-top:12px;padding:9px 12px;border:1px solid #e4d8f0;border-radius:8px;background:#f8f3fd;color:#60328d;font:700 11px Arial}
-.treatment-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 0;border-bottom:1px solid #f2eef5}
-.treatment-row:last-child{border-bottom:0}
-.treatment-note{margin:13px 0 0;color:#a095aa;font-size:10px;line-height:1.45}
-@media(max-width:390px){.treatment-fields{gap:8px}.treatment-field input,.treatment-field select{font-size:13px}}
-</style>
-
 <style id="cageside-home-care-polish">
 /* Final home and care-team alignment pass */
 #homePage{
@@ -1620,12 +1587,12 @@ body.setup-mode #patientSetup details:not([open])>.fluid-order-summary{margin-bo
 
 <style id="fetchvet-brand-lockup-v1">
 .cageside-logo .brand-name{display:flex!important;align-items:baseline!important;gap:0!important;font-family:"Cooper Black",Georgia,serif!important;letter-spacing:-1.15px!important;line-height:1!important}
-.cageside-logo .brand-fetch,#homePage .home-brand .brand-fetch,.treatments-brand .brand-fetch{
+.cageside-logo .brand-fetch,#homePage .home-brand .brand-fetch{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;color:transparent!important;font-weight:900!important;
 }
-.cageside-logo .brand-vet,#homePage .home-brand .brand-vet,.treatments-brand .brand-vet{color:#1a171c!important;font-weight:400!important}
+.cageside-logo .brand-vet,#homePage .home-brand .brand-vet{color:#1a171c!important;font-weight:400!important}
 body.setup-mode #patientSetup .setup-intro .setup-title{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
@@ -1950,8 +1917,8 @@ html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
 </style>
 
 <style id="fetchvet-species-brand-toys-v1">
-.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy,.treatments-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;width:25px!important;height:25px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(2px)!important;min-width:25px!important;color:#9a79b8!important}
-.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}
+.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;width:25px!important;height:25px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(2px)!important;min-width:25px!important;color:#9a79b8!important}
+.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden]{display:none!important}
 @media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{width:23px!important;height:23px!important;min-width:23px!important;margin-left:6px!important}}
 .species-brand-toy svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 </style>
@@ -2004,7 +1971,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
  </div>
 </header><main class="shell">
 <header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
-<nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
+<nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 
 <section id="patientSetup">
  <form id="patientSetupForm">
@@ -2138,7 +2105,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
  function applySpeciesColorway(){
   const value=String(speciesSelect.value||'').trim().toLowerCase();
   const sounds={canine:'woof!',feline:'meow!',avian:'chirp!',exotic:'squeak!',other:'uh oh!'};
-  document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name,.treatments-brand .brand-name').forEach(brand=>{
+  document.querySelectorAll('.cageside-logo .brand-name,#homePage .home-brand .brand-name').forEach(brand=>{
    let bubble=brand.querySelector('.species-sound-bubble');
    if(!bubble){bubble=document.createElement('span');bubble.className='species-sound-bubble';bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');brand.appendChild(bubble);}
    const sound=sounds[value]||'';
@@ -5337,12 +5304,12 @@ body.setup-mode #patientSetup .fluid-order-summary{
  background:linear-gradient(110deg,#f3e7ff 0%,#efe8f6 100%)!important;border-color:#dfd6e7!important
 }
 #patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#63477e!important}
-.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch,.treatments-brand .brand-fetch{
+.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
  -webkit-text-fill-color:transparent!important;color:transparent!important
 }
-.brand-vet,#homePage .home-brand .brand-vet,.cageside-logo .brand-vet,.treatments-brand .brand-vet{color:#443453!important}
+.brand-vet,#homePage .home-brand .brand-vet,.cageside-logo .brand-vet{color:#443453!important}
 #patientSetup .cageside-start-time-period button.active,
 #patientSetup .time-format-switch-option.active{
  background:linear-gradient(120deg,#f1e2ff,#ebe2f3)!important;color:#5b397d!important
@@ -5522,7 +5489,6 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
 }
 .cageside-logo .brand-vet,
 #homePage .home-brand .brand-vet,
-.treatments-brand .brand-vet,
 .brand-vet{
  color:#433f46!important;
  -webkit-text-fill-color:#433f46!important;
@@ -5568,7 +5534,6 @@ body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
 }
 .cageside-toolbar .cageside-logo .brand-fetch,
 #homePage .home-brand span,
-.treatments-brand .brand-fetch,
 .brand-fetch{
  background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;
