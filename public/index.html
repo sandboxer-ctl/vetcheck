@@ -2014,8 +2014,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
     <div class="setup-field signalment-age"><div class="age-entry-heading"><span>Age *</span><div class="setup-role-toggle age-mode-toggle" role="group" aria-label="Age entry mode"><button type="button" data-age-mode="known" aria-pressed="false">DOB</button><button type="button" data-age-mode="estimate" class="active" aria-pressed="true">Estimate</button></div></div><div class="estimated-age-fields age-estimate-selects"><label class="age-entry-single"><select name="ageYears" aria-label="Estimated age"><option value="" selected disabled>Select Age</option><option value="unit:wk">Weeks</option><option value="unit:mo">Months</option><option value="unit:yr">Years</option></select></label><input type="hidden" name="ageUnit" value=""></div><div class="dob-fields" hidden><label class="dob-unit-field"><input name="dobMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="mm" aria-label="Birth month"><span>month</span></label><label class="dob-unit-field"><input name="dobDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="dd" aria-label="Birth date"><span>date</span></label><label class="dob-unit-field"><input name="dobYear" type="number" inputmode="numeric" min="0" max="99" step="1" placeholder="yy" aria-label="Birth year (two digits)"><span>year</span></label><span class="dob-age-result" aria-live="polite"></span></div><input type="hidden" name="ageEstimated" value="yes"><input type="hidden" name="dobKnown" value="no"></div>
     <div class="setup-field signalment-sex"><div class="sex-gender-toggle" role="group" aria-label="Sex"><button type="button" data-gender="M" aria-pressed="false">Male</button><button type="button" data-gender="F" aria-pressed="false">Female</button></div><label class="sex-status-select-label"><select class="sex-status-select" aria-label="Reproductive status"><option value="" selected disabled>Select Status</option><option value="spayed">Spayed</option><option value="neutered">Neutered</option><option value="U">Unknown</option></select></label><input type="hidden" name="sex" required value=""></div>
-    <label class="setup-field signalment-name">First name *<input name="name" required placeholder="Pet name"></label>
-    <label class="setup-field signalment-family">Last name<input name="familyName" placeholder="Family name"></label>
     <div class="setup-field signalment-species"><div class="species-control-row"><select name="species" aria-label="Species"><option value="" selected disabled>Select Species</option><option>Canine</option><option>Feline</option><option>Avian</option><option>Exotic</option><option>Other</option></select></div></div>
     <div class="setup-field signalment-breed"><div class="breed-control-row"><select name="breed" aria-label="Breed"><option value="" selected disabled>Select Breed</option></select></div></div>
     
@@ -2053,19 +2051,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    </details>
    <details class="status-subsection">
     <summary>Code Status</summary>
-    <div class="status-subsection-body">
-     <div class="setup-field setup-cpr-field">
-      <div class="setup-primary-line">
-       <span class="setup-role-toggle cpr-toggle" role="group" aria-label="Code status">
-        <button type="button" data-cpr-status="yes" aria-pressed="false">CPR</button>
-        <button type="button" data-cpr-status="no" aria-pressed="false">DNR</button>
-       </span>
-       <label class="cpr-unknown-option" for="cprUnknown"><input type="checkbox" id="cprUnknown" checked>Unknown</label>
-      </div>
-      <input type="hidden" name="cprStatus" value="unknown">
-     </div>
-    </div>
    </details>
+   <input type="hidden" name="cprStatus" value="unknown">
    <details class="status-subsection location-field" aria-label="Location">
     <summary style="display:flex!important;visibility:visible!important;height:auto!important">Location</summary>
     <div class="status-subsection-body">
