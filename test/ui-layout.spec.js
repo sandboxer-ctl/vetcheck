@@ -3,6 +3,9 @@ const { test, expect } = require('@playwright/test');
 const mobileWidths = [320, 375, 390, 402, 430];
 
 test('only Patient Information and Patient ID are visible at mobile widths', async ({ page }) => {
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => document.body.classList.add('setup-mode'), { once: true });
+  });
   for (const width of mobileWidths) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
