@@ -167,14 +167,18 @@ details[open]>summary .chevron::before{content:"−"}
           <details class="section">
             <summary><span class="section-name">patient location</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
-              <div class="option-list" role="radiogroup" aria-label="Patient location">
-                <label class="option"><input type="radio" name="location" value="Outpatient">Outpatient</label>
-                <label class="option"><input type="radio" name="location" value="Hospitalization">Hospitalization</label>
-                <label class="option"><input type="radio" name="location" value="Medical Boarding">Medical Boarding</label>
-                <label class="option"><input type="radio" name="location" value="Other">Other</label>
+              <div class="input-stack">
+                <input class="text-input" id="patientLocation" name="location" type="text" list="patientLocationOptions" placeholder="Select or type patient location" aria-label="Patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+                <datalist id="patientLocationOptions">
+                  <option value="lobby"></option>
+                  <option value="exam room"></option>
+                  <option value="treatment"></option>
+                  <option value="ICU"></option>
+                  <option value="other"></option>
+                </datalist>
               </div>
               <div class="conditional" id="otherLocation" hidden>
-                <input class="text-input" type="text" placeholder="Enter patient location" aria-label="Other patient location">
+                <input class="text-input" id="otherPatientLocation" type="text" placeholder="Enter patient location" aria-label="Other patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done">
               </div>
             </div>
           </details>
@@ -287,10 +291,15 @@ loginForm.addEventListener("submit", (event) => {
   workspace.hidden = false;
   window.scrollTo({top:0,behavior:"smooth"});
 });
-document.querySelectorAll('input[name="location"]').forEach((input) => {
-  input.addEventListener("change", () => {
-    document.getElementById("otherLocation").hidden = input.value !== "Other" || !input.checked;
-  });
+const patientLocation = document.getElementById("patientLocation");
+const otherLocation = document.getElementById("otherLocation");
+patientLocation.addEventListener("input", () => {
+  const isOther = patientLocation.value.trim().toLowerCase() === "other";
+  otherLocation.hidden = !isOther;
+  if (!isOther) document.getElementById("otherPatientLocation").value = "";
+});
+patientLocation.addEventListener("change", () => {
+  otherLocation.hidden = patientLocation.value.trim().toLowerCase() !== "other";
 });
 const initialExaminer = document.getElementById("initialExaminer");
 const teamPicker = document.getElementById("teamPicker");
