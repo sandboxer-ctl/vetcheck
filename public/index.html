@@ -17,7 +17,8 @@ button{cursor:pointer}
 .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,68px);background:#fff;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:baseline;text-decoration:none;color:var(--forest);font-size:29px;letter-spacing:-1.4px;font-weight:760}
 .brand .light{color:#626B78;font-weight:350}
-body:not(:has(.module[open])) .brand>span:first-child{color:#43516A;transition:color .18s}
+.brand>span:first-child{color:var(--forest);transition:color .18s}
+body:has(.module[open]) .brand>span:first-child{color:#43516A}
 .top-note{font-size:12px;color:var(--muted);letter-spacing:.02em}
 .login-wrap{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:42px 20px 64px;background:linear-gradient(180deg,#fff 0%,#F7F9FC 100%)}
 .login-card{width:min(100%,420px);padding:clamp(28px,6vw,44px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
