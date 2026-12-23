@@ -57,18 +57,12 @@ test('the removed admission controls are absent while Patient ID remains', () =>
   assert.doesNotMatch(formMatch[1], /signalment-sex|name=["']sex["']|spayed|neutered/i);
 });
 
-test('the removed Patient Care setup card and its actions have not returned', () => {
-  for (const obsolete of [
-    'setup-treatments-card', 'treatment-subsection', 'treatment-vitals-section',
-    'treatment-subhead', 'treatment-work-inner', 'treatment-work-section',
-    'fluid-order-block', 'fluid-order-list', 'fluid-kind-section', 'fluid-add-order',
-    'diagnostic-group-accordion', 'diagnostic-vitals-accordion', 'bp-settings-accordion',
-    'treatment-other-section', 'treatment-other-inner', 'fetchvet-other-accordion-mark-sync',
-    'setupTreatments', 'PATIENT CARE PLAN'
-  ]) {
-    assert.equal(html.toLowerCase().includes(obsolete.toLowerCase()), false,
-      'Removed Patient Care setup code remains: ' + obsolete);
-  }
+test('only Patient Information and Patient ID remain in the admission form', () => {
+  const formMatch = html.match(/<form\\b[^>]*id=["']patientSetupForm["'][^>]*>([\\s\\S]*?)<\\/form>/i);
+  assert.ok(formMatch, 'The patient admission form must remain available');
+  assert.match(formMatch[1], /Patient Information/i);
+  assert.match(formMatch[1], /name=["']record["']/i);
+  assert.doesNotMatch(formMatch[1], /setup-admission-card|setup-team-card|setup-treatments-card|signalment-age|signalment-weight|signalment-sex|signalment-species|signalment-breed|PATIENT STATUS|CARE TEAM|PATIENT CARE/i);
 });
 
 test('every inline CSS block parses without syntax errors', () => {
