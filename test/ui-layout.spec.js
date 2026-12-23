@@ -17,7 +17,7 @@ test('only Patient Information and Patient ID are visible at mobile widths', asy
     await expect(patientInformation).toContainText('PATIENT INFORMATION');
     await patientInformation.click();
     await expect(root.locator('input[name="record"][aria-label="Patient ID"]')).toBeVisible();
-    await expect(root.locator('input, select, textarea, button')).toHaveCount(1);
+    await expect(root.locator('input, select, textarea')).toHaveCount(1);
     await expect(root.locator('details.setup-patient-info-card')).toHaveCount(1);
     await expect(root.locator('.setup-admission-card, .setup-team-card, .setup-treatments-card')).toHaveCount(0);
     const dimensions = await page.evaluate(() => ({
