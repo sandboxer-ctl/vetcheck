@@ -1738,6 +1738,45 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
 
+
+/* Final GO HOME layout: restore left-aligned, top-first setup flow.
+   Match the GO HOME-to-Patient Information gap to GO fetch-to-Patient Care Plan. */
+html body.setup-mode .shell{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  padding:0 14px calc(16px + env(safe-area-inset-bottom))!important;
+}
+html body.setup-mode .shell > .setup-home-visual{
+  position:relative!important;
+  top:0!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 10px!important;
+  align-self:stretch!important;
+}
+html body.setup-mode #patientSetup{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 0 34px!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+@media(max-height:700px){
+  html body.setup-mode .shell{justify-content:flex-start!important;align-items:stretch!important}
+  html body.setup-mode .shell > .setup-home-visual{margin:0 0 10px!important}
+  html body.setup-mode #patientSetup{margin:0!important}
+}
+
 </style>
 </head>
 <body>
