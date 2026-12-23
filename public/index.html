@@ -2027,12 +2027,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div></section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
-   <div class="setup-team-wrap"><div class="setup-team">
-    <label class="setup-field">Admitting DVM<input name="admittingDVM" placeholder="Initial Examiner"></label>
-    <label class="setup-field">Assigned DVM<input name="dvm" placeholder="Currently in Charge"></label>
-    <div class="setup-field"><div class="setup-primary-line"><span>Primary</span><span class="setup-role-toggle"><button type="button" data-primary-role="LVT">LVT</button><button type="button" class="active" data-primary-role="Assistant">Assistant</button></span></div><input name="primaryLVT" placeholder="Current Caregiver"></div>
-    <label class="setup-field">Other Members<input name="additionalMembers" placeholder="e.g. Specialist(s)"></label>
-   </div></div>
   </section>
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
@@ -9722,82 +9716,6 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const addContactButton=make('button',{type:'button',class:'family-add-button family-add-contact-button','aria-label':'Add another contact'},'+');
    addContactButton.addEventListener('click',()=>addContact(contactList.querySelector('.family-contact-grid')));
    familyBody.append(contactList,addContactButton);
-  }
-
-  // Care Team: each role is its own collapsed subsection.
-  const team=$('.setup-team');
-  if(team&&!team.dataset.refreshed){
-   team.dataset.refreshed='1';
-   team.replaceChildren();
-   const subsection=title=>{
-    const details=make('details',{class:'status-subsection care-team-subsection'});
-    const summary=make('summary',{},title);
-    const content=make('div',{class:'status-subsection-body'});
-    details.append(summary,content);
-    return {details,content};
-   };
-   const field=(title,node)=>{
-    const label=make('label',{class:'setup-field'});
-    if(title)label.append(make('span',{},title));
-    label.append(node);
-    return label;
-   };
-
-   const admittingSection=subsection('ADMITTING DVM');
-   const admitting=make('input',{type:'text',name:'admittingDVM',placeholder:'Initial Examiner','aria-label':'Admitting DVM',required:'required',class:'team-entry'});
-   admittingSection.content.append(field('',admitting));
-   team.append(admittingSection.details);
-
-   const assignedSection=subsection('DVM IN CHARGE');
-   const assigned=make('select',{name:'assignedDVMMode','aria-label':'DVM IN CHARGE',class:'team-select'});
-   assigned.add(new Option('Admitting DVM','same'));
-   assigned.add(new Option('Other DVM','other'));
-   assigned.value='same';
-   const assignedName=make('input',{type:'text',name:'dvm',placeholder:'Name','aria-label':'Name',class:'team-entry'});
-   assignedName.hidden=true;
-   assignedName.disabled=true;
-   const syncAssigned=()=>{
-    const other=assigned.value==='other';
-    assignedName.hidden=!other;
-    assignedName.disabled=!other;
-    if(other){
-     assignedName.value='';
-     assignedName.placeholder='Name';
-    }else{
-     assignedName.value=admitting.value.trim()||'Attending';
-    }
-   };
-   admitting.addEventListener('input',()=>{if(assigned.value==='same')syncAssigned();});
-   assigned.addEventListener('change',syncAssigned);
-   assignedSection.content.append(field('',assigned),field('',assignedName));
-   team.append(assignedSection.details);
-   syncAssigned();
-
-   const caregiverSection=subsection('TREATMENT TECH');
-   const line=make('div',{class:'team-role-row'});
-   const toggle=make('span',{class:'setup-role-toggle','role':'group','aria-label':'Caregiver role'});
-   const lvt=make('button',{type:'button','data-primary-role':'LVT'},'LVT');
-   const assistant=make('button',{type:'button','data-primary-role':'Assistant',class:'active','aria-pressed':'true'},'Assistant');
-   toggle.append(lvt,assistant);
-   const caregiver=make('input',{type:'text',name:'primaryLVT',placeholder:'Name','aria-label':'Current Caregiver',class:'team-entry'});
-   const roleValue=make('input',{type:'hidden',name:'primaryRole',value:'Assistant'});
-   [lvt,assistant].forEach(button=>button.addEventListener('click',()=>{
-    roleValue.value=button.dataset.primaryRole;
-    [lvt,assistant].forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
-   }));
-   line.append(toggle,caregiver);
-   caregiverSection.content.append(line,roleValue);
-   team.append(caregiverSection.details);
-
-   const primaryDvmSection=subsection('PRIMARY DVM');
-   const primaryDvm=make('input',{type:'text',name:'primaryDVM',placeholder:'Clinic Name or DVM Name','aria-label':'Primary DVM',class:'team-entry'});
-   primaryDvmSection.content.append(field('',primaryDvm));
-   team.append(primaryDvmSection.details);
-
-   const otherSection=subsection('OTHER MEMBERS');
-   const otherName=make('input',{type:'text',name:'additionalMembers',placeholder:'e.g. Specialist(s)','aria-label':'Other team members',class:'team-entry'});
-   otherSection.content.append(field('',otherName));
-   team.append(otherSection.details);
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
