@@ -95,6 +95,12 @@ details[open]>summary .chevron::before{content:"−"}
 @media(max-width:420px){.topbar{height:62px;padding:0 18px}.brand{font-size:27px}.top-note{font-size:10px}.login-wrap{min-height:calc(100vh - 62px);padding:25px 16px 45px}.login-card{padding:28px 23px}.workspace{padding:32px 14px 55px}.module>summary{min-height:54px;padding:8px 10px}.module-title{font-size:21px}.module-body{padding-left:11px;padding-right:11px}.section>summary{padding:13px}.section-body{padding-left:12px;padding-right:12px}}
 /* Match the top and bottom inset inside the admitpet card. */
 #admitpet>.module-body{padding-top:29px!important}
+
+/* Keep every surface inside the workspace on the light-blue canvas. */
+.module,.module-body,.section,.section>summary,.section-body,.role,.role>summary,.role-body,.future-panel,.option,.team-picker,.text-input,.add-btn{background:var(--canvas)!important}
+.module>summary{background:var(--forest)!important}
+.section .chevron{background:var(--canvas)!important}
+.option:has(input:checked){background:var(--canvas)!important}
 </style>
 </head>
 <body>
