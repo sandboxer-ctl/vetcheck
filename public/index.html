@@ -1962,12 +1962,13 @@ html body.setup-mode #patientSetup #patientSetupForm{
  const dobKnown=form.elements.namedItem('dobKnown'),dobFields=form.querySelector('.dob-fields'),estimateFields=form.querySelector('.estimated-age-fields');
  const dobInputs=['dobMonth','dobDay','dobYear'].map(n=>form.elements.namedItem(n));
  const dobAgeResult=form.querySelector('.dob-age-result');
-  let validateAge=()=>{};
+ const ageEstimated=form.elements.namedItem('ageEstimated');
+ let validateAge=()=>{};
   if(ageYears&&ageUnit&&dobKnown&&dobFields&&estimateFields&&ageEstimated&&dobInputs.every(Boolean)&&dobAgeResult){
  const resolveDobYear=raw=>{const yy=Number(raw);return yy<=new Date().getFullYear()%100?2000+yy:1900+yy;};
  const calculateDobAge=()=>{const [m,d,rawY]=dobInputs.map(x=>x.value.trim());if(!m||!d||!rawY)return '';const y=resolveDobYear(rawY),birth=new Date(y,Number(m)-1,Number(d)),today=new Date();if(birth.getFullYear()!==y||birth.getMonth()!==Number(m)-1||birth.getDate()!==Number(d)||birth>today)return '';let years=today.getFullYear()-birth.getFullYear(),months=today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<0){years--;months+=12;}return [years?years+' yr':'',months?months+' mo':''].filter(Boolean).join(' ')||'0 mo';};
  const ageModeButtons=[...form.querySelectorAll('[data-age-mode]')];
- const ageEstimated=form.elements.namedItem('ageEstimated');
+ 
  const setDobMode=known=>{dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=known;ageEstimated.value=known?'no':'yes';ageModeButtons.forEach(button=>{const active=button.dataset.ageMode===(known?'known':'estimate');button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});validateAge();};
  ageModeButtons.forEach(button=>button.addEventListener('click',()=>setDobMode(button.dataset.ageMode==='known')));
  const ageUnitOptions='<option value="unit:wk">Weeks</option><option value="unit:mo">Months</option><option value="unit:yr">Years</option>';
@@ -1977,7 +1978,8 @@ html body.setup-mode #patientSetup #patientSetupForm{
  const parseEstimatedAge=()=>{const n=Number(ageYears.value),unit=ageUnit.value;if(ageYears.value===''||ageYears.value.startsWith('unit:')||ageYears.value==='back:units'||!unit||!Number.isFinite(n)||n<0)return{valid:false};return{valid:true,display:n+' '+(unit==='wk'?'wk':unit==='mo'?'mo':'yr')};};
  validateAge=()=>{ageYears.setCustomValidity('');dobInputs.forEach(x=>x.setCustomValidity(''));if(dobKnown.value==='yes'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else{dobAgeResult.textContent='';const parsed=parseEstimatedAge();ageYears.setCustomValidity(parsed.valid?'':'Choose a unit and age amount.');}};
  [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});
-  }showAgeUnits();setDobMode(false);
+  showAgeUnits();setDobMode(false);
+  }
  form.addEventListener('submit',e=>{e.preventDefault();validateAge();['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;document.getElementById('setupStatus').textContent='Patient information validated.';});
 })();
 
