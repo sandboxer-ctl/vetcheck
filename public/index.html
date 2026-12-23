@@ -10217,11 +10217,11 @@ html body.setup-mode #patientSetup #patientSetupForm{
  margin-top:auto!important;
  margin-bottom:auto!important;
 }
-html body.setup-mode #patientSetup.setup-menu-open{
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]){
  justify-content:flex-start!important;
  min-height:0!important;
 }
-html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm{
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
  margin-top:0!important;
  margin-bottom:0!important;
 }
@@ -10236,12 +10236,12 @@ html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm{
 
 
 /* Keep both setup actions fixed at opposite edges while a top-level menu is open. */
-html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm{
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
   padding-top:72px!important;
   padding-bottom:76px!important;
   box-sizing:border-box!important;
 }
-html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm > .setup-home-visual{
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-home-visual{
   position:fixed!important;
   top:calc(66px + env(safe-area-inset-top) + 8px)!important;
   left:50%!important;
@@ -10250,7 +10250,7 @@ html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm > .setup-ho
   width:min(780px,calc(100vw - 40px))!important;
   margin:0!important;
 }
-html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm > .setup-actions{
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm > .setup-actions{
   position:fixed!important;
   left:50%!important;
   bottom:calc(12px + env(safe-area-inset-bottom))!important;
@@ -10265,22 +10265,5 @@ html body.setup-mode #patientSetup.setup-menu-open #patientSetupForm > .setup-ac
 
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
-
-<script id="fetchvet-setup-menu-state">
-(()=> {
-  const setup=document.getElementById('patientSetup');
-  const form=document.getElementById('patientSetupForm');
-  if(!setup||!form)return;
-  const syncMenuState=()=>{
-    const isOpen=[...form.children].some(child=>child.matches('details[open]'));
-    setup.classList.toggle('setup-menu-open',isOpen);
-    form.classList.toggle('setup-menu-open',isOpen);
-  };
-  form.addEventListener('toggle',syncMenuState,true);
-  new MutationObserver(syncMenuState).observe(form,{attributes:true,attributeFilter:['open'],childList:true});
-  syncMenuState();
-})();
-</script>
-
 </body>
 </html>
