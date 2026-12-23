@@ -37,8 +37,10 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .text-input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s}
 .text-input::placeholder{color:#A0AABA;font-size:12pt}
 .text-input:focus{border-color:#7AA7F8;box-shadow:0 0 0 3px rgba(0,109,180,.12)}
-.location-autocomplete{position:relative}
-.location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:50;max-height:240px;overflow-y:auto;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 10px 24px rgba(35,72,130,.13)}
+.location-autocomplete{position:relative;z-index:1001}
+.section:has(#patientLocation){position:relative;z-index:1000;overflow:visible}
+.module-body{position:relative}
+.location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:1002;max-height:240px;overflow-y:auto;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 10px 24px rgba(35,72,130,.13)}
 .location-suggestion{display:block;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #E9EEF6;background:var(--canvas);color:#43516A;text-align:left;font-size:14px;cursor:pointer}
 .location-suggestion:last-child{border-bottom:0}
 .location-suggestion:hover,.location-suggestion[aria-selected="true"]{background:#E8F0FF;color:var(--forest)}
@@ -292,8 +294,41 @@ loginForm.addEventListener("submit", (event) => {
 });
 const patientLocation = document.getElementById("patientLocation");
 const locationSuggestions = document.getElementById("locationSuggestions");
-const commonLocations = ["Lobby","Exam room","Treatment","X-ray","Rads","Ultrasound","IM","Medicine","Surgery","Recovery","ICU or treatment","Other"];
+const locationStorageKey = "fetchvet.patientLocations.v1";
+const starterLocations = ["Lobby","Exam room","Treatment","ICU","Medicine","Surgery","Recovery","PT"];
+let locationUsage = {};
 let activeLocationIndex = -1;
+let lastCommittedLocation = "";
+try {
+  const stored = JSON.parse(window.localStorage.getItem(locationStorageKey) || "{}");
+  if (stored && typeof stored === "object" && !Array.isArray(stored)) {
+    locationUsage = Object.fromEntries(Object.entries(stored).filter(([name,count]) => typeof name === "string" && name.trim() && Number.isFinite(count) && count > 0));
+  }
+} catch (_) {}
+function normalizedLocation(value) { return value.trim().replace(/\\s+/g," ").toLocaleLowerCase(); }
+function saveLocationUsage() {
+  try { window.localStorage.setItem(locationStorageKey,JSON.stringify(locationUsage)); } catch (_) {}
+}
+function knownLocations() {
+  const names = new Map();
+  starterLocations.forEach(name => names.set(normalizedLocation(name),name));
+  Object.keys(locationUsage).forEach(name => {
+    const key = normalizedLocation(name);
+    if (key && !names.has(key)) names.set(key,name.trim());
+  });
+  return Array.from(names.entries()).map(([key,name]) => ({key,name,count:Number(locationUsage[key] || locationUsage[name] || 0)}))
+    .sort((a,b) => b.count-a.count || starterLocations.indexOf(a.name)-starterLocations.indexOf(b.name) || a.name.localeCompare(b.name));
+}
+function recordLocation(value) {
+  const name = value.trim().replace(/\\s+/g," ");
+  const key = normalizedLocation(name);
+  if (!key) return;
+  const existing = knownLocations().find(item => item.key === key);
+  const storedName = existing ? existing.key : key;
+  locationUsage[storedName] = Number(locationUsage[storedName] || 0) + 1;
+  saveLocationUsage();
+  lastCommittedLocation = key;
+}
 function closeLocationSuggestions() {
   locationSuggestions.hidden = true;
   patientLocation.setAttribute("aria-expanded","false");
@@ -301,21 +336,21 @@ function closeLocationSuggestions() {
   activeLocationIndex = -1;
 }
 function renderLocationSuggestions() {
-  const query = patientLocation.value.trim().toLocaleLowerCase();
+  const query = normalizedLocation(patientLocation.value);
   locationSuggestions.replaceChildren();
-  if (!query) { closeLocationSuggestions(); return; }
-  const matches = commonLocations.filter((item) => item.toLocaleLowerCase().includes(query));
-  matches.forEach((item, index) => {
+  const matches = knownLocations().filter(item => !query || item.name.toLocaleLowerCase().includes(query));
+  matches.forEach((item,index) => {
     const option = document.createElement("button");
     option.type = "button";
     option.className = "location-suggestion";
     option.id = "location-option-" + index;
     option.setAttribute("role","option");
     option.setAttribute("aria-selected",String(index === activeLocationIndex));
-    option.textContent = item;
-    option.addEventListener("pointerdown", (event) => event.preventDefault());
-    option.addEventListener("click", () => {
-      patientLocation.value = item;
+    option.textContent = item.name;
+    option.addEventListener("pointerdown",event => event.preventDefault());
+    option.addEventListener("click",() => {
+      patientLocation.value = item.name;
+      recordLocation(item.name);
       closeLocationSuggestions();
       patientLocation.focus();
       patientLocation.dispatchEvent(new Event("change",{bubbles:true}));
@@ -325,29 +360,37 @@ function renderLocationSuggestions() {
   locationSuggestions.hidden = matches.length === 0;
   patientLocation.setAttribute("aria-expanded",String(matches.length > 0));
 }
-patientLocation.addEventListener("input", () => { activeLocationIndex = -1; renderLocationSuggestions(); });
-patientLocation.addEventListener("focus", renderLocationSuggestions);
-patientLocation.addEventListener("keydown", (event) => {
+patientLocation.addEventListener("input",() => { activeLocationIndex=-1; renderLocationSuggestions(); });
+patientLocation.addEventListener("focus",renderLocationSuggestions);
+patientLocation.addEventListener("change",() => {
+  const key = normalizedLocation(patientLocation.value);
+  if (key && key !== lastCommittedLocation) recordLocation(patientLocation.value);
+});
+patientLocation.addEventListener("keydown",event => {
   const options = Array.from(locationSuggestions.querySelectorAll(".location-suggestion"));
   if (event.key === "Escape") { closeLocationSuggestions(); return; }
   if (event.key === "ArrowDown" && options.length) {
     event.preventDefault();
-    activeLocationIndex = (activeLocationIndex + 1) % options.length;
-    options.forEach((option,index) => option.setAttribute("aria-selected",String(index === activeLocationIndex)));
+    activeLocationIndex=(activeLocationIndex+1)%options.length;
+    options.forEach((option,index)=>option.setAttribute("aria-selected",String(index===activeLocationIndex)));
     patientLocation.setAttribute("aria-activedescendant",options[activeLocationIndex].id);
     options[activeLocationIndex].scrollIntoView({block:"nearest"});
   } else if (event.key === "ArrowUp" && options.length) {
     event.preventDefault();
-    activeLocationIndex = activeLocationIndex <= 0 ? options.length - 1 : activeLocationIndex - 1;
-    options.forEach((option,index) => option.setAttribute("aria-selected",String(index === activeLocationIndex)));
+    activeLocationIndex=activeLocationIndex<=0?options.length-1:activeLocationIndex-1;
+    options.forEach((option,index)=>option.setAttribute("aria-selected",String(index===activeLocationIndex)));
     patientLocation.setAttribute("aria-activedescendant",options[activeLocationIndex].id);
     options[activeLocationIndex].scrollIntoView({block:"nearest"});
-  } else if (event.key === "Enter" && activeLocationIndex >= 0 && options[activeLocationIndex]) {
+  } else if (event.key === "Enter" && activeLocationIndex>=0 && options[activeLocationIndex]) {
     event.preventDefault();
     options[activeLocationIndex].click();
   }
 });
-patientLocation.addEventListener("blur", () => { window.setTimeout(closeLocationSuggestions,120); });
+patientLocation.addEventListener("blur",() => {
+  const key=normalizedLocation(patientLocation.value);
+  if (key && key !== lastCommittedLocation) recordLocation(patientLocation.value);
+  window.setTimeout(closeLocationSuggestions,120);
+});
 const initialExaminer = document.getElementById("initialExaminer");
 const teamPicker = document.getElementById("teamPicker");
 initialExaminer.addEventListener("focus", () => { teamPicker.hidden = false; });
