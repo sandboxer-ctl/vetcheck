@@ -24,7 +24,7 @@ test('remaining admission headers share typography and reproductive status remai
     return [
       ['PATIENT ID', find('summary.signalment-group-summary', 'PATIENT ID')],
       ['PATIENT NAME', find('summary.signalment-group-summary', 'PATIENT NAME')],
-      ['REPRODUCTIVE STATUS', find('summary.signalment-group-summary', 'REPRODUCTIVE STATUS')],
+      
       ['CURRENT STATUS', find('.status-subsection > summary', 'CURRENT STATUS')],
       ['CODE STATUS', find('.status-subsection > summary', 'CODE STATUS')],
       ['ADMITTING DVM', find('.care-team-subsection > summary', 'ADMITTING DVM')]
@@ -35,8 +35,9 @@ test('remaining admission headers share typography and reproductive status remai
         textTransform: css.textTransform, letterSpacing: css.letterSpacing, lineHeight: css.lineHeight };
     });
   });
+  expect(await page.locator('#patientSetup .sex-status-select').count()).toBe(1);
   for (const header of headers) {
-    expect(header.missing, \`Missing header: \${header.label}\`).toBeFalsy();
+    expect(header.missing, 'Missing header: ' + header.label).toBeFalsy();
     expect(header.fontSize, header.label).toBe('14px');
     expect(header.fontWeight, header.label).toBe('700');
     expect(header.textTransform, header.label).toBe('uppercase');
