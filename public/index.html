@@ -10529,3 +10529,28 @@ html body .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
   display: none !important;
 }
 </style>
+
+
+<style id="fetchvet-remove-all-date-time-ui-final">
+/* Final global removal: legacy and dynamically generated date/time UI. */
+html body :is(
+  input[type="time], input[type="date"],
+  .time-format-control, .time-format-switch, .cageside-time-format,
+  .vitals-format-row, .cageside-start-time-field, .cageside-section-start-time,
+  .cageside-subsection-start-time, .cageside-individual-start-time,
+  .vital-start-time, .vitals-bulk-start, .time-entry,
+  .fluid-start-time-field, .sticky-timebar, .sticky-time-scroll,
+  .sticky-sectionbar, #cagesidePinnedHeader, .section-time-row
+) {
+  display: none !important;
+}
+html body :is(label, .setup-field, .treatment-field, .setup-treatment-grid):has(
+  input[type="time"], input[type="date"],
+  input[name*="StartTime"], input[name*="DueTime"], input[name*="Date"]
+) {
+  display: none !important;
+}
+html body :is(.setup-timing, .setup-q):has(select, input) {
+  display: none !important;
+}
+</style>
