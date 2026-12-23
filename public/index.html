@@ -10179,6 +10179,47 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin:0!important;
   padding:0!important;
 }
+
+ 
+/* Center the five-item setup stack vertically while all top-level sections are closed.
+   Once a section opens, restore the normal top-aligned, scrollable content layout. */
+html body.setup-mode .shell{
+ min-height:100vh!important;
+ min-height:100dvh!important;
+}
+html body.setup-mode #patientSetup{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ min-height:calc(100vh - 64px)!important;
+ min-height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important;
+ margin:0 auto!important;
+ padding-top:16px!important;
+ padding-bottom:16px!important;
+ box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm{
+ width:100%!important;
+ margin-top:auto!important;
+ margin-bottom:auto!important;
+}
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]){
+ justify-content:flex-start!important;
+ min-height:0!important;
+}
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
+ margin-top:0!important;
+ margin-bottom:0!important;
+}
+@media(max-width:600px){
+ html body.setup-mode #patientSetup{
+  min-height:calc(100vh - 56px)!important;
+  min-height:calc(100dvh - 56px - env(safe-area-inset-bottom))!important;
+  padding-top:12px!important;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;
+ }
+}
+
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
 </body>
