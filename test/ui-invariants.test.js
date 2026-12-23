@@ -22,10 +22,10 @@ test('the application document has a single root form and core admission section
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html\b[^>]*lang=["']en["']/i);
   assert.equal((html.match(/<form\b[^>]*id=["']patientSetupForm["']/gi) || []).length, 1);
-  const formMatch = html.match(/<form\\b[^>]*id=["']patientSetupForm["'][^>]*>([\\s\\S]*?)<\\/form>/i);
+  const formMatch = html.match(/<form\b[^>]*id=["']patientSetupForm["'][^>]*>([\s\\S]*?)<\/form>/i);
   assert.ok(formMatch, 'The patient admission form must remain available');
-  assert.match(formMatch[1], /<input\\b[^>]*name=["']record["'][^>]*>/i, 'Patient ID must remain');
-  assert.equal((formMatch[1].match(/<(?:input|select|textarea|button)\\b/gi) || []).length, 1,
+  assert.match(formMatch[1], /<input\b[^>]*name=["']record["'][^>]*>/i, 'Patient ID must remain');
+  assert.equal((formMatch[1].match(/<(?:input|select|textarea|button)\b/gi) || []).length, 1,
     'Patient ID must be the only control remaining in the admission form');
   assert.doesNotMatch(formMatch[1], /Patient Information|Patient Status|Care Team|Patient Care|setup-team|setup-treatments/i,
     'Other admission sections and Patient Care content must remain removed');
