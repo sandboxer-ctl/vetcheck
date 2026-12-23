@@ -2024,10 +2024,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   </section>
   
 
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div><details class="status-subsection">
-    <summary>Code Status</summary>
-   </details>
-  </section>
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div></section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
    <div class="setup-team-wrap"><div class="setup-team">
@@ -7418,7 +7415,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   if(!form||!root)return;
   const categories={
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
-   'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
+   'Patient Status':['location','Discharge','Belongings','Additional Status'],
    'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
    'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','General Plan']
   };
@@ -7434,7 +7431,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const getValue=name=>{const el=form.elements.namedItem(name);if(!el)return '';if(el instanceof RadioNodeList)return [...el].filter(x=>x.checked).map(x=>x.value).join(', ');if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.multiple)return [...el.selectedOptions].map(o=>o.textContent).join(', ');return String(el.value||'').trim();};
   const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
   const makeSOAP=()=>{
-   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location'),textField('cprStatus','Code status')].filter(Boolean);
+   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location')].filter(Boolean);
    const subjective=[textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
    const objective=[];
    const sheet=document.getElementById('flowSheet');
@@ -10118,7 +10115,7 @@ body.setup-mode #patientSetup .family-primary-client-row .family-client-id-field
 </style>
 
 <style id="fetchvet-location-dropdown-visibility-fix">
-/* Location uses the exact Patient Status accordion pattern used by Code Status. */
+/* Keep the Location accordion visible within Patient Status. */
 body.setup-mode #patientSetup .setup-admission-card details.status-subsection.location-field{
  display:block!important;width:100%!important;
 }
