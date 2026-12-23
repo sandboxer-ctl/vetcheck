@@ -70,6 +70,13 @@ details[open]>summary .chevron::before{content:"−"}
 .section .chevron{width:26px;height:26px;flex:0 0 26px;font-size:17px;font-weight:400;line-height:1;background:#F0F5FF}
 .section-body{padding:0 15px 16px}
 .input-stack{display:grid;gap:10px;padding-top:2px}
+.location-picker{position:relative}
+.section:has(.location-suggestions:not([hidden])){overflow:visible;position:relative;z-index:40}
+.location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:50;display:grid;max-height:230px;overflow-y:auto;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 8px 20px rgba(35,72,130,.12)}
+.location-suggestions[hidden]{display:none}
+.location-suggestion{width:100%;min-height:42px;padding:10px 14px;border:0;border-bottom:1px solid #E5EAF2;background:var(--canvas);color:#43516A;text-align:left;font-size:14px}
+.location-suggestion:last-child{border-bottom:0}
+.location-suggestion:focus,.location-suggestion:hover,.location-suggestion.active{background:#E7F0FF;outline:none}
 .option-list{display:grid;gap:8px;padding-top:3px}
 .option{display:flex;align-items:center;gap:10px;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:#46536A;font-size:13px;cursor:pointer}
 .option:has(input:checked){border-color:#A9C5FF;background:var(--canvas);color:var(--forest)}
@@ -169,11 +176,19 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body">
               <div class="input-stack">
                 <div class="location-picker" id="locationPicker">
-                  <input class="text-input" id="patientLocation" name="location" type="search" placeholder="search patient location" aria-label="Search patient location" autocomplete="on" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done">
+                  <input class="text-input" id="patientLocation" name="location" type="search" placeholder="search patient location" aria-label="Search patient location" autocomplete="on" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="patientLocationSuggestions">
+                  <div class="location-suggestions" id="patientLocationSuggestions" role="listbox" aria-label="Common patient locations" hidden>
+                    <button class="location-suggestion" type="button" role="option">lobby</button>
+                    <button class="location-suggestion" type="button" role="option">exam room</button>
+                    <button class="location-suggestion" type="button" role="option">treatment</button>
+                    <button class="location-suggestion" type="button" role="option">x-ray or rads</button>
+                    <button class="location-suggestion" type="button" role="option">ultrasound or IM</button>
+                    <button class="location-suggestion" type="button" role="option">surgery</button>
+                    <button class="location-suggestion" type="button" role="option">recovery</button>
+                    <button class="location-suggestion" type="button" role="option">ICU or treatment</button>
+                    <button class="location-suggestion" type="button" role="option">other</button>
+                  </div>
                 </div>
-              </div>
-              <div class="conditional" id="otherLocation" hidden>
-                <input class="text-input" id="otherPatientLocation" type="text" placeholder="enter patient location" aria-label="Other patient location" autocomplete="off" autocapitalize="words" enterkeyhint="done">
               </div>
             </div>
           </details>
@@ -287,6 +302,65 @@ loginForm.addEventListener("submit", (event) => {
   window.scrollTo({top:0,behavior:"smooth"});
 });
 const patientLocation = document.getElementById("patientLocation");
+const locationPicker = document.getElementById("locationPicker");
+const locationSuggestions = document.getElementById("patientLocationSuggestions");
+const locationSuggestionButtons = Array.from(locationSuggestions.querySelectorAll(".location-suggestion"));
+let activeLocationSuggestion = -1;
+function filterLocationSuggestions() {
+  const query = patientLocation.value.trim().toLocaleLowerCase();
+  const matches = locationSuggestionButtons.filter((button) => {
+    const label = button.textContent.trim().toLocaleLowerCase();
+    return !query || label.includes(query) || label.split(/\\s+or\\s+/).some((part) => part.startsWith(query));
+  });
+  locationSuggestionButtons.forEach((button) => { button.hidden = !matches.includes(button); });
+  return matches;
+}
+function openLocationSuggestions() {
+  const matches = filterLocationSuggestions();
+  if (!matches.length) { closeLocationSuggestions(); return; }
+  locationSuggestions.hidden = false;
+  patientLocation.setAttribute("aria-expanded", "true");
+  activeLocationSuggestion = -1;
+}
+function closeLocationSuggestions() {
+  locationSuggestions.hidden = true;
+  patientLocation.setAttribute("aria-expanded", "false");
+  activeLocationSuggestion = -1;
+  locationSuggestionButtons.forEach((button) => button.classList.remove("active"));
+}
+function chooseLocationSuggestion(button) {
+  patientLocation.value = button.textContent.trim();
+  closeLocationSuggestions();
+  patientLocation.dispatchEvent(new Event("change", {bubbles:true}));
+}
+function moveLocationSuggestion(direction) {
+  const matches = locationSuggestionButtons.filter((button) => !button.hidden);
+  if (!matches.length) return;
+  activeLocationSuggestion = (activeLocationSuggestion + direction + matches.length) % matches.length;
+  locationSuggestionButtons.forEach((button) => button.classList.toggle("active", button === matches[activeLocationSuggestion]));
+  matches[activeLocationSuggestion].scrollIntoView({block:"nearest"});
+}
+patientLocation.addEventListener("focus", openLocationSuggestions);
+patientLocation.addEventListener("input", openLocationSuggestions);
+patientLocation.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowDown" && !locationSuggestions.hidden) {
+    event.preventDefault(); moveLocationSuggestion(1);
+  } else if (event.key === "ArrowUp" && !locationSuggestions.hidden) {
+    event.preventDefault(); moveLocationSuggestion(-1);
+  } else if (event.key === "Enter" && !locationSuggestions.hidden) {
+    const matches = locationSuggestionButtons.filter((button) => !button.hidden);
+    if (activeLocationSuggestion >= 0 && matches[activeLocationSuggestion]) {
+      event.preventDefault(); chooseLocationSuggestion(matches[activeLocationSuggestion]);
+    } else closeLocationSuggestions();
+  } else if (event.key === "Escape") closeLocationSuggestions();
+});
+locationSuggestionButtons.forEach((button) => {
+  button.addEventListener("mousedown", (event) => event.preventDefault());
+  button.addEventListener("click", () => chooseLocationSuggestion(button));
+});
+document.addEventListener("click", (event) => {
+  if (!locationPicker.contains(event.target)) closeLocationSuggestions();
+});
 const initialExaminer = document.getElementById("initialExaminer");
 const teamPicker = document.getElementById("teamPicker");
 initialExaminer.addEventListener("focus", () => { teamPicker.hidden = false; });
