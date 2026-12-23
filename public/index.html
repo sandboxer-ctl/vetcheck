@@ -10090,7 +10090,7 @@ body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
 
 
 <style id="fetchvet-go-fetch-exact-typography">
-/* GO follows the patient-care subtitle; fetch uses the current sans-serif gradient wordmark. */
+/* GO follows the patient-care subtitle; the full fetchvet wordmark uses the current sans-serif treatment. */
 body.setup-mode #patientSetup .setup-primary .setup-primary-go{
   font-family:Arial,Helvetica,sans-serif!important;
   font-size:11px!important;
@@ -10102,21 +10102,29 @@ body.setup-mode #patientSetup .setup-primary .setup-primary-go{
   text-transform:uppercase!important;
   vertical-align:baseline!important;
 }
+.cageside-logo .brand-name,
 .cageside-logo .brand-name .brand-fetch,
+.cageside-logo .brand-name .brand-vet,
 body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
-  display:inline-block!important;
   font-family:Arial,Helvetica,sans-serif!important;
   font-size:27px!important;
   font-weight:800!important;
   letter-spacing:-1.15px!important;
   line-height:1!important;
+}
+.cageside-logo .brand-name .brand-fetch,
+body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
+  display:inline-block!important;
   background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
   -webkit-background-clip:text!important;background-clip:text!important;
   -webkit-text-fill-color:transparent!important;color:transparent!important;
   vertical-align:baseline!important;
 }
+.cageside-logo .brand-name .brand-vet{color:#433f46!important;-webkit-text-fill-color:#433f46!important}
 @media(max-width:480px){
+  .cageside-logo .brand-name,
   .cageside-logo .brand-name .brand-fetch,
+  .cageside-logo .brand-name .brand-vet,
   body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}
 }
 </style>
