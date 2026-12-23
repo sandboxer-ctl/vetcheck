@@ -291,7 +291,7 @@ body.setup-mode #patientSetup{display:block}
 .setup-signalment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:end}
 .setup-signalment-grid .setup-field{gap:6px;font-size:12px;color:#625271}
 .setup-signalment-grid .setup-field input,.setup-signalment-grid .setup-field select{min-height:44px;padding:10px 11px;border-color:#e2d8eb;border-radius:9px;font-size:14px}
-.setup-signalment-grid .signalment-name,.setup-signalment-grid .signalment-family{grid-column:span 1}
+
 .setup-signalment-grid .signalment-id,.setup-signalment-grid .signalment-client-id{grid-column:span 1}
 .setup-signalment-grid .signalment-weight{grid-column:1 / -1}.setup-signalment-grid .signalment-age{grid-column:1}.setup-signalment-grid .signalment-sex{grid-column:2}
 .setup-signalment-grid .signalment-age .setup-inline{gap:8px}
@@ -310,7 +310,7 @@ body.setup-mode #patientSetup{display:block}
  .setup-signalment-grid .signalment-weight,.setup-signalment-grid .signalment-age{grid-column:1 / -1}
  .setup-signalment-grid .signalment-age .setup-inline{gap:12px}
  .setup-signalment-grid .signalment-age .setup-inline select{width:76px;min-width:76px}
- .setup-signalment-grid .signalment-name input,.setup-signalment-grid .signalment-family input{font-size:14px}
+ 
 }
 @media(min-width:561px) and (max-width:900px){
  #patientSetup{max-width:760px;padding-left:18px;padding-right:18px}
@@ -642,8 +642,8 @@ body.setup-mode #patientSetup .setup-signalment-grid{
 body.setup-mode #patientSetup .signalment-weight{grid-column:1!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-age{grid-column:2!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
-body.setup-mode #patientSetup .signalment-name{grid-column:1!important;grid-row:3!important}
-body.setup-mode #patientSetup .signalment-family{grid-column:2!important;grid-row:3!important}
+
+
 body.setup-mode #patientSetup .signalment-species{grid-column:1!important}
 body.setup-mode #patientSetup .signalment-breed{grid-column:2!important}
 body.setup-mode #patientSetup .signalment-id{grid-column:1!important}
@@ -855,8 +855,8 @@ body.setup-mode #patientSetup .setup-signalment-grid{grid-template-columns:repea
 body.setup-mode #patientSetup .signalment-weight{grid-column:1!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-age{grid-column:2!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
-body.setup-mode #patientSetup .signalment-name{grid-column:1!important;grid-row:3!important}
-body.setup-mode #patientSetup .signalment-family{grid-column:2!important;grid-row:3!important}
+
+
 body.setup-mode #patientSetup .setup-team{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px 10px!important}
 body.setup-mode #patientSetup .setup-primary-line{display:flex!important;align-items:center!important;gap:8px!important;font-size:11px!important;color:#716081!important}
 body.setup-mode #patientSetup .setup-role-toggle{display:inline-flex!important;gap:2px!important;padding:2px!important;border:1px solid #e8dff0!important;border-radius:999px!important;background:#faf7fc!important}
@@ -1019,8 +1019,8 @@ body.setup-mode #patientSetup .setup-signalment-grid{
 body.setup-mode #patientSetup .signalment-weight{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-age{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-sex{grid-column:span 2!important;grid-row:1!important;min-width:0!important}
-body.setup-mode #patientSetup .signalment-name{grid-column:span 3!important;grid-row:2!important;min-width:0!important}
-body.setup-mode #patientSetup .signalment-family{grid-column:span 3!important;grid-row:2!important;min-width:0!important}
+
+
 body.setup-mode #patientSetup .signalment-species{grid-column:span 3!important;grid-row:3!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-breed{grid-column:span 3!important;grid-row:3!important;min-width:0!important}
 body.setup-mode #patientSetup .signalment-id{grid-column:span 3!important;grid-row:4!important;min-width:0!important}
@@ -2024,63 +2024,8 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   </section>
   
 
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div>
-   <details class="status-subsection patient-current-status">
-    <summary>CURRENT STATUS</summary>
-    <div class="status-subsection-body">
-   <div class="patient-status-final" aria-label="Patient status">
-    <span class="patient-status-final-label">CURRENTLY</span>
-    <label class="patient-status-select-wrap">
-     <select name="patientStatus" aria-label="Current patient status">
-      <option value="admitted">Admitted</option>
-      <option value="waiting" selected>Waiting</option>
-      <option value="discharged">Discharged</option>
-     </select>
-    </label>
-    <label class="patient-waiting-reason-wrap" hidden>
-     <span class="patient-waiting-for-label">FOR</span>
-     <select name="waitingReason" aria-label="Waiting reason">
-      <option value="" disabled>Select one</option>
-      <option value="admission">Admission</option>
-      <option value="discharge">Discharge</option>
-      <option value="treatment" selected>Treatment</option>
-     </select>
-    </label>
-   </div>
-    </div>
-   </details>
-   <details class="status-subsection">
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div><details class="status-subsection">
     <summary>Code Status</summary>
-   </details>
-   <input type="hidden" name="cprStatus" value="unknown">
-   <details class="status-subsection location-field" aria-label="Location">
-    <summary style="display:flex!important;visibility:visible!important;height:auto!important">Location</summary>
-    <div class="status-subsection-body">
-     <label class="setup-field setup-admission-select">
-      <select name="admissionType" aria-label="location">
-       <option value="" selected disabled>Select Location</option>
-       <option value="Outpatient">Outpatient (OP)</option>
-       <option value="Hospitalization">Hospitalization (ICU)</option>
-       <option value="Medical Boarding">Medical Boarding (Med Board)</option>
-       <option value="Other">Other</option>
-      </select>
-     </label>
-     <label class="setup-field setup-custom-admission" id="customAdmissionWrap" hidden>
-      Custom location<input name="customAdmission" placeholder="Enter location">
-     </label>
-    </div>
-   </details>
-   <details class="status-subsection">
-    <summary>belongings</summary>
-    <div class="status-subsection-body">
-     <label class="setup-field">
-      <select name="belongings" multiple size="1" aria-label="Patient belongings">
-       <option value="Collar">collar</option><option value="Leash">leash</option><option value="Harness">harness</option><option value="Medications">medications</option><option value="Other">other</option>
-      </select>
-     </label>
-     <label class="setup-field belongings-other-wrap" hidden>other belongings<input name="belongingsOther" placeholder="Describe Other Belongings"></label>
-     <label class="belongings-select-all"><input type="checkbox" id="belongingsSelectAll"> select all belongings</label>
-    </div>
    </details>
   </section>
   <section class="setup-card setup-team-card">
@@ -2672,7 +2617,7 @@ document.addEventListener('click',e=>{
  const parseEstimatedAge=()=>{const n=Number(ageYears.value),unit=ageUnit.value;if(ageYears.value===''||ageYears.value.startsWith('unit:')||ageYears.value==='back:units'||!unit||!Number.isFinite(n)||n<0)return{valid:false};return{valid:true,display:n+' '+(unit==='wk'?'wk':unit==='mo'?'mo':'yr')};};
  const validateAge=()=>{ageYears.setCustomValidity('');dobInputs.forEach(x=>x.setCustomValidity(''));if(dobKnown.value==='yes'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else{dobAgeResult.textContent='';const parsed=parseEstimatedAge();ageYears.setCustomValidity(parsed.valid?'':'Choose a unit and age amount.');}};
  [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});showAgeUnits();setDobMode(false);
- form.addEventListener('submit',e=>{e.preventDefault();validateAge();if(!cprValue.value){document.getElementById('setupStatus').textContent='Select CPR status (Yes or No).';cprButtons[0]?.focus();return;}['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
+ form.addEventListener('submit',e=>{e.preventDefault();validateAge();['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;if(!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
 })();
 </script>
 
@@ -2820,8 +2765,8 @@ body.setup-mode #patientSetup .setup-signalment-grid{
 body.setup-mode #patientSetup .signalment-weight{grid-column:1 / span 6!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-age{grid-column:7 / span 6!important;grid-row:1!important}
 body.setup-mode #patientSetup .signalment-sex{grid-column:1 / -1!important;grid-row:2!important}
-body.setup-mode #patientSetup .signalment-name{grid-column:1 / span 5!important;grid-row:3!important}
-body.setup-mode #patientSetup .signalment-family{grid-column:6 / span 7!important;grid-row:3!important}
+
+
 body.setup-mode #patientSetup .signalment-species{grid-column:1 / span 5!important}
 body.setup-mode #patientSetup .signalment-breed{grid-column:6 / span 7!important}
 body.setup-mode #patientSetup .signalment-id{grid-column:1 / span 6!important}
@@ -7339,7 +7284,7 @@ body.setup-mode #patientSetup select:not([multiple]){
  font:14px Arial,Helvetica,sans-serif!important;box-shadow:0 1px 2px rgba(67,48,91,.04)!important;
 }
 body.setup-mode #patientSetup .signalment-name,
-body.setup-mode #patientSetup .signalment-family{border:0!important;box-shadow:none!important}
+
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  border-top:0!important;padding-top:0!important;margin-top:0!important;
 }
@@ -7422,39 +7367,6 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team .setup-primary-l
    if(weight.value!=='')display();else sync();
    const style=document.createElement('style');style.textContent='body.setup-mode #patientSetup .weight-parts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;flex:1 1 auto;min-width:0}body.setup-mode #patientSetup .weight-parts select{width:100%;min-width:0}body.setup-mode #patientSetup .weight-decimal-point{font:700 20px Arial,Helvetica,sans-serif;color:#51466c;line-height:1}';document.head.append(style);
   }
-  // CPR/DNR/Unknown is a true three-way status control; Unknown clears the CPR/DNR choice.
-  const cprValue=form.elements.namedItem('cprStatus'),unknown=form.querySelector('#cprUnknown');
-  const codeButtons=[...root.querySelectorAll('.cpr-toggle [data-cpr-status]')];
-  const syncCode=val=>{
-   if(!cprValue)return;cprValue.value=val; if(unknown)unknown.checked=val==='unknown';
-   codeButtons.forEach(b=>{const active=b.dataset.cprStatus===val;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.disabled=false;});
-  };
-  codeButtons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();syncCode(b.dataset.cprStatus==='yes'?'yes':b.dataset.cprStatus==='no'?'no':'unknown');},true));
-  syncCode(cprValue?.value||'unknown');
-  // location is shown beside Code Status; preserve the existing Other-location field.
-  const location=form.elements.namedItem('admissionType'),custom=root.querySelector('#customAdmissionWrap');
-  location?.addEventListener('change',()=>{if(custom)custom.hidden=location.value!=='Other';});
-  // Belongings multi-select, select-all, and custom Other text.
-  const belongings=form.elements.namedItem('belongings'),all=root.querySelector('#belongingsSelectAll'),other=root.querySelector('.belongings-other-wrap');
-  if(belongings){
-   const picker=document.createElement('details');picker.className='belongings-picker';
-   const summary=document.createElement('summary');summary.textContent='Choose Belongings';picker.append(summary);
-   const menu=document.createElement('div');menu.className='belongings-picker-menu';
-   [...belongings.options].forEach(option=>{
-    const label=document.createElement('label');label.className='belongings-option-row';
-    const check=document.createElement('input');check.type='checkbox';check.value=option.value;check.checked=option.selected;
-    const name=document.createElement('span');name.textContent=option.textContent;
-    const description=document.createElement('input');description.type='text';description.className='belongings-description';description.name='belongingsDescription_'+option.value.toLowerCase();description.placeholder='Optional Description';description.setAttribute('aria-label',option.textContent+' optional description');description.hidden=!check.checked;
-    label.append(check,name,description);menu.append(label);
-    check.addEventListener('change',()=>{option.selected=check.checked;description.hidden=!check.checked;if(!check.checked)description.value='';syncBelongings();});
-   });
-   if(all){const allLabel=all.closest('.belongings-select-all');if(allLabel)menu.append(allLabel);}
-   picker.append(menu);belongings.insertAdjacentElement('beforebegin',picker);belongings.hidden=true;belongings.setAttribute('aria-hidden','true');
-  }
-  const syncBelongings=()=>{const selected=belongings?[...belongings.selectedOptions]:[];if(all)all.checked=selected.length===belongings.options.length;if(other)other.hidden=!selected.some(o=>o.value==='Other');const summary=root.querySelector('.belongings-picker>summary');if(summary)summary.textContent=selected.map(o=>o.textContent).join(', ')||'Choose Belongings';root.querySelectorAll('.belongings-picker-menu input[type="checkbox"]:not(#belongingsSelectAll)').forEach(check=>{const option=[...belongings.options].find(o=>o.value===check.value);check.checked=!!option?.selected;});};
-  belongings?.addEventListener('change',syncBelongings);
-  all?.addEventListener('change',()=>{if(belongings)[...belongings.options].forEach(o=>o.selected=all.checked);syncBelongings();});
-  syncBelongings();
   // Always show one blank order when Bloodwork or Imaging is first opened.
   const seed=(listId,templateId,selector)=>{
    const list=root.querySelector('#'+listId),template=root.querySelector('#'+templateId);
@@ -7477,10 +7389,7 @@ body.setup-mode #patientSetup .setup-team-accordion .setup-team input{width:100%
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  padding:0 12px 12px!important;margin:0!important;border:0!important;border-top:0!important;box-shadow:none!important;gap:10px!important
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
- margin-top:0!important;padding-top:0!important;border-top:0!important
-}
+
 </style>
 <style id="fetchvet-record-tools-style">
 .fetchvet-record-dialog{width:min(680px,calc(100vw - 28px));max-height:88vh;border:1px solid #ded6eb;border-radius:20px;padding:0;color:#51466c;background:#fff;box-shadow:0 24px 80px rgba(34,22,55,.25)}
@@ -8922,14 +8831,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  justify-content:stretch!important;
  gap:10px!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
- display:flex!important;flex-direction:column!important;
- align-self:stretch!important;justify-self:stretch!important;
- width:100%!important;min-width:0!important;max-width:none!important;
- min-height:0!important;margin:0!important;padding:0!important;
- font-size:0!important;line-height:0!important;box-sizing:border-box!important;
-}
+
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name input,
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family input{
  display:block!important;flex:0 0 44px!important;
@@ -8968,13 +8870,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
  align-items:stretch!important;gap:10px!important;padding:12px!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
- display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
- width:100%!important;min-width:0!important;max-width:none!important;
- min-height:44px!important;margin:0!important;padding:0!important;
- font-size:0!important;line-height:0!important;box-sizing:border-box!important;
-}
+
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name input,
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family input{
  display:block!important;flex:0 0 44px!important;width:100%!important;
@@ -9010,11 +8906,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
  gap:10px!important;align-items:stretch!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
- display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
- width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
-}
+
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"] .setup-field input{
  height:44px!important;min-height:44px!important;max-height:44px!important;
 }
@@ -9234,10 +9126,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body{
  padding:12px!important;margin:0!important;gap:10px!important;
 }
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-name,
-body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]>.signalment-group-body>.signalment-family{
- margin:0!important;padding:0!important;gap:6px!important;
-}
+
 </style>
 
 
@@ -10146,20 +10035,6 @@ body.setup-mode #patientSetup .setup-team .team-other-wrap[hidden] *{display:non
    const otherName=make('input',{type:'text',name:'additionalMembers',placeholder:'e.g. Specialist(s)','aria-label':'Other team members',class:'team-entry'});
    otherSection.content.append(field('',otherName));
    team.append(otherSection.details);
-  }
-
-  const patientStatusSelect=root.querySelector('select[name="patientStatus"]');
-  const waitingReasonWrap=root.querySelector('.patient-waiting-reason-wrap');
-  const waitingReasonSelect=root.querySelector('select[name="waitingReason"]');
-  if(patientStatusSelect&&!patientStatusSelect.dataset.bound){
-   patientStatusSelect.dataset.bound='1';
-   const syncWaitingReason=()=>{
-    const isWaiting=patientStatusSelect.value==='waiting';
-    if(waitingReasonWrap)waitingReasonWrap.hidden=!isWaiting;
-    if(!isWaiting&&waitingReasonSelect)waitingReasonSelect.value='';
-   };
-   patientStatusSelect.addEventListener('change',syncWaitingReason);
-   syncWaitingReason();
   }
 
   // Restore normal capitalization: sentence/section starts use an uppercase first letter.
