@@ -7199,24 +7199,11 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    const address=makeContactField('Address','familyAddress','address','textarea',2);
    const familyAccordion=makeAdmissionAccordion('family-contact','FAMILY CONTACT',contactFields,colorSection);
    const familyBody=familyAccordion.querySelector('.signalment-group-body');
-   const members=document.createElement('div');members.className='family-members-list';
-   const addMember=document.createElement('button');addMember.type='button';addMember.className='family-member-add';addMember.textContent='+ add family member';
-   addMember.addEventListener('click',()=>{
-    const row=document.createElement('div');row.className='family-member-row';
-    row.innerHTML='<input type="text" name="additionalFamilyName[]" placeholder="name" aria-label="family member name"><input type="text" name="additionalFamilyRelation[]" placeholder="relation" aria-label="relationship">';
-    const remove=document.createElement('button');remove.type='button';remove.className='family-member-remove';remove.textContent='−';remove.setAttribute('aria-label','remove family member');
-    remove.addEventListener('click',()=>row.remove());row.append(remove);members.append(row);
-   });
-   familyBody.append(members,addMember);
    const style=document.createElement('style');style.textContent=
     '#patientSetup .family-contact-field{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%;font:12px Arial,sans-serif;color:#625271}'+
     '#patientSetup .family-contact-field input,#patientSetup .family-contact-field textarea,#patientSetup .family-member-row input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 11px;border:1px solid #e2d8eb;border-radius:9px;font:16px Arial,sans-serif;background:#fff}'+
     '#patientSetup .family-contact-field textarea{resize:vertical}'+
     '#patientSetup .family-contact-field:nth-child(5){grid-column:1/-1}'+
-    '#patientSetup .family-members-list{display:grid;gap:8px;margin-top:10px}'+
-    '#patientSetup .family-member-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:7px;align-items:center}'+
-    '#patientSetup .family-member-add{margin-top:10px;min-height:38px;padding:8px 12px;border:1px solid #d9c9e8;border-radius:9px;background:#f5effa;color:#5b4670;font:600 13px Arial,sans-serif}'+
-    '#patientSetup .family-member-remove{height:34px;border:1px solid #e2d8eb;border-radius:8px;background:#fff;color:#765d89;font-size:18px}';
    familyBody.append(style);
    // Keep FAMILY CONTACT immediately after PATIENT ID; patient name remains its own accordion.
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',familyAccordion);
