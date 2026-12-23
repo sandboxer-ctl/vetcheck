@@ -1996,7 +1996,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 })();
 </script>
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
- <div class="cageside-logo setup-logo" aria-label="FetchVet on-the-go patient care"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">on-the-go patient care</span></div>
+ <div class="cageside-logo setup-logo" aria-label="fetchvet — patient care in your pocket"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><svg class="fetchvet-tennis-ball" viewBox="0 0 32 32" role="img" aria-label="moving tennis ball"><circle cx="16" cy="16" r="11.5" fill="#a7a9ad" stroke="#85888d" stroke-width="1"/><path d="M7.8 7.8c5.4 3.4 8.3 7.6 8.2 16.4M24.2 7.8c-5.4 3.4-8.3 7.6-8.2 16.4" fill="none" stroke="#e8e9eb" stroke-width="1.6" stroke-linecap="round"/></svg><span class="brand-subtitle">patient care in your pocket</span></div>
  <div class="cageside-tools">
   <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add to patient record" title="Add to patient record"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
@@ -10406,5 +10406,49 @@ html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-c
 }
 html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-field {
   gap: 6px !important;
+}
+</style>
+
+
+<style id="fetchvet-top-left-brand-lockup">
+/* Compact horizontal fetchvet brand lockup with a subtle moving tennis ball. */
+body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo.setup-logo{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;flex-wrap:wrap!important;column-gap:9px!important;
+  row-gap:3px!important;min-width:0!important;max-width:100%!important;line-height:1!important;
+}
+body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo .brand-name,
+body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
+  display:inline-flex!important;align-items:center!important;
+  font-family:"Cooper Black",Georgia,serif!important;
+  font-size:25px!important;font-weight:400!important;letter-spacing:-1.1px!important;
+  line-height:1!important;text-transform:none!important;font-variant:normal!important;
+  white-space:normal!important;
+}
+body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
+  color:#686b70!important;
+}
+body.setup-mode .cageside-toolbar.setup-toolbar .fetchvet-tennis-ball{
+  display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;
+  overflow:visible!important;transform-origin:50% 50%;
+  filter:drop-shadow(0 1px 1px rgba(45,45,45,.18));
+  animation:fetchvet-ball-roll 2.8s ease-in-out infinite;
+}
+@keyframes fetchvet-ball-roll{
+  0%,100%{transform:translateX(0) rotate(-12deg)}
+  45%{transform:translateX(5px) rotate(150deg)}
+  70%{transform:translateX(2px) rotate(255deg)}
+}
+@media(max-width:480px){
+  body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo .brand-name,
+  body.setup-mode .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
+    font-size:20px!important;letter-spacing:-.75px!important;
+  }
+  body.setup-mode .cageside-toolbar.setup-toolbar .fetchvet-tennis-ball{
+    flex-basis:20px!important;width:20px!important;height:20px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.setup-mode .cageside-toolbar.setup-toolbar .fetchvet-tennis-ball{animation:none!important}
 }
 </style>
