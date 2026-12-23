@@ -1703,6 +1703,15 @@ body.setup-mode .shell{
   padding:16px 0 calc(16px + env(safe-area-inset-bottom))!important;
   box-sizing:border-box!important;
 }
+body.setup-mode .shell > .setup-home-visual{
+  flex:0 0 auto!important;
+  width:calc(100% - 24px)!important;
+  max-width:820px!important;
+  position:relative!important;
+  top:24px!important;
+  margin:auto auto 38px!important;
+  box-sizing:border-box!important;
+}
 body.setup-mode #patientSetup{
   flex:0 0 auto!important;
   width:100%!important;
@@ -1716,16 +1725,56 @@ body.setup-mode #patientSetup #patientSetupForm{
 }
 @media(max-height:700px){
   body.setup-mode .shell{justify-content:flex-start!important}
+  body.setup-mode .shell > .setup-home-visual{margin:0 auto 38px!important}
   body.setup-mode #patientSetup{margin:0 auto!important}
 }
 
 
 /* Give the GO HOME and GO fetch actions more visual separation from the patient cards. */
-html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
-  margin-bottom:10px!important;
+html body.setup-mode .shell > .setup-home-visual {
+  margin-bottom:34px!important;
 }
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
+}
+
+
+/* Final GO HOME layout: restore left-aligned, top-first setup flow.
+   Match the GO HOME-to-Patient Information gap to GO fetch-to-Patient Care Plan. */
+html body.setup-mode .shell{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  padding:0 14px calc(16px + env(safe-area-inset-bottom))!important;
+}
+html body.setup-mode .shell > .setup-home-visual{
+  position:relative!important;
+  top:0!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0 0 10px!important;
+  align-self:stretch!important;
+}
+html body.setup-mode #patientSetup{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 0 34px!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+@media(max-height:700px){
+  html body.setup-mode .shell{justify-content:flex-start!important;align-items:stretch!important}
+  html body.setup-mode .shell > .setup-home-visual{margin:0 0 10px!important}
+  html body.setup-mode #patientSetup{margin:0!important}
 }
 
 </style>
@@ -1757,9 +1806,9 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
 <main class="shell">
 
 
+<button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-vet">go</span><span class="brand-fetch">home</span></span></button>
 <section id="patientSetup">
  <form id="patientSetupForm">
-  <button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-vet">go</span><span class="brand-fetch">home</span></span></button>
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
@@ -10125,7 +10174,7 @@ html body .cageside-toolbar.setup-toolbar {
 /* original style block: fetchvet-go-fetch-brand-match */
 
 /* Use the same wordmark parts and typography as the fetchvet logo. */
-body.setup-mode #patientSetup .setup-primary .brand-name{
+body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-name{
   display:inline-flex!important;
   align-items:baseline!important;
   gap:0!important;
@@ -10137,10 +10186,10 @@ body.setup-mode #patientSetup .setup-primary .brand-name{
   text-transform:none!important;
   vertical-align:baseline!important;
 }
-body.setup-mode #patientSetup .setup-primary .brand-vet{font-weight:400!important}
-body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!important;align-items:baseline!important;gap:0!important;}
+body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-vet{font-weight:400!important}
+body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-word{display:inline-flex!important;align-items:baseline!important;gap:0!important;}
 @media(max-width:480px){
-  body.setup-mode #patientSetup .setup-primary .brand-name{font-size:25px!important}
+  body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-name{font-size:25px!important}
 }
 
 
@@ -10148,7 +10197,7 @@ body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!imp
 /* Match the GO fetch button's color and overall height to the top-level accordion headers.
    Keep the existing fetchvet wordmark and its typography untouched. */
 body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary,
-body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
+body.setup-mode .shell > .setup-home-visual {
   min-height:50px!important;
   height:50px!important;
   padding:0 16px!important;
