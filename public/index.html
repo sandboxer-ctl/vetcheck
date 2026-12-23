@@ -7323,14 +7323,11 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    const section=grid.querySelector(':scope > .signalment-group-accordion[data-group="'+name+'"]');
    if(section)grid.append(section);
   });
-  grid.style.setProperty('display','flex','important');
-  grid.style.setProperty('flex-direction','column','important');
-  grid.style.setProperty('align-items','stretch','important');
-  grid.style.setProperty('gap','9px','important');
+  /* Keep the original signalment grid as a grid. Each disclosure spans its full width. */
   [...grid.children].forEach(section=>{
    section.style.setProperty('order','0','important');
    section.style.setProperty('width','100%','important');
-   section.style.setProperty('grid-column','auto','important');
+   section.style.setProperty('grid-column','1 / -1','important');
    section.style.setProperty('grid-row','auto','important');
   });
  };
@@ -9642,53 +9639,6 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 </script>
 
 
-<script id="fetchvet-patient-info-live-expand-toggle">
-(()=>{
- const bind=()=>{
-  const root=document.getElementById('patientSetup');
-  const card=root?.querySelector('#patientSetupForm > .setup-patient-info-card');
-  const grid=card?.querySelector('.setup-signalment-grid');
-  const accordion=grid?.querySelector(':scope > .patient-extra-accordion[data-group="patient-id"]');
-  const body=accordion?.querySelector(':scope > .signalment-group-body');
-  if(!card||!grid||!accordion||!body)return;
-  const layout=()=>{
-   card.style.setProperty('display','block','important');
-   card.style.setProperty('height','auto','important');
-   card.style.setProperty('min-height','0','important');
-   card.style.setProperty('max-height','none','important');
-   card.style.setProperty('overflow','visible','important');
-   card.style.setProperty('background','#fff','important');
-   grid.style.setProperty('height','auto','important');
-   grid.style.setProperty('min-height','0','important');
-   grid.style.setProperty('max-height','none','important');
-   grid.style.setProperty('overflow','visible','important');
-   accordion.style.setProperty('display','block','important');
-   accordion.style.setProperty('height','auto','important');
-   accordion.style.setProperty('max-height','none','important');
-   accordion.style.setProperty('overflow','visible','important');
-   accordion.style.setProperty('background','#fff','important');
-   if(accordion.open){
-    body.style.setProperty('display','block','important');
-    body.style.setProperty('height','auto','important');
-    body.style.setProperty('min-height','0','important');
-    body.style.setProperty('max-height','none','important');
-    body.style.setProperty('overflow','visible','important');
-    body.style.setProperty('background','#fff','important');
-   }else{
-    body.style.setProperty('display','none','important');
-   }
-  };
-  if(!accordion.dataset.expandBound){
-   accordion.dataset.expandBound='true';
-   accordion.addEventListener('toggle',()=>requestAnimationFrame(layout));
-  }
-  layout();
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
- else bind();
-})();
-</script>
-
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
@@ -10139,64 +10089,5 @@ body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!imp
   body.setup-mode #patientSetup .setup-primary .brand-name{font-size:25px!important}
 }
 </style>
-
-<style id="fetchvet-patient-info-white-expansion-fix">
-/* The Patient ID disclosure grows the white Patient Information card with its content. */
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card>.setup-signalment-grid{
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  overflow:visible!important;
-  box-sizing:border-box!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion{
-  display:block!important;
-  position:relative!important;
-  flex:0 0 auto!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  box-sizing:border-box!important;
-  background:#fff!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion[open]{
-  height:auto!important;
-  min-height:0!important;
-  background:#fff!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion>.signalment-group-body{
-  display:block!important;
-  position:relative!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  box-sizing:border-box!important;
-  background:#fff!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion:not([open])>.signalment-group-body{
-  display:none!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion[open]>.signalment-group-body{
-  display:block!important;
-  padding:12px!important;
-  background:#fff!important;
-}
-body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion .signalment-id{
-  display:flex!important;
-  width:100%!important;
-  min-height:40px!important;
-  height:auto!important;
-  background:#fff!important;
-}
-</style>
-
 
 <!-- Preview deployment trigger for Patient ID accordion fix -->
