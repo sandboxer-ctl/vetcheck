@@ -10163,6 +10163,22 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-p
   width:100%!important;
   margin:0!important;
 }
+
+/* Match the gap above GO fetch to the GO home-to-Patient Information gap.
+   The empty status slot must not add its own 15px minimum height. */
+html body.setup-mode #patientSetup #patientSetupForm {
+  gap:14px!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > #setupStatus:empty {
+  display:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
+  margin:0!important;
+  padding:0!important;
+}
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
 </body>
