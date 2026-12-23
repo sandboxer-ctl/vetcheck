@@ -10042,6 +10042,103 @@ body.setup-mode #patientSetup #patientSetupForm :is(.setup-accordion-body,.setup
 
 
 
+
+<style id="fetchvet-remove-all-date-time-ui">
+/* Remove calendar, clock, timestamp, and time-based scheduling UI without changing unrelated patient data. */
+#patientSetup input[type="date"],
+#patientSetup input[type="time"],
+#patientSetup input[type="datetime-local"],
+#patientSetup .cageside-start-time-field,
+#patientSetup .cageside-section-start-time,
+#patientSetup .cageside-subsection-start-time,
+#patientSetup .fetchvet-static-clock,
+#patientSetup .vital-start-time,
+#patientSetup .vitals-bulk-start,
+#patientSetup .vital-frequency,
+#patientSetup .bloodwork-frequency-field,
+#patientSetup .setup-timing,
+#patientSetup .ekg-frequency-row,
+#patientSetup .time-entry,
+#patientSetup .fluid-start-time-field,
+#patientSetup .fluid-clock-mark,
+#patientSetup .time-format-control,
+#patientSetup .cageside-time-format,
+#patientSetup .vitals-format-row,
+#patientSetup .time-format-switch,
+#patientSetup .ampm-switch,
+#patientSetup .ampm-toggle,
+#patientSetup .setup-field:has(input[type="date"]),
+#patientSetup .setup-field:has(input[type="time"]),
+#patientSetup .setup-field:has(input[type="datetime-local"]),
+#patientSetup .setup-field:has(input[placeholder="Date / time"]),
+#patientSetup .setup-field:has(input[placeholder="Schedule"]),
+#patientSetup .age-mode-toggle,
+#patientSetup .dob-fields,
+.sticky-timebar,
+.sticky-time-scroll,
+.sticky-sectionbar,
+#cagesidePinnedHeader,
+.sheet .section-time-row {
+  display: none !important;
+}
+#patientSetup .estimated-age-fields { display: block !important; }
+</style>
+<script id="fetchvet-remove-all-date-time-controls">
+(() => {
+  const selectors = [
+    '#patientSetup input[type="date"]',
+    '#patientSetup input[type="time"]',
+    '#patientSetup input[type="datetime-local"]',
+    '#patientSetup .cageside-start-time-field',
+    '#patientSetup .cageside-section-start-time',
+    '#patientSetup .cageside-subsection-start-time',
+    '#patientSetup .fetchvet-static-clock',
+    '#patientSetup .vital-start-time',
+    '#patientSetup .vitals-bulk-start',
+    '#patientSetup .vital-frequency',
+    '#patientSetup .bloodwork-frequency-field',
+    '#patientSetup .setup-timing',
+    '#patientSetup .ekg-frequency-row',
+    '#patientSetup .time-entry',
+    '#patientSetup .fluid-start-time-field',
+    '#patientSetup .fluid-clock-mark',
+    '#patientSetup .time-format-control',
+    '#patientSetup .cageside-time-format',
+    '#patientSetup .vitals-format-row',
+    '#patientSetup .time-format-switch',
+    '#patientSetup .ampm-switch',
+    '#patientSetup .ampm-toggle',
+    '#patientSetup .setup-field:has(input[placeholder="Date / time"])',
+    '#patientSetup .setup-field:has(input[placeholder="Schedule"])',
+    '.cageside-time-format',
+    '.time-format-switch',
+    '.vitals-format-row',
+    '.sticky-timebar',
+    '.sticky-time-scroll',
+    '.sticky-sectionbar',
+    '#cagesidePinnedHeader',
+    '#quarterHourTimes'
+  ];
+  const removeTimeUI = () => {
+    document.querySelectorAll(selectors.join(',')).forEach(node => {
+      if (node.id === 'quarterHourTimes') node.remove();
+      else node.hidden = true;
+    });
+    document.querySelectorAll('#patientSetup .age-mode-toggle, #patientSetup .dob-fields').forEach(node => {
+      node.hidden = true;
+    });
+    const estimated = document.querySelector('#patientSetup .estimated-age-fields');
+    if (estimated) estimated.hidden = false;
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', removeTimeUI, { once: true });
+  } else {
+    removeTimeUI();
+  }
+  new MutationObserver(removeTimeUI).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
