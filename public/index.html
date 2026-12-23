@@ -2480,22 +2480,6 @@ document.addEventListener('click',e=>{
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
  function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
 
- const =document.getElementById('');
- function (){
-  const row=document.createElement('div');row.className='setup-treatment ';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Enter Care item"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
-  const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
-  unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());.appendChild(row);
- }
- document.getElementById('addSetupCare item').addEventListener('click',);
- function addOrder(data={}){
-  const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
-  const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
- }
- document.getElementById('addSetupTreatment')?.addEventListener('click',()=>addOrder());
  form.elements.admissionType.addEventListener('change',()=>document.getElementById('customAdmissionWrap').hidden=val('admissionType')!=='Other');
  function bindFluidBlock(block,type){
   block.querySelectorAll('input,select').forEach(el=>{
@@ -7333,8 +7317,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
    const plan=[];
    const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
-   plan.push(...collectRows('# .','Care item'));
-       plan.push(...collectRows('.fluid-order-block','Fluid order'));
+          plan.push(...collectRows('.fluid-order-block','Fluid order'));
    const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
    plan.push(...fluid);
    const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
