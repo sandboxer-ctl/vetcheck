@@ -44,7 +44,7 @@ This repository is unusually small and the UI is concentrated in one large file.
 - No duplicate HTML IDs were detected. The new test suite checks this on every run using parsed tag boundaries rather than matching arbitrary `id=` text in scripts and data attributes.
 - The Patient Care Plan OTHER markup, selectors, accordion scripts, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
 
-- The care-plan width defect was traced to later `width:100%` and zero-margin overrides that bypassed the existing 22px right inset used by PATIENT NAME. The current fix uses the shared `--fv-nested-right-inset` token for VITALS and DIAGNOSTICS and removes inner horizontal padding around diagnostic-group accordions so IMAGING aligns within 1px.
+- Historical note: the Patient Care setup card was removed at the user's direction. Its former width and alignment rules are no longer part of the active Page One design.
 - The final typography rule uses high selector specificity to override legacy `!important` declarations. Its inert `:not(#fv-text-size-never-1):not(#fv-text-size-never-2)` specificity boosters are intentional; no elements with those IDs exist. Do not remove them until the legacy font rules have been consolidated.
 - GitHub Actions passed all 8 source-integrity tests, 12 Chromium/WebKit browser tests, and the source audit on commit `8f59c1059de2d46c41f599e3a5c5386e76953bc6`. The audit found no duplicate IDs, no stale OTHER code, and no Supabase client integration. The browser suite does not replace manual iPhone visual review.
 
@@ -55,7 +55,7 @@ This repository is unusually small and the UI is concentrated in one large file.
 - The ICU Sheet is a separate workspace. Do not confuse it with Page One or invent URL fragments to reach screens.
 - The patient setup interface uses native `details/summary` accordions and JavaScript transformations that wrap existing cards and sections into collapsible structures.
 - Several scripts mutate the DOM after initial markup is parsed. When changing a component, trace: original markup → every script that selects/moves/wraps it → every CSS rule that targets both its original and transformed forms → actual interaction behavior.
-- The treatment/care-plan area contains nested accordions for vitals, diagnostics, imaging, and treatment groups. The visual width of a nested item is determined by its entire ancestor chain, not by the child alone.
+- The Patient Care setup card and its nested vitals, diagnostics, imaging, fluid-order, and treatment-group controls/actions were removed at the user's direction. Do not restore, recreate, rename, or preserve remnants of that setup feature unless explicitly asked.
 
 ## 4. Non-negotiable product and design rules
 
@@ -111,16 +111,16 @@ The inspected snapshot contains evidence that the current CSS/DOM state is not y
 - Several style blocks are appended after `</html>`.
 - There are repeated and legacy style blocks whose selectors overlap.
 - The care-plan width override is not the only rule controlling care-plan geometry. Later blocks also set the care-plan body to `display:flex`, add gaps/padding, and alter children. A fix that only edits one width selector is not a complete cascade audit.
-- The inspected snapshot still contains legacy OTHER-related code: JavaScript looks up and moves `.treatment-other-section`, and an old `fetchvet-other-accordion-mark-sync` script remains. A style block also explicitly makes OTHER visible, while another hides it. This is contradictory state. Do not claim OTHER was fully removed unless the markup, every DOM mutation, every listener, and all related CSS are gone or intentionally retained with a documented reason.
+- The Patient Care setup card is removed. The source audit and regression suite must verify that no card markup, nested section selectors, fluid-order controls, diagnostic-group setup code, or related action scripts remain.
 - The inspected snapshot's README describes Supabase authentication and owner-scoped patient data, but the current browser source has no Supabase client reference or data fetch. Treat README claims as unverified/stale until implementation and tests prove them.
 
 These findings are why another late CSS patch is not an acceptable long-term fix. Do not append another `!important` override to chase the visual symptom.
 
 ## 6. Current quality gates
 
-- Run `npm test` to check core admission markup, unique IDs, the reproductive-status choices, the removed OTHER UI, and syntax of every inline CSS and JavaScript block.
-- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and stale OTHER references. The audit reports known CSS debt but fails if any content appears after the closing HTML element.
-- Run `npm run test:e2e` to launch the app in Chromium and WebKit and compare Patient Name, VITALS, DIAGNOSTICS, and IMAGING box edges at 320, 375, 390, 402, and 430 CSS pixels; it checks the VITALS-to-DIAGNOSTICS gap against the shared token, visible Page One text-size uniformity (excluding the protected reproductive-status section and hidden labels), and horizontal overflow.
+- Run `npm test` to check core admission markup, unique IDs, reproductive-status choices, absence of the removed Patient Care setup feature and its actions, and syntax of every inline CSS and JavaScript block.
+- Run `npm run audit:ui` to report style/script placement, CSS block count, `!important` volume, and any remaining Patient Care setup references. The audit reports known CSS debt but fails if any content appears after the closing HTML element.
+- Run `npm run test:e2e` to launch the app in Chromium and WebKit and verify the remaining admission accordions, protected reproductive-status section, visible Page One text-size uniformity, and horizontal overflow at the configured iPhone widths.
 - GitHub Actions runs source tests, responsive browser tests, and the audit on pushes to this branch and pull requests.
 - Passing source checks do not prove clinical workflow correctness, accessibility, or visual behavior outside the tested viewports. Browser evidence is required before claiming a UI fix works.
 
@@ -134,7 +134,7 @@ These findings are why another late CSS patch is not an acceptable long-term fix
 6. **Test behavior.** Exercise every affected control, open/close states, empty and populated states, validation, and keyboard/screen-reader semantics where applicable.
 7. **Test responsive geometry.** At minimum test iPhone widths 320, 375, 390, 402, and 430 CSS px, plus a desktop width. Check horizontal overflow and compare aligned card edges using measured bounding boxes, not visual intuition.
 8. **Run deterministic checks.** Check HTML parsing/validity, duplicate IDs, JavaScript syntax, console errors, missing assets, and the actual `/health` endpoint. Add automated tests as the code is modularized.
-9. **Run regression checks.** Verify the protected reproductive-status accordion, Page One navigation, Patient Information, Patient Care Team, Patient Care Plan, vitals, diagnostics, imaging, and ICU Sheet remain functional.
+9. **Run regression checks.** Verify the protected reproductive-status accordion, Page One navigation, Patient Information, Patient Status, Patient Care Team, and ICU Sheet remain functional. Verify the removed Patient Care setup card and its controls/actions are absent.
 10. **Inspect the actual preview.** A successful build or HTTP 200 is not visual QA. Open the exact preview on a real browser viewport and inspect screenshots/computed geometry. Never say alignment is fixed without this evidence.
 11. **Commit and report precisely.** State exact branch, commit, changed files, checks run, checks not run, preview URL, and whether production was untouched. Do not deploy unless explicitly requested.
 
