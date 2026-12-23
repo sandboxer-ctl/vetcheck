@@ -1,0 +1,92 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const file = path.join(__dirname, "..", "public", "index.html");
+const html = fs.readFileSync(file, "utf8");
+const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const styles = [...html.matchAll(/<style\\b([^>]*)>([\\s\\S]*?)<\\/style>/gi)];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function balancedCss(source) {
+  let depth = 0;
+  let quote = "";
+  let comment = false;
+  let escaped = false;
+
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    const next = source[i + 1];
+
+    if (comment) {
+      if (char === "*" && next === "/") {
+        comment = false;
+        i += 1;
+      }
+      continue;
+    }
+
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (char === "\\\\") {
+        escaped = true;
+        continue;
+      }
+      if (char === quote) quote = "";
+      continue;
+    }
+
+    if (char === "/" && next === "*") {
+      comment = true;
+      i += 1;
+      continue;
+    }
+    if (char === "'" || char === '"') {
+      quote = char;
+      continue;
+    }
+    if (char === "{") depth += 1;
+    if (char === "}") depth -= 1;
+    if (depth < 0) return false;
+  }
+
+  return depth === 0 && !quote && !comment;
+}
+
+assert(scripts.length > 0, "No inline JavaScript blocks found.");
+assert((html.match(/<script\\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
+assert((html.match(/<style\\b/gi) || []).length === styles.length, "Unclosed or malformed style tag.");
+
+const syntaxErrors = [];
+scripts.forEach((match, index) => {
+  try {
+    new vm.Script(match[2], { filename: `inline-script-${index + 1}.js` });
+  } catch (error) {
+    syntaxErrors.push(`Script ${index + 1}: ${error.message}`);
+  }
+});
+assert(syntaxErrors.length === 0, syntaxErrors.join("\\n"));
+
+const cssErrors = styles
+  .map((match, index) => balancedCss(match[2]) ? null : `Style block ${index + 1} has unbalanced CSS.`)
+  .filter(Boolean);
+assert(cssErrors.length === 0, cssErrors.join("\\n"));
+
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+assert(duplicateIds.length === 0, `Duplicate HTML IDs: ${duplicateIds.join(", ")}`);
+
+const bodyClose = html.lastIndexOf("</body>");
+const htmlClose = html.lastIndexOf("</html>");
+assert(bodyClose >= 0 && htmlClose > bodyClose, "Document closing tags are missing or out of order.");
+assert(/^\\s*<\\/html>\\s*$/.test(html.slice(bodyClose + "</body>".length)), "Unexpected content appears after </body>.");
+assert(styles.every((match) => match.index + match[0].length < bodyClose), "A style block appears outside the document body.");
+assert(scripts.every((match) => match.index + match[0].length < bodyClose), "A script block appears outside the document body.");
+
+console.log(`FetchVet source checks passed: ${scripts.length} inline scripts, ${styles.length} style blocks, no duplicate IDs.`);
