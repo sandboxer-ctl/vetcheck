@@ -7589,6 +7589,9 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    // Restore the dedicated patient-name accordion immediately after Patient ID.
    const patientNameAccordion=makeAdmissionAccordion('identity','PATIENT NAME',[firstNameField,familyField],colorSection);
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',patientNameAccordion);
+   const carePlanCard=root.querySelector('.setup-treatments-card');
+   const carePlanBody=carePlanCard?.querySelector(':scope > .setup-accordion-body');
+   if(carePlanBody)carePlanBody.append(patientNameAccordion);
    const configurePatientName=(field,labelText,placeholder,aria)=>{
     [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
     const input=field.querySelector('input');if(!input)return;
