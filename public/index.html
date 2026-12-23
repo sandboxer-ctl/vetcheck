@@ -46,15 +46,16 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .module-title .strong{font-weight:760;color:var(--forest)}
 .module-title .light{font-weight:350;color:#A9B1AB}
 .module-subtitle{display:block;margin-top:6px;color:var(--muted);font-size:12px;letter-spacing:.01em}
-.chevron{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border-radius:50%;background:var(--sage);color:var(--forest);font-size:17px;transition:transform .2s}
-details[open]>summary .chevron{transform:rotate(180deg)}
+.chevron{width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;border-radius:50%;background:var(--sage);color:var(--forest);font-size:22px;font-weight:400;line-height:1}
+.chevron::before{content:"+"}
+details[open]>summary .chevron::before{content:"−"}
 .module-body{padding:0 18px 20px;border-top:1px solid #F0F3F0}
 .form-intro{padding:18px 4px 13px;color:var(--muted);font-size:12px}
 .section{margin:0 0 9px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .section>summary,.role>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 15px;cursor:pointer}
 .section>summary{background:#fff}
 .section-name{font-size:11px;line-height:1.3;font-weight:750;letter-spacing:.105em;color:#455249}
-.section .chevron{width:24px;height:24px;flex-basis:24px;font-size:14px;background:#F1F5F1}
+.section .chevron{width:24px;height:24px;flex-basis:24px;font-size:19px;background:#F1F5F1}
 .section-body{padding:0 15px 16px}
 .input-stack{display:grid;gap:10px;padding-top:2px}
 .option-list{display:grid;gap:8px;padding-top:3px}
@@ -115,20 +116,20 @@ details[open]>summary .chevron{transform:rotate(180deg)}
           <span>
             <span class="module-title"><span class="strong">admit</span><span class="light">pet</span></span>
           </span>
-          <span class="chevron" aria-hidden="true">⌄</span>
+          <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="module-body">
           <div class="form-intro">Enter the patient details below. Optional information can be left blank.</div>
 
           <details class="section">
-            <summary><span class="section-name">PATIENT ID</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <summary><span class="section-name">PATIENT ID</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
               <input class="text-input" type="text" placeholder="Optional" aria-label="Patient ID">
             </div>
           </details>
 
           <details class="section">
-            <summary><span class="section-name">PATIENT NAME</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <summary><span class="section-name">PATIENT NAME</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" placeholder="Pet Name" aria-label="Pet Name">
               <input class="text-input" type="text" placeholder="Family Name" aria-label="Family Name">
@@ -136,7 +137,7 @@ details[open]>summary .chevron{transform:rotate(180deg)}
           </details>
 
           <details class="section">
-            <summary><span class="section-name">PATIENT LOCATION</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <summary><span class="section-name">PATIENT LOCATION</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
               <div class="option-list" role="radiogroup" aria-label="Patient location">
                 <label class="option"><input type="radio" name="location" value="Outpatient">Outpatient</label>
@@ -151,7 +152,7 @@ details[open]>summary .chevron{transform:rotate(180deg)}
           </details>
 
           <details class="section">
-            <summary><span class="section-name">PATIENT CODE STATUS</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <summary><span class="section-name">PATIENT CODE STATUS</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
               <div class="option-list" role="radiogroup" aria-label="Patient code status">
                 <label class="option"><input type="radio" name="codeStatus" value="CPR">CPR</label>
@@ -162,10 +163,10 @@ details[open]>summary .chevron{transform:rotate(180deg)}
           </details>
 
           <details class="section">
-            <summary><span class="section-name">PATIENT CARE TEAM</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+            <summary><span class="section-name">PATIENT CARE TEAM</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" style="padding-top:12px">
               <details class="role" id="admittingDvm">
-                <summary><span class="role-name">Admitting DVM</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="role-name">Admitting DVM</span><span class="chevron" aria-hidden="true"></span></summary>
                 <div class="role-body">
                   <input class="text-input" id="initialExaminer" type="text" placeholder="Initial Examiner" aria-label="Initial Examiner">
                   <div class="team-picker" id="teamPicker" hidden>
@@ -179,19 +180,19 @@ details[open]>summary .chevron{transform:rotate(180deg)}
                 </div>
               </details>
               <details class="role">
-                <summary><span class="role-name">Assigned DVM</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="role-name">Assigned DVM</span><span class="chevron" aria-hidden="true"></span></summary>
                 <div class="role-body"><input class="text-input" type="text" placeholder="Currently in Charge" aria-label="Currently in Charge"></div>
               </details>
               <details class="role">
-                <summary><span class="role-name">Primary Caretaker</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="role-name">Primary Caretaker</span><span class="chevron" aria-hidden="true"></span></summary>
                 <div class="role-body"><input class="text-input" type="text" placeholder="LVT or Assistant" aria-label="LVT or Assistant"></div>
               </details>
               <details class="role">
-                <summary><span class="role-name">Referring Veterinarian</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="role-name">Referring Veterinarian</span><span class="chevron" aria-hidden="true"></span></summary>
                 <div class="role-body"><input class="text-input" type="text" placeholder="DVM or Clinic Name" aria-label="DVM or Clinic Name"></div>
               </details>
               <details class="role">
-                <summary><span class="role-name">Other Members</span><span class="chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="role-name">Other Members</span><span class="chevron" aria-hidden="true"></span></summary>
                 <div class="role-body"><input class="text-input" type="text" placeholder="e.g. Specialists, Trainers" aria-label="Other Members"></div>
               </details>
             </div>
@@ -204,7 +205,7 @@ details[open]>summary .chevron{transform:rotate(180deg)}
           <span>
             <span class="module-title"><span class="strong">fetch</span><span class="light"> vet</span></span>
           </span>
-          <span class="chevron" aria-hidden="true">⌄</span>
+          <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="module-body">
           <div class="future-panel">
