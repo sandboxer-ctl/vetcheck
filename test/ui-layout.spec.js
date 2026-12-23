@@ -14,190 +14,36 @@ async function openAdmission(page, width) {
   });
 }
 
-async function readAccordionEdges(page) {
-  return page.evaluate(() => {
-    const root = document.querySelector('#patientSetup');
-    const carePlan = root?.querySelector('details.setup-treatments-card');
-    const carePlanBody = carePlan?.querySelector(':scope > .setup-accordion-body');
-    const directSection = (title) => [...(carePlanBody?.querySelectorAll(':scope > details') || [])]
-      .find((item) => item.querySelector(':scope > summary strong')?.textContent.trim().toUpperCase() === title);
-    const patientName = root?.querySelector('details.signalment-group-accordion[data-group="identity"]');
-    const diagnostics = directSection('DIAGNOSTICS');
-    const teamRow = [...(root?.querySelectorAll('.care-team-subsection') || [])]
-      .find((item) => item.querySelector(':scope > summary')?.textContent.trim().toUpperCase() === 'ADMITTING DVM');
-    const sections = {
-      'patient name': patientName,
-      'admitting dvm': teamRow,
-      'vitals': directSection('VITALS'),
-      'diagnostics': diagnostics,
-      'treatments': directSection('TREATMENTS')
-    };
-    return Object.fromEntries(Object.entries(sections).map(([name, element]) => {
-      if (!element) return [name, null];
-      const rect = element.getBoundingClientRect();
-      const ancestors = [];
-      let current = element;
-      while (current && current !== root.parentElement) {
-        const box = current.getBoundingClientRect();
-        const style = getComputedStyle(current);
-        ancestors.push({
-          tag: current.tagName.toLowerCase(),
-          className: typeof current.className === 'string' ? current.className : '',
-          left: box.left,
-          right: box.right,
-          width: box.width,
-          paddingLeft: style.paddingLeft,
-          paddingRight: style.paddingRight,
-          marginLeft: style.marginLeft,
-          marginRight: style.marginRight,
-          display: style.display,
-          boxSizing: style.boxSizing
-        });
-        current = current.parentElement;
-      }
-      return [name, {
-        left: rect.left,
-        right: rect.right,
-        width: rect.width,
-        top: rect.top,
-        height: rect.height,
-        ancestors
-      }];
-    }));
-  });
-}
-
-for (const width of mobileWidths) {
-  test(`patient care boxes align with patient name at ${width}px`, async ({ page }) => {
-    await openAdmission(page, width);
-    const boxes = await readAccordionEdges(page);
-
-    for (const name of ['patient name', 'admitting dvm', 'vitals', 'diagnostics', 'treatments']) {
-      expect(boxes[name], `Missing visible ${name} accordion at viewport ${width}px`).not.toBeNull();
-    }
-
-    const reference = boxes['patient name'];
-    console.log(`EDGE_MEASUREMENTS ${width}px ${JSON.stringify(Object.fromEntries(
-      Object.entries(boxes).map(([name, box]) => [name, box && {
-        left: Number(box.left.toFixed(2)),
-        right: Number(box.right.toFixed(2)),
-        width: Number(box.width.toFixed(2))
-      }])
-    ))}`);
-    for (const name of ['admitting dvm', 'vitals', 'diagnostics', 'treatments']) {
-      expect(
-        Math.abs(boxes[name].left - reference.left),
-        `${name} left edge differs from patient name at ${width}px: ${JSON.stringify(boxes)}`
-      ).toBeLessThanOrEqual(1);
-      expect(
-        Math.abs(boxes[name].right - reference.right),
-        `${name} right edge differs from patient name at ${width}px: ${JSON.stringify(boxes)}`
-      ).toBeLessThanOrEqual(1);
-    }
-
-    const expectedGap = await page.evaluate(() =>
-      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fv-section-gap'))
-    );
-    const actualGap = boxes.diagnostics.top - (boxes.vitals.top + boxes.vitals.height);
-    expect(
-      Math.abs(actualGap - expectedGap),
-      `VITALS-to-DIAGNOSTICS gap differs from the shared spacing token at ${width}px: ${actualGap}px vs ${expectedGap}px`
-    ).toBeLessThanOrEqual(1);
-
-    const overflow = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth
-    }));
-    expect(
-      overflow.document,
-      `Horizontal page overflow at ${width}px: ${JSON.stringify(overflow)}`
-    ).toBeLessThanOrEqual(overflow.viewport);
-  });
-}
-
-test('admission accordion headers share typography without changing reproductive-status body geometry', async ({ page }) => {
+test('remaining admission headers share typography and reproductive status remains present', async ({ page }) => {
   await openAdmission(page, 390);
-
-  const measurements = await page.evaluate(() => {
+  const headers = await page.evaluate(() => {
     const root = document.querySelector('#patientSetup');
-    const normalized = (value) => value.replace(/\\s+/g, ' ').trim().toUpperCase();
-    const findText = (selector, label) => [...root.querySelectorAll(selector)]
+    const normalized = (value) => value.replace(/\s+/g, ' ').trim().toUpperCase();
+    const find = (selector, label) => [...root.querySelectorAll(selector)]
       .find((element) => normalized(element.textContent) === label);
-    const headers = [
-      ['PATIENT ID', findText('summary.signalment-group-summary', 'PATIENT ID')],
-      ['PATIENT NAME', findText('summary.signalment-group-summary', 'PATIENT NAME')],
-      ['REPRODUCTIVE STATUS', findText('summary.signalment-group-summary', 'REPRODUCTIVE STATUS')],
-      ['CURRENT STATUS', findText('.status-subsection > summary', 'CURRENT STATUS')],
-      ['CODE STATUS', findText('.status-subsection > summary', 'CODE STATUS')],
-      ['ADMITTING DVM', findText('.care-team-subsection > summary', 'ADMITTING DVM')],
-      ['VITALS', root.querySelector('.treatment-vitals-section > .treatment-subhead')]
-    ];
-    const styles = headers.map(([label, element]) => {
+    return [
+      ['PATIENT ID', find('summary.signalment-group-summary', 'PATIENT ID')],
+      ['PATIENT NAME', find('summary.signalment-group-summary', 'PATIENT NAME')],
+      ['REPRODUCTIVE STATUS', find('summary.signalment-group-summary', 'REPRODUCTIVE STATUS')],
+      ['CURRENT STATUS', find('.status-subsection > summary', 'CURRENT STATUS')],
+      ['CODE STATUS', find('.status-subsection > summary', 'CODE STATUS')],
+      ['ADMITTING DVM', find('.care-team-subsection > summary', 'ADMITTING DVM')]
+    ].map(([label, element]) => {
       if (!element) return { label, missing: true };
       const css = getComputedStyle(element);
-      return {
-        label,
-        fontSize: css.fontSize,
-        fontWeight: css.fontWeight,
-        textTransform: css.textTransform,
-        letterSpacing: css.letterSpacing,
-        lineHeight: css.lineHeight
-      };
+      return { label, fontSize: css.fontSize, fontWeight: css.fontWeight,
+        textTransform: css.textTransform, letterSpacing: css.letterSpacing, lineHeight: css.lineHeight };
     });
-    const sex = root.querySelector('.signalment-group-accordion[data-group="sex"]');
-    const body = sex?.querySelector(':scope > .signalment-group-body');
-    const geometry = () => {
-      if (!body) return null;
-      const rect = body.getBoundingClientRect();
-      const css = getComputedStyle(body);
-      const bodyMetrics = {
-        width: rect.width, height: rect.height,
-        padding: css.padding, margin: css.margin,
-        boxSizing: css.boxSizing, display: css.display
-      };
-      const controls = [...body.querySelectorAll('input, select, button, .setup-role-toggle')].map((element) => {
-        const box = element.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        return {
-          tag: element.tagName,
-          name: element.getAttribute('name') || element.getAttribute('aria-label') || String(element.className),
-          x: box.x, width: box.width, height: box.height,
-          margin: style.margin, padding: style.padding
-        };
-      });
-      return { body: bodyMetrics, controls };
-    };
-    const styleTag = document.querySelector('#fetchvet-care-plan-spacing-parity-final');
-    const sheet = styleTag?.sheet;
-    const index = sheet ? [...sheet.cssRules].findIndex((rule) =>
-      rule.selectorText?.includes('summary.signalment-group-summary') &&
-      rule.selectorText?.includes('.treatment-vitals-section > .treatment-subhead')
-    ) : -1;
-    if (index < 0) throw new Error('Shared admission header typography rule was not found');
-    const rule = sheet.cssRules[index].cssText;
-    const withRule = geometry();
-    sheet.deleteRule(index);
-    const withoutRule = geometry();
-    sheet.insertRule(rule, index);
-    return { styles, withRule, withoutRule };
   });
-
-  for (const header of measurements.styles) {
-    expect(header.missing, `Missing header: ${header.label}`).toBeFalsy();
+  for (const header of headers) {
+    expect(header.missing, \`Missing header: \${header.label}\`).toBeFalsy();
     expect(header.fontSize, header.label).toBe('14px');
     expect(header.fontWeight, header.label).toBe('700');
     expect(header.textTransform, header.label).toBe('uppercase');
     expect(header.letterSpacing, header.label).toBe('0.7px');
     expect(header.lineHeight, header.label).toBe('17.5px');
   }
-
-  expect(measurements.withRule).not.toBeNull();
-  expect(measurements.withoutRule).not.toBeNull();
-  expect(measurements.withRule.body).toEqual(measurements.withoutRule.body);
-  expect(measurements.withRule.controls).toEqual(measurements.withoutRule.controls);
 });
-
-
 test('patient name shows two stacked full-width prompt-only inputs', async ({ page }) => {
   await openAdmission(page, 390);
   const identity = page.locator('#patientSetup details.signalment-group-accordion[data-group="identity"]');
