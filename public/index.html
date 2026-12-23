@@ -1712,7 +1712,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
   <section class="setup-card setup-treatments-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="setup-primary-go">GO</span> <span class="setup-primary-fetch brand-fetch">fetch</span></button></div>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="setup-primary-go">go</span> <span class="setup-primary-fetch brand-fetch">fetch</span></button></div>
  </form>
 </section>
 </main>
@@ -10027,49 +10027,38 @@ html body .cageside-toolbar.setup-toolbar {
 </style>
 
 <style id="fetchvet-go-fetch-brand-match">
-/* Match only FETCH in the GO FETCH action to the fetch wordmark. */
-body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
- display:inline-block!important;
- font-family:"Arial Rounded MT Bold",Arial,sans-serif!important;
- font-size:27px!important;
- font-weight:900!important;
- letter-spacing:-1.15px!important;
- line-height:1!important;
- background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
- -webkit-text-fill-color:transparent!important;color:transparent!important;
- vertical-align:baseline!important;
-}
-@media(max-width:480px){body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}}
-</style>
-
-
-<style id="fetchvet-go-fetch-exact-typography">
-/* GO matches the PATIENT CARE subtitle typography exactly; fetch retains the fetchvet wordmark styling. */
+/* Match the existing fetchvet wordmark without changing the logo. */
 body.setup-mode #patientSetup .setup-primary .setup-primary-go{
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:11px!important;
-  font-weight:700!important;
-  line-height:1.2!important;
-  letter-spacing:.045em!important;
-  color:#3f4246!important;
-  -webkit-text-fill-color:#3f4246!important;
-  text-transform:uppercase!important;
+  display:inline-block!important;
+  font-family:Georgia,serif!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  letter-spacing:-1.15px!important;
+  line-height:1!important;
+  color:#433f46!important;
+  -webkit-text-fill-color:#433f46!important;
+  text-transform:none!important;
   vertical-align:baseline!important;
 }
 body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
   display:inline-block!important;
-  font-family:"Arial Rounded MT Bold",Arial,sans-serif!important;
+  font-family:Georgia,serif!important;
   font-size:27px!important;
   font-weight:900!important;
   letter-spacing:-1.15px!important;
   line-height:1!important;
-  background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;
+  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:transparent!important;
+  text-transform:none!important;
   vertical-align:baseline!important;
 }
 @media(max-width:480px){
-  body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{font-size:25px!important}
+  body.setup-mode #patientSetup .setup-primary .setup-primary-go,
+  body.setup-mode #patientSetup .setup-primary .setup-primary-fetch{
+    font-size:25px!important;
+  }
 }
 </style>
