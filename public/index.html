@@ -9731,3 +9731,33 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
 </body>
 </html>
+
+
+/* FETCHVET_COLLAPSED_PAGE_SCROLL_LOCK_V1 */
+/* Keep the admission page locked to the viewport while every minimizer is closed.
+   Any open accordion or nested minimizer restores normal document scrolling. */
+html:has(body.setup-mode #patientSetup):not(:has(#patientSetup details[open])) {
+  height:100%!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+body.setup-mode:not(:has(#patientSetup details[open])) {
+  height:100dvh!important;
+  min-height:100dvh!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+html:has(body.setup-mode #patientSetup details[open]) {
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+}
+body.setup-mode:has(#patientSetup details[open]) {
+  height:auto!important;
+  min-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+}
