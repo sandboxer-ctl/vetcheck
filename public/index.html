@@ -85,7 +85,7 @@ body{background:#fff}
 .cageside-bottom-actions button{display:flex;align-items:center;gap:6px}
 @media(max-width:720px){.cageside-toolbar{min-height:46px;padding:6px 10px}.cageside-logo{font-size:19px}.cageside-icon{width:34px;height:34px}.cageside-bottom-actions{gap:8px;justify-content:space-around}}
 
-/* Patient header, dual unit controls, medication dose cells and nursing pickers */
+/* Patient header, dual unit controls, Care item dose cells and nursing pickers */
 .cageside-patient{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 10px;border:1px solid #e4e0e8;border-radius:9px;background:#fff}
 .patient-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;color:#595062}
 .patient-line strong{font-size:16px;color:#26202b}
@@ -1995,7 +1995,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
  </div>
 </header><main class="shell">
 <header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
-<nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Treatments</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
+<nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#treatments">Care</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
 
 <section id="patientSetup" aria-labelledby="setupHeading">
  <div class="setup-intro"><h1 class="setup-title" id="setupHeading">NEW PATIENT ADMISSION</h1></div>
@@ -2077,7 +2077,6 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
        <option value="Toy">toy</option>
        <option value="Food">food</option>
        <option value="Treats">treats</option>
-       <option value="Medications">medications</option>
        <option value="Medical Records">medical records</option>
        <option value="Personal Items">personal items</option>
        <option value="Unknown">unknown</option>
@@ -2098,7 +2097,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
    </div></div>
   </section>
   <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>TX PLAN</h2><p>Vitals, diagnostics, treatments, and notes.</p></div></div>
+   <div class="setup-card-head"><div><h2>PATIENT CARE</h2><p>Vitals, diagnostics, and notes.</p></div></div>
    <div class="treatment-subsection treatment-vitals-section">
     <div class="treatment-subhead"><strong>VITALS</strong></div>
     <div class="cageside-time-format-slot" aria-label="Time format"></div>
@@ -2169,7 +2168,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
     </div>
     </div>
    <div class="treatment-subsection treatment-work-section">
-    <div class="treatment-subhead"><strong>TREATMENTS</strong></div>
+    <div class="treatment-subhead"><strong>CARE ORDERS</strong></div>
     <div class="treatment-work-inner">
    <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID ORDERS</strong></div>
@@ -2222,10 +2221,6 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
 
    </div>
    <div class="treatment-subsection">
-    <div class="treatment-subhead"><strong>MEDICATIONS</strong></div>
-    <div id="setupMedications"></div><button type="button" class="setup-add setup-add-below" id="addSetupMedication">+</button><p class="setup-footnote">Starter veterinary medication list, not a Plumb’s export. Verify each order against the current formulary and veterinarian’s order.</p>
-   </div>
-   <div class="treatment-subsection">
     <div class="treatment-subhead"><strong>FLUID BALANCE</strong></div>
     <div class="setup-grid fluid-balance-grid">
      <label class="setup-field">Intake (mL)<input name="fluidBalanceIntake" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
@@ -2238,7 +2233,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
    </div>
    </div>
   </section>
-  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Create treatment sheet →</button></div>
+  <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary">Continue →</button></div>
  </form>
 </section>
 <section class="patient patient-compact cageside-patient" aria-label="Patient identity">
@@ -2247,7 +2242,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
 </section>
 
 
-<section class="panel"><div class="panel-head"><div><h2>ICU Sheet</h2><div class="section-note">Enter observations in the time column. The time axis stays fixed at the top; monitoring labels stay fixed on the left.</div></div><div class="top-actions no-print"><span class="time-format-control"><span>Clock</span><span class="time-toggle"><button type="button" class="active" data-clock="12">12h</button><button type="button" data-clock="24">24h</button></span></span><button id="customizeToggle">Customize sheet</button><button class="primary" id="addTreatment">+ Add treatment</button></div></div>
+<section class="panel"><div class="panel-head"><div><h2>ICU Sheet</h2><div class="section-note">Enter observations in the time column. The time axis stays fixed at the top; monitoring labels stay fixed on the left.</div></div><div class="top-actions no-print"><span class="time-format-control"><span>Clock</span><span class="time-toggle"><button type="button" class="active" data-clock="12">12h</button><button type="button" data-clock="24">24h</button></span></span><button id="customizeToggle">Customize sheet</button><button class="primary" id="addTreatment">+ Add care item</button></div></div>
 <div class="custom-panel no-print" id="customPanel"><div class="panel-head"><div><strong style="font-size:12px">Build your sheet</strong><div class="section-note">Add the monitoring fields and care rows your hospital uses. Changes can be saved on this device.</div></div><button id="closeCustomize">Done</button></div><div class="custom-grid"><label>Section<select id="rowSection"></select></label><label>Row name<input id="rowName" placeholder="e.g. Blood glucose"></label><label>Details / units<input id="rowDetail" placeholder="e.g. mmol/L"></label><button class="primary" id="addCustomRow">Add row</button></div><div class="custom-grid" style="grid-template-columns:1fr auto;margin-top:8px"><label>New section<input id="sectionName" placeholder="e.g. Respiratory support"></label><button id="addCustomSection">Add section</button></div><div class="custom-hint">While customizing, use × beside a row name to remove it. Existing patient entries remain in the sheet. Save layout stores the structure and entries locally in this browser.</div><div class="note-actions"><button id="resetLayout">Restore default</button><button class="primary" id="saveLayout">Save sheet layout</button></div></div>
 <div class="sticky-timebar"><div class="sticky-time-scroll" id="stickyTimeScroll"><table class="sheet" id="stickyTimeTable"><thead><tr id="stickyTimeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead></table></div></div><div class="sticky-sectionbar" id="stickySectionBar" aria-live="polite"></div><div class="sheet-wrap" id="sheetBodyScroll"><table class="sheet" id="flowSheet"><thead><tr id="timeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead><tbody>
 <tr class="rowgroup"><td colspan="7">Vitals</td></tr>
@@ -2256,7 +2251,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
 <tr><td>Heart rate <span class="label-sub">bpm</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr><td>Respiratory rate <span class="label-sub">/min</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
 <tr><td>Blood pressure <span class="label-sub">systolic · mmHg</span></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
-<tr class="rowgroup"><td colspan="7">Treatments</td></tr>
+<tr class="rowgroup"><td colspan="7">Care</td></tr>
 
 
 
@@ -2325,7 +2320,7 @@ function buildHandoff(){
  const tasks=[...document.querySelectorAll('.todo-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const nurseNotes=[...document.querySelectorAll('.note-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const orders=rows.filter(r=>r.classList.contains('med-row')).map(r=>r.cells[0]?.innerText.replace(/\n/g,' · ')).filter(Boolean);
- handoff='fetchvet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent treatments and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
+ handoff='fetchvet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent care entries and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
  $('#handoff').innerHTML='<div class="entry"><div><strong>Shift SOAP draft</strong><small>'+handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')+'</small></div></div>';
 }$('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
 
@@ -2334,7 +2329,7 @@ function buildHandoff(){
 /* Blank cells remain blank; tapping a cell opens a small choice menu. */
 
 
-/* Cageside interaction model: medication administration and structured nursing observations. */
+/* Cageside interaction model: Care item administration and structured nursing observations. */
 (function(){
  let weightUnit='kg',clockMode='12';
  const weightValue=document.querySelector('#patientWeight');
@@ -2485,18 +2480,18 @@ document.addEventListener('click',e=>{
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
  function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
 
- const medicationList=document.getElementById('setupMedications');
- function addMedication(){
-  const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<input data-key="name" required placeholder="Enter medication"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+ const Care itemList=document.getElementById('setupCare items');
+ function addCare item(){
+  const row=document.createElement('div');row.className='setup-treatment setup-Care item';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Enter Care item"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
+  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());Care itemList.appendChild(row);
  }
- document.getElementById('addSetupMedication').addEventListener('click',addMedication);
+ document.getElementById('addSetupCare item').addEventListener('click',addCare item);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
@@ -2701,87 +2696,6 @@ document.addEventListener('click',e=>{
   let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
   const cols=document.querySelectorAll('#timeHead th').length-1;
   function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
-  [...document.querySelectorAll('#setupMedications .setup-medication')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');if(!el)return '';if(el.multiple)return [...el.selectedOptions].map(option=>option.value).join(', ');return clockValue(el).trim()};
-  document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
-  document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
-  document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]').forEach(block=>{const name=local(block,'bloodworkType');if(name)addRow('Bloodwork · '+name,[local(block,'bloodworkStartTime')?'Start: '+local(block,'bloodworkStartTime'):'',local(block,'bloodworkEvery')?'q'+local(block,'bloodworkEvery')+local(block,'bloodworkUnit'):''].filter(Boolean).join(' · '));});
-  selected('diagnostics').forEach(x=>addRow('Imaging · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
- }
- 
- const ageYears=form.elements.namedItem('ageYears'),ageMonths=form.elements.namedItem('ageMonths'),ageDays=form.elements.namedItem('ageDays');
- const ageEstimateUnit=form.elements.namedItem('ageEstimateUnit'),ageEstimateValue=form.elements.namedItem('ageEstimateValue');
- const dobKnown=form.elements.namedItem('dobKnown'),dobFields=form.querySelector('.dob-fields'),estimateFields=form.querySelector('.estimated-age-fields');
- const dobInputs=['dobMonth','dobDay','dobYear'].map(n=>form.elements.namedItem(n));
- const estimatedAgeInputs=[ageEstimateUnit,ageEstimateValue];
- const dobAgeResult=form.querySelector('.dob-age-result');
- const resolveDobYear=raw=>{const yy=Number(raw);return yy<=new Date().getFullYear()%100?2000+yy:1900+yy;};
- const calculateDobAge=()=>{const [m,d,rawY]=dobInputs.map(x=>x.value.trim());if(!m||!d||!rawY)return '';const y=resolveDobYear(rawY),birth=new Date(y,Number(m)-1,Number(d)),today=new Date();if(birth.getFullYear()!==y||birth.getMonth()!==Number(m)-1||birth.getDate()!==Number(d)||birth>today)return '';let years=today.getFullYear()-birth.getFullYear(),months=today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())months--;if(months<0){years--;months+=12;}return [years?years+' yr':'',months?months+' mo':''].filter(Boolean).join(' ')||'0 mo';};
- const ageModeSelect=form.elements.namedItem('ageEntryMode');
- const ageEstimated=form.elements.namedItem('ageEstimated');
- const setDobMode=mode=>{const known=mode==='known',estimate=mode==='estimate';dobKnown.value=known?'yes':'no';dobFields.hidden=!known;estimateFields.hidden=!estimate;ageEstimated.value=estimate?'yes':'no';validateAge();};
- ageModeSelect.addEventListener('change',()=>setDobMode(ageModeSelect.value));
- const parseEstimatedAge=()=>{const unit=ageEstimateUnit.value,value=ageEstimateValue.value.trim();if(!unit||!value||!/^(?:0|[0-9]{1,2})(?:\.[05])?$/.test(value))return{valid:false};const number=Number(value);if(!Number.isFinite(number)||number<0)return{valid:false};ageYears.value=unit==='years'?value:'';ageMonths.value=unit==='months'?value:'';ageDays.value=unit==='days'?value:'';return{valid:true,display:value+' '+unit};};
- const validateAge=()=>{dobInputs.forEach(x=>x.setCustomValidity(''));if(ageModeSelect.value==='known'){const [m,d,rawY]=dobInputs.map(x=>x.value.trim());const complete=m!==''&&d!==''&&rawY!=='';let valid=false;if(complete){const mm=Number(m),dd=Number(d),yy=Number(rawY),yyyy=resolveDobYear(rawY),date=new Date(yyyy,mm-1,dd);valid=yy>=0&&yy<=99&&mm>=1&&mm<=12&&dd>=1&&dd<=31&&yyyy>=1999&&yyyy<=new Date().getFullYear()&&date.getFullYear()===yyyy&&date.getMonth()===mm-1&&date.getDate()===dd&&date<=new Date();}const msg=complete&&valid?'':'Enter a valid DOB (MM / DD / YY).';dobInputs.forEach(x=>x.setCustomValidity(msg));dobAgeResult.textContent=complete&&valid?'· '+calculateDobAge():'';}else if(ageModeSelect.value==='estimate'){dobAgeResult.textContent='';const parsed=parseEstimatedAge();ageEstimateUnit.setCustomValidity(parsed.valid?'':'Choose years, months, or days.');ageEstimateValue.setCustomValidity(parsed.valid?'':'Use a whole number or .0 / .5 (for example, 1, 1.0, or 1.5).');}else{dobAgeResult.textContent='';ageEstimateUnit.setCustomValidity('');ageEstimateValue.setCustomValidity('');}};setDobMode(ageModeSelect.value);
- const ageUnitPicker=form.querySelector('.age-unit-picker'),ageUnitTrigger=ageUnitPicker.querySelector('.age-unit-trigger'),ageUnitMenu=ageUnitPicker.querySelector('.age-unit-menu'),ageUnitAbbreviation=ageUnitPicker.querySelector('.age-unit-abbreviation');const ageUnitLabels={years:'yr',months:'mo',days:'d'};const syncAgeUnitPicker=()=>{const unit=ageEstimateUnit.value;ageUnitAbbreviation.textContent=ageUnitLabels[unit]||'yr';ageUnitTrigger.setAttribute('aria-label','age unit: '+unit);ageUnitMenu.querySelectorAll('[data-age-unit]').forEach(option=>option.setAttribute('aria-selected',String(option.dataset.ageUnit===unit)));};ageUnitTrigger.addEventListener('click',()=>{const opening=ageUnitMenu.hidden;ageUnitMenu.hidden=!opening;ageUnitTrigger.setAttribute('aria-expanded',String(opening));});ageUnitMenu.querySelectorAll('[data-age-unit]').forEach(option=>option.addEventListener('click',()=>{ageEstimateUnit.value=option.dataset.ageUnit;syncAgeUnitPicker();ageUnitMenu.hidden=true;ageUnitTrigger.setAttribute('aria-expanded','false');ageEstimateUnit.dispatchEvent(new Event('change',{bubbles:true}));ageUnitTrigger.focus();}));syncAgeUnitPicker();ageEstimateUnit.addEventListener('change',()=>{ageEstimateValue.value='';ageEstimateValue.dataset.lastValid='';validateAge();ageEstimateValue.focus();});
- ageEstimateValue.addEventListener('input',()=>{let value=ageEstimateValue.value.replace(/[^0-9.]/g,'');const previous=ageEstimateValue.dataset.lastValid||'';if(!value.includes('.')&&value.length===3){const suffix=value.slice(-1);if(suffix==='0'||suffix==='5')value=value.slice(0,2)+'.'+suffix;else value=previous;}else if(value.includes('.')){const dot=value.indexOf('.');const whole=value.slice(0,dot).replaceAll('.','');const decimal=value.slice(dot+1).replaceAll('.','');if(whole.length>2||decimal.length>1||(decimal!==''&&!/^[05]$/.test(decimal)))value=previous;else value=whole+(value.slice(dot)!==''?'.'+decimal:'');}else if(value.length>2)value=previous;if(ageEstimateValue.value!==value)ageEstimateValue.value=value;ageEstimateValue.dataset.lastValid=value;validateAge();});
- ageEstimateValue.addEventListener('change',()=>{validateAge();if(ageEstimateValue.value.trim()&&parseEstimatedAge().valid)ageEstimateUnit.focus();});
- dobInputs.forEach((input,index)=>{input.addEventListener('input',()=>{const max=[12,31,99][index];let value=input.value.replace(/\\D/g,'').slice(0,2);if(value!==''&&Number(value)>max)value='';input.value=value;validateAge();const autoAdvance=index===0?(value.length===2||Number(value)>1):index===1?(value.length===2||Number(value)>3):false;if(autoAdvance&&dobInputs[index+1])dobInputs[index+1].focus();});input.addEventListener('change',validateAge);});
- setDobMode(ageModeSelect.value);
- form.addEventListener('submit',e=>{e.preventDefault();validateAge();if(!cprValue.value){document.getElementById('setupStatus').textContent='Select CPR status (Yes or No).';cprButtons[0]?.focus();return;}['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;if(!val('name')||!val('weight')||Number(val('weight'))<=0){document.getElementById('setupStatus').textContent='Enter the patient name and a weight greater than zero.';return;}populatePatient();insertRows();document.body.classList.remove('setup-mode');document.getElementById('setupStatus').textContent='';window.scrollTo({top:0,behavior:'instant'});document.querySelector('.cageside-toolbar')?.classList.remove('setup-toolbar');});
-})();
-</script>
-
-
-
-<script>
-/* Compact, nested dropdown layout for iPhone admission setup. */
-(function(){
- const form=document.getElementById('patientSetupForm');if(!form)return;
- function mark(cls='setup-accordion-mark'){const m=document.createElement('span');m.className=cls;m.setAttribute('aria-hidden','true');return m;}
- function wrapCard(card,open=false){
-  const head=card.querySelector(':scope > .setup-card-head');if(!head)return null;
-  const title=head.querySelector('h2'),sub=head.querySelector('p');
-  const summary=document.createElement('summary');summary.className='setup-card-head setup-accordion-head';
-  const copy=document.createElement('span');copy.className='setup-accordion-copy';
-  const strong=document.createElement('strong');strong.textContent=title?.textContent||'';copy.append(strong);
-  if(sub){const small=document.createElement('small');small.textContent=sub.textContent;copy.append(small);}
-  summary.append(copy,mark());
-  const body=document.createElement('div');body.className='setup-accordion-body';
-  [...card.children].forEach(n=>{if(n!==head)body.append(n)});
-  const details=document.createElement('details');details.className=card.className;details.open=open;
-  details.append(summary,body);card.replaceWith(details);return details;
- }
- function wrapGroup(node,title,cls){
-  if(!node||node.tagName==='DETAILS')return node;
-  const summary=document.createElement('summary');summary.className='setup-nested-summary';
-  const label=document.createElement('strong');label.textContent=title;summary.append(label,mark('setup-nested-mark'));
-  const body=document.createElement('div');body.className='setup-nested-body';
-  [...node.children].forEach(child=>{if(child!==node.querySelector(':scope > .diagnostic-group-title')&&child!==node.querySelector(':scope > .setup-field-label'))body.append(child)});
-  const details=document.createElement('details');details.className=cls;details.open=false;
-  details.append(summary,body);node.replaceWith(details);return details;
- }
- [...form.querySelectorAll(':scope > .setup-card:not(.setup-treatments-card)')].forEach(card=>wrapCard(card,false));
- const treatments=form.querySelector(':scope > .setup-treatments-card');
- if(treatments){
-  const diagnostics=[...treatments.querySelectorAll(':scope > .treatment-subsection')].find(section=>section.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='DIAGNOSTICS');
-  const vitalsSection=[...treatments.querySelectorAll(':scope > .treatment-subsection')].find(section=>section.querySelector(':scope > .treatment-subhead strong')?.textContent?.trim()==='VITALS');
-  const vitals=vitalsSection?.querySelector(':scope > .diagnostic-vitals');
-  if(vitals){
-   const bp=vitals.querySelector('.bp-details');
-   if(bp&&!bp.closest('details')){
-    const bpSummary=document.createElement('summary');bpSummary.className='setup-nested-summary bp-settings-summary';
-    const bpTitle=document.createElement('strong');bpTitle.textContent='BP DETAILS';bpSummary.append(bpTitle,mark('setup-nested-mark'));
-    const bpBody=document.createElement('div');bpBody.className='setup-nested-body bp-settings-body';
-    bp.replaceWith(bpBody);bpBody.append(bp);
-    const bpAccordion=document.createElement('details');bpAccordion.className='bp-settings-accordion';bpAccordion.open=false;
-    bpBody.before(bpAccordion);bpAccordion.append(bpSummary,bpBody);
-   }
-  }
-  if(diagnostics)[...diagnostics.querySelectorAll(':scope > .diagnostic-group')].forEach(group=>{
-   const heading=group.querySelector(':scope > .diagnostic-group-title');
-   wrapGroup(group,heading?.textContent?.trim()||'DIAGNOSTICS','diagnostic-group-accordion');
-  });
   treatments.querySelectorAll(':scope > .treatment-subsection').forEach(section=>{
    const head=section.querySelector(':scope > .treatment-subhead');if(!head||section.tagName==='DETAILS')return;
    const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
@@ -2833,12 +2747,12 @@ document.addEventListener('click',e=>{
 (function(){
  const page=document.getElementById('treatmentsPage');if(!page)return;
  const templates={
-  infusion:[['Fluid / medication','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
-  medication:[['Medication','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
+  infusion:[['Fluid / Care item','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
+  Care item:[['Care item','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
   other:[['Custom item','text','Define later'],['Schedule','text','Optional'],['Notes','textarea','Details']]
  };
  function addRow(type){
-  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='medication'?'#treatmentMeds':'#treatmentOther');
+  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='Care item'?'#treatmentMeds':'#treatmentOther');
   const row=document.createElement('div');row.className='treatment-row';
   templates[type].forEach(([label,kind,placeholder])=>{
    const wrap=document.createElement('label');wrap.className='treatment-field'+(kind==='textarea'?' full':'');wrap.textContent=label;
@@ -4017,7 +3931,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
   const head=card.querySelector(':scope > .setup-card-head');
   if(head)convert(card,head.querySelector('h2')?.textContent?.trim()||'PATIENT INFORMATION','card',head);
  });
- // Treatment sections, including Diagnostics, Fluid Orders, Medications, DVM To Do and Nurse Notes.
+ // Treatment sections, including Diagnostics, Fluid Orders, Care items, DVM To Do and Nurse Notes.
  const treatment=form.querySelector(':scope > .setup-treatments-card');
  if(treatment){
   // Convert every treatment subsection, including nested sections under Treatments and Other.
@@ -5097,7 +5011,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
  });
  // EKG has one always-visible start clock with AM/PM, regardless of telemetry mode.
  // EKG telemetry remains in its fixed continuous mode; no mode selector is rendered.
- // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
+ // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Care items and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
  if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
   const head=fluidSection.querySelector(':scope > .treatment-subhead');
@@ -5123,10 +5037,10 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
   const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
  }
- const medicationSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='MEDICATIONS');
- if(medicationSection){
-  const list=medicationSection.querySelector('#setupMedications');
-  if(list)configureRows(medicationSection.querySelector(':scope > .treatment-subhead'),'medications',list,'[data-key="startTime"]','Medications');
+ const Care itemSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='Care itemS');
+ if(Care itemSection){
+  const list=Care itemSection.querySelector('#setupCare items');
+  if(list)configureRows(Care itemSection.querySelector(':scope > .treatment-subhead'),'Care items',list,'[data-key="startTime"]','Care items');
  }
   // Keep all existing order-level start times visible and selectable.
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
@@ -6471,7 +6385,7 @@ body.setup-mode #patientSetup .setup-signalment-grid .signalment-age .dob-fields
 }
 
 
-/* Make Patient Information and Patient Care Plan use the exact same card width. */
+/* Make Patient Information and Patient Care use the exact same card width. */
 body.setup-mode #patientSetup,
 body.setup-mode #patientSetupForm{
  width:100%!important;max-width:980px!important;min-width:0!important;
@@ -7394,7 +7308,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
    'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
-   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Treatments','Medications','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Plan']
+   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Care Orders','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Notes']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
@@ -7424,13 +7338,13 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
    const plan=[];
    const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
-   plan.push(...collectRows('#setupMedications .setup-medication','Medication'));
+   plan.push(...collectRows('#setupCare items .setup-Care item','Care item'));
        plan.push(...collectRows('.fluid-order-block','Fluid order'));
    const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
    plan.push(...fluid);
    const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
    const now=new Date().toLocaleString();
-   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the treatment sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
+   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the patient care sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nCARE SUMMARY\n'+(plan.join('\n')||'No care details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
   };
   const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):root.querySelector('.setup-treatments-card');
   const appendEntry=(text,blob,url)=>{
@@ -7442,7 +7356,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(!subsectionBlock&&category.value==='Patient Care Plan'){
     subsectionBlock=[...card.querySelectorAll('.diagnostic-group')].find(el=>el.querySelector('.diagnostic-group-title')?.textContent.trim().toLowerCase()===label.toLowerCase());
     if(!subsectionBlock&&label==='Fluid Orders')subsectionBlock=card.querySelector('.treatment-work-inner');
-    if(!subsectionBlock&&label==='Treatments')subsectionBlock=card.querySelector('.treatment-work-section');
+    if(!subsectionBlock&&label==='Care Orders')subsectionBlock=card.querySelector('.treatment-work-section');
    }
    if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
    details=document.createElement('details');details.open=false;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
@@ -7450,7 +7364,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
   const open=(nextMode)=>{
    resetDialog();mode=nextMode;setCategoryOptions();content.value='';content.readOnly=false;contentLabel.hidden=false;
-   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and the treatment sheet. Review before adding.';content.value=makeSOAP();category.value='Patient Care Plan';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
+   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and patient-care entries. Review before adding.';content.value=makeSOAP();category.value='Patient Care Plan';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
    else if(mode==='voice'){title.textContent='Dictation & Recording';subtitle.textContent='Speak or record a note, then choose where it belongs.';content.placeholder='Dictated text appears here. You can also type or edit it.';contentLabel.firstChild.textContent='Dictation / note';save.textContent='Save note to patient record';extra.innerHTML='<div class="fr-voice-tools"><button type="button" class="fr-action" data-voice-dictate>Start dictation</button><button type="button" class="fr-action" data-voice-record>Start recording</button><button type="button" class="fr-action" data-voice-stop disabled>Stop recording</button></div><p class="fr-hint">Dictation availability depends on browser speech-recognition support. Audio recording requires microphone permission. You can review the transcript or recording before saving.</p><div class="fr-audio-preview"></div>';}
    else{title.textContent='Add to Patient Record';subtitle.textContent='Choose a section and subsection for the new information.';content.placeholder='Enter information to add…';contentLabel.firstChild.textContent='Information';save.textContent='Add to patient record';}
    dialog.showModal?dialog.showModal():dialog.setAttribute('open','');
