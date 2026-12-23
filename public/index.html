@@ -2732,11 +2732,11 @@ document.addEventListener('click',e=>{
  const page=document.getElementById('treatmentsPage');if(!page)return;
  const templates={
   infusion:[['Fluid / Care item','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
-  Care item:[['Care item','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
+  careItem:[['Care item','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
   other:[['Custom item','text','Define later'],['Schedule','text','Optional'],['Notes','textarea','Details']]
  };
  function addRow(type){
-  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='Care item'?'#treatmentMeds':'#treatmentOther');
+  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='careItem'?'#treatmentMeds':'#treatmentOther');
   const row=document.createElement('div');row.className='treatment-row';
   templates[type].forEach(([label,kind,placeholder])=>{
    const wrap=document.createElement('label');wrap.className='treatment-field'+(kind==='textarea'?' full':'');wrap.textContent=label;
