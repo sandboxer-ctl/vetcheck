@@ -14,7 +14,13 @@ body{margin:0;min-height:100vh;background:var(--canvas);color:var(--ink);font:15
 button,input{font:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,68px);background:#fff;border-bottom:1px solid var(--line)}
+.topbar{height:72px;display:flex;align-items:center;justify-content:center;padding:0 clamp(20px,5vw,68px);background:#fff;border-bottom:1px solid var(--line)}
+.top-actions{display:flex;align-items:center;justify-content:center;gap:12px}
+.top-action{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:var(--sage);color:var(--forest);transition:background .18s,color .18s,transform .18s}
+.top-action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top-action:not(:disabled):active{transform:scale(.94)}
+.top-action:focus-visible{outline:3px solid rgba(0,109,180,.2);outline-offset:3px}
+.top-action:disabled{opacity:1;cursor:default}
 .brand{display:inline-flex;align-items:baseline;text-decoration:none;color:var(--forest);font-size:29px;letter-spacing:-1.4px;font-weight:760}
 .brand .light{color:#626B78;font-weight:350}
 .brand>span:first-child{color:var(--forest);transition:color .18s}
@@ -93,7 +99,17 @@ details[open]>summary .chevron::before{content:"−"}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#" aria-label="fetchvet home"><span>fetch</span><span class="light">vet</span></a>
+  <nav class="top-actions" aria-label="Page navigation">
+    <button class="top-action" type="button" id="backButton" aria-label="Go back" title="Go back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v1"/></svg>
+    </button>
+    <button class="top-action" type="button" id="homeButton" aria-label="Home (coming soon)" title="Home (coming soon)" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+    </button>
+    <button class="top-action" type="button" id="newButton" aria-label="New (coming soon)" title="New (coming soon)" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    </button>
+  </nav>
 </header>
 <main>
   <section class="login-wrap" id="loginScreen" hidden aria-labelledby="loginTitle">
@@ -221,6 +237,9 @@ details[open]>summary .chevron::before{content:"−"}
   </section>
 </main>
 <script>
+document.getElementById("backButton").addEventListener("click", () => {
+  if (window.history.length > 1) window.history.back();
+});
 const loginForm = document.getElementById("loginForm");
 const loginScreen = document.getElementById("loginScreen");
 const workspace = document.getElementById("workspace");
