@@ -10213,13 +10213,15 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
   margin:0 0 10px!important;
 }
 
-/* Make the Patient Information heading visibly larger.
-   Keep this final, highly-specific rule after all global heading resets. */
-html body.setup-mode #patientSetup #patientSetupForm > .setup-team-card > .setup-card-head h2{
+/* Make the actual, JavaScript-generated Patient Information accordion heading visibly larger.
+   The visible title is .setup-team-accordion > .signalment-group-summary > strong,
+   not the empty static .setup-team-card placeholder. Keep this override last. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-team-accordion > .signalment-group-summary > strong{
   font-family:Arial,Helvetica,sans-serif!important;
   font-size:20px!important;
   line-height:1.2!important;
   font-weight:700!important;
+  letter-spacing:0!important;
 }
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
