@@ -1046,9 +1046,6 @@ body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!importan
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
 
 
-#treatmentsPage{display:none;position:fixed;inset:0;z-index:2100;overflow:auto;background:#f9f7fb;color:#362546;padding:calc(10px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));font-family:Arial,sans-serif}
-body.treatments-mode #treatmentsPage{display:block}
-body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treatments-mode>.shell,body.treatments-mode>.cageside-bottom-actions{display:none!important}
 .treatments-inner{max-width:760px;margin:0 auto;padding:0 16px}
 .treatments-brand{font-family:"Cooper Black",Georgia,serif;font-size:29px;letter-spacing:-1px;color:#32174d;padding:6px 2px 14px}
 .treatments-brand span{color:#9870bf}
@@ -1074,7 +1071,7 @@ body.treatments-mode>#homePage,body.treatments-mode>.cageside-toolbar,body.treat
 .treatment-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 0;border-bottom:1px solid #f2eef5}
 .treatment-row:last-child{border-bottom:0}
 .treatment-note{margin:13px 0 0;color:#a095aa;font-size:10px;line-height:1.45}
-@media(max-width:390px){.treatment-fields{gap:8px}.treatment-field input,.treatment-field select{font-size:13px}}
+
 
 
 /* Final home and care-team alignment pass */
@@ -2242,7 +2239,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
 </section>
 
 
-<section class="panel"><div class="panel-head"><div><h2>ICU Sheet</h2><div class="section-note">Enter observations in the time column. The time axis stays fixed at the top; monitoring labels stay fixed on the left.</div></div><div class="top-actions no-print"><span class="time-format-control"><span>Clock</span><span class="time-toggle"><button type="button" class="active" data-clock="12">12h</button><button type="button" data-clock="24">24h</button></span></span><button id="customizeToggle">Customize sheet</button><button class="primary" id="addTreatment">+ Add care item</button></div></div>
+<section class="panel"><div class="panel-head"><div><h2>ICU Sheet</h2><div class="section-note">Enter observations in the time column. The time axis stays fixed at the top; monitoring labels stay fixed on the left.</div></div><div class="top-actions no-print"><span class="time-format-control"><span>Clock</span><span class="time-toggle"><button type="button" class="active" data-clock="12">12h</button><button type="button" data-clock="24">24h</button></span></span><button id="customizeToggle">Customize sheet</button></div></div>
 <div class="custom-panel no-print" id="customPanel"><div class="panel-head"><div><strong style="font-size:12px">Build your sheet</strong><div class="section-note">Add the monitoring fields and care rows your hospital uses. Changes can be saved on this device.</div></div><button id="closeCustomize">Done</button></div><div class="custom-grid"><label>Section<select id="rowSection"></select></label><label>Row name<input id="rowName" placeholder="e.g. Blood glucose"></label><label>Details / units<input id="rowDetail" placeholder="e.g. mmol/L"></label><button class="primary" id="addCustomRow">Add row</button></div><div class="custom-grid" style="grid-template-columns:1fr auto;margin-top:8px"><label>New section<input id="sectionName" placeholder="e.g. Respiratory support"></label><button id="addCustomSection">Add section</button></div><div class="custom-hint">While customizing, use × beside a row name to remove it. Existing patient entries remain in the sheet. Save layout stores the structure and entries locally in this browser.</div><div class="note-actions"><button id="resetLayout">Restore default</button><button class="primary" id="saveLayout">Save sheet layout</button></div></div>
 <div class="sticky-timebar"><div class="sticky-time-scroll" id="stickyTimeScroll"><table class="sheet" id="stickyTimeTable"><thead><tr id="stickyTimeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead></table></div></div><div class="sticky-sectionbar" id="stickySectionBar" aria-live="polite"></div><div class="sheet-wrap" id="sheetBodyScroll"><table class="sheet" id="flowSheet"><thead><tr id="timeHead"><th>Time</th><th>8:00 PM</th><th>9:00 PM</th><th>10:00 PM</th><th>11:00 PM</th><th>12:00 AM</th><th>1:00 AM</th></tr></thead><tbody>
 <tr class="rowgroup"><td colspan="7">Vitals</td></tr>
@@ -2305,9 +2302,7 @@ function refreshTimeLabels(){const head=$('#timeHead');[...head.cells].slice(1).
 // Repeated time headings make every subsection independently readable while scrolling.
 rebuildSectionTimeRows();refreshTimeLabels();
 function updateDueStates(){const now=new Date();const nowMins=now.getHours()*60+now.getMinutes();document.querySelectorAll('#flowSheet tbody tr:not(.rowgroup)').forEach(row=>{row.querySelectorAll('td').forEach(td=>td.classList.remove('due-overdue','due-now','due-soon'));const sub=row.cells[0]?.querySelector('.label-sub');const match=sub?.textContent.match(/(?:scheduled|due)\s+(\d{1,2}):(\d{2})\s*(AM|PM)?/i);if(!match)return;let dueHour=Number(match[1]);if(match[3])dueHour=(dueHour%12)+(match[3].toUpperCase()==='PM'?12:0);const dueMins=dueHour*60+Number(match[2]);let delta=dueMins-nowMins;if(delta < -720)delta+=1440;if(delta > 720)delta-=1440;const targetCell=row.cells[1];if(!targetCell)return;if(delta<0)targetCell.classList.add('due-overdue');else if(delta<=15)targetCell.classList.add('due-now');else if(delta<=60)targetCell.classList.add('due-soon');});}
-updateDueStates();setInterval(updateDueStates,60000);$( '#customizeToggle').addEventListener('click',()=>setCustomize(!customizing));$('#closeCustomize').addEventListener('click',()=>setCustomize(false));$('#addCustomRow').addEventListener('click',()=>{const name=$('#rowName').value.trim();if(!name){$('#rowName').focus();return}const detail=$('#rowDetail').value.trim();const groupIndex=Number($('#rowSection').value||0);const groups=[...$('#flowSheet tbody').querySelectorAll('tr.rowgroup')];const group=groups[groupIndex];if(!group)return;const row=document.createElement('tr');const first=document.createElement('td');const safe=(v)=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));first.innerHTML=`${safe(name)}${detail?`<span class="label-sub">${safe(detail)}</span>`:''}`;row.appendChild(first);const colCount=$('#timeHead').cells.length-1;for(let i=0;i<colCount;i++){const td=document.createElement('td');const input=document.createElement('input');input.placeholder='';td.appendChild(input);row.appendChild(td)}let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup'))next=next.nextElementSibling;$('#flowSheet tbody').insertBefore(row,next);$('#rowName').value='';$('#rowDetail').value='';setCustomize(true)});$('#addCustomSection').addEventListener('click',()=>{const name=$('#sectionName').value.trim();if(!name)return;const tr=document.createElement('tr');tr.className='rowgroup';const td=document.createElement('td');td.colSpan=$('#timeHead').cells.length;td.textContent=name;tr.appendChild(td);$('#flowSheet tbody').appendChild(tr);tr.after(makeSectionTimeRow());$('#sectionName').value='';refreshSections()});$('#saveLayout').addEventListener('click',saveLayout);$('#resetLayout').addEventListener('click',()=>{if(!confirm('Restore the original sample sheet? This replaces the saved layout in this browser.'))return;const wrap=document.createElement('div');wrap.innerHTML=defaultSheetHTML;$('#flowSheet').replaceWith(wrap.firstElementChild);localStorage.removeItem(LAYOUT_KEY);setCustomize(true);refreshTimeLabels();$('#status').textContent='Original sample sheet restored.'});refreshSections();$('#flowSheet').addEventListener('input',event=>{if(event.target.matches('input')&&(event.target.closest('[data-vital=\"weight\"]')||/^weight\\b/i.test(event.target.closest('tr')?.cells[0]?.textContent.trim()||'')))syncPatientWeight();if(localStorage.getItem(LAYOUT_KEY))saveLayout()});function addTreatment(){const name=prompt('Treatment or nursing task');if(!name||!name.trim())return;const detail=prompt('Dose / route / instructions (if applicable)')||'';const escapeHTML=v=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const row=document.createElement('tr');const first=document.createElement('td');first.innerHTML=`${escapeHTML(name.trim())}${detail.trim()?`<span class="label-sub">${escapeHTML(detail.trim())}</span>`:''}`;row.appendChild(first);const count=$('#timeHead').cells.length-1;for(let i=0;i<count;i++){const td=document.createElement('td');const input=document.createElement('input');input.placeholder='';td.appendChild(input);row.appendChild(td)}const target=[...$('#flowSheet tbody').rows].find(r=>r.cells[0]?.textContent.includes('Additional care'));if(target)target.before(row);if(localStorage.getItem(LAYOUT_KEY))saveLayout()}
-$('#addTreatment').addEventListener('click',addTreatment);if($('#addCare'))$('#addCare').addEventListener('click',addTreatment);
-$('#saveNote').addEventListener('click',()=>{const text=$('#noteText').value.trim();if(!text){$('#status').textContent='Enter a note first.';return}const item={time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}),text};notes.unshift(item);$('#noteText').value='';renderNotes();$('#status').textContent='Note added to this demo session.'});
+updateDueStates();setInterval(updateDueStates,60000);$( '#customizeToggle').addEventListener('click',()=>setCustomize(!customizing));$('#closeCustomize').addEventListener('click',()=>setCustomize(false));$('#addCustomRow').addEventListener('click',()=>{const name=$('#rowName').value.trim();if(!name){$('#rowName').focus();return}const detail=$('#rowDetail').value.trim();const groupIndex=Number($('#rowSection').value||0);const groups=[...$('#flowSheet tbody').querySelectorAll('tr.rowgroup')];const group=groups[groupIndex];if(!group)return;const row=document.createElement('tr');const first=document.createElement('td');const safe=(v)=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));first.innerHTML=`${safe(name)}${detail?`<span class="label-sub">${safe(detail)}</span>`:''}`;row.appendChild(first);const colCount=$('#timeHead').cells.length-1;for(let i=0;i<colCount;i++){const td=document.createElement('td');const input=document.createElement('input');input.placeholder='';td.appendChild(input);row.appendChild(td)}let next=group.nextElementSibling;while(next&&!next.classList.contains('rowgroup'))next=next.nextElementSibling;$('#flowSheet tbody').insertBefore(row,next);$('#rowName').value='';$('#rowDetail').value='';setCustomize(true)});$('#addCustomSection').addEventListener('click',()=>{const name=$('#sectionName').value.trim();if(!name)return;const tr=document.createElement('tr');tr.className='rowgroup';const td=document.createElement('td');td.colSpan=$('#timeHead').cells.length;td.textContent=name;tr.appendChild(td);$('#flowSheet tbody').appendChild(tr);tr.after(makeSectionTimeRow());$('#sectionName').value='';refreshSections()});$('#saveLayout').addEventListener('click',saveLayout);$('#resetLayout').addEventListener('click',()=>{if(!confirm('Restore the original sample sheet? This replaces the saved layout in this browser.'))return;const wrap=document.createElement('div');wrap.innerHTML=defaultSheetHTML;$('#flowSheet').replaceWith(wrap.firstElementChild);localStorage.removeItem(LAYOUT_KEY);setCustomize(true);refreshTimeLabels();$('#status').textContent='Original sample sheet restored.'});refreshSections();$('#flowSheet').addEventListener('input',event=>{if(event.target.matches('input')&&(event.target.closest('[data-vital=\"weight\"]')||/^weight\\b/i.test(event.target.closest('tr')?.cells[0]?.textContent.trim()||'')))syncPatientWeight();if(localStorage.getItem(LAYOUT_KEY))saveLayout()});$('#saveNote').addEventListener('click',()=>{const text=$('#noteText').value.trim();if(!text){$('#status').textContent='Enter a note first.';return}const item={time:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true}),text};notes.unshift(item);$('#noteText').value='';renderNotes();$('#status').textContent='Note added to this demo session.'});
 function renderNotes(){$('#noteCount').textContent=`${notes.length} ${notes.length===1?'note':'notes'}`;$('#notes').innerHTML=notes.map(n=>`<div class="entry"><div><strong>${n.time}</strong><small>${n.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</small></div></div>`).join('')}
 function buildHandoff(){
  const rows=[...$('#flowSheet tbody').rows].filter(r=>!r.classList.contains('rowgroup')&&!r.classList.contains('section-time-row'));
@@ -2449,8 +2444,8 @@ function buildHandoff(){
   recognition.onerror=()=>{const status=document.querySelector('#status');if(status)status.textContent='Voice entry was not available. You can type the note.'};
   recognition.start();
  }
- document.querySelector('#cagesideAddIcon')?.addEventListener('click',()=>document.querySelector('#addTreatment')?.click());
- document.querySelector('#cagesideAddText')?.addEventListener('click',()=>document.querySelector('#addTreatment')?.click());
+
+
  document.querySelector('#cagesideMicIcon')?.addEventListener('click',voiceNote);
  document.querySelector('#cagesideMicText')?.addEventListener('click',voiceNote);
  document.querySelector('#cagesideSheetIcon')?.addEventListener('click',printSheet);
@@ -2674,24 +2669,6 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
   document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Care Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
- function insertRows(){
-  const body=document.querySelector('#flowSheet tbody');if(!body)return;
-  const group=[...body.querySelectorAll('tr.rowgroup')].find(r=>/^treatments$/i.test(r.cells[0]?.textContent.trim()));if(!group)return;
-  let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
-  const cols=document.querySelectorAll('#timeHead th').length-1;
-  function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
-  treatments.querySelectorAll(':scope > .treatment-subsection').forEach(section=>{
-   const head=section.querySelector(':scope > .treatment-subhead');if(!head||section.tagName==='DETAILS')return;
-   const title=head.querySelector('strong')?.textContent?.trim()||'SECTION';
-   const summary=document.createElement('summary');summary.className='treatment-subhead setup-subsection-head';
-   const copy=document.createElement('strong');copy.textContent=title;summary.append(copy,mark());
-   const body=document.createElement('div');body.className='setup-subsection-body';
-   [...section.children].forEach(n=>{if(n!==head)body.append(n)});
-   const details=document.createElement('details');details.className='treatment-subsection setup-subsection-accordion';details.open=false;
-   details.append(summary,body);section.replaceWith(details);
-  });
-  wrapCard(treatments,false);
-   }
  // Make the initially present IVF and CRI orders independently collapsible.
  form.querySelectorAll('.fluid-order-block').forEach(block=>{
   const head=block.querySelector(':scope > .fluid-order-title');if(!head||block.tagName==='DETAILS')return;
@@ -2726,34 +2703,6 @@ document.addEventListener('click',e=>{
 #patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #ece5f3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#68537d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
 
 </style>
-<script>
-
-(function(){
- const page=document.getElementById('treatmentsPage');if(!page)return;
- const templates={
-  infusion:[['Fluid / Care item','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
-  careItem:[['Care item','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
-  other:[['Custom item','text','Define later'],['Schedule','text','Optional'],['Notes','textarea','Details']]
- };
- function addRow(type){
-  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='careItem'?'#treatmentMeds':'#treatmentOther');
-  const row=document.createElement('div');row.className='treatment-row';
-  templates[type].forEach(([label,kind,placeholder])=>{
-   const wrap=document.createElement('label');wrap.className='treatment-field'+(kind==='textarea'?' full':'');wrap.textContent=label;
-   const field=document.createElement(kind==='textarea'?'textarea':'input');if(kind!=='textarea')field.type=kind;field.placeholder=placeholder;wrap.append(field);row.append(wrap);
-  });
-  target.append(row);
- }
- page.querySelectorAll('[data-add-treatment]').forEach(btn=>btn.addEventListener('click',()=>addRow(btn.dataset.addTreatment)));
- page.querySelectorAll('[data-treat-nav]').forEach(btn=>btn.addEventListener('click',()=>{
-  const dest=btn.dataset.treatNav;
-  if(dest==='treatments')return;
-  document.body.classList.remove('treatments-mode');
-  if(dest==='patients'){document.body.classList.add('home-mode');document.body.classList.remove('setup-mode');}
-  else if(dest==='sheets'){document.body.classList.remove('home-mode','setup-mode');}
-  else {const el=dest==='handoffs'?document.getElementById('handoff'):null;if(el){document.body.classList.remove('home-mode','setup-mode');el.scrollIntoView({behavior:'smooth',block:'start'});}}
- }));
-})();
 </script>
 
 
