@@ -5,187 +5,16 @@
 <title>fetchvet · Veterinary Patient Care</title>
 <style>
 :root{--blue:#c1a8d9;--ink:#3a3440;--muted:#81778b;--line:#e4dfe9;--bg:#f9f7fa;--white:#fff;--dodgerblue:#8b4fc7;--amber:#a66a13;--red:#b64c4c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:1320px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.app-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px;margin:0 0 14px}.nav-item{border:0;background:transparent;padding:9px 12px;border-radius:7px;color:#70657b;font-size:12px;font-weight:650}.nav-item.active{background:#f2edf7;color:#744a9d}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#a39aab;padding:0 9px 0 5px;font-weight:750}.brand{font-size:25px;font-weight:780;letter-spacing:-1.2px}.brand span{color:var(--blue)}.top-actions{display:flex;gap:8px;align-items:center}.muted,.meta{color:var(--muted)}button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}button.primary{background:var(--blue);border-color:var(--blue);color:#44295e;font-weight:650}.patient{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;align-items:center}.patient-compact{justify-content:flex-start;gap:28px}.weight-edit{display:grid;gap:3px;color:var(--muted);font-size:10px;font-weight:700}.weight-edit span{display:flex;align-items:center;gap:5px}.weight-edit strong{font-size:16px;color:var(--ink);font-weight:700}.weight-edit b{font-size:11px;color:var(--muted)}.patient h1{font-size:25px;line-height:1.1;margin:0 0 5px;letter-spacing:-.7px}.signal{color:var(--muted)}.status{border-radius:24px;padding:5px 10px;background:#f2edf7;color:#744a9d;font-size:11px;font-weight:750;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:12px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:11px}.metric{padding:10px 12px}.metric label{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.metric strong{font-size:19px}.unit{font-size:11px;color:var(--muted);font-weight:500}.panel{padding:14px;margin-bottom:12px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.panel h2{font-size:15px;margin:0}.section-note{font-size:11px;color:var(--muted)}.time-format-control{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}.time-format-control select{border:1px solid var(--line);border-radius:7px;padding:7px 8px;background:#fff;color:var(--ink);font:inherit}.sheet .section-time-row td{background:#f5f3f7!important;color:#60566a!important;font-size:10px;font-weight:750;text-align:center;padding:6px 7px;white-space:nowrap}.sheet .section-time-row td:first-child{background:#f5f3f7!important;color:#60566a!important;text-align:left;font-size:10px;position:sticky;left:0;z-index:2}.sticky-timebar{position:sticky;top:0;z-index:50;overflow:hidden;background:#f5f3f7;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:0 2px 5px rgba(35,25,45,.06)}.screen-fixed{position:fixed!important;z-index:1000!important;margin:0!important;border-radius:0!important;box-shadow:0 2px 8px rgba(35,25,45,.12)!important}.patient-pin{display:none;position:fixed;z-index:1002;background:#fff;border:1px solid var(--line);border-bottom:0;padding:7px 12px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 5px rgba(35,25,45,.08);font-size:12px}.patient-pin strong{font-size:15px}.patient-pin .pin-signal{color:var(--muted);font-size:11px}.patient-pin .pin-status{font-size:9px;font-weight:800;color:#744a9d;background:#f2edf7;border-radius:20px;padding:4px 7px;white-space:nowrap}
-.sticky-time-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.sticky-time-scroll::-webkit-scrollbar{display:none}.sticky-timebar .sheet{margin:0;min-width:950px}.sticky-sectionbar{position:relative;top:0;z-index:19;min-height:26px;padding:6px 9px;background:#f2eef6;color:#64596e;border:1px solid var(--line);border-top:0;border-bottom:0;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;box-shadow:0 2px 4px rgba(35,25,45,.04)}.sticky-sectionbar:empty{display:none}.sheet-wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:0 0 9px 9px;max-width:100%;overscroll-behavior-x:contain}.sheet thead{visibility:hidden}.sticky-timebar .sheet thead{visibility:visible}.sheet th{position:static}.sheet{border-collapse:separate;border-spacing:0;width:100%;min-width:950px;background:#fff;font-size:12px}.sheet th,.sheet td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 7px;text-align:center;min-width:92px}.sheet th{background:#f5f3f7;color:#60566a;font-weight:700;position:sticky;top:0}.sheet th:first-child,.sheet td:first-child{position:sticky;left:0;text-align:left;min-width:175px;width:175px;background:#f9f8fa;font-weight:650;z-index:3}.sheet th:first-child{z-index:4}.sheet tr:last-child td{border-bottom:0}.sheet th:last-child,.sheet td:last-child{border-right:0}.sheet td input{width:100%;min-width:55px;border:0;outline:0;background:transparent;text-align:center;font:inherit;color:var(--ink);padding:2px}.sheet td input:focus{background:#f7eeff;border-radius:4px}.sheet .rowgroup td{background:#f2eef6;color:#64596e;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:6px 8px;text-align:left}.sheet .rowgroup td:first-child{position:static;left:auto;width:auto;z-index:auto}.sheet .label-sub{display:block;color:var(--muted);font-weight:400;font-size:10px}.sheet .addcell{color:var(--blue);font-weight:700;cursor:pointer}.custom-panel{display:none;background:#fcf8ff;border:1px solid #e6dcef;border-radius:10px;padding:12px;margin:0 0 10px}.custom-panel.open{display:block}.custom-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}.custom-grid label{display:grid;gap:4px;color:#70657b;font-size:11px;font-weight:650}.custom-grid input,.custom-grid select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fff;color:var(--ink);font:inherit}.row-remove{font-size:10px;color:#9a5960;border:0;background:transparent;padding:2px 5px;margin-left:5px}.custom-hint{font-size:11px;color:var(--muted);margin-top:8px}.sheet .check{width:16px;height:16px;accent-color:var(--blue)}.due-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 2px 9px;font-size:10px;color:#64596e}.due-key{display:inline-flex;align-items:center;gap:5px}.due-swatch{width:10px;height:10px;border-radius:3px;display:inline-block}.due-overdue{background:#fde2e2!important;color:#8f2020!important}.due-now{background:#fff1bf!important;color:#785500!important}.due-soon{background:#eae2f2!important;color:#532383!important}.due-legend .due-overdue{background:#fde2e2!important}.due-legend .due-now{background:#fff1bf!important}.due-legend .due-soon{background:#eae2f2!important}.lower-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.entry-list{display:grid;gap:7px}.entry{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #f1eff3;padding:8px 0}.entry:first-child{border-top:0}.entry strong{font-size:12px}.entry small{display:block;color:var(--muted);font-size:11px}.entry button{font-size:11px;padding:4px 7px}.note{width:100%;min-height:75px;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;resize:vertical}.note-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:7px}.footer{text-align:center;color:var(--muted);font-size:10px;padding:8px}.toast{color:var(--blue);font-size:11px;min-height:16px;margin-top:5px}
-#cagesidePinnedHeader{display:none;position:fixed;top:0;z-index:99999;background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px rgba(35,25,45,.14);overflow:hidden;border-radius:0 0 8px 8px}#cagesidePinnedHeader .pin-patient{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);min-height:38px}#cagesidePinnedHeader .pin-patient strong{font-size:15px}#cagesidePinnedHeader .pin-patient span{font-size:11px;color:var(--muted)}#cagesidePinnedHeader .pin-time-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#cagesidePinnedHeader .pin-time-scroll::-webkit-scrollbar{display:none}#cagesidePinnedHeader table{border-collapse:separate;border-spacing:0;margin:0;background:#f5f3f7;font-size:12px}#cagesidePinnedHeader th{padding:8px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;text-align:center;color:#60566a;background:#f5f3f7}#cagesidePinnedHeader th:first-child{position:sticky;left:0;z-index:2;text-align:left;background:#f9f8fa}#cagesidePinnedHeader .pin-section{padding:6px 9px;min-height:26px;background:#f2eef6;color:#64596e;border-top:1px solid var(--line);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
-@media(max-width:720px){.custom-grid{grid-template-columns:1fr 1fr}.custom-grid button{grid-column:span 2}.shell{padding:10px}.app-nav{gap:2px}.nav-label{width:100%;padding:4px 8px}.nav-item{padding:8px 9px;font-size:11px}.top{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.patient{padding:13px}.patient-compact{gap:16px}.patient h1{font-size:22px}.summary{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:span 2}.lower-grid{grid-template-columns:1fr}.brand{font-size:23px}}
-@media print{body{background:#fff}.shell{max-width:none;padding:0}.top-actions,.note-actions,.no-print{display:none!important}.panel,.patient,.metric{break-inside:avoid;box-shadow:none}.sheet-wrap{overflow:visible}.sheet{min-width:0;font-size:9px}.sheet th,.sheet td{min-width:55px;padding:5px 3px}.sheet th:first-child,.sheet td:first-child{min-width:120px;width:120px}.sheet td input{font-size:9px}}
-
-.dose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.dose-grid label{display:grid;gap:4px;color:var(--muted);font-size:11px;font-weight:650}.dose-grid input,.dose-grid select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:9px;background:#fff;color:var(--ink);font:inherit}.dose-actions{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}.dose-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid #e6dcef;background:#f2edf7;color:#744a9d;border-radius:8px;padding:8px 11px;text-decoration:none;font-size:13px;font-weight:700}.dose-reference-note{font-size:11px;color:var(--muted);margin-top:8px}.dose-results{margin-top:10px;padding:11px;border-radius:8px;background:#f6f3fa;font-size:13px;min-height:40px}.dose-results strong{font-size:16px}.dose-warning{font-size:10px;color:#775d26;background:#fff8e7;border:1px solid #f1e1b8;border-radius:8px;padding:9px;margin-top:9px;line-height:1.45}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tool-card{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;min-width:0}.tool-card h3{font-size:13px;margin:0 0 4px}.tool-card p{font-size:10px;color:var(--muted);margin:0 0 9px;min-height:28px}.tool-links{display:flex;gap:6px;flex-wrap:wrap}.tool-links a{display:inline-flex;align-items:center;border:1px solid #e4d9ef;background:#f7f4fa;color:#744a9d;border-radius:7px;padding:7px 9px;text-decoration:none;font-size:11px;font-weight:700}.tool-card.toxin{border-color:#f0d9bb;background:#fffdfa}.tool-card.toxin .tool-links a{border-color:#ead7bd;background:#fff8ef;color:#8a541b}.tool-disclaimer{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.45}@media(max-width:720px){.dose-grid{grid-template-columns:1fr 1fr}.tool-grid{grid-template-columns:1fr 1fr}}
-
-/* Dedicated ICU-sheet workspace: no surrounding app chrome. */
-html,body{width:100%;height:100%;min-height:100%;overflow-x:hidden}
-body{background:#fff}
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto;background:#fff;color:#2b2530}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior-y:auto}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#44295e;font-weight:650}
 .shell{width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
-.top,.app-nav,.lower-grid,.footer{display:none!important}
-.patient{position:sticky;top:0;z-index:80;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 16px;background:#fff;box-shadow:0 2px 5px rgba(35,25,45,.05)}
-.patient h1{font-size:21px}
-.patient-compact{gap:26px}
-.panel{border:0;border-radius:0;padding:0;margin:0;background:#fff}
-.panel-head{position:sticky;top:66px;z-index:65;margin:0;padding:9px 14px;background:#fff;border-bottom:1px solid var(--line)}
-.panel-head h2{font-size:14px}
-.panel-head .section-note{display:none}
-.sticky-timebar{position:sticky;top:112px;z-index:60;border-left:0;border-right:0;border-radius:0;box-shadow:0 2px 5px rgba(35,25,45,.08)}
-.sticky-sectionbar{position:sticky;top:156px;z-index:58;border-left:0;border-right:0}
-.sheet-wrap{border-left:0;border-right:0;border-radius:0;max-width:100%;overflow-x:auto;overflow-y:visible}
-.sheet{width:max-content;min-width:100%;}
-.sheet th:first-child,.sheet td:first-child{min-width:180px;width:180px}
-.custom-panel{margin:8px 12px}
-@media(max-width:720px){
- .patient{padding:9px 11px;gap:14px;top:0}
- .patient h1{font-size:19px}
- .patient-compact{gap:16px}
- .weight-edit strong{font-size:15px}
- .panel-head{top:61px;padding:8px 10px;gap:6px;flex-wrap:wrap}
- .panel-head h2{font-size:13px}
- .top-actions{gap:5px}
- .top-actions button{padding:7px 8px;font-size:11px}
- .time-format-control{font-size:10px}
- .time-format-control select{padding:6px;font-size:10px}
- .sticky-timebar{top:105px}
- .sticky-sectionbar{top:149px}
- .sheet{min-width:900px}
- .sheet th,.sheet td{min-width:82px;padding:7px 5px}
- .sheet th:first-child,.sheet td:first-child{min-width:145px;width:145px}
-}
-
-/* Cageside UI revision styles */
-/* Compact branded header and blank, selectable patient cells */
-
-/* Remove the legacy text header and workspace tabs so the compact brand bar is the only header. */
-.shell>.top,.shell>.app-nav{display:none!important}
-.shell{padding-top:12px}
-.panel-head .top-actions button{display:none!important}
-.cageside-toolbar{position:sticky;top:0;z-index:120;margin:0;padding:9px max(14px,calc((100vw - 1320px)/2 + 20px));background:#fff;border-bottom:1px solid #e6e2eb;min-height:56px}
-.cageside-logo{font-size:22px;letter-spacing:-1.15px;font-weight:900}
-.cageside-logo-mark{width:30px;height:30px;border-radius:9px;background:var(--blue)}
-.cageside-tools{gap:9px}
-.cageside-icon{width:38px;height:38px;border-radius:10px;border-color:#ded8e4}
-.cageside-bottom-actions{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,64px);padding:14px 10px 20px;margin-top:10px;background:#fff;border-top:1px solid #e9e5ec}
-.cageside-bottom-actions button{font-size:12px;font-weight:650;color:#3a3440}
-@media(max-width:720px){.cageside-toolbar{padding:7px 12px;min-height:52px}.shell{padding:10px 8px}.cageside-bottom-actions{justify-content:space-around;gap:4px}}
-
-.cageside-toolbar{position:sticky;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border-bottom:1px solid #e4dfe9;min-height:48px}
+.cageside-toolbar{position:sticky;top:0;z-index:150;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;color:#2b2530;border-bottom:1px solid #e4dfe9;min-height:48px}
 .cageside-logo{display:flex;align-items:center;gap:8px;color:#222;font-size:21px;font-weight:850;letter-spacing:-1px}
 .cageside-logo-mark{width:27px;height:27px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:0}
-.cageside-tools{display:flex;align-items:center;gap:8px}
-.cageside-icon{width:36px;height:36px;padding:0;border:1px solid #e4dfe9;border-radius:9px;background:#fff;color:#242028;display:grid;place-items:center}
-.cageside-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cageside-bottom-actions{display:flex;justify-content:center;gap:20px;padding:12px 8px 18px;background:#fff;border-top:1px solid #e9e5ec;color:#3b3540;font-size:12px}
-.cageside-bottom-actions button{border:0;background:transparent;padding:4px 8px;font-size:12px;color:inherit}
-.sheet td input:not([type=checkbox]){height:27px;min-height:27px;background:#18151a;color:#fff;border:1px solid #18151a;border-radius:4px;cursor:pointer;padding:2px 5px}
-.sheet td input:not([type=checkbox]):focus{outline:2px solid #be7dff;outline-offset:1px;background:#18151a}
-.sheet td input:not([type=checkbox])::placeholder{color:transparent}
-.sheet td input[type=checkbox]{cursor:pointer}
-.cageside-cell-menu{position:fixed;z-index:10000;min-width:164px;padding:5px;background:#fff;border:1px solid #ded8e3;border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:grid;gap:3px}
-.cageside-cell-menu button{width:100%;text-align:left;border:0;border-radius:6px;background:#fff;padding:9px 10px;font-size:13px}
-.cageside-cell-menu button:active,.cageside-cell-menu button:hover{background:#f2edf7}
-.cageside-cell-menu input{width:100%;border:1px solid #e4dfe9;border-radius:6px;padding:8px;font:inherit}
-.cageside-bottom-actions button{display:flex;align-items:center;gap:6px}
-@media(max-width:720px){.cageside-toolbar{min-height:46px;padding:6px 10px}.cageside-logo{font-size:19px}.cageside-icon{width:34px;height:34px}.cageside-bottom-actions{gap:8px;justify-content:space-around}}
-
-/* Patient header, dual unit controls, medication dose cells and nursing pickers */
-.cageside-patient{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 10px;border:1px solid #e4e0e8;border-radius:9px;background:#fff}
-.patient-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;color:#595062}
-.patient-line strong{font-size:16px;color:#26202b}
-.weight-edit{display:flex;align-items:center;gap:10px;margin-left:auto}
-.weight-value{display:flex;align-items:baseline;gap:4px}
-.weight-value strong{font-size:18px;color:#26202b}
-.unit-toggle{display:flex;border:1px solid #e1dce6;border-radius:7px;overflow:hidden}
-.unit-toggle button{border:0;border-radius:0;padding:5px 8px;font-size:11px;background:#fff;color:#70667a}
-.unit-toggle button.active{background:#ede9f1;color:#2b2530;font-weight:750}
-.time-format-control{display:flex;align-items:center;gap:6px}
-.time-toggle{display:flex;border:1px solid #e1dce6;border-radius:7px;overflow:hidden}
-.time-toggle button{border:0;border-radius:0;padding:5px 8px;font-size:11px;background:#fff;color:#70667a}.panel-head .top-actions .time-toggle button{display:block!important}
-.time-toggle button.active{background:#ede9f1;color:#2b2530;font-weight:750}
-.sheet td:first-child{min-width:185px;width:185px}
-.sheet .med-row td:first-child{background:#fff}
-.sheet .med-row td:first-child strong,.sheet .choice-row td:first-child strong{display:block;font-size:12px;color:#2b2530}
-.sheet .med-row .label-sub,.sheet .choice-row .label-sub{font-size:10px;margin-top:3px;color:#796f82}
-.due-dose{width:100%;min-height:30px;padding:5px 3px;border:1px solid #e4e0e8;border-radius:5px;background:#fff;color:#37303d;font-size:11px;font-weight:700}
-.due-dose.completed{background:#eae7ec;border-color:#eae7ec;color:#7c7384}
-.due-dose.completed:after{content:" ✓";font-weight:800}
-.choice-cell{width:100%;min-height:31px;border:1px solid #e5e1e9;border-radius:5px;background:#fff;color:#393140;font-size:12px;font-weight:800;padding:4px}
-.choice-cell.has-value{background:#f5f3f7;border-color:#e8e5eb}
-.choice-cell .choice-description{display:block;font-size:9px;font-weight:500;color:#72697b;margin-top:2px}
-.choice-menu{position:fixed;z-index:10010;min-width:158px;max-height:70vh;overflow:auto;padding:5px;background:#fff;border:1px solid #ded8e3;border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:grid;gap:3px}
-.choice-menu button{border:0;text-align:left;border-radius:6px;background:#fff;padding:9px 10px;font-size:12px}
-.choice-menu button:hover{background:#f2eef6}
-@media(max-width:720px){.cageside-patient{align-items:flex-start;flex-wrap:wrap;padding:10px}.patient-line{font-size:12px;gap:5px}.patient-line strong{font-size:14px}.weight-edit{margin-left:0}.sheet td:first-child{min-width:155px;width:155px}}
-
-/* 2026-12 ICU sheet refinements */
-.cageside-logo{font-family:'Cooper Black',Georgia,serif!important;font-weight:400!important;letter-spacing:-1.1px!important}
-.cageside-logo-mark{display:none!important}
-#flowSheet td input:not([type=checkbox]){background:#fff!important;color:#2b2530!important;border:1px solid #e9e5ec!important;border-radius:4px!important;box-shadow:none!important}
-#flowSheet td input:not([type=checkbox]):focus{background:#fff!important;outline:1px solid #cbb9dc!important}
-.sheet td input:not([type=checkbox]){background:#fff!important;color:#2b2530!important;border:1px solid #e9e5ec!important}
-.due-dose{background:#efdfff!important;border:1px solid #efdfff!important;color:#552486!important;min-height:32px;font-weight:750}
-.due-dose.completed{background:#eae7ec!important;border-color:#eae7ec!important;color:#7a7083!important}
-.due-dose.completed:after{content:none!important}
-.choice-cell,.note-cell,.todo-cell{background:#fff!important;border:1px solid #fff!important;min-height:31px}
-.choice-cell.has-value,.note-cell.has-value,.todo-cell.has-value{background:#eae7ec!important;border-color:#eae7ec!important;color:#695f72!important}
-.note-cell,.todo-cell{width:100%;min-height:34px;border-radius:4px}
-.note-cell:not(:empty),.todo-cell:not(:empty){font-size:10px;font-weight:650}
-.sheet .section-time-row{display:none!important}
-.infusion-row .label-sub{line-height:1.4}
-#flowSheet .rowgroup td{background:#f7f6f8!important}
-@media print{.cageside-bottom-actions{display:none!important}}
-
-/* Keep patient identity visible directly beneath the fixed brand toolbar. */
-.patient.cageside-patient{position:sticky!important;top:48px!important;z-index:110!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:#fff!important;box-shadow:0 2px 5px rgba(35,25,45,.07)!important}
-.panel-head{top:105px!important}
-.sticky-timebar{top:151px!important}
-.sticky-sectionbar{top:195px!important}
-@media(max-width:720px){
- .patient.cageside-patient{top:46px!important;padding:9px 11px!important}
- .panel-head{top:99px!important}
- .sticky-timebar{top:145px!important}
- .sticky-sectionbar{top:189px!important}
-}
-@media print{.patient.cageside-patient{position:static!important;top:auto!important}}
-
-/* Accessible light theme, two-axis sheet scrolling, and persistent patient signalment */
-:root{color-scheme:light}
-html,body{width:100%;min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto;background:#fff;color:#2b2530}
-body{overscroll-behavior-y:auto}
-.shell{width:100%;max-width:none;min-height:100vh;margin:0;padding:0}
-.cageside-toolbar{position:sticky;top:0;z-index:150;background:#fff;color:#2b2530}
-.patient.cageside-patient{position:sticky!important;top:46px!important;z-index:140!important;margin:0!important;background:#fff!important;color:#2b2530!important;border-bottom:1px solid #e4dfe9!important;box-shadow:0 2px 5px rgba(35,25,45,.07)!important}
-.panel,.panel-head,.sticky-timebar,.sticky-time-scroll,.sheet-wrap,.cageside-bottom-actions{background:#fff;color:#2b2530}
-.panel-head{position:sticky;top:108px;z-index:125;background:#fff}
-.sticky-timebar{position:sticky;top:151px;z-index:120;background:#fff}
-.sticky-time-scroll{width:100%;overflow-x:auto;overflow-y:hidden}
-.sticky-sectionbar{position:sticky;top:195px;z-index:118}
-#sheetBodyScroll.sheet-wrap{display:block;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:visible!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-#flowSheet,.sticky-timebar .sheet{width:max-content!important;min-width:760px!important;table-layout:fixed;background:#fff;color:#2b2530}
-#flowSheet th,#flowSheet td,.sticky-timebar .sheet th{background:#fff;color:#2b2530}
-#flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{position:sticky;left:0;z-index:4;width:132px;min-width:132px;max-width:132px;background:#f9f7fa;color:#2b2530}
-#flowSheet th:not(:first-child),#flowSheet td:not(:first-child),.sticky-timebar .sheet th:not(:first-child){width:104px;min-width:104px}
-#flowSheet td input:not([type=checkbox]){width:100%;min-width:0;background:#fff!important;color:#2b2530!important;border:1px solid #e4dfe9!important;border-radius:5px}
-#flowSheet .rowgroup td{background:#f4f1f7!important;color:#675875!important}
-#flowSheet .med-row td:first-child{background:#fff}
-.unit-toggle button,.time-toggle button{background:#f3f1f5!important;color:#64596e!important}
-.unit-toggle button.active,.time-toggle button.active{background:#7828c8!important;color:#fff!important;font-weight:800}
-.due-dose{background:#f2e5ff!important;border:1px solid #dfc5f8!important;color:#5d209a!important}
-.due-dose.completed{background:#eae7ec!important;border-color:#dcd7e1!important;color:#72667d!important}
-.choice-cell,.note-cell,.todo-cell{background:#f6f2fb!important;border:1px solid #e6dcef!important;color:#47345a!important}
-.choice-cell.has-value,.note-cell.has-value,.todo-cell.has-value{background:#f1e3ff!important;border-color:#dfc8f5!important;color:#5c2494!important}
-@media(max-width:720px){
- .cageside-toolbar{top:0;padding:6px 10px;min-height:46px}
- .patient.cageside-patient{top:46px!important;padding:9px 11px!important;min-height:58px}
- .patient-line{font-size:11px!important;gap:4px!important;flex-wrap:wrap}
- .patient-line strong{font-size:13px!important}
- .panel-head{top:104px;padding:8px 10px}
- .sticky-timebar{top:145px}
- .sticky-sectionbar{top:189px}
- #sheetBodyScroll.sheet-wrap{overflow-x:auto!important;overflow-y:visible!important}
- #flowSheet,.sticky-timebar .sheet{min-width:760px!important}
- #flowSheet th,#flowSheet td,.sticky-timebar .sheet th{padding:7px 3px!important;font-size:10px!important}
- #flowSheet th:first-child,#flowSheet td:first-child,.sticky-timebar .sheet th:first-child{width:112px;min-width:112px;max-width:112px}
- #flowSheet td input:not([type=checkbox]){height:30px;min-height:30px;padding:2px;font-size:11px}
-}
-@media print{.patient.cageside-patient{position:static!important;top:auto!important}}
-
+@media(max-width:720px){.cageside-toolbar{padding:7px 12px;min-height:52px}.shell{padding:0}}
 /* Page one: patient and shift setup */
 body.setup-mode .patient,body.setup-mode main>.panel,body.setup-mode .lower-grid,body.setup-mode .cageside-bottom-actions{display:none!important}
 #patientSetup{display:none;max-width:980px;margin:22px auto;padding:0 16px 36px}
@@ -219,8 +48,8 @@ body.setup-mode #patientSetup{display:block}
 .setup-logo{font-family:'Cooper Black',Georgia,serif!important;font-size:28px!important;font-weight:400!important;letter-spacing:-1.4px!important;color:#222!important}
 .setup-logo .dot{color:#a74fff}
 .cageside-toolbar.setup-toolbar{padding:12px 18px;min-height:58px}
-.cageside-toolbar.setup-toolbar .cageside-tools{display:none}
-#careTeamSummary{display:block;color:#726481;font-size:11px;margin-top:4px}
+
+
 #setupStatus{font-size:11px;color:#b16a24;min-height:15px}
 @media(max-width:720px){
  #patientSetup{margin:14px auto;padding:0 10px 28px}
@@ -251,14 +80,14 @@ body.setup-mode #patientSetup{display:block}
 .setup-q input[type=number]{width:66px}.setup-q select{flex:1}.setup-q input[hidden],.setup-field[hidden]{display:none!important}
 .setup-custom-admission{margin-top:10px;max-width:360px}.setup-treatment-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr auto}
 .setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#fbf8fe;border-color:#e6dcf0}
-#patientIDDisplay{font-size:10px;color:#81778b}#patientAdmissionType{font-size:10px;color:#6f39a5;font-weight:700}
+
 @media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
 .setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #e3dce9;border-radius:8px;padding:10px;background:#fff;color:#31273b;font:inherit}
 
 /* Final visual guardrails: white treatment cells and a light-blue brand mark. */
-#flowSheet td input:not([type=checkbox]){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:5px!important;box-shadow:none!important}
-#flowSheet td input:not([type=checkbox])::placeholder{color:transparent!important}
+
+
 .cageside-logo-mark{background:var(--blue)!important;color:#44295e!important}
 
 /* Keep age directly beside weight on the admission form. */
@@ -451,104 +280,10 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle{
 
 </style>
 
-<style>
-/* Global typography: Arial only, with a restrained 12px / 10px scale. */
-html,body,button,input,select,textarea{
-  font-family:Arial,Helvetica,sans-serif!important;
-}
-body{font-size:12px!important;line-height:1.4}
-#patientSetup,.setup-card,#patientSetup label,
-#patientSetup input,#patientSetup select,#patientSetup textarea,
-.panel,.panel-head,.sheet,.sheet th,.sheet td,
-.cageside-toolbar,.cageside-bottom-actions,
-button,.dose-grid,.tool-grid{
-  font-family:Arial,Helvetica,sans-serif!important;
-}
-#patientSetup{font-size:12px!important}
-#patientSetup .setup-title,
-#patientSetup .setup-card-head h2,
-#patientSetup h1,#patientSetup h2,#patientSetup h3,
-.patient h1,.panel-head h2,.cageside-logo{
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:12px!important;line-height:1.35!important;
-  letter-spacing:0!important;font-weight:700!important;
-}
-#patientSetup .setup-subtitle,
-#patientSetup .setup-card-head p,
-#patientSetup .setup-field,
-#patientSetup .setup-field label,
-#patientSetup .setup-field>span,
-#patientSetup .setup-primary-line,
-#patientSetup .setup-role-toggle button,
-#patientSetup input,#patientSetup select,#patientSetup textarea,
-button,.nav-item,.section-note,.meta,.muted,
-.sheet,.sheet th,.sheet td,
-.cageside-bottom-actions,.cageside-icon,
-.dose-grid label,.tool-card h3,.tool-card p,
-.dose-results,.dose-warning,.dose-reference-note{
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:12px!important;
-}
-#patientSetup .setup-hint,#patientSetup small,
-.section-note,.meta,.muted,.label-sub,
-.sheet .label-sub,.tool-disclaimer,.footer,
-.dose-reference-note,.custom-hint{
-  font-size:10px!important;
-}
-#patientSetup input::placeholder,#patientSetup textarea::placeholder{
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:10px!important;
-}
-.sheet td input,.sheet th,.sheet td{font-size:10px!important}
-@media(max-width:720px){
-  #patientSetup input,#patientSetup select,#patientSetup textarea,
-  .sheet td input{font-size:12px!important}
-  #patientSetup input::placeholder{font-size:10px!important}
-}
-</style>
+<style>/* Page-one typography only. */ html,body,button,input,select,textarea{font-family:Arial,Helvetica,sans-serif!important}body{font-size:12px!important;line-height:1.4}#patientSetup,.setup-card,#patientSetup label,#patientSetup input,#patientSetup select,#patientSetup textarea,.cageside-toolbar,button{font-family:Arial,Helvetica,sans-serif!important}#patientSetup{font-size:12px!important}#patientSetup .setup-title,#patientSetup .setup-card-head h2,#patientSetup h1,#patientSetup h2,#patientSetup h3,.cageside-logo{font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;line-height:1.35!important;letter-spacing:0!important;font-weight:700!important}#patientSetup .setup-subtitle,#patientSetup .setup-card-head p,#patientSetup .setup-field,#patientSetup .setup-field label,#patientSetup .setup-field>span,#patientSetup .setup-primary-line,#patientSetup .setup-role-toggle button,#patientSetup input,#patientSetup select,#patientSetup textarea,button{font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important}#patientSetup .setup-hint,#patientSetup small{font-size:10px!important}#patientSetup input::placeholder,#patientSetup textarea::placeholder{font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important}@media(max-width:720px){#patientSetup input,#patientSetup select,#patientSetup textarea{font-size:12px!important}#patientSetup input::placeholder{font-size:10px!important}}</style>
 
 
-<style>
-/* Refined type scale: Arial only; 12px primary, 10px supporting text. */
-html,body,button,input,select,textarea,*{
-  font-family:Arial,Helvetica,sans-serif!important;
-}
-body{font-size:12px!important;line-height:1.4}
-#patientSetup{font-size:12px!important}
-#patientSetup .setup-title,
-#patientSetup .setup-card-head h2,
-#patientSetup h1,#patientSetup h2,#patientSetup h3,
-.patient h1,.panel-head h2,.cageside-logo{
-  font-size:12px!important;line-height:1.35!important;
-  letter-spacing:0!important;font-weight:700!important;
-}
-#patientSetup .setup-field,
-#patientSetup .setup-field>span,
-#patientSetup .setup-primary-line,
-#patientSetup .setup-role-toggle button,
-#patientSetup input,#patientSetup select,#patientSetup textarea,
-button,.nav-item,.sheet,.sheet th,.sheet td,
-.cageside-bottom-actions,.dose-grid label,
-.tool-card h3,.dose-results{
-  font-size:12px!important;
-}
-#patientSetup .setup-subtitle,
-#patientSetup .setup-card-head p,
-#patientSetup .setup-hint,#patientSetup small,
-.section-note,.meta,.muted,.label-sub,
-.sheet .label-sub,.tool-card p,.tool-disclaimer,
-.footer,.dose-reference-note,.custom-hint,
-#patientSetup input::placeholder,#patientSetup textarea::placeholder{
-  font-size:10px!important;
-}
-.sheet td input:not([type=checkbox]){
-  font-size:12px!important;
-}
-@media(max-width:720px){
-  #patientSetup input,#patientSetup select,#patientSetup textarea,
-  .sheet td input:not([type=checkbox]){font-size:12px!important}
-}
-</style>
+<style>/* Page-one refined type scale. */ html,body,button,input,select,textarea,*{font-family:Arial,Helvetica,sans-serif!important}body{font-size:12px!important;line-height:1.4}#patientSetup{font-size:12px!important}#patientSetup .setup-title,#patientSetup .setup-card-head h2,#patientSetup h1,#patientSetup h2,#patientSetup h3,.cageside-logo{font-size:12px!important;line-height:1.35!important;letter-spacing:0!important;font-weight:700!important}#patientSetup .setup-field,#patientSetup .setup-field>span,#patientSetup .setup-primary-line,#patientSetup .setup-role-toggle button,#patientSetup input,#patientSetup select,#patientSetup textarea,button{font-size:12px!important}#patientSetup .setup-subtitle,#patientSetup .setup-card-head p,#patientSetup .setup-hint,#patientSetup small,#patientSetup input::placeholder,#patientSetup textarea::placeholder{font-size:10px!important}@media(max-width:720px){#patientSetup input,#patientSetup select,#patientSetup textarea{font-size:12px!important}}</style>
 
 
 
@@ -1964,14 +1699,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 </script>
 <header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
  <div class="cageside-logo setup-logo" aria-label="fetchvet PET CARE IN YOUR POCKET"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span><span class="brand-subtitle">PET CARE IN YOUR POCKET</span></div>
- <div class="cageside-tools">
-  <button class="cageside-icon" id="cagesideAddIcon" aria-label="Add to patient record" title="Add to patient record"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button class="cageside-icon" id="cagesideMicIcon" aria-label="Voice note" title="Voice note"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></button>
-  <button class="cageside-icon" id="cagesideSheetIcon" aria-label="Generate Shift SOAP" title="Generate Shift SOAP"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h4M10 12h6M10 16h6"/></svg></button>
- </div>
+ 
 </header><main class="shell">
-<header class="top"><div class="brand">cageside<span>.</span></div><div class="top-actions"><span class="muted" style="font-size:11px">ICU Sheet · Demo</span><button onclick="window.print()">Print sheet</button></div></header>
-<nav class="app-nav" aria-label="Main menu"><span class="nav-label">Workspace</span><a class="nav-item active" href="index.html" aria-current="page">ICU Sheet</a><a class="nav-item" href="#patients">Patients</a><a class="nav-item" href="#diagnostics">Diagnostics</a><a class="nav-item" href="#handoffs">Handoffs</a><a class="nav-item" href="clinical-tools.html">Clinical tools</a><a class="nav-item" href="dose-calculator.html">Dose calculator</a></nav>
+
 
 <section id="patientSetup">
  <form id="patientSetupForm">
@@ -2002,18 +1732,13 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 </section>
 </main>
 <script>
-/* Page 1 admission workflow and handoff into the live ICU sheet. */
+/* Page one patient setup and validation. */
 (function(){
  const form=document.getElementById('patientSetupForm');if(!form)return;
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const clockValue=el=>{if(!el)return '';const v=String(el.value||'').trim();if(!el.matches('input[type="time"]')||!v)return v;const m=v.match(/^(\\d{2}):(\\d{2})$/);if(!m)return v;const h=Number(m[1]);return (h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')};
- const field=(row,key)=>{const el=row.querySelector('[data-key="'+key+'"]');return clockValue(el).trim()};
- function val(n){const el=form.elements.namedItem(n);return clockValue(el)||''}
- function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
- function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
-
- const medicationGroups={"Analgesics & anesthetics":"Alfaxalone|Bupivacaine|Buprenorphine|Butorphanol|Carprofen|Dexmedetomidine|Fentanyl|Gabapentin|Hydromorphone|Ketamine|Lidocaine|Methadone|Methocarbamol|Meloxicam|Morphine|Naloxone|Robenacoxib|Tramadol","Antimicrobials":"Amikacin|Amoxicillin|Amoxicillin-clavulanate|Ampicillin|Ampicillin-sulbactam|Azithromycin|Cefazolin|Cefpodoxime|Cefovecin|Ceftazidime|Ceftriaxone|Cephalexin|Chloramphenicol|Clindamycin|Doxycycline|Enrofloxacin|Marbofloxacin|Metronidazole|Minocycline|Orbifloxacin|Penicillin G|Piperacillin-tazobactam|Pradofloxacin|Trimethoprim-sulfonamide","Antiemetics & GI":"Cisapride|Famotidine|Lansoprazole|Maropitant|Metoclopramide|Omeprazole|Ondansetron|Pantoprazole|Prochlorperazine|Sucralfate","Cardiovascular & renal":"Amlodipine|Atenolol|Benazepril|Diltiazem|Furosemide|Hydralazine|Pimobendan|Spironolactone|Sildenafil|Torsemide","Corticosteroids & immunomodulators":"Azathioprine|Cyclosporine|Dexamethasone|Prednisolone|Prednisone","Endocrine":"Desmopressin|Fludrocortisone|Insulin glargine|Insulin regular|Levothyroxine|Methimazole","Emergency & critical care":"Atipamezole|Atropine|Calcium gluconate|Dextrose|Diphenhydramine|Epinephrine|Glycopyrrolate|Lipid emulsion|Magnesium sulfate|Norepinephrine|Phenylephrine|Potassium chloride|Sodium bicarbonate|Vasopressin","Neurologic & behavioral":"Diazepam|Levetiracetam|Midazolam|Phenobarbital|Potassium bromide","Oncology":"Carboplatin|Chlorambucil|Cyclophosphamide|L-asparaginase|Lomustine|Vinblastine|Vincristine","Other commonly used":"Acetylcysteine|Activated charcoal|Acepromazine|Atovaquone|Chlorhexidine|Cobalamin|Darbepoetin alfa|Epoetin alfa|Lokivetmab|Mirtazapine|Phenylpropanolamine|Prazosin|Propranolol|Sevelamer|Trazodone"};
+ function val(n){const el=form.elements.namedItem(n);return el?.value||''}
+  const medicationGroups={"Analgesics & anesthetics":"Alfaxalone|Bupivacaine|Buprenorphine|Butorphanol|Carprofen|Dexmedetomidine|Fentanyl|Gabapentin|Hydromorphone|Ketamine|Lidocaine|Methadone|Methocarbamol|Meloxicam|Morphine|Naloxone|Robenacoxib|Tramadol","Antimicrobials":"Amikacin|Amoxicillin|Amoxicillin-clavulanate|Ampicillin|Ampicillin-sulbactam|Azithromycin|Cefazolin|Cefpodoxime|Cefovecin|Ceftazidime|Ceftriaxone|Cephalexin|Chloramphenicol|Clindamycin|Doxycycline|Enrofloxacin|Marbofloxacin|Metronidazole|Minocycline|Orbifloxacin|Penicillin G|Piperacillin-tazobactam|Pradofloxacin|Trimethoprim-sulfonamide","Antiemetics & GI":"Cisapride|Famotidine|Lansoprazole|Maropitant|Metoclopramide|Omeprazole|Ondansetron|Pantoprazole|Prochlorperazine|Sucralfate","Cardiovascular & renal":"Amlodipine|Atenolol|Benazepril|Diltiazem|Furosemide|Hydralazine|Pimobendan|Spironolactone|Sildenafil|Torsemide","Corticosteroids & immunomodulators":"Azathioprine|Cyclosporine|Dexamethasone|Prednisolone|Prednisone","Endocrine":"Desmopressin|Fludrocortisone|Insulin glargine|Insulin regular|Levothyroxine|Methimazole","Emergency & critical care":"Atipamezole|Atropine|Calcium gluconate|Dextrose|Diphenhydramine|Epinephrine|Glycopyrrolate|Lipid emulsion|Magnesium sulfate|Norepinephrine|Phenylephrine|Potassium chloride|Sodium bicarbonate|Vasopressin","Neurologic & behavioral":"Diazepam|Levetiracetam|Midazolam|Phenobarbital|Potassium bromide","Oncology":"Carboplatin|Chlorambucil|Cyclophosphamide|L-asparaginase|Lomustine|Vinblastine|Vincristine","Other commonly used":"Acetylcysteine|Activated charcoal|Acepromazine|Atovaquone|Chlorhexidine|Cobalamin|Darbepoetin alfa|Epoetin alfa|Lokivetmab|Mirtazapine|Phenylpropanolamine|Prazosin|Propranolol|Sevelamer|Trazodone"};
  const medicationOptions='<option value="">Choose medication…</option>'+Object.entries(medicationGroups).map(([g,v])=>'<optgroup label="'+g+'">'+v.split('|').sort().map(d=>'<option>'+d+'</option>').join('')+'</optgroup>').join('');
  const medicationList=document.getElementById('setupMedications');
  function addMedication(){
@@ -2148,35 +1873,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    });
   },{capture:true});
  });
- function populatePatient(){
-  const pet=val('name'),family=val('familyName');
-  const parsedEstimatedAge=parseEstimatedAge();const age=val('dobKnown')==='yes'?calculateDobAge()||'':(parsedEstimatedAge.valid?parsedEstimatedAge.display:'');
-  const weight=Number(val('weight')),unit=form.elements.weight.dataset.unit||'lb',kg=unit==='lb'?weight/2.2046226218:weight;
-  document.getElementById('patientName').textContent=[pet,family].filter(Boolean).join(' ');
-  document.getElementById('patientAge').textContent=age;document.getElementById('patientSex').textContent=val('sex');
-  document.getElementById('patientBreed').textContent=[val('species'),val('breed')].filter(Boolean).join(' · ');
-  document.getElementById('patientWeight').textContent=String(Number(kg.toFixed(3)));document.getElementById('weightUnit').textContent='kg';
-  document.getElementById('patientIDDisplay').textContent=val('record')?'ID '+val('record'):'';document.getElementById('clientIDDisplay').textContent=val('clientId')?'Client ID '+val('clientId'):'';
-  document.getElementById('patientAdmissionType').textContent=val('admissionType')==='Other'?(val('customAdmission')||'Other'):(val('admissionType')||'Choose One');
-  document.querySelectorAll('#flowSheet tbody input').forEach(input=>input.value='');
-  const wr=document.querySelector('#flowSheet tbody tr[data-vital="weight"]');if(wr?.querySelector('input'))wr.querySelector('input').value=String(Number(kg.toFixed(3)));
-  document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
-  document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Treatment Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
- }
- function insertRows(){
-  const body=document.querySelector('#flowSheet tbody');if(!body)return;
-  const group=[...body.querySelectorAll('tr.rowgroup')].find(r=>/^treatments$/i.test(r.cells[0]?.textContent.trim()));if(!group)return;
-  let n=group.nextElementSibling;while(n&&!n.classList.contains('rowgroup')){const after=n.nextElementSibling;n.remove();n=after;}
-  const cols=document.querySelectorAll('#timeHead th').length-1;
-  function addRow(name,detail){const tr=document.createElement('tr');tr.className='med-row';const td=document.createElement('td');td.innerHTML='<strong>'+esc(name)+'</strong>'+(detail?'<span class="label-sub">'+esc(detail)+'</span>':'');tr.appendChild(td);for(let i=0;i<cols;i++)tr.appendChild(document.createElement('td'));group.parentNode.insertBefore(tr,group.nextElementSibling);}
-  [...document.querySelectorAll('#setupMedications .setup-medication')].forEach(r=>{const unit=field(r,'unit')||'hr',t='q'+Math.max(0,Math.min(99,Number(field(r,'every')||0)))+(unit==='other'?(field(r,'customUnit')||'custom'):unit);const d=[field(r,'dose')&&field(r,'units')?field(r,'dose')+' '+field(r,'units'):'',field(r,'concentration'),field(r,'route'),field(r,'startTime')?'Start: '+field(r,'startTime'):'',t].filter(Boolean).join(' · ');if(field(r,'name'))addRow(field(r,'name'),d);});
-  const local=(block,name)=>{const el=block.querySelector('[name="'+name+'"]');if(!el)return '';if(el.multiple)return [...el.selectedOptions].map(option=>option.value).join(', ');return clockValue(el).trim()};
-  document.querySelectorAll('#ivfOrderList .ivf-order').forEach(block=>{const t=local(block,'ivfType'),name=t==='Other'?local(block,'customIVF'):t,a=local(block,'ivfAdditive'),add=a==='Other'?local(block,'customIVFAdditive'):a;if(name&&name!=='None')addRow('IVF · '+name,[local(block,'ivfRate')?local(block,'ivfRate')+' mL/hr':'',add&&add!=='None'?'Additive: '+add+(local(block,'ivfAdditiveAmount')?' '+local(block,'ivfAdditiveAmount')+' '+(local(block,'ivfAdditiveUnit')==='Other'?local(block,'ivfAdditiveCustomUnit'):local(block,'ivfAdditiveUnit')):''):'',local(block,'ivfStartTime')?'Start: '+local(block,'ivfStartTime'):'',local(block,'ivfEvery')?'q'+local(block,'ivfEvery')+local(block,'ivfUnit'):'',local(block,'ivfNotes')?'Notes: '+local(block,'ivfNotes'):''].filter(Boolean).join(' · '));});
-  document.querySelectorAll('#criOrderList .cri-order').forEach(block=>{const t=local(block,'criType'),name=t==='Other'?local(block,'customCRI'):t;if(name&&name!=='None')addRow('CRI · '+name,[local(block,'criRate')?local(block,'criRate')+' mL/hr':'',local(block,'criDose')?[local(block,'criDose'),local(block,'criDoseUnits')].filter(Boolean).join(' ')+' dose':'',local(block,'criStartTime')?'Start: '+local(block,'criStartTime'):'',local(block,'criEvery')?'q'+local(block,'criEvery')+local(block,'criUnit'):''].filter(Boolean).join(' · '));});
-  document.querySelectorAll('#bloodworkOrderList [data-bloodwork-order]').forEach(block=>{const name=local(block,'bloodworkType');if(name)addRow('Bloodwork · '+name,[local(block,'bloodworkStartTime')?'Start: '+local(block,'bloodworkStartTime'):'',local(block,'bloodworkEvery')?'q'+local(block,'bloodworkEvery')+local(block,'bloodworkUnit'):''].filter(Boolean).join(' · '));});
-  selected('diagnostics').forEach(x=>addRow('Imaging · '+x,[val('diagnosticStartTime')?'Start: '+val('diagnosticStartTime'):'','Due '+timing('diagnostic')].filter(Boolean).join(' · ')));
- }
- 
  const ageYears=form.elements.namedItem('ageYears'),ageUnit=form.elements.namedItem('ageUnit');
  const dobKnown=form.elements.namedItem('dobKnown'),dobFields=form.querySelector('.dob-fields'),estimateFields=form.querySelector('.estimated-age-fields');
  const dobInputs=['dobMonth','dobDay','dobYear'].map(n=>form.elements.namedItem(n));
@@ -2536,8 +2232,7 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
  .cageside-toolbar{padding:calc(7px + env(safe-area-inset-top)) 10px 7px;min-height:calc(52px + env(safe-area-inset-top));gap:8px}
  .cageside-logo{font-size:21px;white-space:nowrap}
- .cageside-tools{gap:6px;min-width:0}
- .cageside-icon{width:40px;height:40px;flex:0 0 40px}
+ 
  .shell{width:100%;max-width:100%;padding:9px 7px}
  #patientSetup{width:100%;max-width:100%;margin:12px auto;padding:0 2px calc(24px + env(safe-area-inset-bottom))}
  #patientSetup .setup-card{padding:12px 11px;margin-bottom:10px;border-radius:11px}
@@ -2582,11 +2277,7 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1}
  #patientSetup .setup-treatment-grid input,
  #patientSetup .setup-treatment-grid select{min-width:0;width:100%;min-height:44px;font-size:16px}
- .sheet-wrap,#sheetBodyScroll{width:100%;max-width:100%;overflow-x:auto!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
- .sheet{min-width:720px;table-layout:fixed}
- .sheet th,.sheet td{font-size:11px;padding:5px 3px}
- .sheet td input{min-width:48px;min-height:38px;font-size:16px}
- .sheet th:first-child,.sheet td:first-child{position:sticky;left:0;z-index:3;background:#faf8fc;min-width:104px;width:104px;max-width:104px}
+ 
  .sheet thead th:first-child{z-index:5}
  .cageside-bottom-actions{padding:12px 8px calc(12px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
  .cageside-bottom-actions button{min-height:44px;padding:8px 6px;font-size:12px}
@@ -5942,7 +5633,7 @@ body.setup-mode #patientSetup .setup-cpr-field .cpr-toggle button:disabled{
 /* Slightly wider lb/kg controls for easier tapping and clearer spacing. */
 body.setup-mode #patientSetup .weight-heading .setup-role-toggle[aria-label="Weight unit"],
 body.setup-mode #patientSetup .vital-unit-toggle,
-.patient .unit-toggle[aria-label="Weight units"]{
+{
  width:112px!important;min-width:112px!important;max-width:112px!important;
  flex:0 0 112px!important;
 }
@@ -6962,103 +6653,6 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
 .fetchvet-record-entry audio{display:block;width:100%;margin-top:8px}
 @media(max-width:520px){.fetchvet-record-dialog .fr-destination{grid-template-columns:1fr}.fetchvet-record-dialog .fr-body{padding:14px}.fetchvet-record-dialog .fr-head{padding:14px}}
 </style>
-<script id="fetchvet-soap-add-dictation-tools">
-(()=>{
- const init=()=>{
-  if(window.__fetchvetRecordToolsReady)return;window.__fetchvetRecordToolsReady=true;
-  const form=document.getElementById('patientSetupForm'),root=document.getElementById('patientSetup');
-  if(!form||!root)return;
-  const categories={
-   'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
-   'Patient Status':['location','Discharge','Belongings','Additional Status'],
-   'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
-  };
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
-  dialog.innerHTML='<div class="fr-head"><div><h2 class="fr-title">Patient record</h2><p class="fr-subtitle">Add information to the active patient record.</p></div><button type="button" class="fr-close" aria-label="Close">×</button></div><div class="fr-body"><div class="fr-destination"><label>Section<select class="fr-category"></select></label><label>Subsection<select class="fr-subsection"></select></label></div><label class="fr-content-label">Entry<textarea class="fr-content" placeholder="Enter patient information…"></textarea></label><div class="fr-extra"></div><p class="fr-status" role="status" aria-live="polite"></p></div><div class="fr-actions"><button type="button" class="fr-action fr-cancel">Cancel</button><button type="button" class="fr-action fr-primary fr-save">Add to patient record</button></div>';
-  document.body.append(dialog);
-  const title=dialog.querySelector('.fr-title'),subtitle=dialog.querySelector('.fr-subtitle'),category=dialog.querySelector('.fr-category'),subsection=dialog.querySelector('.fr-subsection'),content=dialog.querySelector('.fr-content'),contentLabel=dialog.querySelector('.fr-content-label'),extra=dialog.querySelector('.fr-extra'),status=dialog.querySelector('.fr-status'),save=dialog.querySelector('.fr-save');
-  let mode='add',recording=null,recordedBlob=null,recordedUrl='',recognition=null;
-  const setCategoryOptions=()=>{category.innerHTML=Object.keys(categories).map(k=>'<option>'+esc(k)+'</option>').join('');setSubsections();};
-  const setSubsections=()=>{subsection.innerHTML=(categories[category.value]||[]).map(v=>'<option>'+esc(v)+'</option>').join('');};
-  category.addEventListener('change',setSubsections);setCategoryOptions();
-  const getValue=name=>{const el=form.elements.namedItem(name);if(!el)return '';if(el instanceof RadioNodeList)return [...el].filter(x=>x.checked).map(x=>x.value).join(', ');if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.multiple)return [...el.selectedOptions].map(o=>o.textContent).join(', ');return String(el.value||'').trim();};
-  const textField=(name,label)=>{const v=getValue(name);return v?label+': '+v:'';};
-  const makeSOAP=()=>{
-   const patient=[textField('name','Name'),textField('familyName','Last name'),textField('record','Patient ID'),textField('species','Species'),textField('breed','Breed'),textField('sex','Sex'),textField('weight','Current weight '+(form.elements.namedItem('weight')?.dataset.unit||'kg')),textField('ageYears','Age'),textField('admissionType','location')].filter(Boolean);
-   const subjective=[textField('fluidBalanceIntakeDetails','Intake details'),textField('fluidBalanceOutputDetails','Output details')].filter(Boolean);
-   const objective=[];
-   const sheet=document.getElementById('flowSheet');
-   if(sheet){
-    [...sheet.querySelectorAll('tbody tr')].forEach(tr=>{
-     if(tr.classList.contains('rowgroup'))return;
-     const label=tr.cells[0]?.innerText?.replace(/\s+/g,' ').trim();if(!label)return;
-     const values=[...tr.cells].slice(1).map((td,i)=>{const v=td.querySelector('input,select,textarea');const value=v?(v.type==='checkbox'?(v.checked?'Yes':''):v.value):td.textContent.trim();if(!String(value||'').trim())return '';const time=sheet.querySelectorAll('thead tr:first-child th')[i+1]?.textContent.trim()||('Column '+(i+1));return time+': '+String(value).trim();}).filter(Boolean);
-     if(values.length)objective.push(label+' — '+values.join('; '));
-    });
-   }
-   const diag=[...root.querySelectorAll('#bloodworkOrderList [data-bloodwork-order],#imagingOrderList [data-imaging-order]')].map(row=>[...row.querySelectorAll('select,input')].map(el=>el.value).filter(Boolean).join(' · ')).filter(Boolean);
-   if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
-   const plan=[];
-   const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
-   plan.push(...collectRows('#setupMedications .setup-medication','Medication'));
-   plan.push(...collectRows('.fluid-order-block','Fluid order'));
-   const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
-   plan.push(...fluid);
-   const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
-   const now=new Date().toLocaleString();
-   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered in the patient record.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
-  };
-  const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):null;
-  const appendEntry=(text,blob,url)=>{
-   const card=targetCard();if(!card)throw new Error('The selected patient section could not be found.');
-   const label=subsection.value;
-   let details=[...card.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.trim().toLowerCase()===label.toLowerCase());
-   if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap,.treatment-subsection-body')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
-   let subsectionBlock=[...card.querySelectorAll('.treatment-subsection')].find(el=>el.querySelector('.treatment-subhead strong')?.textContent.trim().toLowerCase()===label.toLowerCase());
-   if(subsectionBlock){const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}subsectionBlock.append(entry);return;}
-   details=document.createElement('details');details.open=false;details.className='fetchvet-added-subsection';const summary=document.createElement('summary');summary.textContent=label;details.append(summary);const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}details.append(entry);card.append(details);
-  };
-  const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
-  const open=(nextMode)=>{
-   resetDialog();mode=nextMode;setCategoryOptions();content.value='';content.readOnly=false;contentLabel.hidden=false;
-   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from available patient information. Review before adding.';content.value=makeSOAP();category.value='Patient Information';setSubsections();subsection.value='General Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
-   else if(mode==='voice'){title.textContent='Dictation & Recording';subtitle.textContent='Speak or record a note, then choose where it belongs.';content.placeholder='Dictated text appears here. You can also type or edit it.';contentLabel.firstChild.textContent='Dictation / note';save.textContent='Save note to patient record';extra.innerHTML='<div class="fr-voice-tools"><button type="button" class="fr-action" data-voice-dictate>Start dictation</button><button type="button" class="fr-action" data-voice-record>Start recording</button><button type="button" class="fr-action" data-voice-stop disabled>Stop recording</button></div><p class="fr-hint">Dictation availability depends on browser speech-recognition support. Audio recording requires microphone permission. You can review the transcript or recording before saving.</p><div class="fr-audio-preview"></div>';}
-   else{title.textContent='Add to Patient Record';subtitle.textContent='Choose a section and subsection for the new information.';content.placeholder='Enter information to add…';contentLabel.firstChild.textContent='Information';save.textContent='Add to patient record';}
-   dialog.showModal?dialog.showModal():dialog.setAttribute('open','');
-  };
-  dialog.querySelector('.fr-close').addEventListener('click',()=>dialog.close());
-  dialog.querySelector('.fr-cancel').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',resetDialog);
-  dialog.querySelector('[data-voice-dictate]')?.addEventListener('click',()=>{});
-  dialog.addEventListener('click',async e=>{
-   const dictate=e.target.closest('[data-voice-dictate]');
-   if(dictate){
-    const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!Speech){status.textContent='Live dictation is not supported in this browser. Use your keyboard microphone or record audio.';return;}
-    try{recognition=new Speech();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;dictate.disabled=true;status.textContent='Listening…';let committed='';recognition.onresult=event=>{let interim='';for(let i=0;i<event.results.length;i++){const phrase=event.results[i][0].transcript;if(event.results[i].isFinal)committed+=phrase+' ';else interim+=phrase;}content.value=(content.dataset.voiceBase||'')+committed+interim;};content.dataset.voiceBase=content.value?content.value+' ':'';recognition.onerror=()=>{status.textContent='Dictation stopped. Review the text before saving.';dictate.disabled=false;};recognition.onend=()=>{content.value=(content.dataset.voiceBase||'')+committed;delete content.dataset.voiceBase;dictate.disabled=false;if(status.textContent==='Listening…')status.textContent='Dictation finished.';};recognition.start();}catch(err){status.textContent='Could not start dictation. Check microphone permission.';dictate.disabled=false;}return;
-   }
-   const rec=e.target.closest('[data-voice-record]');
-   if(rec){
-    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Audio recording is not supported in this browser.';return;}
-    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];recording=new MediaRecorder(stream);recording.ondataavailable=ev=>{if(ev.data?.size)chunks.push(ev.data);};recording.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recordedBlob=new Blob(chunks,{type:recording.mimeType||'audio/webm'});if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(recordedBlob);const preview=dialog.querySelector('.fr-audio-preview');preview.innerHTML='<audio controls></audio>';preview.querySelector('audio').src=recordedUrl;status.textContent='Recording ready. Review it before saving.';dialog.querySelector('[data-voice-record]').disabled=false;dialog.querySelector('[data-voice-stop]').disabled=true;};recording.start();rec.disabled=true;dialog.querySelector('[data-voice-stop]').disabled=false;status.textContent='Recording…';}catch(err){status.textContent='Microphone permission was not granted or recording could not start.';}return;
-   }
-   if(e.target.closest('[data-voice-stop]')){if(recording&&recording.state!=='inactive')recording.stop();return;}
-  });
-  save.addEventListener('click',()=>{
-   const value=content.value.trim();if(!value&&!recordedBlob){status.textContent='Enter, dictate, or record information before saving.';content.focus();return;}
-   try{appendEntry(value||(mode==='voice'?'Audio recording attached.':'Entry added.'),recordedBlob,recordedUrl);recordedUrl='';recordedBlob=null;status.textContent='Added to '+category.value+' · '+subsection.value+'.';save.disabled=true;save.textContent='Added';setTimeout(()=>{if(dialog.open)dialog.close();save.disabled=false;},700);}catch(err){status.textContent=err.message||'Could not add this entry.';}
-  });
-  // Capture the toolbar actions before the old print / generic-note handlers.
-  const bind=(id,handler)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();handler();},true);};
-  bind('cagesideSheetIcon',()=>open('soap'));bind('cagesideSheetText',()=>open('soap'));
-  bind('cagesideMicIcon',()=>open('voice'));bind('cagesideMicText',()=>open('voice'));
-  bind('cagesideAddIcon',()=>open('add'));bind('cagesideAddText',()=>open('add'));
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
-
 <style id="fetchvet-admission-dropdown-consistency">
 /* Keep reproductive status visually identical to the other admission dropdowns. */
 body.setup-mode #patientSetup .signalment-sex .sex-status-select-label{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;}
@@ -9978,12 +9572,7 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 #patientSetup .setup-field:has(input[placeholder="Date / time"]),
 #patientSetup .setup-field:has(input[placeholder="Schedule"]),
 #patientSetup .age-mode-toggle,
-#patientSetup .dob-fields,
-.sticky-timebar,
-.sticky-time-scroll,
-.sticky-sectionbar,
-#cagesidePinnedHeader,
-.sheet .section-time-row {
+#patientSetup .dob-fields {
   display: none !important;
 }
 #patientSetup .estimated-age-fields { display: block !important; }
@@ -10448,9 +10037,7 @@ html body :is(
   .cageside-start-time-controls, .cageside-start-time-period,
   .vital-time-control, .vital-time-text, .ampm-switch,
   .vital-start-time, .vitals-bulk-start, .vital-frequency,
-  .time-entry, .fluid-start-time-field, .sticky-timebar,
-  .sticky-time-scroll, .sticky-sectionbar, #cagesidePinnedHeader,
-  .section-time-row, #ekgStartTimeArea, [data-fetchvet-static-clock]
+  .time-entry, .fluid-start-time-field, #ekgStartTimeArea, [data-fetchvet-static-clock]
 ) {
   display: none !important;
 }
