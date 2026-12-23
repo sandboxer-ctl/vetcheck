@@ -1719,6 +1719,15 @@ body.setup-mode #patientSetup #patientSetupForm{
   body.setup-mode #patientSetup{margin:0 auto!important}
 }
 
+
+/* Give the GO HOME and GO fetch actions more visual separation from the patient cards. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
+  margin-bottom:10px!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
+  margin-top:10px!important;
+}
+
 </style>
 </head>
 <body>
@@ -10178,6 +10187,11 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > #setupSt
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin:0!important;
   padding:0!important;
+}
+
+/* Match the fetchvet button's separation from Patient Care Plan to GO HOME's separation from Patient Information. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
+  margin-top:10px!important;
 }
 
  
