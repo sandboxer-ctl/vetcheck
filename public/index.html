@@ -51,8 +51,6 @@ body{background:#fff}
 }
 
 /* Cageside UI revision styles */
-/* Compact branded header and blank, selectable treatment cells */
-
 /* Remove the legacy text header and workspace tabs so the compact brand bar is the only header. */
 .shell>.top,.shell>.app-nav{display:none!important}
 .shell{padding-top:12px}
@@ -206,10 +204,6 @@ body.setup-mode #patientSetup{display:block}
 .setup-span-2{grid-column:span 2}
 .setup-span-3{grid-column:span 3}
 .setup-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.setup-role-toggle{display:inline-flex;margin-left:7px;border:1px solid #e3dce9;border-radius:7px;overflow:hidden;vertical-align:middle}.setup-role-toggle button{border:0;border-radius:0;padding:4px 9px;font:inherit;font-size:10px;background:#f6f5f7;color:#756882}.setup-role-toggle button.active{background:#f0e7f9;color:#744a9d;font-weight:800}.setup-team .setup-footnote{font-size:10px;color:#938a9b;margin:0;line-height:1.3}.setup-team .setup-field{gap:6px}
-.setup-treatment{border:1px solid #e8e1ef;border-radius:10px;padding:12px;margin:0 0 9px;background:#fdfbfe}
-.setup-treatment-grid{display:grid;grid-template-columns:1.25fr .8fr .8fr .8fr .8fr 1fr auto;gap:8px;align-items:end}
-.setup-treatment-grid .setup-field{font-size:10px}
-.setup-treatment-grid input,.setup-treatment-grid select{padding:8px;font-size:12px}
 .setup-remove{border:0;background:#fff0f0;color:#a34b4b;padding:8px 10px}
 .setup-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
 .setup-primary{background:#71479b!important;border-color:#71479b!important;color:#fff!important;font-weight:750}
@@ -228,9 +222,6 @@ body.setup-mode #patientSetup{display:block}
  .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .setup-span-3{grid-column:span 2}
  .setup-team{grid-template-columns:1fr 1fr}
- .setup-treatment-grid{grid-template-columns:1fr 1fr;gap:8px}
- .setup-treatment-grid .setup-field:first-child{grid-column:span 2}
- .setup-treatment-grid .setup-remove{grid-column:span 2}
  .cageside-toolbar.setup-toolbar{padding:9px 12px;min-height:50px}
 }
 /* Revised admission workflow */
@@ -248,14 +239,12 @@ body.setup-mode #patientSetup{display:block}
 .setup-q{display:flex;align-items:center;gap:6px;min-width:0}.setup-q>span{font-weight:800;color:#695280}
 .setup-q input,.setup-q select{min-width:0;border:1px solid #e3dce9;border-radius:8px;padding:9px;background:#fff;color:#31273b;font:inherit}
 .setup-q input[type=number]{width:66px}.setup-q select{flex:1}.setup-q input[hidden],.setup-field[hidden]{display:none!important}
-.setup-custom-admission{margin-top:10px;max-width:360px}.setup-treatment-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr auto}
-.setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#fbf8fe;border-color:#e6dcf0}
+.setup-custom-admission{margin-top:10px;max-width:360px}
 #patientIDDisplay{font-size:10px;color:#81778b}#patientAdmissionType{font-size:10px;color:#6f39a5;font-weight:700}
-@media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
+@media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
 .setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #e3dce9;border-radius:8px;padding:10px;background:#fff;color:#31273b;font:inherit}
 
-/* Final visual guardrails: white treatment cells and a light-blue brand mark. */
 #flowSheet td input:not([type=checkbox]){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:5px!important;box-shadow:none!important}
 #flowSheet td input:not([type=checkbox])::placeholder{color:transparent!important}
 .cageside-logo-mark{background:var(--blue)!important;color:#44295e!important}
@@ -703,21 +692,6 @@ body.setup-mode #patientSetup .setup-checks label{
 }
 body.setup-mode #patientSetup .setup-choice-row input,
 body.setup-mode #patientSetup .setup-checks input{accent-color:#a572d8!important}
-body.setup-mode #patientSetup .setup-treatment{
-  margin:0 0 10px!important;padding:13px!important;border:1px solid #e8dff0!important;
-  border-radius:11px!important;background:#fdfbff!important;
-}
-body.setup-mode #patientSetup .setup-treatment-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:11px!important;align-items:end!important;
-}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-field:first-child{grid-column:1 / -1!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-remove{
-  justify-self:end!important;grid-column:1 / -1!important;
-  padding:7px 10px!important;border:1px solid #efdada!important;border-radius:8px!important;
-  background:#fff8f8!important;color:#a65b5b!important;font-size:12px!important;
-}
 body.setup-mode #patientSetup .setup-q{display:flex!important;align-items:center!important;gap:7px!important}
 body.setup-mode #patientSetup .setup-q>span{color:#71588a!important;font-weight:750!important}
 body.setup-mode #patientSetup .setup-q input[type=number]{width:68px!important;flex:0 0 68px!important}
@@ -772,8 +746,6 @@ body.setup-mode #patientSetup #setupStatus{font-size:12px!important;color:#a66a3
  body.setup-mode #patientSetup .signalment-age .age-unit{font-size:10px!important}
  body.setup-mode #patientSetup .setup-team{gap:12px 9px!important}
  body.setup-mode #patientSetup .setup-role-toggle button{min-height:28px!important;height:28px!important;padding:4px 9px!important}
- body.setup-mode #patientSetup .setup-treatment{padding:11px!important}
- body.setup-mode #patientSetup .setup-treatment-grid{gap:10px!important}
  body.setup-mode #patientSetup .setup-actions{align-items:stretch!important;flex-direction:column!important}
  body.setup-mode #patientSetup .setup-primary{width:100%!important;min-height:48px!important}
  body.setup-mode #patientSetup .setup-add{font-size:11px!important;padding:7px 9px!important}
@@ -856,10 +828,6 @@ body.setup-mode #patientSetup .setup-segment button.active{background:#e8dff1!im
 body.setup-mode #patientSetup .setup-choice-row,body.setup-mode #patientSetup .setup-checks{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
 body.setup-mode #patientSetup .setup-choice-row label,body.setup-mode #patientSetup .setup-checks label{display:flex!important;align-items:center!important;gap:6px!important;padding:7px 9px!important;border:1px solid #ebe5f0!important;border-radius:8px!important;background:#fff!important;color:#6e5d7e!important;font-size:11px!important}
 body.setup-mode #patientSetup .setup-choice-row input,body.setup-mode #patientSetup .setup-checks input{accent-color:#ab76df!important}
-body.setup-mode #patientSetup .setup-treatment{margin:0 0 8px!important;padding:11px!important;border:1px solid #ede7f2!important;border-radius:10px!important;background:#fdfbff!important}
-body.setup-mode #patientSetup .setup-treatment-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-field:first-child,body.setup-mode #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-remove{grid-column:1 / -1!important;justify-self:end!important;border:0!important;background:transparent!important;color:#9c6a6a!important;font-size:11px!important}
 body.setup-mode #patientSetup .setup-q{display:flex!important;align-items:center!important;gap:7px!important}
 body.setup-mode #patientSetup .setup-q input[type=number]{width:65px!important;flex:0 0 65px!important}
 body.setup-mode #patientSetup .setup-q select{flex:1!important}
@@ -886,7 +854,6 @@ body.setup-mode .cageside-bottom-actions{display:none!important}
  body.setup-mode #patientSetup .setup-q select{font-size:16px!important;min-height:43px!important;padding:8px 9px!important}
  body.setup-mode #patientSetup .setup-team{gap:10px 8px!important}
  body.setup-mode #patientSetup .setup-card-head h2{font-size:14px!important}
- body.setup-mode #patientSetup .setup-treatment{padding:9px!important}
 }
 @media(max-width:360px){
  body.setup-mode #patientSetup .signalment-age .age-part input{width:47px!important;min-width:47px!important}
@@ -1044,13 +1011,6 @@ body.setup-mode #patientSetup #customAdmissionWrap[hidden]{display:none!importan
 body.setup-mode #patientSetup #customAdmissionWrap:not([hidden]){display:grid!important}
 
 
-.treatments-nav{display:flex;gap:0;overflow:auto;white-space:nowrap;border-bottom:1px solid #ebe7ef;margin:0 -16px;padding:0 10px 10px}
-.treatments-nav button{flex:0 0 auto;border:0;background:transparent;padding:10px 13px;color:#5c4c6c;font:600 12px Arial}
-.treatments-nav button.active{color:#7236ae;border-bottom:2px solid #9870bf}
-.treatments-title{margin:22px 2px 4px;font-size:22px;color:#322044}
-.treatments-intro{margin:0 2px 16px;color:#92879d;font-size:12px}
-
-
 
 /* Final home and care-team alignment pass */
 #homePage{
@@ -1181,10 +1141,8 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .setup-treatments-card .setup-q{display:flex;align-items:center;gap:6px}
 #patientSetup .setup-treatments-card .setup-q input{min-width:0;width:60px}
 #patientSetup .setup-treatments-card .setup-q select{min-width:0;flex:1}
-#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#patientSetup .setup-treatments-card .setup-treatment-grid .setup-remove{align-self:end}
 #patientSetup .setup-treatments-card .setup-footnote{font-size:10px;color:#9589a1;margin:8px 0 0}
-@media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
 
 #patientSetup .fluid-add-order{margin-top:8px}
@@ -1819,7 +1777,6 @@ body.setup-mode #patientSetup #patientSetupForm>.setup-team-accordion .setup-tea
 
 
 .cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:system-ui,sans-serif!important;width:25px!important;height:25px!important;line-height:1!important;letter-spacing:0!important;margin-left:7px!important;transform:translateY(2px)!important;min-width:25px!important;color:#9a79b8!important}
-.cageside-logo .brand-name .species-brand-toy[hidden],#homePage .home-brand .species-brand-toy[hidden],.treatments-brand .species-brand-toy[hidden]{display:none!important}
 @media(max-width:600px){.cageside-logo .brand-name .species-brand-toy,#homePage .home-brand .species-brand-toy{width:23px!important;height:23px!important;min-width:23px!important;margin-left:6px!important}}
 .species-brand-toy svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 
@@ -2947,12 +2904,6 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-grid:not(.setup-signalment-grid) input,
  #patientSetup .setup-grid:not(.setup-signalment-grid) select,
  #patientSetup .setup-grid:not(.setup-signalment-grid) textarea{min-width:0;min-height:46px;font-size:16px}
- #patientSetup .setup-treatment{padding:10px}
- #patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- #patientSetup .setup-treatment-grid>label:first-child,
- #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1}
- #patientSetup .setup-treatment-grid input,
- #patientSetup .setup-treatment-grid select{min-width:0;width:100%;min-height:44px;font-size:16px}
  .sheet-wrap,#sheetBodyScroll{width:100%;max-width:100%;overflow-x:auto!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
  .sheet{min-width:720px;table-layout:fixed}
  .sheet th,.sheet td{font-size:11px;padding:5px 3px}
@@ -3004,7 +2955,6 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
 }
 
 
-/* Clear, high-contrast button treatment for the primary caregiver role. */
 #patientSetup .setup-team .setup-primary-line .setup-role-toggle{
   display:inline-flex!important;align-items:center;gap:5px!important;
   padding:3px!important;border:1px solid #d3b9ee!important;
@@ -3760,10 +3710,6 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vital-frequency .setup-q select{width:58px!important;min-width:58px!important;flex:0 0 58px!important}
 #patientSetup .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 #patientSetup .vital-weight-measure{max-width:none!important}
-#patientSetup .setup-treatment-grid .setup-timing{grid-column:auto!important;align-self:end}
-#patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-#patientSetup .setup-treatment-grid .setup-timing{grid-column:2!important;grid-row:auto!important}
-#patientSetup .setup-treatment-grid .setup-field:has(input[data-key="startTime"]){grid-column:1!important}
 @media(max-width:390px){
  #patientSetup .vital-measure{grid-template-columns:minmax(0,1fr) minmax(108px,44%)!important;gap:7px!important}
  #patientSetup .vital-frequency .setup-q select{width:54px!important;min-width:54px!important;flex-basis:54px!important}
@@ -5311,7 +5257,6 @@ body.setup-mode #patientSetup .signalment-sex .sex-unknown input{width:16px!impo
 @media(max-width:420px){#homePage .home-inner{padding-left:16px!important;padding-right:16px!important}#homePage .home-category-nav{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}#homePage .home-heading{font-size:23px!important}#homePage .home-tools{gap:7px!important}#homePage .home-sort button{padding-left:9px!important;padding-right:9px!important}}
 
 
-/* Treatment subsections use the same independent accordion-card treatment as Vitals. */
 #patientSetup details.setup-treatments-card{padding:0!important}
 #patientSetup details.setup-treatments-card>.setup-accordion-head{
  background:linear-gradient(105deg,rgba(240,225,255,.76),rgba(240,224,255,.82) 55%,rgba(241,231,250,.68))!important;
@@ -5562,11 +5507,6 @@ body.setup-mode #patientSetup .fluid-order-summary{
  background:linear-gradient(110deg,#f3e7ff 0%,#efe8f6 100%)!important;border-color:#dfd6e7!important
 }
 #patientSetup .fetchvet-static-master,#patientSetup .fetchvet-static-apply{color:#63477e!important}
-.brand-fetch,#homePage .home-brand .brand-fetch,.cageside-logo .brand-fetch,.treatments-brand .brand-fetch{
- background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
- -webkit-text-fill-color:transparent!important;color:transparent!important
-}
 .brand-vet,#homePage .home-brand .brand-vet,.cageside-logo .brand-vet{color:#443453!important}
 #patientSetup .cageside-start-time-period button.active,
 #patientSetup .time-format-switch-option.active{
@@ -5745,14 +5685,6 @@ body.setup-mode #patientSetup .setup-intro .setup-title{
  background:none!important;
  -webkit-text-fill-color:#433f46!important;
 }
-.cageside-logo .brand-vet,
-#homePage .home-brand .brand-vet,
-.treatments-brand .brand-vet,
-.brand-vet{
- color:#433f46!important;
- -webkit-text-fill-color:#433f46!important;
- background:none!important;
-}
 
 /* Slightly smaller unit and DOB segmented controls; keep LVT/Assistant unchanged. */
 body.setup-mode #patientSetup .signalment-weight .setup-role-toggle,
@@ -5783,17 +5715,6 @@ body.setup-mode #patientSetup .signalment-weight .weight-heading>.setup-role-tog
 /* Match Current Weight label typography to the DOB label. */
 body.setup-mode #patientSetup .signalment-weight .weight-heading>span{
  font-size:12px!important;font-weight:600!important;line-height:1.2!important;
-}
-
-/* Restore the intended lavender-to-blue fade across fetchvet accents. */
-
-.cageside-toolbar .cageside-logo .brand-fetch,
-#homePage .home-brand span,
-.treatments-brand .brand-fetch,
-.brand-fetch{
- background:linear-gradient(105deg,#b98bea 0%,#a99be8 34%,#91a8ed 68%,#78c9ed 100%)!important;
- -webkit-background-clip:text!important;background-clip:text!important;
- -webkit-text-fill-color:transparent!important;
 }
 body.setup-mode #patientSetup .setup-role-toggle button.active,
 #homePage .home-category-nav button.active,
@@ -5941,8 +5862,6 @@ body.setup-mode #patientSetup .setup-admission-select select{
  box-sizing:border-box!important;
 }
 
-
-/* GLOBAL TOGGLE SYSTEM: one shared geometry, typography, and gradient treatment. */
 
 :is(
  .setup-role-toggle,.dob-toggle,.age-unit-toggle,.vital-unit-toggle,
@@ -6820,7 +6739,6 @@ body.setup-mode #patientSetup .signalment-age .age-entry-heading .age-mode-toggl
 }
 
 
-/* Every patient-admission segmented toggle uses the exact lb/kg control treatment. */
 body.setup-mode #patientSetup .setup-role-toggle{
  display:inline-flex!important;align-items:center!important;justify-content:stretch!important;
  flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
@@ -6990,7 +6908,6 @@ body.setup-mode #patientSetup .setup-intro .cageside-time-format button.active{
 }
 
 
-/* Consistent compact admission heading and the same segmented-control treatment. */
 body.setup-mode #patientSetup .setup-intro{
  display:flex!important;flex-direction:row!important;align-items:center!important;
  justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;
@@ -7059,7 +6976,6 @@ body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-ac
 }
 
 
-/* One consistent select treatment, matching the Age unit selector. */
 body.setup-mode #patientSetup select:not([multiple]){
  min-height:44px!important;height:44px!important;padding:9px 34px 9px 12px!important;
  border:1px solid #ded5e9!important;border-radius:10px!important;
@@ -10890,7 +10806,6 @@ html body.setup-mode #patientSetup .setup-admission-card .setup-admission-select
   box-sizing:border-box!important;
 }
 
-/* Age and reproductive-status prompts share the standard placeholder treatment. */
 html body.setup-mode #patientSetup .signalment-age .age-mode-select,
 html body.setup-mode #patientSetup .signalment-sex .sex-gender-select,
 html body.setup-mode #patientSetup .signalment-sex .sex-status-select{
