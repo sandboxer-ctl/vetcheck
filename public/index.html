@@ -10148,7 +10148,7 @@ body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .
 body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-vet{font-weight:400!important}
 body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-word{display:inline-flex!important;align-items:baseline!important;gap:0!important;}
 @media(max-width:480px){
-  body.setup-mode #patientSetup .setup-primary .brand-name{font-size:25px!important}
+  body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .brand-name{font-size:25px!important}
 }
 
 
@@ -10156,7 +10156,7 @@ body.setup-mode :is(.shell > .setup-home-visual, #patientSetup .setup-primary) .
 /* Match the GO fetch button's color and overall height to the top-level accordion headers.
    Keep the existing fetchvet wordmark and its typography untouched. */
 body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary,
-body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
+body.setup-mode .shell > .setup-home-visual {
   min-height:50px!important;
   height:50px!important;
   padding:0 16px!important;
