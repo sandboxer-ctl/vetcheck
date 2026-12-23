@@ -1682,90 +1682,82 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 
 
 
-/* fetchvet centered, thumb-reachable page layout */
+/* fetchvet page layout: one centered content column, symmetric mobile gutters */
 html,body{width:100%;max-width:100%;overflow-x:hidden!important}
 html body.setup-mode main.shell{
-  display:block!important;
   width:100%!important;
-  max-width:560px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  padding-left:0!important;
-  padding-right:0!important;
+  max-width:none!important;
+  margin:0 auto!important;
+  padding:0!important;
   box-sizing:border-box!important;
 }
 html body.setup-mode #patientSetup{
   display:block!important;
   width:100%!important;
-  max-width:none!important;
+  max-width:820px!important;
   margin:16px auto 0!important;
-  padding:0 16px calc(44px + env(safe-area-inset-bottom))!important;
+  padding:0 12px calc(40px + env(safe-area-inset-bottom))!important;
   box-sizing:border-box!important;
 }
 html body.setup-mode #patientSetupForm,
-html body.setup-mode #patientSetupForm>*,
-html body.setup-mode #patientSetup .setup-card,
-html body.setup-mode #patientSetup .setup-accordion-body{
+html body.setup-mode #patientSetupForm>.setup-card,
+html body.setup-mode #patientSetupForm>.setup-actions{
   width:100%!important;
   max-width:100%!important;
   min-width:0!important;
   box-sizing:border-box!important;
 }
-html body.setup-mode .cageside-toolbar.setup-toolbar{
+html body.setup-mode #patientSetup .setup-card{
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body.setup-mode #patientSetup details.setup-card>.setup-accordion-body{
   width:100%!important;
-  max-width:560px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  padding-left:16px!important;
-  padding-right:16px!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:12px!important;
   box-sizing:border-box!important;
 }
-html body.setup-mode #patientSetup .setup-grid,
-html body.setup-mode #patientSetup .setup-team,
-html body.setup-mode #patientSetup .setup-signalment-grid,
-html body.setup-mode #patientSetup .setup-treatment-grid{
+html body.setup-mode #patientSetup .setup-subsection-body{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .setup-team-wrap,
+html body.setup-mode #patientSetup .setup-team{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box!important;
+}
+html body.setup-mode #patientSetup .setup-team{
   grid-template-columns:minmax(0,1fr)!important;
-  column-gap:0!important;
-  row-gap:12px!important;
 }
-html body.setup-mode #patientSetup .setup-grid>*,
-html body.setup-mode #patientSetup .setup-team>*,
-html body.setup-mode #patientSetup .setup-signalment-grid>*,
-html body.setup-mode #patientSetup .setup-treatment-grid>*{
-  grid-column:1!important;
-  width:100%!important;
-  min-width:0!important;
-}
-html body.setup-mode #patientSetup :is(input,select,textarea){
-  width:100%;
-  max-width:100%!important;
-  min-width:0!important;
-  box-sizing:border-box!important;
-}
-html body.setup-mode #patientSetup :is(button,.setup-add,.setup-accordion-head,.care-team-subsection>summary,.treatment-subsection>summary){
-  min-height:48px!important;
+html body.setup-mode #patientSetup :is(.setup-accordion-head,.care-team-subsection>summary,.treatment-subsection>summary){
+  min-height:44px!important;
   touch-action:manipulation!important;
 }
-html body.setup-mode #patientSetup #patientSetupForm>.setup-actions,
-html body.setup-mode #patientSetup #patientSetupForm>.setup-actions>*{
-  width:100%!important;
-}
 @media(max-width:600px){
-  html body.setup-mode main.shell{max-width:100%!important}
   html body.setup-mode #patientSetup{
-    margin:10px auto 0!important;
-    padding-left:14px!important;
-    padding-right:14px!important;
-    padding-bottom:calc(48px + env(safe-area-inset-bottom))!important;
+    max-width:100%!important;
+    margin-top:10px!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
   }
-  html body.setup-mode #patientSetup .setup-card{padding:14px!important}
-  html body.setup-mode #patientSetup .setup-card-head{gap:10px!important}
-  html body.setup-mode #patientSetup .setup-accordion-head{
-    min-height:54px!important;
-    padding-left:16px!important;
-    padding-right:16px!important;
+  html body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .setup-signalment-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:none!important;
+    column-gap:0!important;
+    row-gap:12px!important;
   }
-  html body.setup-mode #patientSetup #patientSetupForm>.setup-actions>*{min-height:52px!important}
+  html body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .setup-signalment-grid>*{
+    grid-column:1/-1!important;
+    width:100%!important;
+    min-width:0!important;
+  }
 }
 </style>
 </head>
