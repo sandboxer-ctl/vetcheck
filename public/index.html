@@ -5037,11 +5037,6 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
   const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
  }
- const =[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='');
- if(){
-  const list=.querySelector('#');
-  if(list)configureRows(.querySelector(':scope > .treatment-subhead'),'Care items',list,'[data-key="startTime"]','Care items');
- }
   // Keep all existing order-level start times visible and selectable.
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
  // Move section-level start-time boxes below the section content.
