@@ -1728,6 +1728,12 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
 
+/* Keep admitpet at its original viewport position while admission sections expand. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
+  position:sticky!important;
+  top:var(--admit-sticky-top,30vh)!important;
+  z-index:20!important;
+}
 </style>
 </head>
 <body>
@@ -10223,5 +10229,22 @@ html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #pat
 
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
+<script id="fetchvet-admit-position-anchor">
+(()=> {
+  const setup=document.getElementById('patientSetup');
+  const form=document.getElementById('patientSetupForm');
+  const admit=form?.querySelector(':scope > .setup-home-visual');
+  if(!setup||!form||!admit)return;
+  const setAnchor=()=>{
+    if(form.querySelector(':scope > details[open]'))return;
+    const top=admit.getBoundingClientRect().top;
+    if(Number.isFinite(top)&&top>0)setup.style.setProperty('--admit-sticky-top',top+'px');
+  };
+  const schedule=()=>requestAnimationFrame(()=>requestAnimationFrame(setAnchor));
+  if(document.readyState==='complete')schedule();
+  else window.addEventListener('load',schedule,{once:true});
+  window.addEventListener('resize',schedule,{passive:true});
+})();
+</script>
 </body>
 </html>
