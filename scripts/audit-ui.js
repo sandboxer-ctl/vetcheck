@@ -18,7 +18,7 @@ const scriptBlocks = [...html.matchAll(/<script\b/gi)].length;
 const importantDeclarations = [...html.matchAll(/!important\b/gi)].length;
 const trailingStyleBlocks = [...trailing.matchAll(/<style\b/gi)].length;
 const trailingScriptBlocks = [...trailing.matchAll(/<script\b/gi)].length;
-const otherReferences = [...html.matchAll(/treatment-other-section|treatment-other-inner|fetchvet-other-accordion-mark-sync/gi)].length;
+const removedCareReferences = [...html.matchAll(/setup-treatments-card|treatment-(?:subsection|subhead|vitals|work|other)|fluid-(?:order|kind)|diagnostic-(?:group|vitals)|bp-settings-accordion|setupTreatments|PATIENT CARE PLAN/gi)].length;
 
 const report = {
   file: 'public/index.html',
@@ -31,8 +31,8 @@ const report = {
   importantDeclarations,
   trailingStyleBlocks,
   trailingScriptBlocks,
-  removedOtherMarkupPresent: /class=["'][^"']*treatment-other-section/.test(html),
-  staleOtherReferences: otherReferences,
+  removedPatientCareSetupMarkupPresent: /class=["'][^"']*setup-treatments-card/i.test(html),
+  stalePatientCareSetupReferences: removedCareReferences,
   supabaseClientReferences: (html.match(/supabase-js|createClient\s*\(/gi) || []).length,
   warnings: []
 };
@@ -41,8 +41,8 @@ if (duplicateIds.length) report.warnings.push('Duplicate HTML IDs exist.');
 if (trailingStyleBlocks || trailingScriptBlocks || trailing.trim()) report.warnings.push('Content remains after the closing HTML element.');
 if (styleBlocks > 1) report.warnings.push('Styles are split across multiple style blocks.');
 if (importantDeclarations > 1000) report.warnings.push('The CSS cascade relies heavily on !important declarations.');
-if (otherReferences) report.warnings.push('Obsolete Patient Care Plan OTHER selectors or scripts remain after its markup removal.');
-if (report.removedOtherMarkupPresent) report.warnings.push('Patient Care Plan OTHER markup is still present.');
+if (removedCareReferences) report.warnings.push('Patient Care setup markup, styles, or scripts remain after removal.');
+if (report.removedPatientCareSetupMarkupPresent) report.warnings.push('Patient Care setup markup is still present.');
 
 if (trailingStyleBlocks || trailingScriptBlocks || trailing.trim()) process.exitCode = 1;
 
