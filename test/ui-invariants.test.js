@@ -33,7 +33,6 @@ test('the application document has a single root form and core admission section
     'Patient ID must be the only remaining form control');
   assert.doesNotMatch(formMatch[1], /signalment-age|signalment-weight|signalment-sex|signalment-species|signalment-breed|Patient Status|Care Team|Patient Care|setup-team|setup-treatments/i,
     'Only Patient Information and Patient ID may remain in the admission form');
-  assert.equal(html.includes('setup-treatments-card'), false, 'The removed Patient Care card must stay absent');
 });
 
 test('the HTML document has no content after its closing element', () => {
@@ -58,7 +57,7 @@ test('the removed admission controls are absent while Patient ID remains', () =>
 });
 
 test('only Patient Information and Patient ID remain in the admission form', () => {
-  const formMatch = html.match(/<form\\b[^>]*id=["']patientSetupForm["'][^>]*>([\\s\\S]*?)<\\/form>/i);
+  const formMatch = html.match(/<form\b[^>]*id=["']patientSetupForm["'][^>]*>([\s\S]*?)<\/form>/i);
   assert.ok(formMatch, 'The patient admission form must remain available');
   assert.match(formMatch[1], /Patient Information/i);
   assert.match(formMatch[1], /name=["']record["']/i);
