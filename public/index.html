@@ -1822,7 +1822,7 @@ html body.setup-mode #patientSetup #patientSetupForm{
  [...dobInputs,ageYears].forEach(x=>{x.addEventListener('input',validateAge);x.addEventListener('change',validateAge);});
   showAgeUnits();setDobMode(false);
   }
- form.addEventListener('submit',e=>{e.preventDefault();validateAge();['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;document.getElementById('setupStatus').textContent='Patient information validated.';});
+ form.addEventListener('submit',e=>{e.preventDefault();validateAge();['vitalWeight','vitalTemperature','vitalPulse','vitalRespiration','vitalBloodPressure'].forEach(k=>{const el=form.elements.namedItem(k+'Every');if(el&&!String(el.value||'').trim())el.value=k==='vitalRespiration'?'1':'4';});if(!form.reportValidity())return;});
 })();
 
 </script>
