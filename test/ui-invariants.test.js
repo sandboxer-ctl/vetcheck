@@ -29,8 +29,6 @@ test('the application document has a single root form and core admission section
     'Patient ID must be the only control remaining in the admission form');
   assert.match(formMatch[1], /Patient Information/i, 'Patient Information must remain');
   assert.match(formMatch[1], /class=["'][^"']*signalment-id/i, 'Patient ID field must remain');
-  assert.equal((formMatch[1].match(/<(?:input|select|textarea|button)\\b/gi) || []).length, 1,
-    'Patient ID must be the only remaining form control');
   assert.doesNotMatch(formMatch[1], /signalment-age|signalment-weight|signalment-sex|signalment-species|signalment-breed|Patient Status|Care Team|Patient Care|setup-team|setup-treatments/i,
     'Only Patient Information and Patient ID may remain in the admission form');
 });
