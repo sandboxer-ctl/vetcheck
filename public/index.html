@@ -10091,3 +10091,66 @@ body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!imp
   body.setup-mode #patientSetup .setup-primary .brand-name{font-size:25px!important}
 }
 </style>
+
+<style id="fetchvet-patient-info-white-expansion-fix">
+/* The Patient ID disclosure grows the white Patient Information card with its content. */
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card>.setup-signalment-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion[open]{
+  height:auto!important;
+  min-height:0!important;
+  background:#fff!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion>.signalment-group-body{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion:not([open])>.signalment-group-body{
+  display:none!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion[open]>.signalment-group-body{
+  display:block!important;
+  padding:12px!important;
+  background:#fff!important;
+}
+body.setup-mode #patientSetup #patientSetupForm>.setup-patient-info-card .patient-extra-accordion .signalment-id{
+  display:flex!important;
+  width:100%!important;
+  min-height:40px!important;
+  height:auto!important;
+  background:#fff!important;
+}
+</style>
+
