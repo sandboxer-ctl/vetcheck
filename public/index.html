@@ -1712,6 +1712,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 <section id="patientSetup">
  <form id="patientSetupForm">
   <button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-vet">go</span><span class="brand-fetch">home</span></span><span class="setup-primary-plus" aria-hidden="true">+</span></button>
+  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div></section>
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
@@ -1725,9 +1726,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 
    </div>
   </section>
-  
-
-  <section class="setup-card setup-admission-card"><div class="setup-card-head"><div><h2>PATIENT STATUS</h2></div></div></section>
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
   </section>
