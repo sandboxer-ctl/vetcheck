@@ -20,6 +20,10 @@ npm start
 
 The Express server listens on `PORT` (default `3000`) and exposes `/health` for deployment health checks.
 
+## Validate source
+
+Run `npm test` to check inline JavaScript syntax, CSS structure, duplicate HTML IDs, and document boundaries.
+
 ## Project structure
 
 - `public/index.html` — application interface.
