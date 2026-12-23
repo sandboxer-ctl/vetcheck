@@ -1815,9 +1815,7 @@ html body.setup-mode #patientSetup #patientSetupForm{
   <section class="setup-card setup-team-card">
    <div class="setup-card-head"><div><h2>PATIENT CARE TEAM</h2></div></div>
   </section>
-  <section class="setup-card setup-treatments-card">
-   <div class="setup-card-head"><div><h2>PATIENT CARE PLAN</h2></div></div>
-  </section>
+  
   <div class="setup-actions"><div id="setupStatus" role="status"></div><button type="submit" class="primary setup-primary"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span></button></div>
  </form>
 </section>
@@ -7215,10 +7213,7 @@ body.setup-mode #patientSetup .signalment-sex .sex-gender-select:disabled{
    // Restore the dedicated patient-name accordion immediately after Patient ID.
    const patientNameAccordion=makeAdmissionAccordion('identity','PATIENT NAME',[firstNameField,familyField],colorSection);
    if(patientIdAccordion)patientIdAccordion.insertAdjacentElement('afterend',patientNameAccordion);
-   const carePlanCard=root.querySelector('.setup-treatments-card');
-   const carePlanBody=carePlanCard?.querySelector(':scope > .setup-accordion-body');
-   if(carePlanBody)carePlanBody.append(patientNameAccordion);
-   const configurePatientName=(field,labelText,placeholder,aria)=>{
+const configurePatientName=(field,labelText,placeholder,aria)=>{
     [...field.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.textContent='');
     const input=field.querySelector('input');if(!input)return;
     input.placeholder=placeholder;input.setAttribute('aria-label',aria);
@@ -7591,37 +7586,6 @@ body.setup-mode #patientSetup .treatment-vitals-section .cageside-time-format bu
 }
 
 </style>
-<script id="ensure-care-plan-clock-toggle">
-(()=>{
- const root=document.getElementById('patientSetup'),card=root?.querySelector('.setup-treatments-card');
- const slot=card?.querySelector('.treatment-vitals-section > .cageside-time-format-slot');
- if(!root||!card||!slot)return;
- let toggle=card.querySelector('.cageside-time-format');
- if(!toggle){
-  toggle=document.createElement('div');toggle.className='cageside-time-format';
-  toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Time format');
-  let mode='12h';
-  const draw=()=>{
-   toggle.replaceChildren();
-   ['12h','24h'].forEach(value=>{
-    const button=document.createElement('button');button.type='button';button.textContent=value;
-    button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));
-    button.addEventListener('click',event=>{
-     event.preventDefault();event.stopPropagation();mode=value;draw();
-     root.querySelectorAll('input[type="time"]').forEach(input=>input.lang=mode==='12h'?'en-US':'en-GB');
-     root.querySelectorAll('.cageside-start-time-field').forEach(field=>field._refresh?.());
-    });
-    toggle.append(button);
-   });
-  };
-  draw();
- }
- if(toggle.parentElement!==slot)slot.append(toggle);
-})();
-</script>
-
-
-
 <style id="fetchvet-style-group-18">
 /* original style block: patient-admission-toggle-layout-final-repair */
 
@@ -10155,7 +10119,7 @@ body.setup-mode .shell > .setup-home-visual {
   display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;
 }
 
-/* Keep GO fetch exactly one standard form-grid gap below Patient Care Plan. */
+/* Keep GO fetch separated from the Patient Care Team by one standard form-grid gap. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   display:flex!important;
   flex-direction:column!important;
@@ -10185,7 +10149,7 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   padding:0!important;
 }
 
-/* Match the fetchvet button's separation from Patient Care Plan to GO HOME's separation from Patient Information. */
+/* Keep the fetchvet button's separation from Patient Care Team consistent with the GO HOME spacing. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
