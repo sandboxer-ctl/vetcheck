@@ -71,7 +71,9 @@ details[open]>summary .chevron::before{content:"−"}
 .section-body{padding:0 15px 16px}
 .input-stack{display:grid;gap:10px;padding-top:2px}
 .location-picker{position:relative}
-.location-options{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:30;display:grid;overflow:hidden;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 8px 20px rgba(35,72,130,.12)}
+.section:has(.location-options:not([hidden])){overflow:visible;position:relative;z-index:40}
+.location-options{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:50;display:grid;overflow:hidden;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 8px 20px rgba(35,72,130,.12)}
+.location-options.open-up{top:auto;bottom:calc(100% + 5px)}
 .location-option{width:100%;min-height:43px;padding:10px 14px;border:0;border-bottom:1px solid #E5EAF2;background:var(--canvas);color:#43516A;text-align:left;font-size:14px}
 .location-option:last-child{border-bottom:0}
 .location-option:focus,.location-option:hover{background:#E7F0FF;outline:none}
@@ -303,10 +305,23 @@ const patientLocation = document.getElementById("patientLocation");
 const otherLocation = document.getElementById("otherLocation");
 const locationOptions = document.getElementById("patientLocationOptions");
 const locationOptionButtons = Array.from(locationOptions.querySelectorAll(".location-option"));
+function positionLocationOptions() {
+  locationOptions.classList.remove("open-up");
+  const rect = patientLocation.getBoundingClientRect();
+  const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const visibleOptions = locationOptionButtons.filter((option) => !option.hidden);
+  const estimatedHeight = Math.min(visibleOptions.length * 44 + 2, 224);
+  const spaceBelow = viewportHeight - rect.bottom;
+  const spaceAbove = rect.top;
+  if (spaceBelow < estimatedHeight && spaceAbove > spaceBelow) {
+    locationOptions.classList.add("open-up");
+  }
+}
 function openLocationOptions() {
   locationOptions.hidden = false;
   patientLocation.setAttribute("aria-expanded", "true");
   filterLocationOptions();
+  requestAnimationFrame(positionLocationOptions);
 }
 function closeLocationOptions() {
   locationOptions.hidden = true;
