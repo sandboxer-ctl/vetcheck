@@ -2106,13 +2106,13 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div class="vitals-bulk-start"><label class="setup-field">Start Time<input type="time" name="vitalsBulkStartTime" step="900" lang="en-US"></label><label class="vitals-apply-toggle"><input type="checkbox" id="applyVitalsStartTime" checked><span>Apply to all</span></label></div>
      <div class="vitals-entry">
       <div class="vitals-weight-row">
-       <div class="vital-measure vital-weight-measure"><div class="vital-title-line"><div class="vital-name">Weight <span class="vital-unit-toggle"><button type="button" data-vital-weight="lb">lb</button><button type="button" class="active" data-vital-weight="kg">kg</button></span><input type="hidden" name="vitalWeight" data-vital-weight-unit="kg"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Weight frequency interval"><select name="vitalWeightUnit" aria-label="Weight frequency unit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalWeightStartTime" aria-label="Weight start time" step="900" lang="en-US"></label></div></div>
+       <div class="vital-measure vital-weight-measure"><div class="vital-title-line"><div class="vital-name">Weight <span class="vital-unit-static">kg</span><input type="hidden" name="vitalWeight" data-vital-weight-unit="kg"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Weight frequency interval"><input type="text" name="vitalWeightUnit" aria-label="Weight frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalWeightStartTime" aria-label="Weight start time" step="900" lang="en-US"></label></div></div>
 </div>
       <div class="setup-grid vitals-grid">
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">Temp <span class="vital-unit-toggle"><button type="button" class="active" data-vital-temp="F">°F</button><button type="button" data-vital-temp="C">°C</button></span><input type="hidden" name="vitalTemperature" data-vital-temp-unit="F"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Temperature frequency interval"><select name="vitalTemperatureUnit" aria-label="Temperature frequency unit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalTemperatureStartTime" aria-label="Temperature start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">HR <span class="vital-unit-static">(bpm)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalPulseEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="P (bpm) frequency interval"><select name="vitalPulseUnit" aria-label="P (bpm) frequency unit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalPulseStartTime" aria-label="Heart rate start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">RR <span class="vital-unit-static">(/min)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalRespirationEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="1" placeholder="1" aria-label="R (/min) frequency interval"><select name="vitalRespirationUnit" aria-label="R (/min) frequency unit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalRespirationStartTime" aria-label="Respiratory rate start time" step="900" lang="en-US"></label></div></div>
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">BP Systolic <span class="vital-unit-static">(mmHg)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalBloodPressureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Blood pressure frequency interval"><select name="vitalBloodPressureUnit" aria-label="Blood pressure frequency unit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div><label class="vital-start-time">Start time<input type="time" name="vitalBloodPressureStartTime" aria-label="Blood pressure start time" step="900" lang="en-US"></label></div><div class="bp-details"><label class="setup-field">Cuff size<select name="vitalBPCuff"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="setup-field">Extremity<select name="vitalBPExtremity"><option value="">Select</option><option>Front left</option><option>Front right</option><option>Rear left</option><option>Rear right</option><option>Tail</option></select></label><label class="setup-field">Position<select name="vitalBPPosition"><option value="">Select</option><option>Left lateral</option><option>Right lateral</option><option>Standing</option><option>Sternal</option></select></label></div></div>
+ <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">Temp <span class="vital-unit-static">kg</span><input type="hidden" name="vitalTemperature" data-vital-temp-unit="F"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Temperature frequency interval"><input type="text" name="vitalTemperatureUnit" aria-label="Temperature frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalTemperatureStartTime" aria-label="Temperature start time" step="900" lang="en-US"></label></div></div>
+ <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">HR <span class="vital-unit-static">(bpm)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalPulseEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="P (bpm) frequency interval"><input type="text" name="vitalPulseUnit" aria-label="P (bpm) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalPulseStartTime" aria-label="Heart rate start time" step="900" lang="en-US"></label></div></div>
+ <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">RR <span class="vital-unit-static">(/min)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalRespirationEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="1" placeholder="1" aria-label="R (/min) frequency interval"><input type="text" name="vitalRespirationUnit" aria-label="R (/min) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalRespirationStartTime" aria-label="Respiratory rate start time" step="900" lang="en-US"></label></div></div>
+ <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">BP Systolic <span class="vital-unit-static">(mmHg)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalBloodPressureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Blood pressure frequency interval"><input type="text" name="vitalBloodPressureUnit" aria-label="Blood pressure frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalBloodPressureStartTime" aria-label="Blood pressure start time" step="900" lang="en-US"></label></div><div class="bp-details"><label class="setup-field">Cuff size<input type="text" name="vitalBPCuff" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Extremity<input type="text" name="vitalBPExtremity" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Position<input type="text" name="vitalBPPosition" value="" placeholder="Enter value" autocomplete="off"></label></div></div>
  </div>
       </div>
      </div>
@@ -2128,10 +2128,10 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      </div>
      <div id="bloodworkOrderList" class="bloodwork-order-list"></div>
      <template id="bloodworkOrderTemplate"><div class="bloodwork-order" data-bloodwork-order>
-       <label class="setup-field bloodwork-option-field">Option<select name="bloodworkType" aria-label="Bloodwork option"><option value="">Select</option><option>Canine Full (CBC/CHEM17/LYTES)</option><option>CBC</option><option>CHEM 10</option><option>cPL/fPL</option><option>Feline Full (CBC/CHEM/LYTES)</option><option>iSTAT + PCV/TS</option><option>Other</option><option>PCV/TS</option><option>PLT #</option><option>PT</option><option>PT/PTT</option><option>PTT</option></select></label>
+       <label class="setup-field bloodwork-option-field">Option<input type="text" name="bloodworkType" aria-label="Bloodwork option" value="" placeholder="Enter value" autocomplete="off"></label>
        <button type="button" class="bloodwork-remove" aria-label="Remove bloodwork order">×</button>
        <label class="setup-field bloodwork-custom-wrap" hidden>Specify bloodwork<input name="bloodworkCustom" type="text" placeholder="Enter test or panel"></label>
-       <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><select name="bloodworkUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
+       <label class="setup-field bloodwork-frequency-field">How often<div class="setup-q"><span>q</span><input name="bloodworkEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="bloodworkUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
        <label class="setup-field bloodwork-row-start" hidden>Start time<input name="bloodworkStartTime" type="time" step="900" lang="en-US"></label>
       </div></template>
      <button type="button" class="setup-add" id="addBloodworkOrder">+</button>
@@ -2145,13 +2145,13 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div id="imagingOrderList" class="bloodwork-order-list imaging-order-list"></div>
      <template id="imagingOrderTemplate"><div class="bloodwork-order imaging-order" data-imaging-order>
        <div class="setup-field bloodwork-option-field imaging-cascade">
-        <label class="setup-field">Image modality<select name="imagingCategory" aria-label="Image modality"><option value="">Select</option><option value="Radiographs">Radiographs</option><option value="Ultrasound">Ultrasound</option><option value="CT">CT</option><option value="MRI">MRI</option><option value="Scope">Scope</option><option value="Other">Other</option></select></label>
-        <label class="setup-field imaging-body-wrap" hidden>Body part<select name="imagingBodyPart" aria-label="Body part" disabled><option value="">Select</option></select></label>
-        <label class="setup-field imaging-detail-wrap" hidden>Views / study<select name="imagingDetail" aria-label="Views or study" disabled><option value="">Select</option></select></label>
+        <label class="setup-field">Image modality<input type="text" name="imagingCategory" aria-label="Image modality" value="" placeholder="Enter value" autocomplete="off"></label>
+        <label class="setup-field imaging-body-wrap" hidden>Body part<input type="text" name="imagingBodyPart" aria-label="Body part" value="" placeholder="Enter value" autocomplete="off"></label>
+        <label class="setup-field imaging-detail-wrap" hidden>Views / study<input type="text" name="imagingDetail" aria-label="Views or study" value="" placeholder="Enter value" autocomplete="off"></label>
         <input type="hidden" name="imagingType" value="">
        </div>
        <label class="setup-field imaging-custom-wrap" hidden>Custom type<input name="imagingCustom" type="text" placeholder="Enter imaging type"></label>
-       <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><select name="imagingUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
+       <label class="setup-field imaging-frequency-field">How often<div class="setup-q"><span>q</span><input name="imagingEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="imagingUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
        <label class="setup-field imaging-row-start" hidden>Start time<input name="imagingStartTime" type="time" step="900" lang="en-US"></label>
        <button type="button" class="bloodwork-remove imaging-remove" aria-label="Remove imaging order">×</button>
       </div></template>
@@ -2160,12 +2160,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
     <div class="diagnostic-group ekg-order">
      <div class="diagnostic-group-title">EKG</div>
      <div class="ekg-frequency-row">
-      <div class="ekg-continuous-choice" role="group" aria-label="Continuous telemetry">
-       <span class="ekg-choice-label">Continuous Telemetry</span>
-       <button type="button" class="ekg-yes active" data-ekg-continuous="yes" aria-pressed="true">Yes</button>
-       <button type="button" class="ekg-no" data-ekg-continuous="no" aria-pressed="false">No</button>
-      </div>
-      <input type="hidden" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" value="true">
+      <div class="ekg-continuous-label">Continuous telemetry</div><input type="hidden" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" value="true">
       <div class="ekg-scheduled-fields" id="ekgScheduledFields" hidden>
        <label class="setup-field ekg-interval-field">Frequency
         <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
@@ -2185,16 +2180,16 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div class="fluid-order-list" id="ivfOrderList"><div class="fluid-order-block ivf-order fluid-order-seed">
      <div class="fluid-order-title">IVF</div>
      <div class="setup-grid">
-      <label class="setup-field">Type<select name="ivfType"><option value="None">Select</option><option>0.9% NaCl</option><option>LRS</option><option>Norm-R</option><option value="Other">Other</option><option>P-Lyte</option><option>Plasma-Lyte A</option></select></label>
+      <label class="setup-field">Type<input type="text" name="ivfType" value="None" placeholder="Enter value" autocomplete="off"></label>
       <label class="setup-field" id="customIVFWrap" hidden>Custom type<input name="customIVF" placeholder="Enter fluid type"></label>
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="ivfRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label>
-      <label class="setup-field">Additives<select name="ivfAdditive"><option>2.5% Dextrose</option><option>5% Dextrose</option><option>KCl</option><option>KPhos</option><option value="None" selected>None</option><option value="Other">Other</option></select></label>
+      <label class="setup-field">Additives<input type="text" name="ivfAdditive" value="None" placeholder="Enter value" autocomplete="off"></label>
       <label class="setup-field" id="customIVFAdditiveWrap" hidden>Custom additive<input name="customIVFAdditive" placeholder="Enter additive"></label>
       <label class="setup-field" id="ivfAdditiveAmountWrap" hidden>Amount added<input name="ivfAdditiveAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"></label>
-      <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<select name="ivfAdditiveUnit"><option>%</option><option>g</option><option>mEq</option><option>mg</option><option>mL</option><option>mmol</option><option value="Other">Other</option></select></label>
+      <label class="setup-field" id="ivfAdditiveUnitWrap" hidden>Amount unit<input type="text" name="ivfAdditiveUnit" value="%" placeholder="unit" autocomplete="off"></label>
       <label class="setup-field" id="customIVFAdditiveUnitWrap" hidden>Custom unit<input name="ivfAdditiveCustomUnit" placeholder="Unit"></label>
       <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="ivfStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><select name="ivfUnit"><option value="continuous">continuous</option><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
+      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="ivfEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="ivfUnit" value="hr" placeholder="unit" autocomplete="off"></div></label><label class="setup-field">Notes<input name="ivfNotes" placeholder="Optional notes"></label>
      </div>
     </div></div>
     </div>
@@ -2203,12 +2198,12 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div class="fluid-order-list" id="sqOrderList"><div class="fluid-order-block sq-order fluid-order-seed">
       <div class="fluid-order-title">SQ</div>
       <div class="setup-grid">
-       <label class="setup-field">Type<select name="sqType"><option value="None">Select</option><option>0.9% NaCl</option><option>LRS</option><option>Norm-R</option><option value="Other">Other</option><option>P-Lyte</option><option>Plasma-Lyte A</option></select></label>
+       <label class="setup-field">Type<input type="text" name="sqType" value="None" placeholder="Enter value" autocomplete="off"></label>
        <label class="setup-field" id="customSQWrap" hidden>Custom type<input name="customSQ" placeholder="Enter fluid type"></label>
        <label class="setup-field">Volume<div class="setup-fluid-rate"><input name="sqVolume" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Volume"><span>mL</span></div></label>
-       <label class="setup-field">Site<select name="sqSite"><option value="">Select</option><option value="LF">Left Front (LF)</option><option value="LR">Left Hind (LR)</option><option>Other</option><option value="RF">Right Front (RF)</option><option value="RR">Right Hind (RR)</option></select></label>
+       <label class="setup-field">Site<input type="text" name="sqSite" value="" placeholder="Enter value" autocomplete="off"></label>
        <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="sqStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="sqEvery" type="number" min="0" max="999" placeholder="—"><select name="sqUnit"><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
+       <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="sqEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="sqUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
        <label class="setup-field">Notes<input name="sqNotes" placeholder="Optional notes"></label>
       </div>
      </div></div>
@@ -2218,11 +2213,11 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div class="fluid-order-list" id="criOrderList"><div class="fluid-order-block cri-order fluid-order-seed">
      <div class="fluid-order-title">CRI</div>
      <div class="setup-grid">
-      <label class="setup-field">Type<select name="criType"><option value="None">Select</option><option>Dexmedetomidine</option><option>Fentanyl</option><option>Ketamine</option><option>Lidocaine</option><option>Metoclopramide</option><option value="Other">Other</option></select></label>
+      <label class="setup-field">Type<input type="text" name="criType" value="None" placeholder="Enter value" autocomplete="off"></label>
       <label class="setup-field" id="customCRIWrap" hidden>Custom type<input name="customCRI" placeholder="Enter CRI type"></label>
       <label class="setup-field">Rate<div class="setup-fluid-rate"><input name="criRate" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Rate"><span>mL/hr</span></div></label><label class="setup-field">Dose<input name="criDose" type="number" min="0" step="any" inputmode="decimal" placeholder="Dose"></label><label class="setup-field">Dose units<input name="criDoseUnits" placeholder="e.g. mcg/kg/min"></label>
       <label class="setup-field fluid-start-time-field"><span class="fluid-start-time-label"><span class="fluid-clock-mark" aria-hidden="true">◷</span>Start time</span><input name="criStartTime" type="time" step="900" lang="en-US" aria-label="Start time"></label>
-      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><select name="criUnit"><option value="continuous">continuous</option><option value="day">day</option><option value="hr" selected>hr</option><option value="min">min</option><option value="once">once</option></select></div></label>
+      <label class="setup-field">How often<div class="setup-q"><span>q</span><input name="criEvery" type="number" min="0" max="999" placeholder="—"><input type="text" name="criUnit" value="hr" placeholder="unit" autocomplete="off"></div></label>
      </div>
     </div></div>
   
@@ -2497,7 +2492,7 @@ document.addEventListener('click',e=>{
  const medicationList=document.getElementById('setupMedications');
  function addMedication(){
   const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>day</option><option selected>hr</option><option>min</option><option>other</option><option>sec</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
@@ -2505,7 +2500,7 @@ document.addEventListener('click',e=>{
  document.getElementById('addSetupMedication').addEventListener('click',addMedication);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><select data-key="unit"><option>day</option><option selected>hr</option><option>min</option><option>other</option><option>sec</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
+  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication / treatment<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
   row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());list.appendChild(row);
  }
@@ -3816,15 +3811,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 </script>
 
 
-<script>
-/* Vitals unit toggles. */
-(function(){
- const form=document.getElementById('patientSetupForm');if(!form)return;
- const weight=form.elements.namedItem('vitalWeight'),temp=form.elements.namedItem('vitalTemperature');
- function toggle(group,field,to,factor,precision){const value=Number(field.value);if(field.value.trim()!==''&&Number.isFinite(value))field.value=(value*factor).toFixed(precision).replace(/\\.?0+$/,'');field.dataset[group==='weight'?'vitalWeightUnit':'vitalTempUnit']=to;field.placeholder=group==='weight'?to:(to==='F'?'°F':'°C');document.querySelectorAll('[data-vital-'+group+']').forEach(b=>b.classList.toggle('active',b.dataset['vital'+(group==='weight'?'Weight':'Temp')]===to));}
- document.querySelectorAll('[data-vital-weight]').forEach(b=>b.addEventListener('click',()=>{const from=weight.dataset.vitalWeightUnit||'kg',to=b.dataset.vitalWeight;if(from===to)return;toggle('weight',weight,to,from==='kg'?2.20462262:1/2.20462262,2);}));
- document.querySelectorAll('[data-vital-temp]').forEach(b=>b.addEventListener('click',()=>{const from=temp.dataset.vitalTempUnit||'F',to=b.dataset.vitalTemp;if(from===to)return;const n=Number(temp.value);if(temp.value.trim()!==''&&Number.isFinite(n))temp.value=(to==='C'?(n-32)*5/9:(n*9/5)+32).toFixed(1);temp.dataset.vitalTempUnit=to;temp.placeholder=to==='F'?'°F':'°C';document.querySelectorAll('[data-vital-temp]').forEach(x=>x.classList.toggle('active',x.dataset.vitalTemp===to));}));
-})();</script>
+
 
 <style>
 
@@ -3849,13 +3836,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden]{display:none!important}
 
 </style>
-<script id="bloodwork-other-option-behavior">
+<script id="bloodwork-free-entry-behavior">
 (function(){
- function sync(row){const sel=row.querySelector('select[name="bloodworkType"]'),wrap=row.querySelector('.bloodwork-custom-wrap'),input=row.querySelector('input[name="bloodworkCustom"]');if(!sel||!wrap)return;const show=sel.multiple?[...sel.selectedOptions].some(option=>option.value==='Other'):sel.value==='Other';wrap.hidden=!show;if(input){input.required=show;if(!show)input.value='';}}
- document.addEventListener('change',e=>{if(e.target.matches('#bloodworkOrderList select[name="bloodworkType"]'))sync(e.target.closest('[data-bloodwork-order]'));});
  document.addEventListener('click',e=>{
-  if(e.target.closest('#addBloodworkOrder')){const t=document.getElementById('bloodworkOrderTemplate'),list=document.getElementById('bloodworkOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);sync(row);}}
-  const remove=e.target.closest('#bloodworkOrderList .bloodwork-remove');if(remove)remove.closest('[data-bloodwork-order]')?.remove();
+  if(e.target.closest('#addBloodworkOrder')){
+   const t=document.getElementById('bloodworkOrderTemplate'),list=document.getElementById('bloodworkOrderList');
+   if(t&&list)list.append(t.content.firstElementChild.cloneNode(true));
+  }
+  const remove=e.target.closest('#bloodworkOrderList .bloodwork-remove');
+  if(remove)remove.closest('[data-bloodwork-order]')?.remove();
  });
 })();
 </script>
@@ -3883,63 +3872,15 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 @media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-order .bloodwork-remove{width:30px}#patientSetup .bloodwork-order .ampm-switch{flex-basis:82px;min-width:82px}}
 
 </style>
-<script id="imaging-order-behavior">
+<script id="imaging-free-entry-behavior">
 (function(){
- const catalog={
-  "Radiographs":{
-   "Thorax":["2 views","3 views","3-view cardio radiographs (DV)","Right lateral","Left lateral","DV","VD"],
-   "Abdomen":["2 views","3 views","Right lateral","Left lateral","VD","GDV series"],
-   "Pelvis and hips":["Pelvis","Hips","OFA"],
-   "Forelimbs":["Shoulder","Humerus","Elbow","Radius and ulna","Carpus and manus","Digits"],
-   "Hindlimbs":["Femur","Stifle","Tibia and fibula","Tarsus and pes","Digits"],
-   "Spine":["Cervical","Thoracic","Lumbar","Lumbosacral","Complete spine"],
-   "Head and neck":["Skull","Dental","Nasal cavity","Pharynx and larynx"],
-   "Other":["Whole body","Orthopedic screening"]
-  },
-  "Ultrasound":{
-   "Abdomen":["Complete abdominal","POCUS","Urinary tract","Reproductive","Pregnancy"],
-   "Thorax":["Thoracic","PLUR","Pleural","Lung","LA:AO"],
-   "Cardiac (Echo)":["Complete echocardiogram","Focused cardiac ultrasound","Doppler echocardiography","Recheck echocardiogram"],
-   "Musculoskeletal":["Musculoskeletal","Tendon and ligament","Joint"],
-   "Other":["Ocular","Cervical","Ultrasound-guided procedure"]
-  },
-  "CT":{"Head":["Head CT"],"Thorax":["Thoracic CT"],"Abdomen":["Abdominal CT"],"Pelvis":["Pelvic CT"],"Spine":["Spinal CT"],"Musculoskeletal":["Musculoskeletal CT"],"Whole body":["Whole-body CT","CT angiography"]},
-  "MRI":{"Brain":["Brain MRI"],"Spine":["Spinal MRI"],"Musculoskeletal":["Musculoskeletal MRI"],"Joints":["Joint MRI"],"Abdomen":["Abdominal MRI"],"Other":["Other MRI region"]},
-  "Scope":{"Upper GI":["Upper GI endoscopy"],"Lower GI":["Colonoscopy"],"Respiratory":["Bronchoscopy","Rhinoscopy","Laryngoscopy"],"Urinary":["Cystoscopy"],"Joints":["Arthroscopy"]}
- };
- function fill(select,items){select.replaceChildren(new Option('Select',''));items.forEach(item=>select.add(new Option(item,item)));}
- function reset(row){
-  const body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]'),final=row.querySelector('[name="imagingType"]');
-  fill(body,[]);body.disabled=true;row.querySelector('.imaging-body-wrap').hidden=true;
-  fill(detail,[]);detail.disabled=true;row.querySelector('.imaging-detail-wrap').hidden=true;final.value='';
- }
- function syncModality(row){
-  const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]');
-  const customWrap=row.querySelector('.imaging-custom-wrap'),customInput=row.querySelector('[name="imagingCustom"]');
-  reset(row);
-  const isOther=modality.value==='Other';
-  customWrap.hidden=!isOther;
-  if(customInput){customInput.required=isOther;if(!isOther)customInput.value='';}
-  const parts=Object.keys(catalog[modality.value]||{});fill(body,parts);body.disabled=!parts.length;row.querySelector('.imaging-body-wrap').hidden=!parts.length;
-  if(isOther)row.querySelector('[name="imagingType"]').value='Other';
- }
- function syncBody(row){
-  const modality=row.querySelector('[name="imagingCategory"]'),body=row.querySelector('[name="imagingBodyPart"]'),detail=row.querySelector('[name="imagingDetail"]');
-  const views=catalog[modality.value]?.[body.value]||[];fill(detail,views);detail.disabled=!views.length;row.querySelector('.imaging-detail-wrap').hidden=!views.length;row.querySelector('[name="imagingType"]').value='';
- }
- function syncViews(row){
-  const detail=row.querySelector('[name="imagingDetail"]');row.querySelector('[name="imagingType"]').value=detail.value||'';
- }
- document.addEventListener('change',e=>{
-  const row=e.target.closest('#imagingOrderList [data-imaging-order]');if(!row)return;
-  if(e.target.matches('[name="imagingCategory"]'))syncModality(row);
-  if(e.target.matches('[name="imagingBodyPart"]'))syncBody(row);
-  if(e.target.matches('[name="imagingDetail"]'))syncViews(row);
-  if(e.target.matches('[name="imagingCustom"]'))row.querySelector('[name="imagingType"]').value=e.target.value.trim();
- });
  document.addEventListener('click',e=>{
-  if(e.target.closest('#addImagingOrder')){const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');if(t&&list){const row=t.content.firstElementChild.cloneNode(true);list.append(row);reset(row);}}
-  const remove=e.target.closest('#imagingOrderList .imaging-remove');if(remove)remove.closest('[data-imaging-order]')?.remove();
+  if(e.target.closest('#addImagingOrder')){
+   const t=document.getElementById('imagingOrderTemplate'),list=document.getElementById('imagingOrderList');
+   if(t&&list)list.append(t.content.firstElementChild.cloneNode(true));
+  }
+  const remove=e.target.closest('#imagingOrderList .imaging-remove');
+  if(remove)remove.closest('[data-imaging-order]')?.remove();
  });
 })();
 </script>
