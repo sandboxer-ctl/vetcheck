@@ -36,10 +36,10 @@ body.setup-mode #patientSetup{display:block}
 .setup-span-2{grid-column:span 2}
 .setup-span-3{grid-column:span 3}
 .setup-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.setup-role-toggle{display:inline-flex;margin-left:7px;border:1px solid #e3dce9;border-radius:7px;overflow:hidden;vertical-align:middle}.setup-role-toggle button{border:0;border-radius:0;padding:4px 9px;font:inherit;font-size:10px;background:#f6f5f7;color:#756882}.setup-role-toggle button.active{background:#f0e7f9;color:#744a9d;font-weight:800}.setup-team .setup-footnote{font-size:10px;color:#938a9b;margin:0;line-height:1.3}.setup-team .setup-field{gap:6px}
-.setup-treatment{border:1px solid #e8e1ef;border-radius:10px;padding:12px;margin:0 0 9px;background:#fdfbfe}
-.setup-treatment-grid{display:grid;grid-template-columns:1.25fr .8fr .8fr .8fr .8fr 1fr auto;gap:8px;align-items:end}
-.setup-treatment-grid .setup-field{font-size:10px}
-.setup-treatment-grid input,.setup-treatment-grid select{padding:8px;font-size:12px}
+
+
+
+
 .setup-remove{border:0;background:#fff0f0;color:#a34b4b;padding:8px 10px}
 .setup-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
 .setup-primary{background:#71479b!important;border-color:#71479b!important;color:#fff!important;font-weight:750}
@@ -58,9 +58,9 @@ body.setup-mode #patientSetup{display:block}
  .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .setup-span-3{grid-column:span 2}
  .setup-team{grid-template-columns:1fr 1fr}
- .setup-treatment-grid{grid-template-columns:1fr 1fr;gap:8px}
+ 
  .setup-treatment-grid .setup-field:first-child{grid-column:span 2}
- .setup-treatment-grid .setup-remove{grid-column:span 2}
+ 
  .cageside-toolbar.setup-toolbar{padding:9px 12px;min-height:50px}
 }
 /* Revised admission workflow */
@@ -78,10 +78,10 @@ body.setup-mode #patientSetup{display:block}
 .setup-q{display:flex;align-items:center;gap:6px;min-width:0}.setup-q>span{font-weight:800;color:#695280}
 .setup-q input,.setup-q select{min-width:0;border:1px solid #e3dce9;border-radius:8px;padding:9px;background:#fff;color:#31273b;font:inherit}
 .setup-q input[type=number]{width:66px}.setup-q select{flex:1}.setup-q input[hidden],.setup-field[hidden]{display:none!important}
-.setup-custom-admission{margin-top:10px;max-width:360px}.setup-treatment-grid{grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1.2fr auto}
-.setup-treatment-grid .setup-timing{grid-column:1/-1}.setup-treatment{background:#fbf8fe;border-color:#e6dcf0}
+.setup-custom-admission{margin-top:10px;max-width:360px}
+.setup-treatment-grid .setup-timing{grid-column:1/-1}
 
-@media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-treatment-grid .setup-remove{grid-column:span 2}.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
+@media(max-width:720px){#patientSetup{padding:0 10px 26px}.setup-grid{grid-template-columns:1fr 1fr}.setup-team{grid-template-columns:1fr 1fr}.setup-treatment-grid .setup-field:first-child,.setup-choice-row label,.setup-checks label{font-size:11px;padding:7px 8px}}
 
 .setup-admission-select{max-width:360px}.setup-admission-select select{width:100%;border:1px solid #e3dce9;border-radius:8px;padding:10px;background:#fff;color:#31273b;font:inherit}
 
@@ -447,21 +447,11 @@ body.setup-mode #patientSetup .setup-checks label{
 }
 body.setup-mode #patientSetup .setup-choice-row input,
 body.setup-mode #patientSetup .setup-checks input{accent-color:#a572d8!important}
-body.setup-mode #patientSetup .setup-treatment{
-  margin:0 0 10px!important;padding:13px!important;border:1px solid #e8dff0!important;
-  border-radius:11px!important;background:#fdfbff!important;
-}
-body.setup-mode #patientSetup .setup-treatment-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:11px!important;align-items:end!important;
-}
+body.setup-mode #patientSetup 
+body.setup-mode #patientSetup 
 body.setup-mode #patientSetup .setup-treatment-grid .setup-field:first-child{grid-column:1 / -1!important}
 body.setup-mode #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-remove{
-  justify-self:end!important;grid-column:1 / -1!important;
-  padding:7px 10px!important;border:1px solid #efdada!important;border-radius:8px!important;
-  background:#fff8f8!important;color:#a65b5b!important;font-size:12px!important;
-}
+body.setup-mode #patientSetup 
 body.setup-mode #patientSetup .setup-q{display:flex!important;align-items:center!important;gap:7px!important}
 body.setup-mode #patientSetup .setup-q>span{color:#71588a!important;font-weight:750!important}
 body.setup-mode #patientSetup .setup-q input[type=number]{width:68px!important;flex:0 0 68px!important}
@@ -516,8 +506,8 @@ body.setup-mode #patientSetup #setupStatus{font-size:12px!important;color:#a66a3
  body.setup-mode #patientSetup .signalment-age .age-unit{font-size:10px!important}
  body.setup-mode #patientSetup .setup-team{gap:12px 9px!important}
  body.setup-mode #patientSetup .setup-role-toggle button{min-height:28px!important;height:28px!important;padding:4px 9px!important}
- body.setup-mode #patientSetup .setup-treatment{padding:11px!important}
- body.setup-mode #patientSetup .setup-treatment-grid{gap:10px!important}
+ body.setup-mode #patientSetup 
+ body.setup-mode #patientSetup 
  body.setup-mode #patientSetup .setup-actions{align-items:stretch!important;flex-direction:column!important}
  body.setup-mode #patientSetup .setup-primary{width:100%!important;min-height:48px!important}
  body.setup-mode #patientSetup .setup-add{font-size:11px!important;padding:7px 9px!important}
@@ -602,10 +592,10 @@ body.setup-mode #patientSetup .setup-segment button.active{background:#e8dff1!im
 body.setup-mode #patientSetup .setup-choice-row,body.setup-mode #patientSetup .setup-checks{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
 body.setup-mode #patientSetup .setup-choice-row label,body.setup-mode #patientSetup .setup-checks label{display:flex!important;align-items:center!important;gap:6px!important;padding:7px 9px!important;border:1px solid #ebe5f0!important;border-radius:8px!important;background:#fff!important;color:#6e5d7e!important;font-size:11px!important}
 body.setup-mode #patientSetup .setup-choice-row input,body.setup-mode #patientSetup .setup-checks input{accent-color:#ab76df!important}
-body.setup-mode #patientSetup .setup-treatment{margin:0 0 8px!important;padding:11px!important;border:1px solid #ede7f2!important;border-radius:10px!important;background:#fdfbff!important}
-body.setup-mode #patientSetup .setup-treatment-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body.setup-mode #patientSetup 
+body.setup-mode #patientSetup 
 body.setup-mode #patientSetup .setup-treatment-grid .setup-field:first-child,body.setup-mode #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1!important}
-body.setup-mode #patientSetup .setup-treatment-grid .setup-remove{grid-column:1 / -1!important;justify-self:end!important;border:0!important;background:transparent!important;color:#9c6a6a!important;font-size:11px!important}
+body.setup-mode #patientSetup 
 body.setup-mode #patientSetup .setup-q{display:flex!important;align-items:center!important;gap:7px!important}
 body.setup-mode #patientSetup .setup-q input[type=number]{width:65px!important;flex:0 0 65px!important}
 body.setup-mode #patientSetup .setup-q select{flex:1!important}
@@ -632,7 +622,7 @@ body.setup-mode #patientSetup .setup-primary{width:100%!important;min-height:47p
  body.setup-mode #patientSetup .setup-q select{font-size:16px!important;min-height:43px!important;padding:8px 9px!important}
  body.setup-mode #patientSetup .setup-team{gap:10px 8px!important}
  body.setup-mode #patientSetup .setup-card-head h2{font-size:14px!important}
- body.setup-mode #patientSetup .setup-treatment{padding:9px!important}
+ body.setup-mode #patientSetup 
 }
 @media(max-width:360px){
  body.setup-mode #patientSetup .signalment-age .age-part input{width:47px!important;min-width:47px!important}
@@ -928,10 +918,10 @@ body.setup-mode #patientSetup .setup-team>.setup-field:not(:has(.setup-primary-l
 #patientSetup .setup-treatments-card .setup-q{display:flex;align-items:center;gap:6px}
 #patientSetup .setup-treatments-card .setup-q input{min-width:0;width:60px}
 #patientSetup .setup-treatments-card .setup-q select{min-width:0;flex:1}
-#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-#patientSetup .setup-treatments-card .setup-treatment-grid .setup-remove{align-self:end}
+#patientSetup .setup-treatments-card 
+#patientSetup .setup-treatments-card 
 #patientSetup .setup-treatments-card .setup-footnote{font-size:10px;color:#9589a1;margin:8px 0 0}
-@media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card .setup-treatment-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#patientSetup .setup-treatments-card .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#patientSetup .setup-treatments-card }
 </style>
 <style id="multiple-fluid-orders">
 #patientSetup .fluid-add-order{margin-top:8px}
@@ -1733,17 +1723,6 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
  document.body.classList.add('setup-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function val(n){const el=form.elements.namedItem(n);return el?.value||''}
-  const medicationGroups={"Analgesics & anesthetics":"Alfaxalone|Bupivacaine|Buprenorphine|Butorphanol|Carprofen|Dexmedetomidine|Fentanyl|Gabapentin|Hydromorphone|Ketamine|Lidocaine|Methadone|Methocarbamol|Meloxicam|Morphine|Naloxone|Robenacoxib|Tramadol","Antimicrobials":"Amikacin|Amoxicillin|Amoxicillin-clavulanate|Ampicillin|Ampicillin-sulbactam|Azithromycin|Cefazolin|Cefpodoxime|Cefovecin|Ceftazidime|Ceftriaxone|Cephalexin|Chloramphenicol|Clindamycin|Doxycycline|Enrofloxacin|Marbofloxacin|Metronidazole|Minocycline|Orbifloxacin|Penicillin G|Piperacillin-tazobactam|Pradofloxacin|Trimethoprim-sulfonamide","Antiemetics & GI":"Cisapride|Famotidine|Lansoprazole|Maropitant|Metoclopramide|Omeprazole|Ondansetron|Pantoprazole|Prochlorperazine|Sucralfate","Cardiovascular & renal":"Amlodipine|Atenolol|Benazepril|Diltiazem|Furosemide|Hydralazine|Pimobendan|Spironolactone|Sildenafil|Torsemide","Corticosteroids & immunomodulators":"Azathioprine|Cyclosporine|Dexamethasone|Prednisolone|Prednisone","Endocrine":"Desmopressin|Fludrocortisone|Insulin glargine|Insulin regular|Levothyroxine|Methimazole","Emergency & critical care":"Atipamezole|Atropine|Calcium gluconate|Dextrose|Diphenhydramine|Epinephrine|Glycopyrrolate|Lipid emulsion|Magnesium sulfate|Norepinephrine|Phenylephrine|Potassium chloride|Sodium bicarbonate|Vasopressin","Neurologic & behavioral":"Diazepam|Levetiracetam|Midazolam|Phenobarbital|Potassium bromide","Oncology":"Carboplatin|Chlorambucil|Cyclophosphamide|L-asparaginase|Lomustine|Vinblastine|Vincristine","Other commonly used":"Acetylcysteine|Activated charcoal|Acepromazine|Atovaquone|Chlorhexidine|Cobalamin|Darbepoetin alfa|Epoetin alfa|Lokivetmab|Mirtazapine|Phenylpropanolamine|Prazosin|Propranolol|Sevelamer|Trazodone"};
- const medicationOptions='<option value="">Choose medication…</option>'+Object.entries(medicationGroups).map(([g,v])=>'<optgroup label="'+g+'">'+v.split('|').sort().map(d=>'<option>'+d+'</option>').join('')+'</optgroup>').join('');
- const medicationList=document.getElementById('setupMedications');
- function addMedication(){
-  const row=document.createElement('div');row.className='setup-treatment setup-medication';
-  row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Medication<select data-key="name" required>'+medicationOptions+'</select></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><select data-key="unit"><option>day</option><option selected>hr</option><option>min</option><option>other</option><option>sec</option></select><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
-  const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
-  unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());medicationList.appendChild(row);
- }
- document.getElementById('addSetupMedication').addEventListener('click',addMedication);
  function bindFluidBlock(block,type){
   block.querySelectorAll('input,select').forEach(el=>{
    const paint=()=>el.classList.toggle('fluid-entered',el.tagName==='SELECT'?el.dataset.touched==='1':el.value.trim()!=='');
@@ -2266,8 +2245,8 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-grid:not(.setup-signalment-grid) input,
  #patientSetup .setup-grid:not(.setup-signalment-grid) select,
  #patientSetup .setup-grid:not(.setup-signalment-grid) textarea{min-width:0;min-height:46px;font-size:16px}
- #patientSetup .setup-treatment{padding:10px}
- #patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #patientSetup 
+ #patientSetup 
  #patientSetup .setup-treatment-grid>label:first-child,
  #patientSetup .setup-treatment-grid .setup-timing{grid-column:1 / -1}
  #patientSetup .setup-treatment-grid input,
@@ -3140,7 +3119,7 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .vitals-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 #patientSetup .vital-weight-measure{max-width:none!important}
 #patientSetup .setup-treatment-grid .setup-timing{grid-column:auto!important;align-self:end}
-#patientSetup .setup-treatment-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#patientSetup 
 #patientSetup .setup-treatment-grid .setup-timing{grid-column:2!important;grid-row:auto!important}
 #patientSetup .setup-treatment-grid .setup-field:has(input[data-key="startTime"]){grid-column:1!important}
 @media(max-width:390px){
@@ -4355,11 +4334,6 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   const sync=()=>{lists.forEach(list=>list.querySelectorAll('.fluid-order-block:not(.fluid-order-seed)').forEach(attach));lists.forEach(list=>list.querySelectorAll('.cageside-individual-start-time').forEach(field=>{field.hidden=apply.checked;if(apply.checked&&master?._value?.value)field._set?.(master._value.value);}));};
   apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
   const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
- }
- const medicationSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='MEDICATIONS');
- if(medicationSection){
-  const list=medicationSection.querySelector('#setupMedications');
-  if(list)configureRows(medicationSection.querySelector(':scope > .treatment-subhead'),'medications',list,'[data-key="startTime"]','Medications');
  }
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
  // Move section-level start-time boxes below the section content.
