@@ -2325,35 +2325,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 #patientSetup .setup-accordion-mark{width:8px;height:8px;border-right:2px solid #846d9a;border-bottom:2px solid #846d9a;transform:rotate(45deg);transition:transform .15s;flex:none}#patientSetup details[open]>.setup-accordion-head .setup-accordion-mark{transform:rotate(225deg)}#patientSetup .setup-accordion-body{padding:0 16px 16px}
 #patientSetup .setup-team-wrap{margin-top:18px;padding-top:14px;border-top:1px solid #ece5f3}#patientSetup .setup-team-heading{margin-bottom:10px;font:700 11px Arial,sans-serif;letter-spacing:.06em;color:#68537d}#patientSetup .setup-nurse-card textarea{width:100%;min-height:92px;font-size:16px}
 </style>
-<script>
 
-(function(){
- const page=document.getElementById('treatmentsPage');if(!page)return;
- const templates={
-  infusion:[['Fluid / medication','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Notes','textarea','Instructions']],
-  medication:[['Medication','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Notes','textarea','Instructions']],
-  other:[['Custom item','text','Define later'],['Notes','textarea','Details']]
- };
- function addRow(type){
-  const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='medication'?'#treatmentMeds':'#treatmentOther');
-  const row=document.createElement('div');row.className='treatment-row';
-  templates[type].forEach(([label,kind,placeholder])=>{
-   const wrap=document.createElement('label');wrap.className='treatment-field'+(kind==='textarea'?' full':'');wrap.textContent=label;
-   const field=document.createElement(kind==='textarea'?'textarea':'input');if(kind!=='textarea')field.type=kind;field.placeholder=placeholder;wrap.append(field);row.append(wrap);
-  });
-  target.append(row);
- }
- page.querySelectorAll('[data-add-treatment]').forEach(btn=>btn.addEventListener('click',()=>addRow(btn.dataset.addTreatment)));
- page.querySelectorAll('[data-treat-nav]').forEach(btn=>btn.addEventListener('click',()=>{
-  const dest=btn.dataset.treatNav;
-  if(dest==='treatments')return;
-  document.body.classList.remove('treatments-mode');
-  if(dest==='patients'){document.body.classList.add('home-mode');document.body.classList.remove('setup-mode');}
-  else if(dest==='sheets'){document.body.classList.remove('home-mode','setup-mode');}
-  else {const el=dest==='handoffs'?document.getElementById('handoff'):null;if(el){document.body.classList.remove('home-mode','setup-mode');el.scrollIntoView({behavior:'smooth',block:'start'});}}
- }));
-})();
-</script>
 
 
 
@@ -7070,7 +7042,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    plan.push(...fluid);
    const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
    const now=new Date().toLocaleString();
-   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the treatment sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
+   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered in the patient record.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.\n\nP — PLAN\n'+(plan.join('\n')||'No treatment or plan details entered.')+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
   };
   const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):null;
   const appendEntry=(text,blob,url)=>{
@@ -10010,33 +9982,7 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 </style>
 
 
-<style id="fetchvet-create-treatment-sheet-typography-parity">
-/* Match the Create treatment sheet form typography to Patient Care. */
-body.setup-mode #patientSetup #patientSetupForm{
-  font-family:Arial,Helvetica,sans-serif!important;
-  color:#3f4246!important;
-}
-body.setup-mode #patientSetup #patientSetupForm :is(label,.setup-field,.setup-team-heading,.setup-team-wrap,.setup-subsection-head,.treatment-subhead,.setup-nested-summary,.fluid-order-summary,.signalment-group-summary,.setup-card-head h2,.setup-card-head p,.setup-actions,#setupStatus){
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:13px!important;
-  line-height:1.35!important;
-  color:#5e6472!important;
-}
-body.setup-mode #patientSetup #patientSetupForm .setup-card-head h2{
-  color:#505365!important;font-weight:700!important;letter-spacing:.035em!important;
-}
-body.setup-mode #patientSetup #patientSetupForm :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,button){
-  font-family:Arial,Helvetica,sans-serif!important;
-  font-size:13px!important;
-  line-height:1.35!important;
-}
-body.setup-mode #patientSetup #patientSetupForm :is(.setup-field,.setup-team-wrap,.setup-subsection-body,.treatment-subsection-body){
-  gap:6px!important;
-}
-body.setup-mode #patientSetup #patientSetupForm :is(.setup-accordion-body,.setup-subsection-body,.treatment-subsection-body){
-  color:#3f4246!important;
-}
-</style>
+
 
 
 
