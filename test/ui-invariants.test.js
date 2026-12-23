@@ -46,11 +46,11 @@ test('HTML element IDs are unique', () => {
   assert.deepEqual(duplicates, []);
 });
 
-test('the approved reproductive-status choices remain in the admission form', () => {
-  assert.match(html, /class=["'][^"']*signalment-sex[^"']*["']/);
-  assert.match(html, /choices=\{M:\[\["neutered","neutered","MN"\]/);
-  assert.match(html, /F:\[\["spayed","spayed","FS"\]/);
-  assert.match(html, /hidden\.value="U"/);
+test('the removed admission controls are absent while Patient ID remains', () => {
+  const formMatch = html.match(/<form\b[^>]*id=["']patientSetupForm["'][^>]*>([\s\S]*?)<\/form>/i);
+  assert.ok(formMatch, 'The patient admission form must remain available');
+  assert.match(formMatch[1], /name=["']record["']/);
+  assert.doesNotMatch(formMatch[1], /signalment-sex|name=["']sex["']|spayed|neutered/i);
 });
 
 test('the removed Patient Care setup card and its actions have not returned', () => {
