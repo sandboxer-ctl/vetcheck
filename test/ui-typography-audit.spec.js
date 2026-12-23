@@ -8,7 +8,9 @@ test('remaining Patient Information typography uses the application text token',
   await page.goto('/');
   const root = page.locator('#patientSetup');
   await expect(root).toBeVisible();
-  await expect(root.getByRole('heading', { name: 'PATIENT INFORMATION' })).toBeVisible();
+  const patientInformation = root.locator('.setup-patient-info-card > summary');
+  await expect(patientInformation).toBeVisible();
+  await expect(patientInformation).toContainText('PATIENT INFORMATION');
   const result = await page.evaluate(() => ({
     token: getComputedStyle(document.documentElement).getPropertyValue('--fv-text-size').trim(),
     body: getComputedStyle(document.body).fontSize,
