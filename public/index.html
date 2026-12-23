@@ -10244,43 +10244,42 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
 }
 
  
-/* Center the five-item setup stack vertically while all top-level sections are closed.
-   Once a section opens, restore the normal top-aligned, scrollable content layout. */
+/* Keep the setup stack anchored in one stable position.
+   Opening or closing any nested minimizer must not recenter or jump the page. */
 html body.setup-mode .shell{
- min-height:100vh!important;
- min-height:100dvh!important;
+ display:block!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:0!important;
 }
 html body.setup-mode #patientSetup{
- display:flex!important;
- flex-direction:column!important;
- justify-content:center!important;
- min-height:calc(100vh - 64px)!important;
- min-height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important;
- margin:0 auto!important;
- padding-top:16px!important;
- padding-bottom:16px!important;
+ display:block!important;
+ min-height:0!important;
+ margin:16px auto 0!important;
+ padding:0 10px calc(26px + env(safe-area-inset-bottom))!important;
  box-sizing:border-box!important;
 }
 html body.setup-mode #patientSetup #patientSetupForm{
  width:100%!important;
- margin-top:auto!important;
- margin-bottom:auto!important;
+ margin:0!important;
 }
-html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]){
- justify-content:flex-start!important;
- min-height:0!important;
-}
-html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #patientSetupForm{
- margin-top:0!important;
- margin-bottom:0!important;
-}
-@media(max-width:600px){
- html body.setup-mode #patientSetup{
-  min-height:calc(100vh - 56px)!important;
-  min-height:calc(100dvh - 56px - env(safe-area-inset-bottom))!important;
-  padding-top:12px!important;
-  padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;
- }
+
+/* GO HOME uses the same neutral accordion treatment as GO fetch.
+   Override the generic purple .setup-primary rule for this specific action. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
+ min-height:50px!important;
+ height:50px!important;
+ padding:0 16px!important;
+ background:linear-gradient(105deg,#f0eafa 0%,#edf0fb 58%,#edf5fb 100%)!important;
+ border:1px solid #e4e8f0!important;
+ color:#454957!important;
+ box-shadow:0 2px 10px rgba(46,55,82,.045)!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ position:relative!important;
+ width:100%!important;
+ margin:0!important;
 }
 
 </style>
