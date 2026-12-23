@@ -10149,6 +10149,20 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
   box-shadow:0 2px 10px rgba(46,55,82,.045)!important;
   display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;
 }
+
+/* Keep GO fetch exactly one standard form-grid gap below Patient Care Plan. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary {
+  width:100%!important;
+  margin:0!important;
+}
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
 </body>
