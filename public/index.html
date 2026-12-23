@@ -10019,7 +10019,9 @@ html body :is(.setup-timing, .setup-q) {
 <style id="fetchvet-brand-align-patient-care-margins-v1">
 /* Align the fetchvet wordmark and toolbar actions to the same centered 980px column as the PATIENT CARE cards. */
 html body .cageside-toolbar.setup-toolbar {
-  padding-left: max(12px, calc((100vw - 980px) / 2)) !important;
-  padding-right: max(12px, calc((100vw - 980px) / 2)) !important;
+  /* Match the outer left/right edges of the centered 820px patient setup column,
+     including the final 12px inset applied to #patientSetup. */
+  padding-left: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
+  padding-right: max(12px, calc((100vw - 820px) / 2 + 12px)) !important;
 }
 </style>
