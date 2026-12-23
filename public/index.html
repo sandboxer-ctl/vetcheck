@@ -1711,6 +1711,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 
 <section id="patientSetup">
  <form id="patientSetupForm">
+  <button type="button" class="primary setup-primary setup-home-visual" aria-label="gohome"><span class="brand-name"><span class="brand-vet">go</span><span class="brand-fetch">home</span></span><span class="setup-primary-plus" aria-hidden="true">+</span></button>
   <section class="setup-card setup-patient-info-card"><div class="setup-card-head"><div><h2>PATIENT INFORMATION</h2></div></div>
    <div class="setup-grid setup-signalment-grid">
     <div class="setup-field signalment-weight"><div class="weight-heading"><span>Current Weight *</span></div><div class="setup-weight-control"><div class="weight-unit-row"><div class="setup-role-toggle" role="group" aria-label="Weight unit"><button type="button" data-setup-weight="lb" aria-pressed="false">lb</button><button type="button" class="active" data-setup-weight="kg" aria-pressed="true">kg</button></div></div><input name="weight" type="number" min="0.001" step="0.01" required placeholder="e.g. 7.5" aria-label="Weight required" data-unit="kg"></div></div>
@@ -10099,7 +10100,8 @@ body.setup-mode #patientSetup .setup-primary .brand-word{display:inline-flex!imp
 
 /* Match the GO fetch button's color and overall height to the top-level accordion headers.
    Keep the existing fetchvet wordmark and its typography untouched. */
-body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary {
+body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary,
+body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual {
   min-height:50px!important;
   height:50px!important;
   padding:0 16px!important;
@@ -10109,7 +10111,8 @@ body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primar
   box-shadow:0 2px 10px rgba(46,55,82,.045)!important;
   display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;
 }
-body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary .setup-primary-plus{
+body.setup-mode #patientSetup #patientSetupForm > .setup-actions > .setup-primary .setup-primary-plus,
+body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual .setup-primary-plus{
   display:inline-grid!important;place-items:center!important;position:absolute!important;right:16px!important;top:50%!important;transform:translateY(-50%)!important;
   width:24px!important;height:24px!important;margin:0!important;border-radius:50%!important;
   background:#f5f0fa!important;border:1px solid #e2d8ed!important;color:#6f4d91!important;
