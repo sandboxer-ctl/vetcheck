@@ -2488,10 +2488,6 @@ document.addEventListener('click',e=>{
   btn.addEventListener('click',()=>{const crossed=section.classList.toggle('fluid-kind-crossed');btn.setAttribute('aria-pressed',String(crossed));btn.textContent=crossed?'↶':'×';btn.setAttribute('aria-label',crossed?'Restore fluid category':'Cross out this fluid category');});
   heading.appendChild(btn);
  });
- // CPR: Unknown is a separate checkbox, checked by default.
- // Uncheck Unknown to enable Yes/No; choosing either answer clears Unknown.
- const cprValue=form.elements.namedItem('cprStatus');
- if(cprValue)cprValue.value='unknown';
  const roleButtons=[...document.querySelectorAll('[data-primary-role]')];function setPrimaryRole(b){roleButtons.forEach(x=>x.classList.toggle('active',x===b));form.querySelector('input[name="primaryRole"]')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.name='primaryRole';hidden.value=b.dataset.primaryRole;form.appendChild(hidden);}roleButtons.forEach(b=>b.addEventListener('click',()=>setPrimaryRole(b)));const initialRole=roleButtons.find(b=>b.classList.contains('active'))||roleButtons[0];if(initialRole)setPrimaryRole(initialRole);
  // Make the complete segmented control a hit target, including its outer
  // padding/border. Taps on either half select that half; button taps retain
