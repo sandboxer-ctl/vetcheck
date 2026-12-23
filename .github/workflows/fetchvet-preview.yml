@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate FetchVet source
+        run: npm test
+
       - name: Install Wrangler
         run: npm install --global wrangler
 
