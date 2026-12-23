@@ -339,7 +339,7 @@ function closeLocationSuggestions() {
 function renderLocationSuggestions() {
   const query = normalizedLocation(patientLocation.value);
   locationSuggestions.replaceChildren();
-  const matches = knownLocations().filter(item => !query || item.name.toLocaleLowerCase().includes(query));
+  const matches = query ? knownLocations().filter(item => item.name.toLocaleLowerCase().includes(query)) : [];
   matches.forEach((item,index) => {
     const option = document.createElement("button");
     option.type = "button";
