@@ -2330,9 +2330,9 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 (function(){
  const page=document.getElementById('treatmentsPage');if(!page)return;
  const templates={
-  infusion:[['Fluid / medication','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Frequency','text','e.g. continuous'],['Start / end','text','Schedule'],['Notes','textarea','Instructions']],
-  medication:[['Medication','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Frequency','text','e.g. q24'],['Next due','text','Date / time'],['Notes','textarea','Instructions']],
-  other:[['Custom item','text','Define later'],['Schedule','text','Optional'],['Notes','textarea','Details']]
+  infusion:[['Fluid / medication','text','Name'],['Rate','text','mL/hr or dose rate'],['Route','text','IV / other'],['Notes','textarea','Instructions']],
+  medication:[['Medication','text','Name'],['Dose','text','Dose'],['Route','text','Route'],['Notes','textarea','Instructions']],
+  other:[['Custom item','text','Define later'],['Notes','textarea','Details']]
  };
  function addRow(type){
   const target=page.querySelector(type==='infusion'?'#treatmentInfusions':type==='medication'?'#treatmentMeds':'#treatmentOther');
