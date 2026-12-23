@@ -1687,7 +1687,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 (()=>{
   const marker=/^(?:(?:\\+n)|(?:\\\\+n)|(?:\\r?\\n)|(?:\/n)|(?:n\/)){2,}$/i;
  const clean=()=>{
-  const body=document.body,toolbar=body?.querySelector(':scope > .cageside-toolbar');
+  const body=document.body,toolbar=body?.querySelector(':scope > .cageside-toolbar'),main=body?.querySelector(':scope > main.shell');
   if(!body)return;
   const strip=root=>{
    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -1696,7 +1696,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
    remove.forEach(node=>node.remove());
   };
   for(const node of [...body.childNodes]){
-   if(node===toolbar)break;
+   if(node===toolbar||node===main)break;
    if(node.nodeType===3&&marker.test((node.nodeValue||'').trim()))node.remove();
    else if(node.nodeType===1)strip(node);
   }
@@ -1706,10 +1706,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
  new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<header class="cageside-toolbar setup-toolbar" aria-label="fetchvet toolbar">
- <div class="cageside-logo setup-logo" aria-label="fetchvet"><span class="brand-name"><span class="brand-fetch">fetch</span><span class="brand-vet">vet</span></span></div>
- 
-</header><main class="shell">
+<main class="shell">
 
 
 <section id="patientSetup">
