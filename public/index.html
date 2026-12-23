@@ -10175,6 +10175,12 @@ html body.setup-mode #patientSetup #patientSetupForm{
  margin:0!important;
 }
 
+/* Balance the vertical gaps: admitpet-to-Patient Care Team equals Patient Care Team-to-GO fetch.
+   The lower gap is 14px form spacing plus the existing 10px actions offset. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
+ margin-bottom:10px!important;
+}
+
 /* GO HOME uses the same neutral accordion treatment as GO fetch.
    Override the generic purple .setup-primary rule for this specific action. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
