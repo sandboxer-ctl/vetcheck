@@ -2320,7 +2320,7 @@ function buildHandoff(){
  const tasks=[...document.querySelectorAll('.todo-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const nurseNotes=[...document.querySelectorAll('.note-cell')].map(b=>b.textContent.trim()).filter(Boolean);
  const orders=rows.filter(r=>r.classList.contains('med-row')).map(r=>r.cells[0]?.innerText.replace(/\n/g,' · ')).filter(Boolean);
- handoff='fetchvet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nP · PLAN\nCurrent care entries and infusions:\n'+(orders.join('\n')||'No treatment orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
+ handoff='fetchvet · SHIFT SOAP DRAFT\n'+patient+'\nWeight: '+weight+'\n\nS · SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations entered.')+'\n\nO · OBJECTIVE\n'+(objective.join('\n')||'No objective values entered.')+'\n\nA · ASSESSMENT\nDVM assessment required. No diagnosis has been generated.\n\nCARE SUMMARY\nCurrent care entries and infusions:\n'+(orders.join('\n')||'No care orders listed.')+'\n\nDVM To Do:\n'+(tasks.join('\n')||'None entered.')+'\n\nNurse Notes:\n'+(nurseNotes.join('\n')||notes.slice(0,6).map(n=>n.time+' · '+n.text).join('\n')||'None entered.')+'\n\nGenerated '+new Date().toLocaleString()+'. Draft only. Review and approve before adding to the medical record.';
  $('#handoff').innerHTML='<div class="entry"><div><strong>Shift SOAP draft</strong><small>'+handoff.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')+'</small></div></div>';
 }$('#makeHandoff').addEventListener('click',buildHandoff);$('#copyHandoff').addEventListener('click',()=>{if(!handoff)buildHandoff();navigator.clipboard?.writeText(handoff).then(()=>$('#status').textContent='Handoff copied.').catch(()=>$('#status').textContent='Clipboard unavailable in this browser.')});
 
@@ -2480,15 +2480,15 @@ document.addEventListener('click',e=>{
  function selected(n){return [...form.querySelectorAll('input[name="'+n+'"]:checked')].map(x=>x.value)}
  function timing(p){let n=Math.max(0,Math.min(99,Number(form.elements[p+'Every']?.value||0))),u=form.elements[p+'Unit']?.value||'hr';return 'q'+n+(u==='other'?(form.elements[p+'CustomUnit']?.value.trim()||'custom'):u)}
 
- const Care itemList=document.getElementById('setupCare items');
- function addCare item(){
-  const row=document.createElement('div');row.className='setup-treatment setup-Care item';
+ const =document.getElementById('');
+ function (){
+  const row=document.createElement('div');row.className='setup-treatment ';
   row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Enter Care item"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="Enter concentration"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Enter dose"></label><label class="setup-field">Dose units<input data-key="units" placeholder="e.g. mg/kg"></label><label class="setup-field">Route<input data-key="route" placeholder="Enter route"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="24"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
   const unit=row.querySelector('[data-key=unit]'),custom=row.querySelector('[data-key=customUnit]');
   unit.addEventListener('change',()=>custom.hidden=unit.value!=='other');
-  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());Care itemList.appendChild(row);
+  row.querySelector('.setup-remove').addEventListener('click',()=>row.remove());.appendChild(row);
  }
- document.getElementById('addSetupCare item').addEventListener('click',addCare item);
+ document.getElementById('addSetupCare item').addEventListener('click',);
  function addOrder(data={}){
   const row=document.createElement('div');row.className='setup-treatment';
   row.innerHTML='<div class="setup-treatment-grid"><label class="setup-field">Care item<input data-key="name" required placeholder="Order name" value="'+esc(data.name)+'"></label><label class="setup-field">Concentration<input data-key="concentration" placeholder="e.g. 10 mg/mL" value="'+esc(data.concentration)+'"></label><label class="setup-field">Dose<input data-key="dose" placeholder="Dose" value="'+esc(data.dose)+'"></label><label class="setup-field">Dose units<input data-key="units" placeholder="mg/kg" value="'+esc(data.units)+'"></label><label class="setup-field">Route<input data-key="route" placeholder="IV, PO…" value="'+esc(data.route)+'"></label><label class="setup-field">Start time<input data-key="startTime" type="time" step="900" lang="en-US"></label><div class="setup-timing"><span class="setup-field-label">How often</span><div class="setup-q"><span>q</span><input data-key="every" type="number" min="0" max="99" value="'+esc(data.every??1)+'"><input data-key="unit" value="hr" placeholder="Unit"><input data-key="customUnit" placeholder="Custom unit" hidden></div></div><button type="button" class="setup-remove">Remove</button></div>';
@@ -5037,10 +5037,10 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   apply.addEventListener('change',sync);master?._value?.addEventListener('change',()=>{if(apply.checked)sync();});
   const observer=new MutationObserver(sync);lists.forEach(list=>observer.observe(list,{childList:true,subtree:true}));sync();
  }
- const Care itemSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='Care itemS');
- if(Care itemSection){
-  const list=Care itemSection.querySelector('#setupCare items');
-  if(list)configureRows(Care itemSection.querySelector(':scope > .treatment-subhead'),'Care items',list,'[data-key="startTime"]','Care items');
+ const =[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='');
+ if(){
+  const list=.querySelector('#');
+  if(list)configureRows(.querySelector(':scope > .treatment-subhead'),'Care items',list,'[data-key="startTime"]','Care items');
  }
   // Keep all existing order-level start times visible and selectable.
  form.querySelectorAll('input[type="time"]').forEach(x=>{x.step='900';x.lang=mode==='12h'?'en-US':'en-GB';});
@@ -7308,7 +7308,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    'Patient Information':['General Notes','Medical History','Allergies','Diet','Identification'],
    'Patient Status':['Code Status','location','Discharge','Belongings','Additional Status'],
    'Patient Care Team':['Admitting DVM','DVM IN CHARGE','Treatment Tech','Other Team Members','Team Notes'],
-   'Patient Care Plan':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Care Orders','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Notes']
+   'Patient Care':['Vitals','Diagnostics','Bloodwork','Imaging','EKG','Care Orders','Fluid Orders','Fluid Balance','DVM To Do','Nurse Notes','General Notes']
   };
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dialog=document.createElement('dialog');dialog.className='fetchvet-record-dialog';dialog.setAttribute('aria-label','Patient record tools');
@@ -7338,7 +7338,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    if(diag.length)objective.push('Diagnostics orders: '+diag.join(' | '));
    const plan=[];
    const collectRows=(selector,label)=>[...root.querySelectorAll(selector)].map(row=>{const vals=[...row.querySelectorAll('input,select,textarea')].map(el=>{if(el.type==='checkbox')return el.checked?(el.name||'checked'):'';return String(el.value||'').trim();}).filter(Boolean);return vals.length?label+': '+vals.join(' · '):'';}).filter(Boolean);
-   plan.push(...collectRows('#setupCare items .setup-Care item','Care item'));
+   plan.push(...collectRows('# .','Care item'));
        plan.push(...collectRows('.fluid-order-block','Fluid order'));
    const fluid=[textField('fluidBalanceIntake','Intake mL'),textField('fluidBalanceOutput','Output mL'),textField('fluidBalanceNotes','Fluid balance notes')].filter(Boolean);
    plan.push(...fluid);
@@ -7353,7 +7353,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
    let details=[...card.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.trim().toLowerCase()===label.toLowerCase());
    if(details){let body=details.querySelector('.status-subsection-body,.signalment-group-body,.setup-team-wrap,.treatment-subsection-body')||details;const entry=document.createElement('div');entry.className='fetchvet-record-entry';entry.textContent=text;const stamp=document.createElement('time');stamp.textContent=new Date().toLocaleString();entry.append(stamp);if(blob&&url){const audio=document.createElement('audio');audio.controls=true;audio.src=url;entry.append(audio);}body.append(entry);return;}
    let subsectionBlock=[...card.querySelectorAll('.treatment-subsection')].find(el=>el.querySelector('.treatment-subhead strong')?.textContent.trim().toLowerCase()===label.toLowerCase());
-   if(!subsectionBlock&&category.value==='Patient Care Plan'){
+   if(!subsectionBlock&&category.value==='Patient Care'){
     subsectionBlock=[...card.querySelectorAll('.diagnostic-group')].find(el=>el.querySelector('.diagnostic-group-title')?.textContent.trim().toLowerCase()===label.toLowerCase());
     if(!subsectionBlock&&label==='Fluid Orders')subsectionBlock=card.querySelector('.treatment-work-inner');
     if(!subsectionBlock&&label==='Care Orders')subsectionBlock=card.querySelector('.treatment-work-section');
@@ -7364,7 +7364,7 @@ body.setup-mode #patientSetup .signalment-group-accordion[data-group="identity"]
   const resetDialog=()=>{if(recognition){try{recognition.stop()}catch(e){}recognition=null;}if(recording&&recording.state!=='inactive'){try{recording.stop()}catch(e){}}recording=null;recordedBlob=null;if(recordedUrl){URL.revokeObjectURL(recordedUrl);recordedUrl='';}status.textContent='';extra.innerHTML='';};
   const open=(nextMode)=>{
    resetDialog();mode=nextMode;setCategoryOptions();content.value='';content.readOnly=false;contentLabel.hidden=false;
-   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and patient-care entries. Review before adding.';content.value=makeSOAP();category.value='Patient Care Plan';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
+   if(mode==='soap'){title.textContent='Generate Medical SOAP';subtitle.textContent='Drafted from patient information and patient-care entries. Review before adding.';content.value=makeSOAP();category.value='Patient Care';setSubsections();subsection.value='Nurse Notes';contentLabel.querySelector('span')?.remove();contentLabel.firstChild.textContent='SOAP draft';save.textContent='Add SOAP to patient record';}
    else if(mode==='voice'){title.textContent='Dictation & Recording';subtitle.textContent='Speak or record a note, then choose where it belongs.';content.placeholder='Dictated text appears here. You can also type or edit it.';contentLabel.firstChild.textContent='Dictation / note';save.textContent='Save note to patient record';extra.innerHTML='<div class="fr-voice-tools"><button type="button" class="fr-action" data-voice-dictate>Start dictation</button><button type="button" class="fr-action" data-voice-record>Start recording</button><button type="button" class="fr-action" data-voice-stop disabled>Stop recording</button></div><p class="fr-hint">Dictation availability depends on browser speech-recognition support. Audio recording requires microphone permission. You can review the transcript or recording before saving.</p><div class="fr-audio-preview"></div>';}
    else{title.textContent='Add to Patient Record';subtitle.textContent='Choose a section and subsection for the new information.';content.placeholder='Enter information to add…';contentLabel.firstChild.textContent='Information';save.textContent='Add to patient record';}
    dialog.showModal?dialog.showModal():dialog.setAttribute('open','');
