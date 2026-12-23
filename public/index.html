@@ -10181,6 +10181,13 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
  margin-bottom:10px!important;
 }
 
+/* Final spacing correction: both visible gaps are exactly 24px.
+   The form's 14px flex gap plus the 10px actions offset creates the lower gap.
+   Apply the matching 10px bottom margin to admitpet AFTER its later margin:0 reset. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
+ margin:0 0 10px!important;
+}
+
 /* GO HOME uses the same neutral accordion treatment as GO fetch.
    Override the generic purple .setup-primary rule for this specific action. */
 html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
