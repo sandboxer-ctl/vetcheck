@@ -40,6 +40,8 @@ jobs:
         run: npm install --global wrangler
 
       - name: Validate Cloudflare Worker configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: wrangler deploy --dry-run
 
       - name: Ensure preview Pages project exists
