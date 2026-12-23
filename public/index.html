@@ -73,6 +73,7 @@ details[open]>summary .chevron::before{content:"−"}
 .location-picker{position:relative}
 .section:has(.location-suggestions:not([hidden])){overflow:visible;position:relative;z-index:40}
 .location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:50;display:grid;max-height:230px;overflow-y:auto;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 8px 20px rgba(35,72,130,.12)}
+.location-suggestions.open-up{top:auto;bottom:calc(100% + 5px)}
 .location-suggestions[hidden]{display:none}
 .location-suggestion{width:100%;min-height:42px;padding:10px 14px;border:0;border-bottom:1px solid #E5EAF2;background:var(--canvas);color:#43516A;text-align:left;font-size:14px}
 .location-suggestion:last-child{border-bottom:0}
@@ -319,8 +320,17 @@ function openLocationSuggestions() {
   const matches = filterLocationSuggestions();
   if (!matches.length) { closeLocationSuggestions(); return; }
   locationSuggestions.hidden = false;
+  locationSuggestions.classList.remove("open-up");
   patientLocation.setAttribute("aria-expanded", "true");
   activeLocationSuggestion = -1;
+  requestAnimationFrame(() => {
+    const rect = patientLocation.getBoundingClientRect();
+    const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const menuHeight = Math.min(locationSuggestions.scrollHeight, 230);
+    if (viewportHeight - rect.bottom < menuHeight && rect.top > viewportHeight - rect.bottom) {
+      locationSuggestions.classList.add("open-up");
+    }
+  });
 }
 function closeLocationSuggestions() {
   locationSuggestions.hidden = true;
