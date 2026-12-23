@@ -10221,7 +10221,40 @@ html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #pat
  }
 }
 
+/* Keep admit at its original on-screen position when an accordion expands. */
+html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]){
+  justify-content:flex-start!important;
+  min-height:0!important;
+  padding-top:var(--admit-home-anchor,16px)!important;
+}
+
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
+
+/* Preserve the admit button's closed-layout vertical position when a top-level
+   accordion opens. The form can grow below it without jumping the button to
+   the top edge of the viewport. */
+(function(){
+  const setup=document.getElementById('patientSetup');
+  const form=document.getElementById('patientSetupForm');
+  const admit=form?.querySelector(':scope > .setup-home-visual');
+  if(!setup||!form||!admit)return;
+  const rememberPosition=()=>{
+    const top=admit.getBoundingClientRect().top-setup.getBoundingClientRect().top;
+    if(Number.isFinite(top))setup.style.setProperty('--admit-home-anchor',top+'px');
+  };
+  const init=()=>requestAnimationFrame(()=>requestAnimationFrame(rememberPosition));
+  if(document.readyState==='complete')init();
+  else window.addEventListener('load',init,{once:true});
+  form.querySelectorAll(':scope > details').forEach(details=>{
+    details.addEventListener('toggle',()=>{
+      if(details.open && !setup.dataset.admitAnchorReady){
+        setup.dataset.admitAnchorReady='1';
+        setup.style.setProperty('--admit-home-anchor',admit.getBoundingClientRect().top-setup.getBoundingClientRect().top+'px');
+      }
+    });
+  });
+})();
+
 </body>
 </html>
