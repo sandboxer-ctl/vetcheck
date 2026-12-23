@@ -1661,7 +1661,7 @@ body.setup-mode #patientSetup .belongings-picker-menu .belongings-option-row .be
 <body>
 <script id="fetchvet-clean-stray-newline-markers">
 (()=>{
- const marker=/^(?:(?:\\+n)|(?:\\\\+n)|(?:\\r?\\n)|(?:\\/n)|(?:n\\/)){2,}$/i;
+  const marker=/^(?:(?:\\+n)|(?:\\\\+n)|(?:\\r?\\n)|(?:\/n)|(?:n\/)){2,}$/i;
  const clean=()=>{
   const body=document.body,toolbar=body?.querySelector(':scope > .cageside-toolbar');
   if(!body)return;
@@ -2966,10 +2966,6 @@ body.setup-mode #patientSetup .signalment-age .age-unit{
 #patientSetup .ampm-toggle:active{background:#ebdcf9}
 @media(max-width:420px){#patientSetup .bloodwork-order{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px;gap:6px;padding:8px}#patientSetup .bloodwork-remove{width:30px}}
 </style>
-<script id="native-simple-clock-behavior">
-/* Use the phone's native time picker. No separate AM/PM controls or typed clock parsing. */
-</script>
-
 <style id="bloodwork-other-option-style">
 #patientSetup .bloodwork-order .bloodwork-custom-wrap{grid-column:1 / -2}
 #patientSetup .bloodwork-order .bloodwork-custom-wrap[hidden]{display:none!important}
@@ -8711,7 +8707,7 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
 <!-- Remove only stray literal newline-marker text nodes; preserve code and user-entered text. -->
 <script id="fetchvet-remove-stray-newline-markers">
 (()=>{
- const marker=/^(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*(?:\\\\[nr]|\\/n|n\\/)(?:(?:\\\\[nr])|(?:\\/n)|(?:n\\/)|\\s)*$/i;
+  const marker=/^(?:(?:\\[nr])|(?:\/n)|(?:n\/)|\s)*(?:(?:\\[nr])|(?:\/n)|(?:n\/))(?:(?:\\[nr])|(?:\/n)|(?:n\/)|\s)*$/i;
  const clean=()=>{
   const root=document.body;if(!root)return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const remove=[];let node;
@@ -8727,10 +8723,6 @@ body.setup-mode #patientSetup .patient-markings-description[hidden]{display:none
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
-<script id="fetchvet-lowercase-all-selections-disabled">/* Capitalization is restored by the admission text-normalization script below. */</script>
-
-
-
 <style id="fetchvet-sex-toggle-repair-2026">
 /* Restore the Male/Female control independently of its accordion wrapper. */
 body.setup-mode #patientSetup .signalment-sex{
@@ -10032,16 +10024,6 @@ html body .cageside-toolbar.setup-toolbar .cageside-logo .brand-subtitle{
   line-height:1.2!important;
   letter-spacing:.045em!important;
   color:#3f4246!important;
-}
-</style>
-
-
-<style id="fetchvet-remove-clock-format-toggle">
-/* These controls are created dynamically by multiple legacy time-picker scripts. Hide the actual generated control classes globally. */
-.cageside-time-format,
-.time-format-switch,
-.vitals-format-row {
-  display: none !important;
 }
 </style>
 
