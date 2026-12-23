@@ -11,12 +11,13 @@ test('remaining Patient Information typography uses the application text token',
   const patientInformation = root.locator('.setup-patient-info-card > summary');
   await expect(patientInformation).toBeVisible();
   await expect(patientInformation).toContainText('PATIENT INFORMATION');
+  await patientInformation.click();
   const result = await page.evaluate(() => ({
     token: getComputedStyle(document.documentElement).getPropertyValue('--fv-text-size').trim(),
     body: getComputedStyle(document.body).fontSize,
     idInput: getComputedStyle(document.querySelector('#patientSetup input[name="record"]')).fontSize
   }));
-  expect(result.token).toBe('12px');
+  expect(result.token).toBe('14px');
   expect(result.body).toBe('12px');
-  expect(result.idInput).toBe('13px');
+  expect(result.idInput).toBe('14px');
 });
