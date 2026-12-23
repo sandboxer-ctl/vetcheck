@@ -16,7 +16,7 @@ button.primary{background:var(--blue);border-color:var(--blue);color:#44295e;fon
 .cageside-logo-mark{width:27px;height:27px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:0}
 @media(max-width:720px){.cageside-toolbar{padding:7px 12px;min-height:52px}.shell{padding:0}}
 /* Page one: patient and shift setup */
-body.setup-mode .patient,body.setup-mode main>.panel,body.setup-mode .lower-grid,body.setup-mode .cageside-bottom-actions{display:none!important}
+
 #patientSetup{display:none;max-width:980px;margin:22px auto;padding:0 16px 36px}
 body.setup-mode #patientSetup{display:block}
 .setup-intro{margin:0 0 18px}
@@ -540,8 +540,8 @@ body.setup-mode .cageside-toolbar.setup-toolbar{
 }
 body.setup-mode .setup-logo{font-family:"Cooper Black",Georgia,serif!important;font-size:28px!important;font-weight:400!important;letter-spacing:-1.2px!important;color:#23182d!important}
 body.setup-mode .setup-logo .dot{color:#9870bf!important}
-body.setup-mode .cageside-tools{display:flex!important;gap:8px!important}
-body.setup-mode .cageside-icon{width:40px!important;height:40px!important;border-radius:50%!important;background:#f5f3f8!important;border:0!important;color:#362646!important}
+
+
 body.setup-mode .shell{max-width:100%!important;margin:0 auto!important;padding:0 0 50px!important}
 body.setup-mode .shell>.top,body.setup-mode .shell>.app-nav{display:none!important}
 body.setup-mode #setupCategoryNav{
@@ -614,11 +614,11 @@ body.setup-mode #patientSetup .setup-footnote{margin:9px 0 0!important;font-size
 body.setup-mode #patientSetup .setup-fluid-card{background:#faf5ff!important;border-color:#eadcf7!important}
 body.setup-mode #patientSetup .setup-actions{display:flex!important;flex-direction:column!important;gap:8px!important;margin:4px 0 0!important}
 body.setup-mode #patientSetup .setup-primary{width:100%!important;min-height:47px!important;border:0!important;border-radius:9px!important;background:#945bcc!important;color:#fff!important;font-size:14px!important;font-weight:750!important}
-body.setup-mode .cageside-bottom-actions{display:none!important}
+
 @media(max-width:600px){
  body.setup-mode .cageside-toolbar.setup-toolbar{height:56px!important;min-height:56px!important;padding:7px 14px!important}
  body.setup-mode .setup-logo{font-size:25px!important}
- body.setup-mode .cageside-icon{width:36px!important;height:36px!important}
+ 
  body.setup-mode #setupCategoryNav{top:56px;padding:9px 12px;gap:7px}
  body.setup-mode #setupCategoryNav button{min-height:34px;padding:6px 11px;font-size:11px}
  body.setup-mode #patientSetup{margin:18px auto 0!important;padding:0 12px calc(32px + env(safe-area-inset-bottom))!important}
@@ -727,18 +727,13 @@ body.setup-mode #patientSetup details.setup-fluid-card{background:#faf5ff!import
   font-variant:normal!important;
   color:#57317c!important;
 }
-.cageside-toolbar .cageside-icon{
-  background:rgba(255,255,255,.78)!important;
-  border-color:rgba(85,43,126,.18)!important;
-  color:#492170!important;
-  border-radius:12px!important;
-}
+
 @media(max-width:480px){
  .cageside-toolbar.setup-toolbar{min-height:64px!important;padding:8px 11px!important;gap:8px!important}
  .cageside-logo .brand-name{font-size:25px!important}
  .cageside-logo .brand-subtitle{font-size:10px!important}
- .cageside-toolbar .cageside-tools{gap:5px!important}
- .cageside-toolbar .cageside-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ 
+ 
 }
 </style>
 
@@ -2278,10 +2273,10 @@ body.setup-mode #patientSetup .setup-signalment-grid>.signalment-client-id{grid-
  #patientSetup .setup-treatment-grid input,
  #patientSetup .setup-treatment-grid select{min-width:0;width:100%;min-height:44px;font-size:16px}
  
- .sheet thead th:first-child{z-index:5}
- .cageside-bottom-actions{padding:12px 8px calc(12px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
- .cageside-bottom-actions button{min-height:44px;padding:8px 6px;font-size:12px}
- .panel,.patient,.metric{min-width:0;max-width:100%}
+ 
+ 
+ 
+ 
  input,select,textarea,button{max-width:100%;touch-action:manipulation}
 }
 </style>
@@ -4120,9 +4115,7 @@ document.querySelectorAll('#patientSetup .vital-measure').forEach((row)=>{
  border-bottom:1px solid #c8b7e2!important;
  box-shadow:0 3px 14px rgba(113,91,153,.10)!important;
 }
-.cageside-toolbar .cageside-icon{
- background:rgba(255,255,255,.82)!important;border-color:rgba(145,119,187,.20)!important;color:#6e4b91!important;
-}
+
 .cageside-toolbar .cageside-logo .brand-fetch{
  background:linear-gradient(105deg,#b469ff 0%,#aa55ff 38%,#a558f2 72%,#e1c2ff 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
@@ -9607,10 +9600,6 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
     '.cageside-time-format',
     '.time-format-switch',
     '.vitals-format-row',
-    '.sticky-timebar',
-    '.sticky-time-scroll',
-    '.sticky-sectionbar',
-    '#cagesidePinnedHeader',
     '#quarterHourTimes'
   ];
   const removeTimeUI = () => {
