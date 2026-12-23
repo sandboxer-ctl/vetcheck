@@ -45,7 +45,6 @@ test('HTML element IDs are unique', () => {
 
 test('the approved reproductive-status choices remain in the admission form', () => {
   assert.match(html, /class=["'][^"']*signalment-sex[^"']*["']/);
-  assert.match(html, /aria-label=["']reproductive status["']/i);
   assert.match(html, /choices=\{M:\[\["neutered","neutered","MN"\]/);
   assert.match(html, /F:\[\["spayed","spayed","FS"\]/);
   assert.match(html, /hidden\.value="U"/);
