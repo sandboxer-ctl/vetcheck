@@ -1221,7 +1221,7 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('[data-weight-unit]').forEach(b=>b.classList.toggle('active',b.dataset.weightUnit==='kg'));
   document.getElementById('careTeamSummary').textContent=[val('admittingDVM')&&'Admitting DVM: '+val('admittingDVM'),val('dvm')&&'DVM IN CHARGE: '+val('dvm'),val('primaryLVT')&&'Care Tech: '+val('primaryLVT'),val('additionalMembers')&&'Other members: '+val('additionalMembers')].filter(Boolean).join(' · ');
  }
-
+})();
 </script>
 
 <style>/* Admission entry hierarchy: title,admission category,then patient information. */
@@ -3139,7 +3139,7 @@ body.setup-mode #patientSetup .setup-signalment-grid>details.signalment-group-ac
    }
    const team=[textField('admittingDVM','Admitting DVM'),textField('dvm','DVM IN CHARGE'),textField('primaryLVT','Primary Caretaker'),textField('additionalMembers','Other team members')].filter(Boolean);
    const now=new Date().toLocaleString();
-   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the ICU sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.';
+   return 'MEDICAL SOAP NOTE — DRAFT\n'+(patient.join('\n')||'Patient details not entered.')+'\n\nS — SUBJECTIVE\n'+(subjective.join('\n')||'No subjective observations documented.')+'\n\nO — OBJECTIVE\n'+(objective.join('\n')||'No measured values or diagnostic results entered on the ICU sheet.')+'\n\nA — ASSESSMENT\nVeterinarian assessment required. No diagnosis or clinical interpretation has been generated.'+'\n\nCARE TEAM\n'+(team.join('\n')||'Not entered.')+'\n\nDraft generated '+now+'. Review and approve all entries before saving as part of the medical record.'
   };
   const targetCard=()=>category.value==='Patient Information'?root.querySelector('.setup-patient-info-card'):category.value==='Patient Status'?root.querySelector('.setup-admission-card'):category.value==='Patient Care Team'?root.querySelector('.setup-team-card, .setup-team-accordion'):null;
   const appendEntry=(text,blob,url)=>{
@@ -5304,7 +5304,7 @@ body.setup-mode #patientSetup input::placeholder,body.setup-mode #patientSetup t
 }
 
 </style>
-</html>
+
 
 
 <style>/* Keep the estimate value and years/months/days selector compact inside the age section. */
@@ -5619,3 +5619,4 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card > d
 }
 
 </style>
+</html>
