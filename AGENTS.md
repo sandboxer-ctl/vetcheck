@@ -42,7 +42,7 @@ This repository is unusually small and the UI is concentrated in one large file.
 - There are 9,163 occurrences of `!important` in the inspected HTML. This is a serious cascade-maintenance risk, not a reason to append another override.
 - No content remains after the closing `</html>` tag. The audit and regression suite now fail if trailing content returns. The 253 style blocks remain distributed through the document and still need careful consolidation.
 - No duplicate HTML IDs were detected. The new test suite checks this on every run using parsed tag boundaries rather than matching arbitrary `id=` text in scripts and data attributes.
-- The Patient Care Plan OTHER markup, selectors, accordion scripts, and DVM To Do list references were removed from this snapshot. The regression suite now prevents those specific legacy identifiers from returning.
+- The entire Patient Care setup card, its nested sections, its fluid-order and diagnostic controls, and its associated action code were removed at the user's direction. Regression checks prevent these feature identifiers from returning.
 
 - Historical note: the Patient Care setup card was removed at the user's direction. Its former width and alignment rules are no longer part of the active Page One design.
 - The final typography rule uses high selector specificity to override legacy `!important` declarations. Its inert `:not(#fv-text-size-never-1):not(#fv-text-size-never-2)` specificity boosters are intentional; no elements with those IDs exist. Do not remove them until the legacy font rules have been consolidated.
@@ -83,8 +83,7 @@ Treat these as design invariants, not suggestions:
 - Use the shared spacing tokens above. Do not introduce one-off margins, widths, or padding values without a measured reason.
 - Apply `box-sizing: border-box` consistently.
 - Every card and accordion header must fit inside its parent content box. Child width must never exceed the parent content width. No negative-margin or `calc(100% + Npx)` width compensation.
-- PATIENT NAME is the geometry reference for the VITALS, DIAGNOSTICS, and IMAGING boxes. Their left and right edges must match PATIENT NAME within 1 CSS pixel at 320, 375, 390, 402, and 430 CSS-pixel viewport widths.
-- Use a shared container and reusable card/accordion classes. Do not give VITALS, DIAGNOSTICS, IMAGING, PATIENT NAME, or PATIENT CARE TEAM one-off width arithmetic.
+- Use a shared container and reusable card/accordion classes. Do not give remaining admission sections one-off width arithmetic.
 - Prefer normal document flow and CSS Grid for two-dimensional layouts; use Flexbox for one-dimensional alignment. Always include `min-width: 0` on shrinkable grid/flex children where content can overflow.
 - Keep touch targets usable on iPhone; do not reduce hit areas to make a layout fit.
 - Preserve the plus/minus stepper buttons for applicable numeric-entry controls.
@@ -110,7 +109,7 @@ The inspected snapshot contains evidence that the current CSS/DOM state is not y
 - The file has hundreds of separate style blocks and thousands of `!important` declarations.
 - Several style blocks are appended after `</html>`.
 - There are repeated and legacy style blocks whose selectors overlap.
-- The care-plan width override is not the only rule controlling care-plan geometry. Later blocks also set the care-plan body to `display:flex`, add gaps/padding, and alter children. A fix that only edits one width selector is not a complete cascade audit.
+
 - The Patient Care setup card is removed. The source audit and regression suite must verify that no card markup, nested section selectors, fluid-order controls, diagnostic-group setup code, or related action scripts remain.
 - The inspected snapshot's README describes Supabase authentication and owner-scoped patient data, but the current browser source has no Supabase client reference or data fetch. Treat README claims as unverified/stale until implementation and tests prove them.
 
