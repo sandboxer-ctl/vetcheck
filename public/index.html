@@ -9641,6 +9641,56 @@ body.setup-mode #patientSetup .setup-admission-card > details.status-subsection 
 })();
 </script>
 
+
+<script id="fetchvet-patient-info-live-expand-toggle">
+(()=>{
+ const bind=()=>{
+  const root=document.getElementById('patientSetup');
+  const card=root?.querySelector('#patientSetupForm > .setup-patient-info-card');
+  const grid=card?.querySelector('.setup-signalment-grid');
+  const accordion=grid?.querySelector(':scope > .patient-extra-accordion[data-group="patient-id"]');
+  const body=accordion?.querySelector(':scope > .signalment-group-body');
+  if(!card||!grid||!accordion||!body)return;
+  const layout=()=>{
+   card.style.setProperty('display','block','important');
+   card.style.setProperty('height','auto','important');
+   card.style.setProperty('min-height','0','important');
+   card.style.setProperty('max-height','none','important');
+   card.style.setProperty('overflow','visible','important');
+   card.style.setProperty('background','#fff','important');
+   grid.style.setProperty('display','flex','important');
+   grid.style.setProperty('flex-direction','column','important');
+   grid.style.setProperty('height','auto','important');
+   grid.style.setProperty('min-height','0','important');
+   grid.style.setProperty('max-height','none','important');
+   grid.style.setProperty('overflow','visible','important');
+   accordion.style.setProperty('display','block','important');
+   accordion.style.setProperty('height','auto','important');
+   accordion.style.setProperty('max-height','none','important');
+   accordion.style.setProperty('overflow','visible','important');
+   accordion.style.setProperty('background','#fff','important');
+   if(accordion.open){
+    body.style.setProperty('display','block','important');
+    body.style.setProperty('height','auto','important');
+    body.style.setProperty('min-height','0','important');
+    body.style.setProperty('max-height','none','important');
+    body.style.setProperty('overflow','visible','important');
+    body.style.setProperty('background','#fff','important');
+   }else{
+    body.style.setProperty('display','none','important');
+   }
+  };
+  if(!accordion.dataset.expandBound){
+   accordion.dataset.expandBound='true';
+   accordion.addEventListener('toggle',()=>requestAnimationFrame(layout));
+  }
+  layout();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+ else bind();
+})();
+</script>
+
 </body>
 </html>
 <style id="fetchvet-patient-id-client-family-sections">
