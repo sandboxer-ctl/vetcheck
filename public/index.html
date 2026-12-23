@@ -2109,7 +2109,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
        <div class="vital-measure vital-weight-measure"><div class="vital-title-line"><div class="vital-name">Weight <span class="vital-unit-static">kg</span><input type="hidden" name="vitalWeight" data-vital-weight-unit="kg"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalWeightEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Weight frequency interval"><input type="text" name="vitalWeightUnit" aria-label="Weight frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalWeightStartTime" aria-label="Weight start time" step="900" lang="en-US"></label></div></div>
 </div>
       <div class="setup-grid vitals-grid">
- <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">Temp <span class="vital-unit-static">kg</span><input type="hidden" name="vitalTemperature" data-vital-temp-unit="F"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Temperature frequency interval"><input type="text" name="vitalTemperatureUnit" aria-label="Temperature frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalTemperatureStartTime" aria-label="Temperature start time" step="900" lang="en-US"></label></div></div>
+ <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">Temp <span class="vital-unit-static">°F</span><input type="hidden" name="vitalTemperature" data-vital-temp-unit="F"></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalTemperatureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Temperature frequency interval"><input type="text" name="vitalTemperatureUnit" aria-label="Temperature frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalTemperatureStartTime" aria-label="Temperature start time" step="900" lang="en-US"></label></div></div>
  <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">HR <span class="vital-unit-static">(bpm)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalPulseEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="P (bpm) frequency interval"><input type="text" name="vitalPulseUnit" aria-label="P (bpm) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalPulseStartTime" aria-label="Heart rate start time" step="900" lang="en-US"></label></div></div>
  <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">RR <span class="vital-unit-static">(/min)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalRespirationEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="1" placeholder="1" aria-label="R (/min) frequency interval"><input type="text" name="vitalRespirationUnit" aria-label="R (/min) frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalRespirationStartTime" aria-label="Respiratory rate start time" step="900" lang="en-US"></label></div></div>
  <div class="vital-measure"><div class="vital-title-line"><div class="vital-name">BP Systolic <span class="vital-unit-static">(mmHg)</span></div></div><div class="vital-frequency"><div class="setup-q"><span>q</span><input name="vitalBloodPressureEvery" type="number" min="0" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="Blood pressure frequency interval"><input type="text" name="vitalBloodPressureUnit" aria-label="Blood pressure frequency unit" value="hr" placeholder="unit" autocomplete="off"></div><label class="vital-start-time">Start time<input type="time" name="vitalBloodPressureStartTime" aria-label="Blood pressure start time" step="900" lang="en-US"></label></div><div class="bp-details"><label class="setup-field">Cuff size<input type="text" name="vitalBPCuff" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Extremity<input type="text" name="vitalBPExtremity" value="" placeholder="Enter value" autocomplete="off"></label><label class="setup-field">Position<input type="text" name="vitalBPPosition" value="" placeholder="Enter value" autocomplete="off"></label></div></div>
@@ -2161,7 +2161,7 @@ html body.setup-mode #patientSetup .setup-signalment-grid .signalment-sex .sex-s
      <div class="diagnostic-group-title">EKG</div>
      <div class="ekg-frequency-row">
       <div class="ekg-continuous-label">Continuous telemetry</div><input type="hidden" name="ekgContinuousTelemetry" id="ekgContinuousTelemetry" value="true">
-      <div class="ekg-scheduled-fields" id="ekgScheduledFields" hidden>
+      <div class="ekg-scheduled-fields" id="ekgScheduledFields">
        <label class="setup-field ekg-interval-field">Frequency
         <div class="setup-q"><span>q</span><input name="ekgEvery" type="number" min="1" max="999" step="1" inputmode="numeric" value="4" placeholder="4" aria-label="EKG frequency interval"><span class="ekg-hour-unit">hr</span></div>
        </label>
@@ -5092,28 +5092,7 @@ button.primary,#patientSetup .setup-primary,#patientSetup .setup-add{
   sync();
  });
  // EKG has one always-visible start clock with AM/PM, regardless of telemetry mode.
- const ekgChoice=root.querySelector('.ekg-continuous-choice');
- const ekgValue=root.querySelector('#ekgContinuousTelemetry');
- const ekgFields=root.querySelector('#ekgScheduledFields');
- const ekgClockHost=root.querySelector('#ekgStartTimeArea');
- if(ekgClockHost&&!ekgClockHost.dataset.clockReady){
-  ekgClockHost.dataset.clockReady='1';
-  addClock(ekgClockHost,'ekgStartTime','EKG','ekgStartTime');
- }
- if(ekgChoice&&ekgValue&&ekgFields){
-  const syncEkg=()=>{
-   const continuous=ekgValue.value==='true';
-   ekgFields.hidden=continuous;
-   ekgChoice.querySelectorAll('[data-ekg-continuous]').forEach(btn=>{
-    const active=btn.dataset.ekgContinuous===(continuous?'yes':'no');
-    btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));
-   });
-  };
-  ekgChoice.querySelectorAll('[data-ekg-continuous]').forEach(btn=>btn.addEventListener('click',()=>{
-   ekgValue.value=btn.dataset.ekgContinuous==='yes'?'true':'false';syncEkg();
-  }));
-  syncEkg();
- }
+ // EKG telemetry remains in its fixed continuous mode; no mode selector is rendered.
  // Treatments: Fluid Orders has independent IVF, CRI and SQ clocks; Medications and Other each have their own.
  const fluidSection=[...form.querySelectorAll('.treatment-subsection')].find(x=>subhead(x)==='FLUID ORDERS');
  if(fluidSection&&!fluidSection.querySelector('[data-start-group="fluidorders"]')){
