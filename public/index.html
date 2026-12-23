@@ -11005,37 +11005,31 @@ body.setup-mode #patientSetup details.setup-treatments-card details.treatment-su
 
 
 <style id="fetchvet-new-patient-admission-typography-parity-final">
-/* Final admission typography pass. Kept at the true end of the document so later legacy styles cannot override it. */
-html body.setup-mode #patientSetup,
-html body.setup-mode #patientSetup #patientSetupForm,
-html body.setup-mode #patientSetup #patientSetupForm :is(label,p,small,span,strong,em,b,summary,legend,.setup-field,.setup-team-heading,.setup-team-wrap,.setup-subsection-head,.treatment-subhead,.setup-nested-summary,.fluid-order-summary,.signalment-group-summary,.setup-card-head h2,.setup-card-head p,.setup-actions,#setupStatus,.patient-client-field-label) {
+/* Scope typography parity to admission data-entry cards only.
+   Patient Care Team and Patient Care Plan retain their dedicated control and accordion typography. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-patient-info-card,
+html body.setup-mode #patientSetup #patientSetupForm > .setup-admission-card {
+  font-family: Arial, Helvetica, sans-serif !important;
+  color: #3f4246 !important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-field,
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-field > label,
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-card-head p {
   font-family: Arial, Helvetica, sans-serif !important;
   font-size: 13px !important;
   line-height: 1.35 !important;
-}
-html body.setup-mode #patientSetup #setupHeading {
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: 13px !important;
-  line-height: 1.35 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  color: #505365 !important;
-}
-html body.setup-mode #patientSetup #patientSetupForm :is(label,.setup-field,.setup-team-heading,.setup-team-wrap,.setup-subsection-head,.treatment-subhead,.setup-nested-summary,.fluid-order-summary,.signalment-group-summary,.setup-card-head p,.setup-actions,#setupStatus,.patient-client-field-label) {
   color: #5e6472 !important;
 }
-html body.setup-mode #patientSetup #patientSetupForm :is(.setup-card-head h2,summary) {
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-card-head h2 {
+  font-family: Arial, Helvetica, sans-serif !important;
   color: #505365 !important;
 }
-html body.setup-mode #patientSetup #patientSetupForm :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,button) {
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
   font-family: Arial, Helvetica, sans-serif !important;
   font-size: 13px !important;
   line-height: 1.35 !important;
 }
-html body.setup-mode #patientSetup #patientSetupForm :is(.setup-field,.setup-team-wrap,.setup-subsection-body,.treatment-subsection-body) {
+html body.setup-mode #patientSetup #patientSetupForm > :is(.setup-patient-info-card,.setup-admission-card) .setup-field {
   gap: 6px !important;
-}
-html body.setup-mode #patientSetup #patientSetupForm :is(.setup-accordion-body,.setup-subsection-body,.treatment-subsection-body) {
-  color: #3f4246 !important;
 }
 </style>
