@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#006db4">
+<meta name="theme-color" content="#D5F4F0">
 <meta name="application-name" content="fetchvet">
 <title>fetchvet</title>
 <style>
-:root{--forest:#006db4;--forest-dark:#005A96;--sage:#EEF4FF;--sage-mid:#DFE9FF;--white:#F0F5FF;--ink:#202923;--muted:#707A73;--soft-gray:#A7AFBA;--line:#E5EAF2;--canvas:#F0F5FF;--shadow:0 12px 34px rgba(35,72,130,.07);--radius:18px}
+:root{--forest:#087C80;--forest-dark:#06666B;--sage:#E7FAF7;--sage-mid:#DDF6F2;--white:#D5F4F0;--ink:#173B3B;--muted:#587575;--soft-gray:#8AA6A5;--line:#BFE6E1;--canvas:#D5F4F0;--shadow:0 12px 34px rgba(26,104,103,.07);--radius:18px}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--canvas);scroll-behavior:smooth}
 html.page-scroll-locked{overflow:hidden}
@@ -38,8 +38,8 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .text-input::placeholder{color:#A0AABA;font-size:12pt}
 .text-input:focus{border-color:#7AA7F8;box-shadow:0 0 0 3px rgba(0,109,180,.12)}
 .login-field{margin:0 0 17px}
-.primary-btn{width:100%;min-height:49px;margin-top:8px;border:0;border-radius:11px;background:var(--forest);color:#fff;font-weight:650;letter-spacing:.01em;transition:background .18s,transform .18s}
-.primary-btn:hover{background:var(--forest-dark)}
+.primary-btn{width:100%;min-height:49px;margin-top:8px;border:0;border-radius:11px;background:var(--canvas);color:var(--ink);font-weight:650;letter-spacing:.01em;transition:background .18s,transform .18s}
+.primary-btn:hover{background:#C5ECE6}
 .primary-btn:active{transform:translateY(1px)}
 .login-foot{margin:22px 0 0;text-align:center;color:#8993A2;font-size:11px}
 main{padding-top:72px}
@@ -54,9 +54,9 @@ main{padding-top:72px}
 .module>summary::-webkit-details-marker,.section>summary::-webkit-details-marker,.role>summary::-webkit-details-marker{display:none}
 .module>summary:focus-visible,.section>summary:focus-visible,.role>summary:focus-visible{outline:3px solid rgba(79,138,255,.24);outline-offset:-3px}
 .module-title{display:flex;align-items:baseline;gap:0;font-size:14pt;letter-spacing:-.8px;line-height:1.1}
-.module-title .strong{font-weight:600;color:#fff;transition:color .18s}
-.module-title .light{font-weight:350;color:#D3DCE7;transition:color .18s}
-.module[open] .module-title .strong{color:#fff}
+.module-title .strong{font-weight:600;color:var(--ink);transition:color .18s}
+.module-title .light{font-weight:350;color:#426D6C;transition:color .18s}
+.module[open] .module-title .strong{color:var(--ink)}
 .module-subtitle{display:block;margin-top:6px;color:var(--muted);font-size:12px;letter-spacing:.01em}
 .chevron{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;border-radius:50%;background:var(--sage);color:var(--forest);font-size:21px;font-weight:400;line-height:1}
 .chevron::before{content:"+"}
@@ -101,7 +101,7 @@ details[open]>summary .chevron::before{content:"−"}
 
 /* Keep every surface inside the workspace on the light-blue canvas. */
 .module,.module-body,.section,.section>summary,.section-body,.role,.role>summary,.role-body,.future-panel,.option,.team-picker,.text-input,.add-btn{background:var(--canvas)!important}
-.module>summary{background:var(--forest)!important}
+.module>summary{background:var(--canvas)!important}
 .section .chevron{background:var(--canvas)!important}
 .option:has(input:checked){background:var(--canvas)!important}
 </style>
