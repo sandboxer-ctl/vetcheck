@@ -1728,6 +1728,25 @@ html body.setup-mode #patientSetup #patientSetupForm > .setup-actions {
   margin-top:10px!important;
 }
 
+
+/* Hold GO HOME at its original viewport position when setup accordions expand.
+   Keep fetchvet in normal document flow beneath the treatment plan. */
+html body.setup-mode #patientSetup #patientSetupForm > .setup-home-visual{
+  position:sticky!important;
+  top:var(--gohome-sticky-top, 18vh)!important;
+  z-index:30!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions{
+  margin-top:10px!important;
+  padding-top:0!important;
+}
+html body.setup-mode #patientSetup #patientSetupForm > .setup-actions > #setupStatus:empty{
+  display:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+
 </style>
 </head>
 <body>
@@ -10236,5 +10255,24 @@ html body.setup-mode #patientSetup:has(> #patientSetupForm > details[open]) #pat
 
 </style>
 <!-- Keep all style and script elements inside the document, before these closing tags. -->
+
+<script id="fetchvet-home-position-anchor">
+(()=>{
+  const setup=document.getElementById('patientSetup');
+  const form=document.getElementById('patientSetupForm');
+  const home=form?.querySelector(':scope > .setup-home-visual');
+  if(!setup||!form||!home)return;
+  const setAnchor=()=>{
+    if(form.querySelector(':scope > details[open]'))return;
+    const top=home.getBoundingClientRect().top;
+    if(Number.isFinite(top)&&top>0)setup.style.setProperty('--gohome-sticky-top',top+'px');
+  };
+  const schedule=()=>requestAnimationFrame(()=>requestAnimationFrame(setAnchor));
+  if(document.readyState==='complete')schedule();
+  else window.addEventListener('load',schedule,{once:true});
+  window.addEventListener('resize',schedule,{passive:true});
+})();
+</script>
+
 </body>
 </html>
