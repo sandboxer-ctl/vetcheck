@@ -37,6 +37,11 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .text-input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:var(--ink);outline:none;transition:border-color .18s,box-shadow .18s}
 .text-input::placeholder{color:#A0AABA;font-size:12pt}
 .text-input:focus{border-color:#7AA7F8;box-shadow:0 0 0 3px rgba(0,109,180,.12)}
+.location-autocomplete{position:relative}
+.location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:50;max-height:240px;overflow-y:auto;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 10px 24px rgba(35,72,130,.13)}
+.location-suggestion{display:block;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #E9EEF6;background:var(--canvas);color:#43516A;text-align:left;font-size:14px;cursor:pointer}
+.location-suggestion:last-child{border-bottom:0}
+.location-suggestion:hover,.location-suggestion[aria-selected="true"]{background:#E8F0FF;color:var(--forest)}
 .login-field{margin:0 0 17px}
 .primary-btn{width:100%;min-height:49px;margin-top:8px;border:0;border-radius:11px;background:var(--forest);color:#fff;font-weight:650;letter-spacing:.01em;transition:background .18s,transform .18s}
 .primary-btn:hover{background:var(--forest-dark)}
@@ -168,7 +173,10 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">patient location</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body">
               <div class="input-stack">
-                <input class="text-input" id="patientLocation" name="location" type="search" placeholder="search patient location" aria-label="Search patient location" autocomplete="on" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done">
+                <div class="location-autocomplete">
+                  <input class="text-input" id="patientLocation" name="location" type="text" placeholder="search patient location" aria-label="Search patient location" autocomplete="off" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions">
+                  <div class="location-suggestions" id="locationSuggestions" role="listbox" aria-label="Common patient locations" hidden></div>
+                </div>
               </div>
             </div>
           </details>
@@ -282,6 +290,63 @@ loginForm.addEventListener("submit", (event) => {
   window.scrollTo({top:0,behavior:"smooth"});
 });
 const patientLocation = document.getElementById("patientLocation");
+const locationSuggestions = document.getElementById("locationSuggestions");
+const commonLocations = ["Lobby","Exam room","Treatment","X-ray","Rads","Ultrasound","IM","Medicine","Surgery","Recovery","ICU or treatment","Other"];
+let activeLocationIndex = -1;
+function closeLocationSuggestions() {
+  locationSuggestions.hidden = true;
+  patientLocation.setAttribute("aria-expanded","false");
+  patientLocation.removeAttribute("aria-activedescendant");
+  activeLocationIndex = -1;
+}
+function renderLocationSuggestions() {
+  const query = patientLocation.value.trim().toLocaleLowerCase();
+  locationSuggestions.replaceChildren();
+  if (!query) { closeLocationSuggestions(); return; }
+  const matches = commonLocations.filter((item) => item.toLocaleLowerCase().includes(query));
+  matches.forEach((item, index) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "location-suggestion";
+    option.id = "location-option-" + index;
+    option.setAttribute("role","option");
+    option.setAttribute("aria-selected",String(index === activeLocationIndex));
+    option.textContent = item;
+    option.addEventListener("pointerdown", (event) => event.preventDefault());
+    option.addEventListener("click", () => {
+      patientLocation.value = item;
+      closeLocationSuggestions();
+      patientLocation.focus();
+      patientLocation.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    locationSuggestions.append(option);
+  });
+  locationSuggestions.hidden = matches.length === 0;
+  patientLocation.setAttribute("aria-expanded",String(matches.length > 0));
+}
+patientLocation.addEventListener("input", () => { activeLocationIndex = -1; renderLocationSuggestions(); });
+patientLocation.addEventListener("focus", renderLocationSuggestions);
+patientLocation.addEventListener("keydown", (event) => {
+  const options = Array.from(locationSuggestions.querySelectorAll(".location-suggestion"));
+  if (event.key === "Escape") { closeLocationSuggestions(); return; }
+  if (event.key === "ArrowDown" && options.length) {
+    event.preventDefault();
+    activeLocationIndex = (activeLocationIndex + 1) % options.length;
+    options.forEach((option,index) => option.setAttribute("aria-selected",String(index === activeLocationIndex)));
+    patientLocation.setAttribute("aria-activedescendant",options[activeLocationIndex].id);
+    options[activeLocationIndex].scrollIntoView({block:"nearest"});
+  } else if (event.key === "ArrowUp" && options.length) {
+    event.preventDefault();
+    activeLocationIndex = activeLocationIndex <= 0 ? options.length - 1 : activeLocationIndex - 1;
+    options.forEach((option,index) => option.setAttribute("aria-selected",String(index === activeLocationIndex)));
+    patientLocation.setAttribute("aria-activedescendant",options[activeLocationIndex].id);
+    options[activeLocationIndex].scrollIntoView({block:"nearest"});
+  } else if (event.key === "Enter" && activeLocationIndex >= 0 && options[activeLocationIndex]) {
+    event.preventDefault();
+    options[activeLocationIndex].click();
+  }
+});
+patientLocation.addEventListener("blur", () => { window.setTimeout(closeLocationSuggestions,120); });
 const initialExaminer = document.getElementById("initialExaminer");
 const teamPicker = document.getElementById("teamPicker");
 initialExaminer.addEventListener("focus", () => { teamPicker.hidden = false; });
