@@ -1707,9 +1707,9 @@ html body.setup-mode #patientSetup #patientSetupForm{
  document.querySelectorAll('#ivfOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'ivf');markFluidOrder(b);});
  document.querySelectorAll('#criOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'cri');markFluidOrder(b);});
  document.querySelectorAll('#sqOrderList .fluid-order-block').forEach(b=>{bindFluidBlock(b,'sq');markFluidOrder(b);});
- document.getElementById('addIVFOrder').addEventListener('click',()=>addFluidBlock('ivf'));
- document.getElementById('addCRIOrder').addEventListener('click',()=>addFluidBlock('cri'));
- document.getElementById('addSQOrder').addEventListener('click',()=>addFluidBlock('sq'));
+ document.getElementById('addIVFOrder')?.addEventListener('click',()=>addFluidBlock('ivf'));
+ document.getElementById('addCRIOrder')?.addEventListener('click',()=>addFluidBlock('cri'));
+ document.getElementById('addSQOrder')?.addEventListener('click',()=>addFluidBlock('sq'));
  document.querySelectorAll('#patientSetup .fluid-kind-section').forEach(section=>{
   const heading=section.querySelector(':scope > .fluid-kind-heading');if(!heading||heading.querySelector('.fluid-kind-crossout'))return;
   const btn=document.createElement('button');btn.type='button';btn.className='fluid-kind-crossout';btn.textContent='×';btn.setAttribute('aria-label','Cross out this fluid category');btn.setAttribute('aria-pressed','false');
