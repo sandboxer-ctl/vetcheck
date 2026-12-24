@@ -73,7 +73,6 @@ usernameInput.placeholder = "clinic username";
 usernameLabel.textContent = "Username";
 usernameInput.required = true;
 passwordInput.required = true;
-let authMode = "login";
 const authMessage = document.createElement("p");
 authMessage.className = "login-copy";
 authMessage.setAttribute("role","status");
@@ -115,7 +114,6 @@ async function refreshAuthScreen() {
     const response=await fetch("/api/auth/status",{credentials:"same-origin",cache:"no-store"});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Account setup is unavailable.");
-    authMode=result.setupRequired?"setup":"login";
     setupForm.hidden=!result.setupRequired;
     loginForm.hidden=!!result.setupRequired;
     loginTitle.textContent=result.setupRequired?"Clinic initiation":"Login";
