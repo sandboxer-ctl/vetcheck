@@ -1396,6 +1396,7 @@ patientInfoCompleteEdit.addEventListener("click",()=>{
 });
 
 let clientIntakeSubmitted = false;
+let clientSubmissionKey = null;
 async function submitClientCheckIn() {
   const status = document.getElementById("checkInSubmissionStatus");
   if (clientIntakeSubmitted) return;
@@ -1416,7 +1417,9 @@ async function submitClientCheckIn() {
     : document.getElementById("petTypeSelect").value;
   const latestCprRecord = cprConsentRecords[cprConsentRecords.length - 1];
   const latestCommunicationConsent = communicationConsentRecords[communicationConsentRecords.length - 1] || null;
+  if (!clientSubmissionKey) clientSubmissionKey = crypto.randomUUID();
   const payload = {
+    submissionKey: clientSubmissionKey,
     petName: document.getElementById("cprPatientPetName").value.trim(),
     petType,
     breed: document.getElementById("petBreed").value.trim(),
