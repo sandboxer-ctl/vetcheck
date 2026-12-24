@@ -168,10 +168,9 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">check-in</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <select class="text-input" id="patientIdType" aria-label="Contact method">
-                <option value="">phone, email, or both</option>
+                <option value="">phone, email, or in-person</option>
                 <option value="phone">phone</option>
                 <option value="email">email</option>
-                <option value="both">both</option>
                 <option value="in-person">in-person</option>
               </select>
               <p class="helper" id="paperCheckInMessage" role="status" hidden>Paper check-in requested. Please fill out the check-in form in person.</p>
@@ -343,7 +342,7 @@ let activeConsentDetails = null;
 function validClinicAreaCode(value) { return /^[0-9]{3}$/.test(value); }
 function selectedContactChannels() {
   const type = patientIdType.value;
-  return {phone:type === "phone" || type === "both",email:type === "email" || type === "both"};
+  return {phone:type === "phone",email:type === "email"};
 }
 function updatePatientIdField() {
   const channels = selectedContactChannels();
