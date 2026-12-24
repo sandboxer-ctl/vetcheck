@@ -212,6 +212,14 @@ details[open]>summary .chevron::before{content:"−"}
 .section-final-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}
 .section-final-confirm[hidden]{display:none!important}
 
+
+.pet-breed-entry{position:relative;width:100%}
+.pet-breed-suggestions{position:relative;z-index:5;width:100%;max-height:190px;overflow-y:auto;margin-top:4px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-shadow:0 5px 16px rgba(34,55,85,.09)}
+.pet-breed-suggestions[hidden]{display:none!important}
+.pet-breed-option{display:block;width:100%;padding:10px 14px;border:0;border-bottom:1px solid #E8EEF7;background:transparent;color:#43516A;text-align:left;font:inherit;font-size:14px}
+.pet-breed-option:last-child{border-bottom:0}
+.pet-breed-option:focus,.pet-breed-option:hover{background:#EAF1FA;outline:none}
+
 </style>
 </head>
 <body>
@@ -268,7 +276,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="breed" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1170,7 +1178,6 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
   field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
-addPatientEntryConfirmation("petTypeSelect", "pet type");
 
 addPatientEntryConfirmation("petTypeOther", "pet type");
 
@@ -1438,11 +1445,58 @@ familyContactTypeSelect.addEventListener("change", () => {
 });
 
 
+
+const petBreedEntry=document.getElementById("petBreedEntry");
+const petBreedInput=document.getElementById("petBreed");
+const petBreedSuggestions=document.getElementById("petBreedSuggestions");
+const dogBreedOptions=[
+ ["Airedale Terrier","Airedale"],["Akita","Akita"],["Alaskan Malamute","Malamute"],["American Bulldog","American Bulldog"],["American Pit Bull Terrier","Pit Bull","APBT","Pitbull"],["American Staffordshire Terrier","AmStaff"],["Australian Cattle Dog","Heeler","Blue Heeler","ACD"],["Australian Shepherd","Aussie"],["Basset Hound","Basset"],["Beagle","Beagle"],["Belgian Malinois","Malinois"],["Bernese Mountain Dog","Bernese","Berner"],["Bichon Frise","Bichon"],["Bloodhound","Bloodhound"],["Border Collie","Border Collie"],["Boston Terrier","Boston"],["Boxer","Boxer"],["Boykin Spaniel","Boykin"],["Brittany","Brittany Spaniel"],["Brussels Griffon","Brussels"],["Bull Terrier","Bull Terrier"],["Bulldog","English Bulldog"],["Bullmastiff","Bullmastiff"],["Cane Corso","Corso"],["Cavalier King Charles Spaniel","Cavalier","Cav"],["Chihuahua","Chi"],["Chinese Crested","Chinese Crested"],["Chow Chow","Chow"],["Cocker Spaniel","Cocker"],["Collie","Collie"],["Corgi","Pembroke Welsh Corgi","Cardigan Welsh Corgi"],["Dachshund","Doxie","Dachsie","Weiner Dog"],["Dalmatian","Dal"],["Doberman Pinscher","Doberman","Dobie"],["English Springer Spaniel","Springer"],["French Bulldog","Frenchie","Frenchie"],["German Shepherd Dog","German Shepherd","GSD"],["German Shorthaired Pointer","GSP"],["Golden Retriever","Golden","Goldie"],["Goldendoodle","Golden Doodle"],["Great Dane","Dane"],["Great Pyrenees","Pyr"],["Havanese","Havanese"],["Husky","Siberian Husky"],["Irish Setter","Irish Setter"],["Jack Russell Terrier","Jack Russell","JRT"],["Labrador Retriever","Lab","Labrador"],["Labradoodle","Lab Doodle"],["Maltese","Maltese"],["Mastiff","English Mastiff"],["Miniature Pinscher","Min Pin"],["Miniature Schnauzer","Mini Schnauzer"],["Newfoundland","Newfie"],["Papillon","Pap"],["Pekingese","Peke"],["Pembroke Welsh Corgi","Corgi"],["Pomeranian","Pom"],["Poodle","Standard Poodle","Miniature Poodle","Toy Poodle"],["Pug","Pug"],["Rhodesian Ridgeback","Ridgeback"],["Rottweiler","Rottie","Rott"],["Saint Bernard","St Bernard"],["Samoyed","Sammy"],["Schnauzer","Schnauzer"],["Shetland Sheepdog","Sheltie"],["Shiba Inu","Shiba"],["Shih Tzu","Shih Tzu"],["Staffordshire Bull Terrier","Staffy","Staffie"],["Weimaraner","Weim"],["Welsh Terrier","Welsh Terrier"],["West Highland White Terrier","Westie"],["Whippet","Whippet"],["Yorkshire Terrier","Yorkie","York"]];
+const catBreedOptions=[
+ ["Abyssinian","Aby"],["American Bobtail","Bobtail"],["American Shorthair","American Shorthair"],["American Wirehair","Wirehair"],["Balinese","Balinese"],["Bengal","Bengal"],["Birman","Birman"],["Bombay","Bombay"],["British Shorthair","British Shorthair"],["Burmese","Burmese"],["Chartreux","Chartreux"],["Cornish Rex","Cornish"],["Devon Rex","Devon"],["Domestic Longhair","DLH"],["Domestic Mediumhair","DMH"],["Domestic Shorthair","DSH"],["Egyptian Mau","Mau"],["Exotic Shorthair","Exotic"],["Himalayan","Himalayan"],["Maine Coon","Maine Coon"],["Manx","Manx"],["Norwegian Forest Cat","Norwegian Forest"],["Oriental Shorthair","Oriental"],["Persian","Persian"],["Ragdoll","Ragdoll"],["Russian Blue","Russian Blue"],["Savannah","Savannah"],["Scottish Fold","Scottish Fold"],["Siamese","Siamese"],["Siberian","Siberian"],["Singapura","Singapura"],["Sphynx","Sphinx","Hairless"],["Tonkinese","Tonkinese"],["Turkish Angora","Turkish Angora"],["Turkish Van","Turkish Van"]];
+function renderPetBreedSuggestions(){
+ const source=petTypeSelect.value==="dog"?dogBreedOptions:catBreedOptions;
+ const query=petBreedInput.value.trim().toLowerCase();
+ petBreedSuggestions.replaceChildren();
+ if(!query){petBreedSuggestions.hidden=true;return;}
+ const matches=source.filter(([name,...aliases])=>name.toLowerCase().includes(query)||aliases.some(alias=>alias.toLowerCase().startsWith(query)||alias.toLowerCase().includes(query))).slice(0,8);
+ matches.forEach(([name,...aliases])=>{
+   const option=document.createElement("button");option.type="button";option.className="pet-breed-option";option.role="option";option.textContent=name;
+   option.addEventListener("mousedown",event=>event.preventDefault());
+   option.addEventListener("click",()=>{petBreedInput.value=name;petBreedSuggestions.hidden=true;petBreedInput.dispatchEvent(new Event("input",{bubbles:true}));petBreedInput.focus();});
+   petBreedSuggestions.append(option);
+ });
+ petBreedSuggestions.hidden=matches.length===0;
+}
+petTypeSelect.addEventListener("change",()=>{
+ const selected=petTypeSelect.value;
+ petBreedEntry.hidden=selected==="other"||!selected;
+ petTypeOther.hidden=selected!=="other";
+ petBreedInput.value="";
+ petTypeOther.value="";
+ petBreedSuggestions.hidden=true;
+ if(selected==="other") petTypeOther.focus();
+ else if(selected==="dog"||selected==="cat") petBreedInput.focus();
+ updateSectionConfirmations();
+});
+petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
+petBreedInput.addEventListener("focus",renderPetBreedSuggestions);
+petBreedInput.addEventListener("keydown",event=>{
+ if(event.key==="Escape") petBreedSuggestions.hidden=true;
+ if(event.key==="ArrowDown"&&!petBreedSuggestions.hidden){event.preventDefault();petBreedSuggestions.querySelector("button")?.focus();}
+});
+petBreedSuggestions.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){petBreedSuggestions.hidden=true;petBreedInput.focus();}
+});
+document.addEventListener("click",event=>{
+ if(!petBreedEntry.contains(event.target))petBreedSuggestions.hidden=true;
+});
+
 // Section-level confirmation replaces all individual Patient Information and Family Contact confirms.
 const petInformationFields = {
   name: document.getElementById("cprPatientPetName"),
   type: document.getElementById("petTypeSelect"),
   otherType: document.getElementById("petTypeOther"),
+  breed: document.getElementById("petBreed"),
   gender: document.getElementById("petGenderType"),
   genderStatus: document.getElementById("petGenderStatus"),
   ageType: document.getElementById("petAgeType"),
@@ -1456,7 +1510,7 @@ const familyContactEmailField = document.getElementById("familyContactEmail");
 
 function petInformationComplete() {
   const f=petInformationFields;
-  const typeComplete=f.type.value && (f.type.value!=="other" || f.otherType.value.trim());
+  const typeComplete=f.type.value && (f.type.value==="other" ? f.otherType.value.trim() : !!f.breed.value.trim());
   const ageComplete=f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false;
@@ -1483,9 +1537,6 @@ confirmPetInformation.addEventListener("click",()=>{
   if(petInformationFields.type.value==="other") {
     const otherConfirm=petInformationFields.otherType.nextElementSibling;
     if(otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.click();
-  } else {
-    const typeConfirm=petInformationFields.type.nextElementSibling;
-    if(typeConfirm?.matches("button.pet-age-confirm")) typeConfirm.click();
   }
   confirmPetGender.click();
   if(petInformationFields.ageType.value==="dob") document.getElementById("confirmPetDob").click();
