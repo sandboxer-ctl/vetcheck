@@ -1,4 +1,4 @@
-import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../../_clinical.js";
+import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../_clinical.js";
 
 const CATEGORIES=new Set(["medication","fluid","procedure","diagnostic","nursing","monitoring"]);
 const STATUSES=new Set(["ordered","due","in-progress","completed","held","cancelled"]);
