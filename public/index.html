@@ -266,6 +266,14 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace .pet-color-select:has(option:checked:not([value=""])){color:#43564A}
 #workspace .pet-color-select[hidden]{display:none!important}
 #workspace .pet-color-select option{background:var(--canvas);color:#43564A;font-family:inherit;font-size:12pt}
+
+/* Google Places address autocomplete matches the Family Contact field styling. */
+.address-autocomplete{display:block;width:100%;min-width:0}
+.address-autocomplete[hidden]{display:none!important}
+.address-autocomplete gmp-place-autocomplete{display:block;width:100%;height:48px;min-height:48px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#43564A;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;box-sizing:border-box;--gmp-mat-color-on-surface:#43564A;--gmp-mat-color-on-surface-variant:#9AA69C;--gmp-mat-color-surface:var(--canvas);--gmp-mat-color-outline:#DCE6DE}
+.address-autocomplete gmp-place-autocomplete::part(input){min-height:46px;height:46px;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:#43564A;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;box-sizing:border-box;outline-offset:2px}
+.address-autocomplete gmp-place-autocomplete::part(focus-ring){border-radius:10px}
+.address-autocomplete gmp-place-autocomplete[disabled]{opacity:.7}
 </style>
 </head>
 <body>
@@ -356,7 +364,7 @@ details[open]>summary .chevron::before{content:"−"}
               <input class="text-input" type="text" id="familyContactPronounsOther" placeholder="enter pronouns" aria-label="Enter pronouns" hidden>
               <input class="text-input" type="tel" id="familyContactPhone" placeholder="phone" aria-label="Phone">
               <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
-              <input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address">
+              <div class="address-autocomplete" id="familyContactAddressControl"><input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address" autocomplete="street-address"></div>
               <button type="button" id="confirmFamilyContact" class="section-final-confirm" hidden>confirm</button>
               <div id="familyContactPetDetails" hidden>
                 <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
@@ -558,6 +566,7 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
  
 
+<script src="/google-maps-config.js"></script>
 <script>
 let pageScrollLocked = false;
 let savedPageScrollY = 0;
@@ -1822,6 +1831,48 @@ const confirmPetInformation = document.getElementById("confirmPetInformation");
 const confirmFamilyContact = document.getElementById("confirmFamilyContact");
 const familyContactFields = ["familyContactName","familyContactLastName","familyContactPhone","familyContactAddress"].map(id=>document.getElementById(id));
 const familyContactEmailField = document.getElementById("familyContactEmail");
+const familyContactAddress = document.getElementById("familyContactAddress");
+let familyContactAddressAutocomplete = null;
+async function initializeFamilyContactAddressAutocomplete() {
+  const apiKey = window.FETCHVET_GOOGLE_MAPS_API_KEY;
+  if (!apiKey || apiKey === "YOUR_GOOGLE_MAPS_DEMO_KEY") return;
+  try {
+    const mapsScript = document.createElement("script");
+    mapsScript.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(apiKey) + "&v=weekly&loading=async";
+    mapsScript.async = true;
+    mapsScript.defer = true;
+    await new Promise((resolve, reject) => {
+      mapsScript.onload = resolve;
+      mapsScript.onerror = () => reject(new Error("Google Maps JavaScript API could not be loaded."));
+      document.head.appendChild(mapsScript);
+    });
+    const { PlaceAutocompleteElement } = await google.maps.importLibrary("places");
+    const autocomplete = new PlaceAutocompleteElement();
+    autocomplete.placeholder = "mailing address";
+    autocomplete.includedRegionCodes = ["us"];
+    autocomplete.includedPrimaryTypes = ["street_address", "premise", "subpremise"];
+    autocomplete.noInputIcon = true;
+    autocomplete.noClearButton = true;
+    autocomplete.value = familyContactAddress.value;
+    autocomplete.addEventListener("gmp-select", async ({ placePrediction }) => {
+      try {
+        const place = placePrediction.toPlace();
+        await place.fetchFields({ fields: ["formattedAddress"] });
+        familyContactAddress.value = place.formattedAddress || placePrediction.text.toString();
+        familyContactAddress.dispatchEvent(new Event("input", { bubbles: true }));
+        familyContactAddress.dispatchEvent(new Event("change", { bubbles: true }));
+      } catch (error) {
+        console.warn("Could not retrieve the selected mailing address.", error);
+      }
+    });
+    document.getElementById("familyContactAddressControl").appendChild(autocomplete);
+    familyContactAddress.hidden = true;
+    familyContactAddressAutocomplete = autocomplete;
+  } catch (error) {
+    console.warn("Google address autocomplete is unavailable; standard address entry remains enabled.", error);
+  }
+}
+void initializeFamilyContactAddressAutocomplete();
 const familyContactPronouns = document.getElementById("familyContactPronouns");
 const familyContactPronounsOther = document.getElementById("familyContactPronounsOther");
 familyContactPronouns.addEventListener("change",()=>{
@@ -1898,6 +1949,7 @@ confirmFamilyContact.addEventListener("click",()=>{
   });
   familyContactEmailField.readOnly=true;
   familyContactEmailField.style.color="#43516A";
+  if(familyContactAddressAutocomplete) familyContactAddressAutocomplete.disabled=true;
    familyContactPronouns.disabled=true;
    familyContactPronouns.style.color="#43516A";
    familyContactPronounsOther.readOnly=true;
@@ -1917,6 +1969,7 @@ patientInfoCompleteEdit.addEventListener("click",()=>{
   familyContactFields.forEach(field=>{field.readOnly=false;field.style.color="";});
   familyContactEmailField.readOnly=false;
   familyContactEmailField.style.color="";
+  if(familyContactAddressAutocomplete) familyContactAddressAutocomplete.disabled=false;
    familyContactPronouns.disabled=false;
    familyContactPronouns.style.color="";
    familyContactPronounsOther.readOnly=false;
