@@ -139,6 +139,18 @@ jobs:
             echo "Expected the preview-only test route to reject an incorrect clinic name with 403; received ${TEST_BYPASS_STATUS}."
             exit 1
           fi
+          TEST_BYPASS_OK_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-test-bypass-ok.json --cookie-jar /tmp/fetchvet-test-cookies.txt --write-out '%{http_code}' --request POST "${BASE}/api/auth/test-bypass" --header "Origin: ${BASE}" --header "Content-Type: application/json" --data '{"clinicName":"091811"}')"
+          if [ "${TEST_BYPASS_OK_STATUS}" != "200" ]; then
+            cat /tmp/fetchvet-test-bypass-ok.json
+            echo "Expected clinic name 091811 to create a preview-only test session; received ${TEST_BYPASS_OK_STATUS}."
+            exit 1
+          fi
+          WHITEBOARD_AUTH_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-whiteboard-auth.json --write-out '%{http_code}' --cookie /tmp/fetchvet-test-cookies.txt "${BASE}/api/whiteboard/checkins")"
+          if [ "${WHITEBOARD_AUTH_STATUS}" != "200" ]; then
+            cat /tmp/fetchvet-whiteboard-auth.json
+            echo "Expected the preview test session to open the staff whiteboard; received ${WHITEBOARD_AUTH_STATUS}."
+            exit 1
+          fi
           GET_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-get.json --write-out '%{http_code}' "${BASE}/api/whiteboard/checkins")"
           case "${GET_STATUS}" in
             401|403|302|503) ;;
