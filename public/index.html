@@ -28,25 +28,25 @@
   </nav>
 </header>
 <main>
-  <section class="login-wrap" id="loginScreen" hidden aria-labelledby="loginTitle">
+  <section class="login-wrap" id="loginScreen" aria-labelledby="loginTitle">
     <form class="login-card" id="loginForm">
       <p class="eyebrow">WELCOME TO FETCHVET</p>
       <h1 id="loginTitle">Login</h1>
       <p class="login-copy">Sign in to continue.</p>
       <div class="login-field">
-        <label class="field-label" for="email">Email address</label>
-        <input class="text-input" id="email" type="email" autocomplete="username" placeholder="you@example.com">
+        <label class="field-label" for="email">Username</label>
+        <input class="text-input" id="email" type="text" autocomplete="username" placeholder="clinic username" required>
       </div>
       <div class="login-field">
         <label class="field-label" for="password">Password</label>
-        <input class="text-input" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+        <input class="text-input" id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
       </div>
       <button class="primary-btn" type="submit">Continue</button>
       <p class="login-foot">fetchvet</p>
     </form>
   </section>
 
-  <section class="workspace" id="workspace" aria-labelledby="workspaceTitle">
+  <section class="workspace" id="workspace" aria-labelledby="workspaceTitle" hidden>
       <h1 id="workspaceTitle" class="sr-only">FetchVet workspace</h1>
     <div class="workspace-list">
       <details class="module" id="admitpet">
