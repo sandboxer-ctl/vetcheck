@@ -1313,6 +1313,10 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
     return field.value.trim();
   }
   function revealNext() {
+    if (next.dataset.dismissed === "true") {
+      next.hidden = true;
+      return;
+    }
     if (field.id === "familyContactPronouns" && field.value === "other") {
       next.hidden = true;
       return;
@@ -1351,10 +1355,21 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
   }
 
   field.addEventListener("focus", revealNext);
-  field.addEventListener("click", revealNext);
-  field.addEventListener("input", revealNext);
-  field.addEventListener("change", revealNext);
+  field.addEventListener("click", () => {
+    next.dataset.dismissed = "false";
+    revealNext();
+  });
+  const resetDismissalOnEdit = () => {
+    next.dataset.dismissed = "false";
+    revealNext();
+  };
+  field.addEventListener("input", resetDismissalOnEdit);
+  field.addEventListener("change", resetDismissalOnEdit);
+  // Mark the control dismissed before the field blurs on touch/mouse,
+  // preventing blur handlers from immediately bringing it back.
+  next.addEventListener("pointerdown", () => { next.dataset.dismissed = "true"; });
   next.addEventListener("click", () => {
+    next.dataset.dismissed = "true";
     if (!currentValue() && !allowEmpty) {
       if (field.matches("input, textarea")) field.focus();
       return;
@@ -1762,7 +1777,7 @@ function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  petBreedInput.dataset.breedChosen="true";
  const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
- if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
+ if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=breedNext.dataset.dismissed==="true";
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
    petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
