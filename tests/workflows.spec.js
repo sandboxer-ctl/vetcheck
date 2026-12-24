@@ -20,17 +20,17 @@ test("serves the workspace and its extracted assets", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("dog unknown breed reveals the dog-size follow-up", async ({ page }) => {
+test("dog unsure breed reveals the dog-size follow-up", async ({ page }) => {
   await openPetInformation(page);
   await page.locator('[data-pet-type="dog"]').click();
   await expect(page.locator("#petBreedTrigger")).toBeVisible();
   await page.locator("#petBreedTrigger").click();
-  await page.locator('[data-breed-choice="unknown"]').click();
+  await page.locator('[data-breed-choice="unsure"]').click();
   await expect(page.locator("#petDogSizeMenu")).toBeVisible();
   await expect(page.locator("#petCatCoatMenu")).toBeHidden();
 });
 
-test("cat unknown breed reveals the haircoat follow-up", async ({ page }) => {
+test("cat unsure breed reveals the haircoat follow-up", async ({ page }) => {
   await openPetInformation(page);
   await page.locator('[data-pet-type="cat"]').click();
   await page.locator("#petBreedTrigger").click();
