@@ -237,6 +237,7 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petGenderStatus option[value=""]{color:#9AA69C}
 /* Gender entry follows the same field rhythm as the other patient details. */
 #petGenderEntry{display:grid;gap:10px}
+.pet-gender-question{display:block;margin:0 0 -3px;color:#48566C;font-size:12px;font-weight:600;line-height:1.35}
 #petGenderEntry[hidden],#petGenderStatus[hidden],#confirmPetGender[hidden],#petGenderSummary[hidden]{display:none!important}
 /* Confirmed patient check-in summaries. Confirm buttons reuse the age confirm style. */
 .patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#43564A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
@@ -359,6 +360,7 @@ details[open]>summary .chevron::before{content:"−"}
                   <option value="male">male</option>
                   <option value="female">female</option>
                 </select>
+                <label class="pet-gender-question" id="petGenderStatusQuestion" for="petGenderStatus" hidden></label>
                 <select class="text-input" id="petGenderStatus" aria-label="Reproductive status" hidden>
                   <option value="" selected>choose one</option>
                 </select>
@@ -1474,18 +1476,21 @@ const confirmPetGender = document.getElementById("confirmPetGender");
   menu.addEventListener("change", () => autoOpenNextTypeMenu(menu));
 });
 const petGenderSummary = document.getElementById("petGenderSummary");
-petGenderType.addEventListener("change", () => {
+const petGenderStatusQuestion = document.getElementById("petGenderStatusQuestion");
+function populatePetGenderStatus() {
+  const gender = petGenderType.value;
+  const question = gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?" : "";
+  petGenderStatusQuestion.textContent = question;
+  petGenderStatusQuestion.hidden = !question;
+  petGenderStatus.setAttribute("aria-label", question || "Reproductive status");
   petGenderStatus.replaceChildren(new Option("choose one", ""));
-  const choices = petGenderType.value === "male"
-    ? [["neutered","neutered"],["intact","intact"],["unknown","unknown"]]
-    : petGenderType.value === "female"
-      ? [["spayed","spayed"],["intact","intact"],["unknown","unknown"]]
-      : [];
-  choices.forEach(([value,label]) => petGenderStatus.add(new Option(label,value)));
-  petGenderStatus.hidden = !choices.length;
+  if (gender) ["yes","no","unknown"].forEach(value => petGenderStatus.add(new Option(value,value)));
+  petGenderStatus.hidden = !gender;
   confirmPetGender.hidden = true;
-  if (choices.length) {
-    // After male/female is chosen, move directly into the reproductive-status menu.
+}
+petGenderType.addEventListener("change", () => {
+  populatePetGenderStatus();
+  if (petGenderType.value) {
     petGenderStatus.scrollIntoView({block:"nearest",behavior:"smooth"});
     petGenderStatus.focus();
   }
@@ -1493,14 +1498,25 @@ petGenderType.addEventListener("change", () => {
 petGenderStatus.addEventListener("click", () => {
   if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
 });
+petGenderStatus.addEventListener("change", () => {
+  confirmPetGender.hidden = !petGenderStatus.value;
+});
 confirmPetGender.addEventListener("click", () => {
-  if (!petGenderType.value || !petGenderStatus.value) {
+  const gender = petGenderType.value;
+  const status = petGenderStatus.value;
+  if (!gender || !status) {
     petGenderStatus.focus();
     return;
   }
-  petGenderSummary.textContent = petGenderType.value + ", " + petGenderStatus.value;
+  const summary = gender === "female"
+    ? (status === "yes" ? "spayed female" : status === "no" ? "intact female" : "female")
+    : (status === "yes" ? "neutered male" : status === "no" ? "intact male" : "male");
+  petGenderSummary.dataset.gender = gender;
+  petGenderSummary.dataset.status = status;
+  petGenderSummary.textContent = summary;
   petGenderType.hidden = true;
   petGenderStatus.hidden = true;
+  petGenderStatusQuestion.hidden = true;
   confirmPetGender.hidden = true;
   petGenderSummary.hidden = false;
   const nextSection = document.getElementById("familyContactSection");
@@ -1512,14 +1528,12 @@ confirmPetGender.addEventListener("click", () => {
   }
 });
 petGenderSummary.addEventListener("click", () => {
-  const [gender,status] = petGenderSummary.textContent.split(", ");
-  petGenderType.value = gender;
+  petGenderType.value = petGenderSummary.dataset.gender || "";
   petGenderType.hidden = false;
-  petGenderStatus.replaceChildren(new Option("choose one",""));
-  const values = gender === "male" ? ["neutered","intact","unknown"] : ["spayed","intact","unknown"];
-  values.forEach(value => petGenderStatus.add(new Option(value,value)));
-  petGenderStatus.value = status;
+  populatePetGenderStatus();
+  petGenderStatus.value = petGenderSummary.dataset.status || "";
   petGenderStatus.hidden = false;
+  petGenderStatusQuestion.hidden = false;
   petGenderSummary.hidden = true;
   confirmPetGender.hidden = true;
 });
