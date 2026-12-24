@@ -273,3 +273,5 @@ details[open]>summary .chevron::before{content:"−"}
 .intake-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 #checkInSubmissionStatus{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
 #checkInReviewConfirm:disabled{opacity:.65;cursor:wait}
+
+.client-submission-success{margin:10px 0 0;padding:12px 14px;border:1px solid var(--field-border);border-radius:10px;background:var(--sage);color:var(--forest-dark);font-size:12px;line-height:1.45}
