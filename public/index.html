@@ -195,8 +195,8 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                <option value="info">what is CPR</option>
                 <option value="">what is CPR</option>
+                <option value="info">what is CPR</option>
                 <option value="yes">yes, I want CPR</option>
                 <option value="no">no, I do not want CPR</option>
                 <option value="unsure">unsure</option>
@@ -489,12 +489,6 @@ const cprConsentStorageKey = "fetchvet.cprConsent.v1";
 function openCprStatusMessage() {
   cprStatusMessage.hidden = false;
 }
-cprStatusSelect.addEventListener("pointerdown",event => {
-  if(cprStatusSelect.value === "info") {
-    event.preventDefault();
-    openCprStatusMessage();
-  }
-});
 cprStatusSelect.addEventListener("change",() => {
   if(cprStatusSelect.value === "info") openCprStatusMessage();
 });
