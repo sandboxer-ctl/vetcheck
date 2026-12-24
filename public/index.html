@@ -402,9 +402,6 @@ consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
 consentNo.addEventListener("click",()=>saveCommunicationConsent(false));
 consentModal.addEventListener("click",event=>{if(event.target===consentModal)saveCommunicationConsent(false);});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!consentModal.hidden)saveCommunicationConsent(false);});
-const adminClinicLocation = document.getElementById("adminClinicLocation");
-const adminAreaCode = document.getElementById("adminAreaCode");
-const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
 try {
   const savedAdminSettings = JSON.parse(window.localStorage.getItem(adminSettingsKey) || "{}");
   if (savedAdminSettings && typeof savedAdminSettings === "object") {
