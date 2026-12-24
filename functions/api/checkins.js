@@ -1,0 +1,115 @@
+const JSON_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff"
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+}
+
+function clean(value, max = 250) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+async function sha256(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function validEmail(value) {
+  return !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function validPhone(value) {
+  return !value || /^[0-9+().\-\s]{7,24}$/.test(value);
+}
+
+export async function onRequestGet({ request, env }) {
+  if (!env.FETCHVET_DB) return json({ error: "Database binding is not configured." }, 503);
+  const url = new URL(request.url);
+  const limit = Math.min(100, Math.max(1, Number.parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+  try {
+    const result = await env.FETCHVET_DB.prepare(
+      "SELECT id, pet_name, pet_type, submitted_at, status FROM checkins ORDER BY submitted_at DESC LIMIT ?"
+    ).bind(limit).all();
+    return json({ checkins: result.results || [] });
+  } catch {
+    return json({ error: "Unable to load the whiteboard." }, 500);
+  }
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.FETCHVET_DB) return json({ error: "Online check-in is not configured yet." }, 503);
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
+    return json({ error: "A JSON request is required." }, 415);
+  }
+  const origin = request.headers.get("origin");
+  if (!origin || origin !== new URL(request.url).origin) return json({ error: "Request origin is not allowed." }, 403);
+
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > 12000) return json({ error: "Check-in is too large." }, 413);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Check-in details could not be read." }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid check-in." }, 400);
+  if (clean(body.website, 200)) return json({ error: "Invalid check-in." }, 400);
+
+  const petName = clean(body.petName, 100);
+  const petType = clean(body.petType, 80);
+  const familyFirstName = clean(body.familyFirstName, 100);
+  const familyLastName = clean(body.familyLastName, 100);
+  const familyPhone = clean(body.familyPhone, 30);
+  const familyEmail = clean(body.familyEmail, 254);
+  const mailingAddress = clean(body.mailingAddress, 300);
+  const contactMethod = clean(body.contactMethod, 20);
+  const contactValue = clean(body.contactValue, 254);
+  const cprStatus = clean(body.cprStatus, 20);
+  const cprRecord = body.cprRecord && typeof body.cprRecord === "object" ? body.cprRecord : null;
+  const communicationConsent = body.communicationConsent && typeof body.communicationConsent === "object" ? body.communicationConsent : null;
+
+  if (!petName || !petType || !familyFirstName || !familyLastName) return json({ error: "Pet and family contact details are required." }, 400);
+  if (!["phone", "email", "in-person"].includes(contactMethod)) return json({ error: "Choose a valid check-in contact method." }, 400);
+  if (contactMethod !== "in-person" && !contactValue) return json({ error: "Contact information is required." }, 400);
+  if (contactMethod === "phone" && !validPhone(contactValue)) return json({ error: "Enter a valid phone number." }, 400);
+  if (contactMethod === "email" && !validEmail(contactValue)) return json({ error: "Enter a valid email address." }, 400);
+  if (!validPhone(familyPhone) || !validEmail(familyEmail)) return json({ error: "Family contact information is invalid." }, 400);
+  if (!["yes", "no", "unsure"].includes(cprStatus) || !cprRecord) return json({ error: "A confirmed CPR decision is required." }, 400);
+
+  const remoteAddress = request.headers.get("cf-connecting-ip") || "unknown";
+  const salt = env.INTAKE_RATE_LIMIT_SALT;
+  if (!salt) return json({ error: "Online check-in security is not configured." }, 503);
+  const ipHash = await sha256(salt + ":" + remoteAddress);
+  const now = Date.now();
+  const cutoff = now - 15 * 60 * 1000;
+  try {
+    const rate = await env.FETCHVET_DB.prepare(
+      "INSERT INTO intake_rate_limits (ip_hash, window_started_at, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash) DO UPDATE SET window_started_at = CASE WHEN window_started_at <= ? THEN ? ELSE window_started_at END, request_count = CASE WHEN window_started_at <= ? THEN 1 ELSE request_count + 1 END RETURNING request_count"
+    ).bind(ipHash, now, cutoff, now, cutoff).first();
+    if (!rate || rate.request_count > 5) return json({ error: "Too many check-in attempts. Please wait a few minutes or ask the front desk for help." }, 429);
+
+    const id = crypto.randomUUID();
+    const submittedAt = new Date(now).toISOString();
+    const cprJson = JSON.stringify(cprRecord);
+    const consentJson = JSON.stringify(communicationConsent);
+    const insert = env.FETCHVET_DB.prepare(
+      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(
+      id, petName, petType, clean(body.breed, 120), clean(body.ageText, 100),
+      familyFirstName, familyLastName, familyPhone, familyEmail, mailingAddress,
+      contactMethod, contactValue, cprStatus, cprJson, consentJson, submittedAt
+    );
+    const event = env.FETCHVET_DB.prepare(
+      "INSERT INTO checkin_events (id, checkin_id, event_type, event_at, actor_type, payload_json) VALUES (?, ?, 'checkin_submitted', ?, 'client', ?)"
+    ).bind(crypto.randomUUID(), id, submittedAt, JSON.stringify({ contactMethod, cprStatus }));
+    await env.FETCHVET_DB.batch([insert, event]);
+    return json({ id, submittedAt, status: "checked-in" }, 201);
+  } catch {
+    return json({ error: "Check-in could not be saved. Please ask the front desk for help." }, 500);
+  }
+}
