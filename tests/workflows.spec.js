@@ -1,9 +1,11 @@
 const { test, expect } = require("@playwright/test");
 
 async function signIn(page) {
+  await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
   await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:false})}));
   await page.route("**/api/auth/login", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"test-admin",role:"admin"}})}));
   await page.goto("/");
+  await expect(page.locator("#loginForm")).toBeVisible();
   await page.locator("#email").fill("test-admin");
   await page.locator("#password").fill("test-password-123");
   await page.locator("#loginForm button[type=submit]").click();
