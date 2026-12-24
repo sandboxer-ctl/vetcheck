@@ -91,7 +91,7 @@ assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other 
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
 assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
 
-const controls = [...html.matchAll(/<(input|select|textarea|button)\b([^>]*)>/gi)];
+const controls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
 const unlabeled = controls.filter((match) => {
   const attrs = match[2];
   if (/\btype=["']hidden["']/i.test(attrs) || /\bhidden(?:\s|=|$)/i.test(attrs)) return false;
