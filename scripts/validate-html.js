@@ -75,7 +75,7 @@ const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert(duplicateIds.length === 0, "Duplicate HTML IDs: " + duplicateIds.join(", "));
 const idSet = new Set(ids);
-const dynamicIds = new Set(["petBreedNext","setupClinicName","setupClinicEmail","setupUsername","setupPassword"]);
+const dynamicIds = new Set(["petBreedNext","setupCode","setupClinicName","setupClinicEmail","setupUsername","setupPassword"]);
 const missingElementRefs = [...new Set(
   [...appJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)]
     .map((match) => match[1])
