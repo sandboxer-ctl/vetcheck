@@ -280,3 +280,8 @@ details[open]>summary .chevron::before{content:"−"}
 .login-wrap{position:fixed;inset:0;z-index:4000;min-height:100dvh;display:grid;place-items:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));background:rgba(20,32,50,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .admin-access-close{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:20px;z-index:4001;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--forest);font-size:26px;line-height:1}
 .login-card{max-height:calc(100dvh - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto}
+
+.clinic-information{gap:12px}
+.clinic-info-row{display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.clinic-info-row span{font-size:11px;color:var(--muted,#6b7280);text-transform:lowercase}
+.clinic-info-row strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
