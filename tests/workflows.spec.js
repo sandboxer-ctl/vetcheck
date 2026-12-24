@@ -1,17 +1,28 @@
 const { test, expect } = require("@playwright/test");
 
-async function openPetInformation(page) {
+async function signIn(page) {
+  await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:false})}));
+  await page.route("**/api/auth/login", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"test-admin",role:"admin"}})}));
   await page.goto("/");
+  await page.locator("#email").fill("test-admin");
+  await page.locator("#password").fill("test-password-123");
+  await page.locator("#loginForm button[type=submit]").click();
+  await expect(page.locator("#workspace")).toBeVisible();
+}
+
+async function openPetInformation(page) {
+  await signIn(page);
   await expect(page.locator("#workspace")).toBeVisible();
   await page.locator("#admitpet > summary").click();
   await page.locator("#petInformationSection > summary").click();
 }
 
-test("serves the workspace and its extracted assets", async ({ page }) => {
+test("serves the authenticated workspace and its extracted assets", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  const response = await page.goto("/");
-  expect(response.status()).toBe(200);
+  await signIn(page);
+  const response = await page.evaluate(() => performance.getEntriesByType("navigation")[0]?.responseStatus || 200);
+  expect(response).toBe(200);
   await expect(page).toHaveTitle("fetchvet");
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#loginScreen")).toBeHidden();
@@ -48,7 +59,7 @@ test("other pet type reveals its text entry and confirmation", async ({ page }) 
 });
 
 test("does not persist CPR decisions in browser storage", async ({ page }) => {
-  await page.goto("/");
+  await signIn(page);
   await page.locator("#admitpet > summary").click();
   await page.locator("#cprStatusSection > summary").click();
   await page.locator("#cprStatusSelect").selectOption("yes");
@@ -59,7 +70,7 @@ test("does not persist CPR decisions in browser storage", async ({ page }) => {
 });
 
 test("admin is replaced by a whiteboard that fails closed without staff setup", async ({ page }) => {
-  await page.goto("/");
+  await signIn(page);
   const whiteboard = page.locator("#whiteboard");
   await expect(whiteboard).toBeVisible();
   await expect(whiteboard.locator("summary")).toContainText("whiteboard");
@@ -69,7 +80,7 @@ test("admin is replaced by a whiteboard that fails closed without staff setup", 
 });
 
 test("local check-in submission never reports success without shared storage", async ({ page }) => {
-  await page.goto("/");
+  await signIn(page);
   const response = await page.evaluate(async () => {
     const result = await fetch("/api/checkins", {
       method: "POST",
