@@ -91,7 +91,7 @@ assert(appJs.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') 
 assert(appJs.includes('["unsure"].includes(petBreedInput.value.trim().toLowerCase())'), "Unsure dog/cat breed choice must route to Size or Haircoat follow-up.");
 assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
-assert(html.includes('id="whiteboard"') && html.includes("whiteboard-patient"), "The staff whiteboard must replace the admin panel.");
+assert(html.includes('id="whiteboard"') && html.includes('id="whiteboardList"') && appJs.includes('className = "whiteboard-patient"'), "The staff whiteboard must replace the admin panel.");
 assert(appJs.includes('fetch("/api/checkins?limit=75"') && appJs.includes('fetch("/api/checkins",'), "Client submission and staff whiteboard API calls are required.");
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "checkins.js")), "D1 check-in API is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "_middleware.js")), "Staff API access middleware is missing.");
