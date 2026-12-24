@@ -7,6 +7,9 @@ on:
     paths:
       - "public/**"
       - "scripts/**"
+      - "tests/**"
+      - "playwright.config.js"
+      - "README.md"
       - "package.json"
       - "package-lock.json"
       - "wrangler.jsonc"
@@ -33,8 +36,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install project dependencies
+        run: npm install
+
       - name: Validate FetchVet source
         run: npm test
+
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run cross-browser workflow tests
+        run: npm run test:e2e
 
       - name: Install Wrangler
         run: npm install --global wrangler
