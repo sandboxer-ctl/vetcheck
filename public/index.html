@@ -147,7 +147,7 @@ details[open]>summary .chevron::before{content:"−"}
 #checkInReview{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);pointer-events:none}#checkInReview[hidden]{display:none!important}#checkInReviewCard{pointer-events:auto;width:min(100%,430px);max-height:min(82vh,720px);max-height:min(82dvh,720px);overflow-y:auto;overscroll-behavior:contain;padding:22px;border:1px solid var(--forest-dark);border-radius:14px;background:var(--canvas);box-shadow:0 12px 34px rgba(35,72,58,.28);color:var(--ink)}#checkInReviewTitle{margin:0 0 16px;color:var(--forest);font-size:18px;font-weight:650}#checkInReviewRows{display:grid;gap:10px;margin:0 0 20px}#checkInReviewRows .review-row{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:1px solid #DCE6DE;font-size:14px}#checkInReviewRows dt{color:#64748B}#checkInReviewRows dd{margin:0;text-align:right;overflow-wrap:anywhere;color:var(--ink);font-weight:550}#checkInReviewActions{display:flex;gap:10px}#checkInReviewActions button{flex:1;min-height:44px;padding:10px;border:1px solid var(--forest);border-radius:9px;font-size:14px}#checkInReviewEdit{background:transparent;color:var(--forest)}#checkInReviewConfirm{background:var(--forest);color:#fff}
 .pet-age-entry{width:100%}.pet-age-entry .text-input{width:100%}.pet-dob-combined{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);box-sizing:border-box}.pet-dob-combined:focus-within{border-color:#7C9B84;box-shadow:0 0 0 3px rgba(79,115,95,.12)}.pet-dob-combined #petApproxAge{color:#9AA69C;flex:1 1 0;min-width:0;width:100%;min-height:46px;padding:12px 0;border:0;border-radius:0;background:transparent;outline:none;box-shadow:none}.pet-dob-combined #petApproxAge:focus{border:0;box-shadow:none}.pet-dob-combined #petCalculatedAge{flex:0 0 auto;white-space:nowrap;color:#43564A}.pet-estimate-combined{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);box-sizing:border-box}.pet-estimate-combined:focus-within{border-color:#7C9B84;box-shadow:0 0 0 3px rgba(79,115,95,.12)}.pet-estimate-combined #petEstimatedAge{color:#9AA69C;flex:1 1 0;min-width:0;width:100%;min-height:46px;padding:12px 0;border:0;border-radius:0;background:transparent;outline:none;box-shadow:none}.pet-estimate-combined #petEstimatedAge:focus{border:0;box-shadow:none}.pet-estimate-combined #petConfirmedEstimate{flex:0 0 auto;white-space:nowrap;color:#43564A}.pet-age-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:var(--field-height);padding:12px 14px;border:1px solid var(--field-border);border-radius:var(--field-radius);background-color:var(--canvas);color:var(--field-value);font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;text-align:left;cursor:pointer}.pet-age-summary-label{flex:1 1 auto;min-width:0}.pet-age-summary-value{flex:0 0 auto;margin-left:auto;color:#43564A;text-align:right;white-space:nowrap}#petAgeType{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background-color:var(--canvas);background-image:none;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}#petAgeType option{background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400}
 
-.pet-age-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}.pet-age-calculated{margin:8px 0 0;color:var(--muted);font-size:12pt;line-height:1.35}.pet-age-calculated:empty{display:none}
+.pet-age-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}.pet-age-confirm[hidden]{display:none!important}.pet-age-calculated{margin:8px 0 0;color:var(--muted);font-size:12pt;line-height:1.35}.pet-age-calculated:empty{display:none}
 #petCalculatedAge,#petConfirmedEstimate{color:#9AA69C}
 
 /* Completed data-entry fields use the same dark text as patient information; placeholders stay light. */
@@ -1313,10 +1313,6 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
     return field.value.trim();
   }
   function revealNext() {
-    if (next.dataset.dismissed === "true") {
-      next.hidden = true;
-      return;
-    }
     if (field.id === "familyContactPronouns" && field.value === "other") {
       next.hidden = true;
       return;
@@ -1355,21 +1351,17 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
   }
 
   field.addEventListener("focus", revealNext);
-  field.addEventListener("click", () => {
-    next.dataset.dismissed = "false";
-    revealNext();
+  field.addEventListener("click", revealNext);
+  field.addEventListener("input", revealNext);
+  field.addEventListener("change", revealNext);
+  field.addEventListener("blur", () => {
+    // Keep the button available through the click that caused this blur.
+    if (next.dataset.nextPress !== "true") next.hidden = true;
   });
-  const resetDismissalOnEdit = () => {
-    next.dataset.dismissed = "false";
-    revealNext();
-  };
-  field.addEventListener("input", resetDismissalOnEdit);
-  field.addEventListener("change", resetDismissalOnEdit);
-  // Mark the control dismissed before the field blurs on touch/mouse,
-  // preventing blur handlers from immediately bringing it back.
-  next.addEventListener("pointerdown", () => { next.dataset.dismissed = "true"; });
+  next.addEventListener("pointerdown", () => { next.dataset.nextPress = "true"; });
   next.addEventListener("click", () => {
-    next.dataset.dismissed = "true";
+    next.hidden = true;
+    next.dataset.nextPress = "false";
     if (!currentValue() && !allowEmpty) {
       if (field.matches("input, textarea")) field.focus();
       return;
@@ -1777,7 +1769,7 @@ function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  petBreedInput.dataset.breedChosen="true";
  const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
- if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=breedNext.dataset.dismissed==="true";
+ if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
    petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
