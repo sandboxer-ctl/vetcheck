@@ -1454,6 +1454,9 @@ async function submitClientCheckIn() {
     if (!response.ok) throw new Error(result.error || "Check-in could not be submitted.");
     clientIntakeSubmitted = true;
     status.textContent = "check-in submitted. your care team has received it.";
+    const successMessage = document.getElementById("clientSubmissionSuccess");
+    successMessage.textContent = "check-in submitted. your care team has received it.";
+    successMessage.hidden = false;
     checkInReviewConfirm.textContent = "submitted";
     checkInReview.hidden = true;
   } catch (error) {
