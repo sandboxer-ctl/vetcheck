@@ -1717,7 +1717,7 @@ petDogSize.addEventListener("change",()=>{
  }
  updateSectionConfirmations();
 });
-petColorsInput.addEventListener("change",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
+petColorsInput.addEventListener("change",()=>{if(petColorsInput.value.trim()){petBreedEntry.hidden=true;petBreedChoice.hidden=true;petBreedSuggestions.hidden=true;}updateSectionConfirmations();});
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
 petBreedInput.addEventListener("keydown",event=>{
