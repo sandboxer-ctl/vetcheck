@@ -1700,6 +1700,21 @@ petTypeSelect.addEventListener("change",()=>{
  else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
  updateSectionConfirmations();
 });
+// Restore dog, cat, and other as the visible choices when the breed-labelled type field is reopened.
+function restorePetTypeOptionLabels(){
+ Array.from(petTypeSelect.options).forEach(option=>{
+  if(option.value) option.textContent=option.value;
+ });
+}
+petTypeSelect.addEventListener("pointerdown",restorePetTypeOptionLabels);
+petTypeSelect.addEventListener("focus",restorePetTypeOptionLabels);
+petTypeSelect.addEventListener("blur",()=>{
+ const breed=petBreedInput.value.trim();
+ const selected=petTypeSelect.value;
+ if((selected==="dog"||selected==="cat") && breed && petTypeSelect.selectedIndex>=0){
+  petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
+ }
+});
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
 document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
  const size=document.getElementById("petDogSizeMenu").value;
