@@ -197,7 +197,7 @@ details[open]>summary .chevron::before{content:"−"}
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
                 <option value="">yes or no</option>
                 <option value="yes">yes, I want CPR</option>
-                <option value="no">no, make my pet DNR</option>
+                <option value="no">no, I do not want CPR</option>
                 <option value="unsure">unsure</option>
               </select>
             </div>
@@ -504,6 +504,7 @@ function openCprConsentMessage() {
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
 cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, I do not want CPR";
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
@@ -517,6 +518,7 @@ cprStatusSelect.addEventListener("change",() => {
 });
 document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
   cprUnsureMessage.hidden = true;
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet a DNR";
 });
 cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
