@@ -160,7 +160,7 @@ const cprStatusSelect = document.getElementById("cprStatusSelect");
 const adminClinicLocation = document.getElementById("adminClinicLocation");
 const adminAreaCode = document.getElementById("adminAreaCode");
 const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
-const consentStorageKey = "fetchvet.communicationConsent.v1";
+const communicationConsentRecords = [];
 const consentModal = document.getElementById("communicationConsentModal");
 const consentQuestion = document.getElementById("communicationConsentQuestion");
 const consentYes = document.getElementById("communicationConsentYes");
@@ -254,11 +254,7 @@ function saveCommunicationConsent(consented, declinedToInPerson = false) {
     recordedAt:new Date().toISOString(),
     method:"contact-field consent prompt"
   };
-  let records = [];
-  try { records = JSON.parse(window.localStorage.getItem(consentStorageKey) || "[]"); } catch (_) {}
-  if (!Array.isArray(records)) records = [];
-  records.push(record);
-  try { window.localStorage.setItem(consentStorageKey,JSON.stringify(records)); } catch (_) {}
+  communicationConsentRecords.push(record);
   consentModal.hidden = true;
   activeConsentDetails = null;
   openCheckInReview();
@@ -268,7 +264,7 @@ document.getElementById("paperCheckInDismiss").addEventListener("click",() => { 
 const cprConsentMessage = document.getElementById("cprConsentMessage");
 const cprConsentAgree = document.getElementById("cprConsentAgree");
 const cprConsentStatement = document.getElementById("cprConsentStatement");
-const cprConsentStorageKey = "fetchvet.cprConsent.v1";
+const cprConsentRecords = [];
 function saveCprPatientRecord(decision, method) {
   const petName = document.getElementById("cprPatientPetName").value.trim();
   const petTypeSelect = document.getElementById("petTypeSelect");
@@ -280,11 +276,7 @@ function saveCprPatientRecord(decision, method) {
     recordedAt: new Date().toISOString(),
     method
   };
-  let records = [];
-  try { records = JSON.parse(window.localStorage.getItem(cprConsentStorageKey) || "[]"); } catch (_) {}
-  if (!Array.isArray(records)) records = [];
-  records.push(record);
-  try { window.localStorage.setItem(cprConsentStorageKey, JSON.stringify(records)); } catch (_) {}
+  cprConsentRecords.push(record);
 }
 function openCprStatusMessage() {
   cprStatusMessage.hidden = false;
