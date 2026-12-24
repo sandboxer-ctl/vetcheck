@@ -1140,7 +1140,7 @@ function showPetAgeUnitReminder(){
   document.getElementById("petAgeUnitReminder").hidden=false;
 }
 function isNumberOnlyPetAge(value){
-  return /^\\d+(?:\\.\\d+)?$/.test(value.trim());
+  return /^\d+(?:\.\d+)?$/.test(value.trim());
 }
 document.getElementById("petAgeUnitReminderDismiss").addEventListener("click",()=>{
   document.getElementById("petAgeUnitReminder").hidden=true;
