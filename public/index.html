@@ -170,6 +170,9 @@ details[open]>summary .chevron::before{content:"−"}
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
+/* Gender entry follows the same field rhythm as the other patient details. */
+#petGenderEntry{display:grid;gap:10px}
+#petGenderEntry[hidden],#petGenderStatus[hidden],#confirmPetGender[hidden],#petGenderSummary[hidden]{display:none!important}
 /* Confirmed patient check-in summaries. Confirm buttons reuse the age confirm style. */
 .patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:#43516A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
 .patient-entry-summary:focus-visible{outline:3px solid rgba(0,109,180,.16);outline-offset:2px}
@@ -230,6 +233,18 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet name" aria-label="Pet Name">
               <select class="text-input" id="petTypeSelect" aria-label="Pet type"><option value="" disabled selected>pet type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
+              <div id="petGenderEntry" class="pet-gender-entry">
+                <select class="text-input" id="petGenderType" aria-label="Gender">
+                  <option value="" selected>gender</option>
+                  <option value="male">male</option>
+                  <option value="female">female</option>
+                </select>
+                <select class="text-input" id="petGenderStatus" aria-label="Reproductive status" hidden>
+                  <option value="" selected>choose one</option>
+                </select>
+                <button type="button" id="confirmPetGender" class="pet-age-confirm" hidden>confirm</button>
+                <button type="button" id="petGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
+              </div>
               <button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
             </div>
           </details>
@@ -1037,7 +1052,6 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
     return field.value.trim();
   }
   function revealConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = false; }
-  field.addEventListener("focus", revealConfirm);
   field.addEventListener("click", revealConfirm);
   confirm.addEventListener("click", () => {
     const value = currentValue();
@@ -1052,14 +1066,66 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
     field.hidden = false;
     confirm.hidden = true;
     field.focus();
-    revealConfirm();
   });
   field.addEventListener("input", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
   field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
 addPatientEntryConfirmation("petTypeSelect", "pet type");
+
 addPatientEntryConfirmation("petTypeOther", "pet type");
+
+// Gender and reproductive status are confirmed together and can be reopened to edit.
+const petGenderType = document.getElementById("petGenderType");
+const petGenderStatus = document.getElementById("petGenderStatus");
+const confirmPetGender = document.getElementById("confirmPetGender");
+const petGenderSummary = document.getElementById("petGenderSummary");
+function resetPetGender() {
+  petGenderType.hidden = false;
+  petGenderType.value = "";
+  petGenderStatus.hidden = true;
+  petGenderStatus.replaceChildren(new Option("choose one", ""));
+  confirmPetGender.hidden = true;
+  petGenderSummary.hidden = true;
+}
+petGenderType.addEventListener("change", () => {
+  petGenderStatus.replaceChildren(new Option("choose one", ""));
+  const choices = petGenderType.value === "male"
+    ? [["neutered","neutered"],["intact","intact"],["unknown","unknown"]]
+    : petGenderType.value === "female"
+      ? [["spayed","spayed"],["intact","intact"],["unknown","unknown"]]
+      : [];
+  choices.forEach(([value,label]) => petGenderStatus.add(new Option(label,value)));
+  petGenderStatus.hidden = !choices.length;
+  confirmPetGender.hidden = true;
+});
+petGenderStatus.addEventListener("click", () => {
+  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
+});
+confirmPetGender.addEventListener("click", () => {
+  if (!petGenderType.value || !petGenderStatus.value) {
+    petGenderStatus.focus();
+    return;
+  }
+  petGenderSummary.textContent = petGenderType.value + ", " + petGenderStatus.value;
+  petGenderType.hidden = true;
+  petGenderStatus.hidden = true;
+  confirmPetGender.hidden = true;
+  petGenderSummary.hidden = false;
+});
+petGenderSummary.addEventListener("click", () => {
+  const [gender,status] = petGenderSummary.textContent.split(", ");
+  petGenderType.value = gender;
+  petGenderType.hidden = false;
+  petGenderStatus.replaceChildren(new Option("choose one",""));
+  const values = gender === "male" ? ["neutered","intact","unknown"] : ["spayed","intact","unknown"];
+  values.forEach(value => petGenderStatus.add(new Option(value,value)));
+  petGenderStatus.value = status;
+  petGenderStatus.hidden = false;
+  petGenderSummary.hidden = true;
+  confirmPetGender.hidden = true;
+});
+
 </script>
  </div>
 </body>
