@@ -1507,7 +1507,7 @@ async function loadWhiteboard() {
       button.addEventListener("click", () => loadWhiteboardDetail(record.id));
       whiteboardList.append(button);
     });
-    whiteboardStatus.textContent = records.length + (records.length === 1 ? " patient checked in." : " patients checked in.");
+    whiteboardStatus.textContent = records.length === 75 ? "showing the 75 most recent active check-ins." : records.length + (records.length === 1 ? " active check-in." : " active check-ins.");
   } catch (error) {
     whiteboardList.replaceChildren();
     whiteboardStatus.textContent = error.message || "whiteboard could not be loaded.";
