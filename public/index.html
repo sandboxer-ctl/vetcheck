@@ -136,7 +136,7 @@ details[open]>summary .chevron::before{content:"−"}
 #admitpet #paperCheckInMessage{display:block;width:100%;margin:9px 0 0!important;padding:0!important;text-align:left!important;text-indent:0!important}
 \n.pet-age-field{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);box-sizing:border-box}.pet-age-field .text-input{width:8.5ch;min-width:8.5ch;flex:0 0 8.5ch;min-height:48px;padding:12px 0;border:0;border-radius:0;background:transparent;color:#A0AABA;font:inherit;outline:none;box-sizing:border-box}.pet-age-field .text-input::placeholder{color:#A0AABA;font-size:12pt}.pet-age-result{flex:1;min-width:0;color:#A0AABA;font:inherit;line-height:normal}.pet-age-result:empty{display:none}#petAgeUnitMessage{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#petAgeUnitMessage[hidden]{display:none!important}#petAgeUnitCard{position:relative;width:min(100%,390px);padding:22px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#fff;text-align:left}#petAgeUnitQuestion{margin:0 34px 16px 0;font-size:13pt;line-height:1.4}#petAgeUnitDismiss{position:absolute;top:13px;right:13px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:var(--forest);font-size:21px;line-height:1}#petAgeUnitChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}#petAgeUnitChoices button{min-height:43px;padding:9px;border:1px solid rgba(255,255,255,.65);border-radius:9px;background:transparent;color:#fff;font-size:13px}
 
-</style>
+#checkInReview{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#checkInReview[hidden]{display:none!important}#checkInReviewCard{width:min(100%,430px);max-height:min(82vh,720px);overflow:auto;padding:22px;border:1px solid var(--forest-dark);border-radius:14px;background:var(--canvas);box-shadow:0 12px 34px rgba(35,72,130,.28);color:var(--ink)}#checkInReviewTitle{margin:0 0 16px;color:var(--forest);font-size:18px;font-weight:650}#checkInReviewRows{display:grid;gap:10px;margin:0 0 20px}#checkInReviewRows .review-row{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:1px solid #DCE5F3;font-size:14px}#checkInReviewRows dt{color:#64748B}#checkInReviewRows dd{margin:0;text-align:right;overflow-wrap:anywhere;color:var(--ink);font-weight:550}#checkInReviewActions{display:flex;gap:10px}#checkInReviewActions button{flex:1;min-height:44px;padding:10px;border:1px solid var(--forest);border-radius:9px;font-size:14px}#checkInReviewEdit{background:transparent;color:var(--forest)}#checkInReviewConfirm{background:var(--forest);color:#fff}</style>
 </head>
 <body>
 <header class="topbar">
@@ -311,6 +311,16 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
   </section>
 </main>
+  <div id="checkInReview" role="dialog" aria-modal="true" aria-labelledby="checkInReviewTitle" hidden>
+    <div id="checkInReviewCard">
+      <h2 id="checkInReviewTitle">Does this look correct?</h2>
+      <dl id="checkInReviewRows"></dl>
+      <div id="checkInReviewActions">
+        <button type="button" id="checkInReviewEdit">Go back and edit</button>
+        <button type="button" id="checkInReviewConfirm">Yes, confirm</button>
+      </div>
+    </div>
+  </div>
   <div id="paperCheckInMessage" role="dialog" aria-modal="true" aria-label="Check-in information" hidden>
     <div id="paperCheckInCard">
       <button id="paperCheckInDismiss" type="button" aria-label="Close message">×</button>
@@ -419,6 +429,49 @@ loginForm.addEventListener("submit", (event) => {
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
+const checkInReview = document.getElementById("checkInReview");
+const checkInReviewRows = document.getElementById("checkInReviewRows");
+const checkInReviewEdit = document.getElementById("checkInReviewEdit");
+const checkInReviewConfirm = document.getElementById("checkInReviewConfirm");
+const completeCheckInSection = Array.from(document.querySelectorAll("#admitpet .section")).find(section => section.querySelector("summary .section-name")?.textContent.trim() === "complete check-in");
+const reviewValue = value => value && value.trim() ? value.trim() : "Not entered";
+function openCheckInReview() {
+  const dob = document.getElementById("petApproxAge").value.trim();
+  const calculatedAge = document.getElementById("petAgeCalculated").textContent.trim();
+  const cpr = document.getElementById("cprStatusSelect");
+  const cprOption = cpr.options[cpr.selectedIndex];
+  const contactType = document.getElementById("patientIdType").value;
+  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value : contactType === "email" ? document.getElementById("patientEmail").value : contactType === "in-person" ? "In-person" : "";
+  const rows = [
+    ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
+    ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
+    ["Date of birth",dob ? dob + (calculatedAge ? " (" + calculatedAge + ")" : "") : "Not entered"],
+    ["CPR status",cpr.value && cpr.value !== "explain" ? cprOption.textContent.trim() : "Not selected"],
+    ["Contact method",reviewValue(contactType)],
+    ["Contact information",reviewValue(contactValue)]
+  ];
+  checkInReviewRows.replaceChildren();
+  rows.forEach(([label,value]) => {
+    const row=document.createElement("div");
+    row.className="review-row";
+    const term=document.createElement("dt");
+    term.textContent=label;
+    const detail=document.createElement("dd");
+    detail.textContent=value;
+    row.append(term,detail);
+    checkInReviewRows.append(row);
+  });
+  checkInReview.hidden=false;
+}
+if(completeCheckInSection) {
+  const summary=completeCheckInSection.querySelector(":scope > summary");
+  summary.addEventListener("click",event=>{
+    event.preventDefault();
+    openCheckInReview();
+  });
+}
+checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;});
+checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
 const patientEmail = document.getElementById("patientEmail");
