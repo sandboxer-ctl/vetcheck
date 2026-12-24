@@ -28,7 +28,7 @@ function decodePart(value) {
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
-  const isStaffRead = request.method === "GET" && /^\/api\/checkins(?:\/|$)/.test(url.pathname);
+  const isStaffRead = request.method === "GET" && /^\/api\/whiteboard\/checkins(?:\/|$)/.test(url.pathname);
   if (!isStaffRead) return next();
 
   const teamDomain = (env.CF_ACCESS_TEAM_DOMAIN || "").trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
