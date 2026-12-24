@@ -1928,7 +1928,7 @@ const familyContactPronouns = document.getElementById("familyContactPronouns");
 const familyContactPronounsOther = document.getElementById("familyContactPronounsOther");
 familyContactPronouns.addEventListener("change",()=>{
   familyContactPronounsOther.hidden=familyContactPronouns.value!=="other";
-  else familyContactPronounsOther.value="";
+  if(familyContactPronouns.value!=="other") familyContactPronounsOther.value="";
 });
 familyContactPronouns.addEventListener("change",()=>{ const next=familyContactPronouns.nextElementSibling; if(next?.matches("button.pet-age-confirm")) next.hidden=familyContactPronouns.value==="other"; });
 const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
