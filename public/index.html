@@ -1462,8 +1462,6 @@ function autoOpenNextTypeMenu(menu) {
       nextMenu = petBreedChoice;
     } else if (menu === petColorOptions) {
       nextMenu = document.getElementById("petAgeType");
-    } else if (menu === petGenderType) {
-      nextMenu = document.getElementById("petGenderStatus");
     }
     if (nextMenu && !nextMenu.hidden && nextMenu.getClientRects().length) {
       nextMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
@@ -1491,29 +1489,33 @@ addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
 const confirmPetGender = document.getElementById("confirmPetGender");
-[petColorOptions, petGenderType].forEach(menu => {
-  menu.addEventListener("change", () => autoOpenNextTypeMenu(menu));
-});
+petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 const petGenderSummary = document.getElementById("petGenderSummary");
-petGenderType.addEventListener("change", () => {
-  petGenderStatus.replaceChildren(new Option("choose one", ""));
-  const choices = petGenderType.value === "male"
-    ? [["neutered","neutered"],["intact","intact"],["unknown","unknown"]]
-    : petGenderType.value === "female"
-      ? [["spayed","spayed"],["intact","intact"],["unknown","unknown"]]
+
+// Use the same native, single-row select interaction as the Age field.
+// Do not change select.size or force focus: iOS Safari renders those as a
+// persistent list and can leave the menu open or obscure its options.
+function populatePetGenderStatus(gender, selectedValue = "") {
+  const choices = gender === "male"
+    ? ["neutered", "intact", "unknown"]
+    : gender === "female"
+      ? ["spayed", "intact", "unknown"]
       : [];
-  choices.forEach(([value,label]) => petGenderStatus.add(new Option(label,value)));
-  petGenderStatus.hidden = !choices.length;
+  petGenderStatus.replaceChildren(new Option("choose one", ""));
+  choices.forEach(value => petGenderStatus.add(new Option(value, value)));
+  petGenderStatus.value = selectedValue;
+  petGenderStatus.hidden = choices.length === 0;
   confirmPetGender.hidden = true;
-  if (choices.length) {
-    // After male/female is chosen, move directly into the reproductive-status menu.
-    petGenderStatus.scrollIntoView({block:"nearest",behavior:"smooth"});
-    petGenderStatus.focus();
-  }
+}
+
+petGenderType.addEventListener("change", () => {
+  populatePetGenderStatus(petGenderType.value);
 });
-petGenderStatus.addEventListener("click", () => {
-  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
+
+petGenderStatus.addEventListener("change", () => {
+  confirmPetGender.hidden = !petGenderStatus.value;
 });
+
 confirmPetGender.addEventListener("click", () => {
   if (!petGenderType.value || !petGenderStatus.value) {
     petGenderStatus.focus();
@@ -1532,19 +1534,14 @@ confirmPetGender.addEventListener("click", () => {
     if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
   }
 });
+
 petGenderSummary.addEventListener("click", () => {
-  const [gender,status] = petGenderSummary.textContent.split(", ");
+  const [gender, status] = petGenderSummary.textContent.split(", ");
   petGenderType.value = gender;
   petGenderType.hidden = false;
-  petGenderStatus.replaceChildren(new Option("choose one",""));
-  const values = gender === "male" ? ["neutered","intact","unknown"] : ["spayed","intact","unknown"];
-  values.forEach(value => petGenderStatus.add(new Option(value,value)));
-  petGenderStatus.value = status;
-  petGenderStatus.hidden = false;
+  populatePetGenderStatus(gender, status);
   petGenderSummary.hidden = true;
-  confirmPetGender.hidden = true;
 });
-
 
 
 const familyContactAgeType = document.getElementById("familyContactAgeType");
