@@ -1527,18 +1527,23 @@ function syncPetGenderMenu(select,trigger,menu,placeholder){
   });
 }
 function bindPetGenderMenu(select,dropdown,menu,trigger,placeholder){
+  menu.hidden = true;
   menu.addEventListener("click",event=>{
     const choice=event.target.closest('[role="option"]');
     if(!choice) return;
     select.value=choice.dataset.value;
     select.dispatchEvent(new Event("change",{bubbles:true}));
     syncPetGenderMenu(select,trigger,menu,placeholder);
-    dropdown.open=false;
+    menu.hidden = true;
+    dropdown.open = false;
   });
   dropdown.addEventListener("toggle",()=>{
+    menu.hidden = !dropdown.open;
     if(dropdown.open){
       const other=dropdown===petGenderTypeDropdown?petGenderStatusDropdown:petGenderTypeDropdown;
       other.open=false;
+      const otherMenu=dropdown===petGenderTypeDropdown?petGenderStatusMenu:petGenderTypeMenu;
+      otherMenu.hidden=true;
     }
   });
 }
@@ -1571,6 +1576,7 @@ function renderPetGenderFollowup() {
   syncPetGenderMenu(petGenderStatus,petGenderStatusTrigger,petGenderStatusMenu,"choose one");
   petGenderStatusDropdown.hidden = !gender;
   petGenderStatusDropdown.style.display = gender ? "block" : "none";
+  petGenderStatusMenu.hidden = true;
   petGenderStatusDropdown.open = false;
   confirmPetGender.hidden = true;
   syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
