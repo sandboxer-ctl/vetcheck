@@ -851,20 +851,20 @@ confirmPetDob.addEventListener("click",()=>{
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
 function normalizeEstimatedPetAge(value) {
   const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\s+/g," ");
-  let match=input.match(/^(\\d+(?:\\.\\d+)?)\\s*years?$/);
+  let match=input.match(/^(\d+(?:\.\d+)?)\s*years?$/);
   if(match) {
     const totalMonths=Math.round(Number(match[1])*12);
     if(!Number.isFinite(totalMonths)||totalMonths<=0) return null;
     const years=Math.floor(totalMonths/12),months=totalMonths%12;
     return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
   }
-  match=input.match(/^(\\d+)\\s*years?\\s+(\\d+)\\s*months?$/);
+  match=input.match(/^(\d+)\s*years?\s+(\d+)\s*months?$/);
   if(match) {
     const years=Number(match[1]),months=Number(match[2]);
     if(years<0||months<0||(years===0&&months===0)||months>=12) return null;
     return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
   }
-  match=input.match(/^(\\d+)\\s*months?$/);
+  match=input.match(/^(\d+)\s*months?$/);
   if(match&&Number(match[1])>0) return Number(match[1])+" "+(Number(match[1])===1?"month":"months");
   return null;
 }
