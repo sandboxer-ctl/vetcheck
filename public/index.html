@@ -511,6 +511,8 @@ confirmContactDetails.addEventListener("click",()=>{
     contactDetailsSummary.hidden = false;
     patientIdType.hidden = true;
     confirmContactDetails.hidden = true;
+    contactDetailsConfirmed = true;
+    openCheckInReview();
     return;
   }
   if(!validContactDetails()) {
@@ -636,6 +638,7 @@ function saveCommunicationConsent(consented, declinedToInPerson = false) {
   try { window.localStorage.setItem(consentStorageKey,JSON.stringify(records)); } catch (_) {}
   consentModal.hidden = true;
   activeConsentDetails = null;
+  openCheckInReview();
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
