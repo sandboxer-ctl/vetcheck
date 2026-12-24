@@ -1110,6 +1110,14 @@ addPatientEntryConfirmation("petTypeSelect", "pet type");
 
 addPatientEntryConfirmation("petTypeOther", "pet type");
 
+// When "other" is selected, use the confirmation directly below its text-entry field.
+petTypeSelect.addEventListener("change", () => {
+  const typeConfirm = petTypeSelect.nextElementSibling;
+  if (petTypeSelect.value === "other" && typeConfirm?.matches("button.pet-age-confirm")) {
+    typeConfirm.hidden = true;
+  }
+});
+
 // Gender and reproductive status are confirmed together and can be reopened to edit.
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
