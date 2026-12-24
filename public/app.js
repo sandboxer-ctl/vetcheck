@@ -81,7 +81,7 @@ loginForm.append(authMessage);
 const setupForm = document.createElement("form");
 setupForm.className = "login-card login-form";
 setupForm.hidden = true;
-setupForm.innerHTML = '<div class="login-field"><label class="field-label" for="setupCode">One-time clinic setup code</label><input class="text-input" id="setupCode" name="setupCode" type="password" minlength="24" maxlength="256" autocomplete="off" required></div><div class="login-field"><label class="field-label" for="setupClinicName">Clinic name</label><input class="text-input" id="setupClinicName" name="clinicName" maxlength="120" autocomplete="organization" required></div><div class="login-field"><label class="field-label" for="setupClinicEmail">Clinic email</label><input class="text-input" id="setupClinicEmail" name="clinicEmail" type="email" maxlength="254" autocomplete="email" required></div><div class="login-field"><label class="field-label" for="setupUsername">Create administrator username</label><input class="text-input" id="setupUsername" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div><div class="login-field"><label class="field-label" for="setupPassword">Create password</label><input class="text-input" id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="login-copy">Use at least 12 characters. This password is stored as a salted, one-way hash.</p></div><button class="primary-btn" type="submit">Create clinic account</button>';
+setupForm.innerHTML = '<div class="login-field" id="setupCodeField"><label class="field-label" for="setupCode">One-time clinic setup code</label><input class="text-input" id="setupCode" name="setupCode" type="password" minlength="24" maxlength="256" autocomplete="off" required></div><div class="login-field"><label class="field-label" for="setupClinicName">Clinic name</label><input class="text-input" id="setupClinicName" name="clinicName" maxlength="120" autocomplete="organization" required></div><div class="login-field"><label class="field-label" for="setupClinicEmail">Clinic email</label><input class="text-input" id="setupClinicEmail" name="clinicEmail" type="email" maxlength="254" autocomplete="email" required></div><div class="login-field"><label class="field-label" for="setupUsername">Create administrator username</label><input class="text-input" id="setupUsername" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div><div class="login-field"><label class="field-label" for="setupPassword">Create password</label><input class="text-input" id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="login-copy">Use at least 12 characters. This password is stored as a salted, one-way hash.</p></div><button class="primary-btn" type="submit">Create clinic account</button>';
 loginForm.before(setupForm);
 const logoutButton=document.createElement("button");
 logoutButton.type="button";
@@ -104,10 +104,11 @@ function showClientWorkspace() {
   loginScreen.hidden=true;
   workspace.hidden=false;
   logoutButton.hidden=true;
-  staffModule.hidden=true;
+  staffModule.hidden=false;
+  staffModule.open=false;
   whiteboardModuleElement.hidden=true;
   clientModule.hidden=false;
-  clientModule.open=true;
+  clientModule.open=false;
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function showWorkspace() {
@@ -118,19 +119,33 @@ function showWorkspace() {
   staffModule.hidden=false;
   whiteboardModuleElement.hidden=false;
   clientModule.hidden=false;
+  staffModule.open=true;
   window.scrollTo({top:0,behavior:"smooth"});
   const whiteboard=document.getElementById("whiteboard");
   if(whiteboard && whiteboard.open) loadWhiteboard();
 }
-document.getElementById("fourthButton").setAttribute("aria-label","Staff login or clinic setup");
-document.getElementById("fourthButton").title="Staff login or clinic setup";
-document.getElementById("fourthButton").addEventListener("click",async()=>{
-  if(staffAuthenticated) return;
+let testModeEnabled=false;
+let testBypassRequested=false;
+document.getElementById("fourthButton").setAttribute("aria-label","Open admin");
+document.getElementById("fourthButton").title="Open admin";
+async function openAdminAccess() {
+  if(staffAuthenticated) { staffModule.open=true; return; }
   await refreshAuthScreen();
-  workspace.hidden=true;
+  if(staffAuthenticated) return;
   loginScreen.hidden=false;
-  window.scrollTo({top:0,behavior:"smooth"});
+  const clinicNameField=document.getElementById("setupClinicName");
+  if(!setupForm.hidden && clinicNameField) clinicNameField.focus();
+  else usernameInput.focus();
+}
+staffModule.addEventListener("toggle",()=>{
+  if(staffModule.open && !staffAuthenticated) {
+    staffModule.open=false;
+    void openAdminAccess();
+  }
 });
+document.getElementById("fourthButton").addEventListener("click",openAdminAccess);
+document.getElementById("adminAccessClose").addEventListener("click",()=>{loginScreen.hidden=true;});
+loginScreen.addEventListener("click",event=>{if(event.target===loginScreen) loginScreen.hidden=true;});
 async function refreshAuthScreen() {
   try {
     const sessionResponse=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"});
@@ -138,20 +153,25 @@ async function refreshAuthScreen() {
     if(session.authenticated) { showWorkspace(); return; }
     const response=await fetch("/api/auth/status",{credentials:"same-origin",cache:"no-store"});
     const result=await response.json();
-    if(!response.ok) throw new Error(result.error||"Account setup is unavailable.");
-    setupForm.hidden=!result.setupRequired || !result.setupEnabled;
-    loginForm.hidden=!!result.setupRequired && !!result.setupEnabled;
-    const setupLocked=!!result.setupRequired && !result.setupEnabled;
+    if(!response.ok) throw new Error(result.error||"Admin access is unavailable.");
+    testModeEnabled=result.testMode===true;
+    setupForm.hidden=!result.setupRequired || (!result.setupEnabled && !testModeEnabled);
+    loginForm.hidden=!!result.setupRequired;
+    const setupLocked=!!result.setupRequired && !result.setupEnabled && !testModeEnabled;
     usernameInput.disabled=setupLocked;
     passwordInput.disabled=setupLocked;
     loginForm.querySelector('button[type="submit"]').disabled=setupLocked;
-    loginTitle.textContent=result.setupRequired?"Clinic initiation":"Login";
-    loginCopy.textContent=result.setupRequired?(result.setupEnabled?"Create the clinic’s first administrator account.":"Clinic initiation is locked until an authorized administrator configures the one-time setup code."):"Sign in with your clinic username and password.";
+    const setupCodeField=document.getElementById("setupCodeField");
+    const setupCodeInput=document.getElementById("setupCode");
+    setupCodeField.hidden=testModeEnabled;
+    setupCodeInput.required=!testModeEnabled;
+    loginTitle.textContent=result.setupRequired?"Clinic information":"Admin password";
+    loginCopy.textContent=result.setupRequired?(testModeEnabled?"Enter clinic details. For preview testing only, clinic name 091811 opens the test workspace.":"Create the clinic’s first administrator account."):"Enter your clinic username and password.";
     authMessage.textContent="";
   } catch(error) {
     setupForm.hidden=true;
     loginForm.hidden=false;
-    authMessage.textContent=error.message||"Staff sign-in is unavailable.";
+    authMessage.textContent=error.message||"Admin access is unavailable.";
   }
   showClientWorkspace();
 }
@@ -172,6 +192,23 @@ loginForm.addEventListener("submit",async(event)=>{
     showWorkspace();
   } catch(error) { authMessage.textContent=error.message; }
   finally { submit.disabled=false; }
+});
+const testClinicNameInput=document.getElementById("setupClinicName");
+testClinicNameInput.addEventListener("input",async()=>{
+  if(!testModeEnabled || testBypassRequested || testClinicNameInput.value.trim()!=="091811") return;
+  testBypassRequested=true;
+  const message=setupForm.querySelector(".setup-error")||document.createElement("p");
+  message.className="login-copy setup-error";
+  message.setAttribute("role","status");
+  if(!message.parentNode) setupForm.append(message);
+  message.textContent="opening preview test workspace…";
+  try {
+    await postAuth("/api/auth/test-bypass",{clinicName:testClinicNameInput.value.trim()});
+    showWorkspace();
+  } catch(error) {
+    testBypassRequested=false;
+    message.textContent=error.message||"Preview test access is unavailable.";
+  }
 });
 setupForm.addEventListener("submit",async(event)=>{
   event.preventDefault();
