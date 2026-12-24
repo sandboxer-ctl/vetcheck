@@ -1463,8 +1463,6 @@ function autoOpenNextTypeMenu(menu) {
       nextMenu = petBreedChoice;
     } else if (menu === petColorOptions) {
       nextMenu = document.getElementById("petAgeType");
-    } else if (menu === petGenderType) {
-      nextMenu = document.getElementById("petGenderStatus");
     }
     if (nextMenu && !nextMenu.hidden && nextMenu.getClientRects().length) {
       nextMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
@@ -1488,109 +1486,111 @@ addPatientEntryConfirmation("initialExaminer", "initial examiner");
 addPatientEntryConfirmation("adminClinicLocation", "clinic location");
 addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
-// Gender and reproductive status are confirmed together and can be reopened to edit.
+// Gender and reproductive status share one rendering path and one menu controller.
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
 const confirmPetGender = document.getElementById("confirmPetGender");
-petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 const petGenderSummary = document.getElementById("petGenderSummary");
 const petGenderStatusQuestion = document.getElementById("petGenderStatusQuestion");
-function populatePetGenderStatus() {
-  const gender = petGenderType.value;
-  const question = gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?" : "";
-  petGenderStatusQuestion.textContent = question;
-  petGenderStatusQuestion.hidden = !question;
-  petGenderStatus.setAttribute("aria-label", question || "Reproductive status");
-  petGenderStatus.replaceChildren(new Option("choose one", ""));
-  if (gender) ["yes","no","unknown"].forEach(value => petGenderStatus.add(new Option(value,value)));
-  petGenderStatus.hidden = true;
-  confirmPetGender.hidden = true;
+const petGenderTypeTrigger = document.getElementById("petGenderTypeTrigger");
+const petGenderTypeDropdown = document.getElementById("petGenderTypeDropdown");
+const petGenderTypeMenu = document.getElementById("petGenderTypeMenu");
+const petGenderStatusTrigger = document.getElementById("petGenderStatusTrigger");
+const petGenderStatusDropdown = document.getElementById("petGenderStatusDropdown");
+const petGenderStatusMenu = document.getElementById("petGenderStatusMenu");
+
+function setPetGenderMenuOpen(dropdown, menu, trigger, open) {
+  dropdown.dataset.open = String(open);
+  menu.hidden = !open;
+  trigger.setAttribute("aria-expanded", String(open));
 }
-const petGenderTypeTrigger=document.getElementById("petGenderTypeTrigger");
-const petGenderTypeDropdown=document.getElementById("petGenderTypeDropdown");
-const petGenderTypeMenu=document.getElementById("petGenderTypeMenu");
-const petGenderStatusTrigger=document.getElementById("petGenderStatusTrigger");
-const petGenderStatusDropdown=document.getElementById("petGenderStatusDropdown");
-const petGenderStatusMenu=document.getElementById("petGenderStatusMenu");
-function setPetGenderMenuOpen(dropdown,menu,trigger,open){
-  dropdown.dataset.open=open?"true":"false";
-  menu.hidden=!open;
-  trigger.setAttribute("aria-expanded",open?"true":"false");
+
+function closePetGenderMenus() {
+  setPetGenderMenuOpen(petGenderTypeDropdown, petGenderTypeMenu, petGenderTypeTrigger, false);
+  setPetGenderMenuOpen(petGenderStatusDropdown, petGenderStatusMenu, petGenderStatusTrigger, false);
 }
-function closePetGenderMenus(){
-  setPetGenderMenuOpen(petGenderTypeDropdown,petGenderTypeMenu,petGenderTypeTrigger,false);
-  setPetGenderMenuOpen(petGenderStatusDropdown,petGenderStatusMenu,petGenderStatusTrigger,false);
-}
-function syncPetGenderMenu(select,trigger,menu,placeholder){
-  const value=select.value;
-  const option=select.selectedOptions[0];
-  trigger.textContent=value?(option?.textContent||value):placeholder;
-  trigger.dataset.selected=value?"true":"false";
-  menu.querySelectorAll('[role="option"]').forEach(item=>{
-    const active=item.dataset.value===value;
-    item.setAttribute("aria-selected",active?"true":"false");
+
+function syncPetGenderMenu(select, trigger, menu, placeholder) {
+  const value = select.value;
+  const selectedOption = select.selectedOptions[0];
+  trigger.textContent = value ? (selectedOption?.textContent || value) : placeholder;
+  trigger.dataset.selected = String(Boolean(value));
+  menu.querySelectorAll('[role="option"]').forEach(option => {
+    option.setAttribute("aria-selected", String(option.dataset.value === value));
   });
 }
-function bindPetGenderMenu(select,dropdown,menu,trigger,placeholder){
-  setPetGenderMenuOpen(dropdown,menu,trigger,false);
-  trigger.addEventListener("click",()=>{
-    const opening=dropdown.dataset.open!=="true";
+
+function createPetGenderOption(value) {
+  const option = document.createElement("button");
+  option.type = "button";
+  option.className = "pet-gender-menu-option";
+  option.setAttribute("role", "option");
+  option.dataset.value = value;
+  option.textContent = value;
+  return option;
+}
+
+function bindPetGenderMenu(select, dropdown, menu, trigger, placeholder) {
+  setPetGenderMenuOpen(dropdown, menu, trigger, false);
+  trigger.addEventListener("click", () => {
+    const shouldOpen = dropdown.dataset.open !== "true";
     closePetGenderMenus();
-    if(opening) setPetGenderMenuOpen(dropdown,menu,trigger,true);
+    if (shouldOpen) setPetGenderMenuOpen(dropdown, menu, trigger, true);
   });
-  menu.addEventListener("click",event=>{
-    const choice=event.target.closest('[role="option"]');
-    if(!choice) return;
-    select.value=choice.dataset.value;
-    select.dispatchEvent(new Event("change",{bubbles:true}));
-    syncPetGenderMenu(select,trigger,menu,placeholder);
+  menu.addEventListener("click", event => {
+    const option = event.target.closest('[role="option"]');
+    if (!option) return;
+    select.value = option.dataset.value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    syncPetGenderMenu(select, trigger, menu, placeholder);
     closePetGenderMenus();
   });
 }
-bindPetGenderMenu(petGenderType,petGenderTypeDropdown,petGenderTypeMenu,petGenderTypeTrigger,"gender");
-bindPetGenderMenu(petGenderStatus,petGenderStatusDropdown,petGenderStatusMenu,petGenderStatusTrigger,"choose one");
-document.addEventListener("click",event=>{
-  if(!event.target.closest("#petGenderEntry")) closePetGenderMenus();
+
+bindPetGenderMenu(petGenderType, petGenderTypeDropdown, petGenderTypeMenu, petGenderTypeTrigger, "gender");
+bindPetGenderMenu(petGenderStatus, petGenderStatusDropdown, petGenderStatusMenu, petGenderStatusTrigger, "choose one");
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("#petGenderEntry")) closePetGenderMenus();
 });
-function renderPetGenderFollowup() {
+
+function renderPetGenderFollowup({ resetStatus = true } = {}) {
   const gender = petGenderType.value;
-  const question = gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?" : "";
+  const question = gender === "female"
+    ? "is your pet spayed?"
+    : gender === "male" ? "is your pet neutered?" : "";
+  const choices = gender ? ["yes", "no", "unknown"] : [];
+
   petGenderStatusQuestion.textContent = question;
   petGenderStatusQuestion.hidden = !question;
-  petGenderStatusQuestion.style.display = question ? "block" : "none";
   petGenderStatus.setAttribute("aria-label", question || "Reproductive status");
   petGenderStatus.replaceChildren(new Option("choose one", ""));
-  const choices = gender ? ["yes","no","unknown"] : [];
-  choices.forEach(value => petGenderStatus.add(new Option(value,value)));
-  petGenderStatusMenu.replaceChildren(...choices.map(value=>{
-    const option=document.createElement("button");
-    option.type="button";
-    option.className="pet-gender-menu-option";
-    option.setAttribute("role","option");
-    option.dataset.value=value;
-    option.textContent=value;
-    option.tabIndex=-1;
-    return option;
-  }));
-  petGenderStatus.value = "";
-  syncPetGenderMenu(petGenderStatus,petGenderStatusTrigger,petGenderStatusMenu,"choose one");
+  petGenderStatusMenu.replaceChildren(...choices.map(createPetGenderOption));
+  choices.forEach(value => petGenderStatus.add(new Option(value, value)));
+
+  if (resetStatus) petGenderStatus.value = "";
+  syncPetGenderMenu(petGenderType, petGenderTypeTrigger, petGenderTypeMenu, "gender");
+  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
+
+  petGenderStatus.hidden = true;
   petGenderStatusDropdown.hidden = !gender;
-  petGenderStatusDropdown.style.display = gender ? "block" : "none";
-  petGenderStatusMenu.hidden = true;
-  setPetGenderMenuOpen(petGenderStatusDropdown,petGenderStatusMenu,petGenderStatusTrigger,false);
-  confirmPetGender.hidden = true;
-  syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
+  petGenderTypeDropdown.hidden = false;
+  confirmPetGender.hidden = !petGenderStatus.value;
+  closePetGenderMenus();
 }
+
 petGenderType.addEventListener("change", () => {
   renderPetGenderFollowup();
   if (petGenderType.value) {
-    requestAnimationFrame(() => petGenderStatusDropdown.scrollIntoView({block:"nearest",behavior:"smooth"}));
+    requestAnimationFrame(() => petGenderStatusDropdown.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
 });
+
 petGenderStatus.addEventListener("change", () => {
   confirmPetGender.hidden = !petGenderStatus.value;
-  syncPetGenderMenu(petGenderStatus,petGenderStatusTrigger,petGenderStatusMenu,"choose one");
+  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
 });
+
 confirmPetGender.addEventListener("click", () => {
   const gender = petGenderType.value;
   const status = petGenderStatus.value;
@@ -1598,58 +1598,40 @@ confirmPetGender.addEventListener("click", () => {
     petGenderStatusTrigger.focus();
     return;
   }
+
   const summary = gender === "female"
     ? (status === "yes" ? "spayed female" : status === "no" ? "intact female" : "female")
     : (status === "yes" ? "neutered male" : status === "no" ? "intact male" : "male");
+
   petGenderSummary.dataset.gender = gender;
   petGenderSummary.dataset.status = status;
   petGenderSummary.textContent = summary;
-  petGenderType.hidden = true;
-  petGenderStatus.hidden = true;
   petGenderTypeDropdown.hidden = true;
   petGenderStatusDropdown.hidden = true;
-  closePetGenderMenus();
   petGenderStatusQuestion.hidden = true;
   confirmPetGender.hidden = true;
+  closePetGenderMenus();
   petGenderSummary.hidden = false;
+
   const nextSection = document.getElementById("familyContactSection");
   if (nextSection) {
     nextSection.open = true;
-    nextSection.scrollIntoView({block:"start",behavior:"smooth"});
+    nextSection.scrollIntoView({ block: "start", behavior: "smooth" });
     const firstField = nextSection.querySelector("input.text-input:not([hidden]), select.text-input:not([hidden]), textarea.text-input:not([hidden])");
-    if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
+    if (firstField?.matches("input, textarea")) firstField.focus({ preventScroll: true });
   }
 });
+
 petGenderSummary.addEventListener("click", () => {
   petGenderType.value = petGenderSummary.dataset.gender || "";
-  petGenderType.hidden = true;
-  petGenderStatus.hidden = true;
-  petGenderTypeDropdown.hidden = false;
-  petGenderStatusDropdown.hidden = false;
-  petGenderType.value = petGenderSummary.dataset.gender || "";
-  populatePetGenderStatus();
+  renderPetGenderFollowup({ resetStatus: false });
   petGenderStatus.value = petGenderSummary.dataset.status || "";
+  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
+  petGenderSummary.hidden = true;
+  petGenderStatusQuestion.hidden = false;
   petGenderTypeDropdown.hidden = false;
   petGenderStatusDropdown.hidden = false;
-  syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
-  petGenderStatusMenu.replaceChildren(...["yes","no","unknown"].map(value=>{
-    const option=document.createElement("button");
-    option.type="button";
-    option.className="pet-gender-menu-option";
-    option.setAttribute("role","option");
-    option.dataset.value=value;
-    option.textContent=value;
-    option.tabIndex=-1;
-    return option;
-  }));
-  syncPetGenderMenu(petGenderStatus,petGenderStatusTrigger,petGenderStatusMenu,"choose one");
-  petGenderStatus.hidden = true;
-  petGenderStatusQuestion.hidden = false;
-  petGenderStatusDropdown.hidden = false;
-  petGenderSummary.hidden = true;
-  confirmPetGender.hidden = true;
 });
-
 
 
 const familyContactAgeType = document.getElementById("familyContactAgeType");
