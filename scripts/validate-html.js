@@ -82,6 +82,22 @@ const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert(duplicateIds.length === 0, `Duplicate HTML IDs: ${duplicateIds.join(", ")}`);
 
+const idSet = new Set(ids);
+const dynamicIds = new Set(["petBreedNext"]);
+const missingElementRefs = [...new Set(
+  [...html.matchAll(/getElementById\(["']([^"']+)["']\)/g)]
+    .map((match) => match[1])
+    .filter((id) => !idSet.has(id) && !dynamicIds.has(id))
+)];
+assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missingElementRefs.join(", ")}`);
+
+const genderDeclaration = html.indexOf('const petGenderType = document.getElementById("petGenderType")');
+const menuRegistration = html.indexOf("[petTypeSelect, petColorOptions, petGenderType]");
+assert(genderDeclaration >= 0 && menuRegistration > genderDeclaration, "Pet gender menu is referenced before its declaration.");
+assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
+assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
+assert(html.includes('#workspace #petBreedChoice[hidden]{display:none!important}'), "Hidden Breed selector is not protected from display overrides.");
+
 const bodyClose = html.lastIndexOf("</body>");
 const htmlClose = html.lastIndexOf("</html>");
 assert(bodyClose >= 0 && htmlClose > bodyClose, "Document closing tags are missing or out of order.");
