@@ -200,6 +200,7 @@ details[open]>summary .chevron::before{content:"−"}
                 <option value="no">no</option>
                 <option value="unsure">unsure</option>
               </select>
+              <p id="cprStatusResponse" aria-live="polite" hidden></p>
             </div>
           </details>
 
@@ -503,7 +504,15 @@ function openCprConsentMessage() {
   cprConsentMessage.hidden = false;
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
+const cprStatusResponse = document.getElementById("cprStatusResponse");
+function updateCprStatusResponse() {
+  const labels = {yes:"CPR",no:"DNR",unsure:"unsure"};
+  const label = labels[cprStatusSelect.value] || "";
+  cprStatusResponse.textContent = label;
+  cprStatusResponse.hidden = !label;
+}
 cprStatusSelect.addEventListener("change",() => {
+  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
@@ -522,6 +531,7 @@ cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
   cprConsentAgree.checked = false;
   cprStatusSelect.value = "unsure";
+  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
@@ -530,6 +540,7 @@ cprConsentAgree.addEventListener("change",() => {
   if(!cprConsentAgree.checked) return;
   cprConsentUnsure.checked = false;
   cprStatusSelect.value = "yes";
+  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   const channels = selectedContactChannels();
   const phone = channels.phone ? patientPhone.value.trim() : "";
