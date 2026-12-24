@@ -99,7 +99,12 @@ const missingElementRefs = [...new Set(
 assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missingElementRefs.join(", ")}`);
 
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
-assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu change listener is missing.");
+assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))'), "Color menu progression must remain enabled.");
+assert(!html.includes("menu === petGenderType"), "Gender must not use the forced expanded-list menu behavior.");
+assert(html.includes("function populatePetGenderStatus(gender, selectedValue = \"")"), "Gender status options must be populated through the shared helper.");
+assert(html.includes('petGenderStatus.addEventListener("change"'), "Gender status selection must reveal its confirmation control.");
+assert(html.includes("populatePetGenderStatus(gender, status)"), "Reopening the gender summary must restore the saved status.");
+assert(!/petGender(Type|Status)\\.size\\s*=/.test(html), "Gender selectors must retain native single-row select behavior.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(/if\(selected==="dog"\|\|selected==="cat"\)\{[\s\S]{0,300}expandSelectionMenu\(petBreedChoice\);/.test(html), "Dog/Cat Type changes must reveal and expand Breed choices immediately.");
 assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
