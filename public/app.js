@@ -795,7 +795,7 @@ addPatientEntryConfirmation("petDogSizeMenu", "size", false, value => {
   updateSectionConfirmations();
 });
 addPatientEntryConfirmation("petCatCoatMenu", "haircoat length", false, value => {
-  if (!value || petTypeSelect.value !== "cat" || !["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())) return;
+  if (!value || petTypeSelect.value !== "cat" || !["unsure"].includes(petBreedInput.value.trim().toLowerCase())) return;
   const breed = value === "short" ? "domestic shorthair" : value === "medium" ? "domestic mediumhair" : "domestic longhair";
   petBreedInput.value = breed;
   petBreedInput.dataset.unknownSpecies = "false";
@@ -1122,7 +1122,7 @@ function finishPetBreedSelection(value) {
  if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const selectedBreed=value.toLowerCase();
  const unknownDog=petTypeSelect.value==="dog" && selectedBreed==="unsure";
- const unknownCat=petTypeSelect.value==="cat" && (selectedBreed==="unknown"||selectedBreed==="other");
+ const unknownCat=petTypeSelect.value==="cat" && selectedBreed==="unsure";
  petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
   resetPetColors();
 petBreedTrigger.textContent=value;petBreedTrigger.hidden=false;petBreedTrigger.setAttribute("aria-expanded","false");
@@ -1349,8 +1349,8 @@ function petInformationComplete() {
   const typeComplete=f.type.value==="other"
     ? !!f.otherType.value.trim() && f.otherType.hidden
     : !!breed && f.breed.dataset.breedChosen==="true"
-      && (f.type.value!=="dog" || !["unknown","other"].includes(breed) || !!f.dogSize.value)
-      && (f.type.value!=="cat" || !["unknown","other"].includes(breed) || !!document.getElementById("petCatCoatMenu").hidden);
+      && (f.type.value!=="dog" || !["unsure"].includes(breed) || !!f.dogSize.value)
+      && (f.type.value!=="cat" || !["unsure"].includes(breed) || !!document.getElementById("petCatCoatMenu").hidden);
   const ageComplete=f.ageType.value==="unsure" || (f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false);
