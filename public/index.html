@@ -189,8 +189,8 @@ details[open]>summary .chevron::before{content:"−"}
           <details class="section">
             <summary><span class="section-name">patient name</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <input class="text-input" type="text" placeholder="pet’s name" aria-label="Pet Name">
-              <input class="text-input" type="text" placeholder="your last name" aria-label="Family Name">
+              <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet’s name" aria-label="Pet Name">
+              <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
             </div>
           </details>
 
@@ -331,7 +331,6 @@ details[open]>summary .chevron::before{content:"−"}
       <p id="cprConsentStatement">by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR if you choose yes, then your veterinarian will talk you through the next recommended steps.</p>
       <label class="cpr-agree-option"><input id="cprConsentAgree" type="checkbox"> <span>yes, i agree</span></label>
       <label class="cpr-agree-option"><input id="cprConsentUnsure" type="checkbox"> <span>no, i’m unsure</span></label>
-      <p class="consent-footnote" id="cprConsentCopyNote">when you agree, a copy will open in your text message or email app for you to send.</p>
     </div>
   </div>
 
@@ -489,8 +488,23 @@ document.getElementById("paperCheckInDismiss").addEventListener("click",() => { 
 const cprConsentMessage = document.getElementById("cprConsentMessage");
 const cprConsentAgree = document.getElementById("cprConsentAgree");
 const cprConsentStatement = document.getElementById("cprConsentStatement");
-const cprConsentCopyNote = document.getElementById("cprConsentCopyNote");
 const cprConsentStorageKey = "fetchvet.cprConsent.v1";
+function saveCprPatientRecord(decision, method) {
+  const petName = document.getElementById("cprPatientPetName").value.trim();
+  const ownerLastName = document.getElementById("cprPatientOwnerLastName").value.trim();
+  const record = {
+    patient: {petName, ownerLastName},
+    decision,
+    statement: decision === "yes" ? cprConsentStatement.textContent : "",
+    recordedAt: new Date().toISOString(),
+    method
+  };
+  let records = [];
+  try { records = JSON.parse(window.localStorage.getItem(cprConsentStorageKey) || "[]"); } catch (_) {}
+  if (!Array.isArray(records)) records = [];
+  records.push(record);
+  try { window.localStorage.setItem(cprConsentStorageKey, JSON.stringify(records)); } catch (_) {}
+}
 function openCprStatusMessage() {
   cprStatusMessage.hidden = false;
 }
@@ -512,9 +526,11 @@ cprStatusSelect.addEventListener("change",() => {
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
   else if(cprStatusSelect.value === "unsure") {
+    saveCprPatientRecord("unsure", "CPR status changed");
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
+    saveCprPatientRecord("DNR", "CPR status changed");
     cprUnsureMessage.querySelector("span").textContent = "you have chosen DNR, or do not resuscitate. this means we will not immediately begin CPR on your pet.";
     cprUnsureMessage.hidden = false;
   }
@@ -527,6 +543,7 @@ cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
   cprConsentAgree.checked = false;
   cprStatusSelect.value = "unsure";
+  saveCprPatientRecord("unsure", "CPR consent response");
   cprConsentMessage.hidden = true;
   cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
@@ -535,28 +552,8 @@ cprConsentAgree.addEventListener("change",() => {
   if(!cprConsentAgree.checked) return;
   cprConsentUnsure.checked = false;
   cprStatusSelect.value = "yes";
+  saveCprPatientRecord("yes", "CPR consent agreement");
   cprConsentMessage.hidden = true;
-  const channels = selectedContactChannels();
-  const phone = channels.phone ? patientPhone.value.trim() : "";
-  const email = channels.email ? patientEmail.value.trim() : "";
-  const statement = cprConsentStatement.textContent;
-  const record = {decision:"agreed",statement,phone,email,channel:channels.phone?"text":channels.email?"email":"not provided",recordedAt:new Date().toISOString(),method:"CPR consent checkbox"};
-  let records = [];
-  try { records = JSON.parse(window.localStorage.getItem(cprConsentStorageKey) || "[]"); } catch (_) {}
-  if(!Array.isArray(records)) records = [];
-  records.push(record);
-  try { window.localStorage.setItem(cprConsentStorageKey,JSON.stringify(records)); } catch (_) {}
-  cprConsentMessage.hidden = true;
-  if(channels.phone && phone) {
-    const body = encodeURIComponent("fetchvet CPR consent copy\n\n" + statement + "\n\nAgreed: " + record.recordedAt);
-    window.location.href = "sms:" + encodeURIComponent(phone) + "&body=" + body;
-  } else if(channels.email && email) {
-    const subject = encodeURIComponent("fetchvet CPR consent copy");
-    const body = encodeURIComponent(statement + "\n\nAgreed: " + record.recordedAt);
-    window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + subject + "&body=" + body;
-  } else {
-    cprConsentCopyNote.textContent = "Your agreement is recorded on this device. Add a phone number or email address if you would like a copy prepared.";
-  }
 });
 patientPhone.addEventListener("blur",openCommunicationConsent);
 patientEmail.addEventListener("blur",openCommunicationConsent);
