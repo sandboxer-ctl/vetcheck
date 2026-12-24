@@ -5,3 +5,6 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Generated with the isolated preview database binding.
+wrangler.preview.jsonc
