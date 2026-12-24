@@ -20,6 +20,7 @@ button{cursor:pointer}
 .top-actions{display:flex;align-items:center;justify-content:center;gap:12px}
 .top-action{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;padding:0;border:1px solid var(--forest);border-radius:50%;background:var(--forest);color:#D3DCE7;transition:background .18s,color .18s,transform .18s;pointer-events:auto}
 .top-action svg{width:14pt;height:14pt;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.top-action .nav-number{font-size:14pt;font-weight:500;line-height:1;color:currentColor}
 .top-action:not(:disabled):active{transform:scale(.94)}
 .top-action:focus-visible{outline:3px solid rgba(0,109,180,.2);outline-offset:3px}
 .top-action:disabled{opacity:1;cursor:default}
@@ -121,13 +122,13 @@ details[open]>summary .chevron::before{content:"−"}
 <header class="topbar">
   <nav class="top-actions" aria-label="Page navigation">
     <button class="top-action" type="button" id="backButton" aria-label="Go back" title="Go back">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 11.1c-1.7 0-3.1-1.8-3.1-3.8 0-1.6.9-2.8 2.1-2.8 1.5 0 2.5 2 2.5 3.8 0 1.6-.6 2.8-1.5 2.8Z"/><path d="M15.9 11.1c1.7 0 3.1-1.8 3.1-3.8 0-1.6-.9-2.8-2.1-2.8-1.5 0-2.5 2-2.5 3.8 0 1.6.6 2.8 1.5 2.8Z"/><path d="M4.9 15.1c-.9-.8-2.3-.4-2.7.8-.5 1.6.3 3.7 1.8 4.5 1.2.7 2.4.1 3.4-.5 1.5-.9 2.8-1.2 4.6-1.2s3.1.3 4.6 1.2c1 .6 2.2 1.2 3.4.5 1.5-.8 2.3-2.9 1.8-4.5-.4-1.2-1.8-1.6-2.7-.8-1.7 1.5-3.8 2.1-7.1 2.1s-5.4-.6-7.1-2.1Z"/></svg>
+      <span class="nav-number" aria-hidden="true">1</span>
     </button>
     <button class="top-action" type="button" id="homeButton" aria-label="Home (coming soon)" title="Home (coming soon)" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+      <span class="nav-number" aria-hidden="true">2</span>
     </button>
     <button class="top-action" type="button" id="newButton" aria-label="New (coming soon)" title="New (coming soon)" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      <span class="nav-number" aria-hidden="true">3</span>
     </button>
   </nav>
 </header>
