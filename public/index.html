@@ -193,7 +193,7 @@ details[open]>summary .chevron::before{content:"−"}
 }
 #workspace #petColors option[value=""]{color:#A0AABA;}
 
-.pet-dog-size-menu{display:grid;gap:7px;width:100%;margin:0}.pet-dog-size-menu[hidden]{display:none!important}.pet-dog-size-menu button{width:100%;min-height:46px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:#43516A;font:inherit;font-size:15px;text-align:left;cursor:pointer}.pet-dog-size-menu button:active,.pet-dog-size-menu button:focus-visible{border-color:#7AA7F8;outline:2px solid rgba(0,109,180,.12)}
+#workspace #petDogSizeMenu{-webkit-appearance:none;appearance:none;background-image:none!important;padding:12px 14px;padding-right:14px;font-family:inherit;font-size:15px;font-weight:400;line-height:1.5;color:#A0AABA;width:100%;min-height:46px}#workspace #petDogSizeMenu:has(option:checked:not([value=""])){color:#43516A!important}#workspace #petDogSizeMenu option{font:inherit;color:#43516A;background:var(--canvas)}
 /* Match the unknown dog size dropdown to the other patient fields and remove its arrow. */
 #workspace #petDogSize{
   -webkit-appearance:none;
@@ -334,7 +334,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><div id="petDogSizeMenu" class="pet-dog-size-menu" role="group" aria-label="Choose dog size" hidden><button type="button" data-size="toy">toy (10 lb or less)</button><button type="button" data-size="small">small (11–30 lb)</button><button type="button" data-size="medium">medium (31–50 lb)</button><button type="button" data-size="large">large (51–110 lb)</button><button type="button" data-size="x-large">x-large (111 lb or more)</button></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1701,10 +1701,8 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-document.getElementById("petDogSizeMenu").addEventListener("click",event=>{
- const choice=event.target.closest("button[data-size]");
- if(!choice) return;
- const size=choice.dataset.size;
+document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
+ const size=document.getElementById("petDogSizeMenu").value;
  if(!size || petTypeSelect.value!=="dog" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
  petDogSize.value=size;
  const descriptor=size+" mix";
@@ -1714,7 +1712,6 @@ document.getElementById("petDogSizeMenu").addEventListener("click",event=>{
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
  document.getElementById("petDogSizeMenu").hidden=true;
- petDogSize.hidden=true;
  petColorsInput.hidden=false;
  updateSectionConfirmations();
  petColorsInput.focus();
