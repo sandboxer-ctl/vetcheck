@@ -1511,6 +1511,7 @@ const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petColorsInput=document.getElementById("petColors");
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
+ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
  petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
@@ -1546,6 +1547,7 @@ function renderPetBreedSuggestions(){
 }
 petTypeSelect.addEventListener("change",()=>{
  const selected=petTypeSelect.value;
+ if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.hidden=selected==="other"||!selected;
  petBreedEntry.hidden=true;
  petColorsInput.hidden=true;
