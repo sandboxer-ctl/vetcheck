@@ -179,6 +179,30 @@ details[open]>summary .chevron::before{content:"−"}
         </summary>
         <div class="module-body">
 
+          <details class="section" id="cprStatusSection">
+            <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body" id="cprStatusBody">
+              <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
+                <option value="">yes or no</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+                <option value="unsure">unsure</option>
+              </select>
+            </div>
+          </details>
+
+          
+
+          <details class="section">
+            <summary><span class="section-name">patient name</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body input-stack">
+              <input class="text-input" type="text" placeholder="pet’s name" aria-label="Pet Name">
+              <input class="text-input" type="text" placeholder="your last name" aria-label="Family Name">
+            </div>
+          </details>
+
+          
+
           <details class="section">
             <summary><span class="section-name">check-in</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
@@ -191,28 +215,6 @@ details[open]>summary .chevron::before{content:"−"}
               
               <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
-            </div>
-          </details>
-
-          <details class="section">
-            <summary><span class="section-name">patient name</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body input-stack">
-              <input class="text-input" type="text" placeholder="pet’s name" aria-label="Pet Name">
-              <input class="text-input" type="text" placeholder="your last name" aria-label="Family Name">
-            </div>
-          </details>
-
-          
-
-          <details class="section" id="cprStatusSection">
-            <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body" id="cprStatusBody">
-              <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                <option value="">yes or no</option>
-                <option value="yes">yes</option>
-                <option value="no">no</option>
-                <option value="unsure">unsure</option>
-              </select>
             </div>
           </details>
 
@@ -313,7 +315,7 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="cprUnsureMessage" role="dialog" aria-modal="true" aria-label="CPR decision support" hidden>
     <div id="cprUnsureCard">
       <button id="cprUnsureDismiss" type="button" aria-label="Close message">×</button>
-      <span>no problem</span>
+      <span>no problem. speak with one of your pet’s veterinary care team members and make this decision together.</span>
     </div>
   </div>
   <div id="cprConsentMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR consent" hidden>
@@ -504,7 +506,7 @@ cprStatusSelect.addEventListener("change",() => {
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
   else if(cprStatusSelect.value === "unsure") {
-    cprUnsureMessage.querySelector("span").textContent = "no problem";
+    cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
@@ -519,7 +521,7 @@ cprConsentUnsure.addEventListener("change",() => {
   cprConsentAgree.checked = false;
   cprStatusSelect.value = "unsure";
   cprConsentMessage.hidden = true;
-  cprUnsureMessage.querySelector("span").textContent = "no problem";
+  cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
 });
 cprConsentAgree.addEventListener("change",() => {
