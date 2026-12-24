@@ -1337,6 +1337,8 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
     );
     if (nextField) {
       nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
+      // Focus text entry automatically; leave native selects closed so iOS
+      // Safari doesn't unexpectedly open its picker.
       if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
       return;
     }
@@ -1366,7 +1368,6 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
       if (field.matches("input, textarea")) field.focus();
       return;
     }
-    next.hidden = true;
     advanceToNextField();
   });
 }
