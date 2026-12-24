@@ -206,48 +206,6 @@ details[open]>summary .chevron::before{content:"−"}
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
-/* Match the gender menus exactly to the Age menu's native field and option styling. */
-#workspace #petGenderType,
-#workspace #petGenderStatus{
-  -webkit-appearance:none;
-  appearance:none;
-  width:100%;
-  height:48px;
-  min-height:48px;
-  padding:12px 14px;
-  border:1px solid #DCE6DE;
-  border-radius:10px;
-  background-color:var(--canvas);
-  background-image:none;
-  color:#9AA69C;
-  font-family:inherit;
-  font-size:12pt;
-  font-weight:400;
-  line-height:normal;
-}
-#workspace #petGenderType:has(option:checked:not([value=""])),
-#workspace #petGenderStatus:has(option:checked:not([value=""])){color:#43564A}
-#workspace #petGenderType option,
-#workspace #petGenderStatus option{
-  background:var(--canvas);
-  color:#9AA69C;
-  font-family:inherit;
-  font-size:12pt;
-  font-weight:400;
-}
-/* Cross-platform gender menus use the same custom interaction on touch, mouse, and keyboard. */
-.pet-gender-dropdown{width:100%;position:relative}.pet-gender-menu-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;text-align:left;cursor:pointer}.pet-gender-dropdown[data-open="true"]>.pet-gender-menu-trigger{border-color:#7C9B84}.pet-gender-dropdown[hidden]{display:none!important}
-.pet-gender-menu-trigger::after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:1.5px solid #7D9182;border-bottom:1.5px solid #7D9182;transform:rotate(45deg) translateY(-2px)}
-.pet-gender-menu-trigger[data-selected="true"]{color:#43564A}
-.pet-gender-menu-trigger:focus-visible,.pet-gender-menu-option:focus-visible{outline:3px solid rgba(79,115,95,.18);outline-offset:2px}
-.pet-gender-menu{display:grid;gap:0;margin-top:4px;padding:4px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);box-shadow:0 8px 22px rgba(35,72,58,.09)}
-.pet-gender-menu[hidden]{display:none!important}
-.pet-gender-menu-option{display:block;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#43564A;font-family:inherit;font-size:12pt;font-weight:400;line-height:1.3;text-align:left;cursor:pointer}
-.pet-gender-menu-option[aria-selected="true"],.pet-gender-menu-option:hover{background:#EDF3EE;color:#3D5F4C}
-/* Gender entry follows the same field rhythm as the other patient details. */
-#petGenderEntry{display:grid;gap:10px}
-.pet-gender-question{display:block;margin:0 0 -3px;color:#48566C;font-size:12px;font-weight:600;line-height:1.35}
-#petGenderEntry[hidden],#petGenderStatus[hidden],#confirmPetGender[hidden],#petGenderSummary[hidden]{display:none!important}
 /* Confirmed patient check-in summaries. Confirm buttons reuse the age confirm style. */
 .patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#43564A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
 .patient-entry-summary:focus-visible{outline:3px solid rgba(79,115,95,.16);outline-offset:2px}
@@ -363,30 +321,6 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name"><select class="text-input" id="petTypeSelect" aria-label="Type" hidden tabindex="-1" aria-hidden="true"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><div class="pet-type-field"><div class="pet-type-heading">what kind of pet?</div><div class="pet-type-choice-group" id="petTypeChoiceGroup" role="radiogroup" aria-label="Pet type"><button type="button" class="pet-type-choice" data-pet-type="dog" role="radio" aria-checked="false">dog</button><button type="button" class="pet-type-choice" data-pet-type="cat" role="radio" aria-checked="false">cat</button><button type="button" class="pet-type-choice" data-pet-type="other" role="radio" aria-checked="false">other</button></div></div><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden tabindex="-1" aria-hidden="true"><option value="" disabled selected>breed</option><option value="select">select breed</option><option value="other">other</option><option value="unknown">unknown</option></select><button type="button" id="petBreedTrigger" class="pet-custom-trigger" aria-haspopup="listbox" aria-expanded="false" hidden>breed</button><div id="petBreedChoiceMenu" class="pet-custom-menu pet-breed-choice-menu" role="listbox" hidden><button type="button" class="pet-breed-choice-option" data-breed-choice="select">select breed</button><button type="button" class="pet-breed-choice-option" data-breed-choice="other">other</button><button type="button" class="pet-breed-choice-option" data-breed-choice="unknown">unknown</button></div><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petCatCoatMenu" class="text-input" aria-label="Haircoat length" hidden><option value="" selected disabled>haircoat length</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select><select class="text-input pet-color-select" id="petColorOptions" aria-label="Color" hidden><option value="" selected disabled>color</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><button type="button" class="pet-age-confirm" id="confirmPetTypeOther" hidden>next</button><button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option><option value="unsure">unsure</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
-              <div id="petGenderEntry" class="pet-gender-entry">
-                <select class="text-input" id="petGenderType" aria-label="Gender" hidden tabindex="-1" aria-hidden="true">
-                  <option value="" selected>gender</option>
-                  <option value="male">male</option>
-                  <option value="female">female</option>
-                </select>
-                <div class="pet-gender-dropdown" id="petGenderTypeDropdown">
-                  <button type="button" class="pet-gender-menu-trigger" id="petGenderTypeTrigger" aria-haspopup="listbox" aria-expanded="false">gender</button>
-                  <div class="pet-gender-menu" id="petGenderTypeMenu" role="listbox" aria-label="Gender">
-                    <button type="button" role="option" class="pet-gender-menu-option" data-value="male">male</button>
-                    <button type="button" role="option" class="pet-gender-menu-option" data-value="female">female</button>
-                  </div>
-                </div>
-                <label class="pet-gender-question" id="petGenderStatusQuestion" hidden></label>
-                <select class="text-input" id="petGenderStatus" aria-label="Reproductive status" hidden tabindex="-1" aria-hidden="true">
-                  <option value="" selected>choose one</option>
-                </select>
-                <div class="pet-gender-dropdown" id="petGenderStatusDropdown" hidden>
-                  <button type="button" class="pet-gender-menu-trigger" id="petGenderStatusTrigger" aria-haspopup="listbox" aria-expanded="false">choose one</button>
-                  <div class="pet-gender-menu" id="petGenderStatusMenu" role="listbox" aria-label="Reproductive status"></div>
-                </div>
-                <button type="button" id="confirmPetGender" class="pet-age-confirm" hidden>next</button>
-                <button type="button" id="petGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
-              </div>
               <button type="button" id="confirmPetInformation" class="section-final-confirm" hidden>confirm</button>
               
 
@@ -413,18 +347,6 @@ details[open]>summary .chevron::before{content:"−"}
               <button type="button" id="confirmFamilyContact" class="section-final-confirm" hidden>confirm</button>
               <div id="familyContactPetDetails" hidden>
                 <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
-                <div id="familyContactGenderEntry" class="pet-gender-entry">
-                  <select class="text-input" id="familyContactGenderType" aria-label="Gender">
-                    <option value="" selected>gender</option>
-                    <option value="male">male</option>
-                    <option value="female">female</option>
-                  </select>
-                  <select class="text-input" id="familyContactGenderStatus" aria-label="Reproductive status" hidden>
-                    <option value="" selected>choose one</option>
-                  </select>
-                  <button type="button" id="confirmFamilyContactGender" class="pet-age-confirm" hidden>confirm</button>
-                  <button type="button" id="familyContactGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
-                </div>
                 <button type="button" class="pet-age-summary" id="familyContactAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="familyContactAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="familyContactDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="familyContactDob" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="familyContactCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactDob" class="pet-age-confirm">confirm</button></div><div id="familyContactEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="familyContactEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="familyContactConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactEstimate" class="pet-age-confirm">confirm</button></div>
               </div>
             </div>
@@ -1488,154 +1410,6 @@ addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
 petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 
-// Gender and reproductive status share one rendering path and one menu controller.
-const petGenderType = document.getElementById("petGenderType");
-const petGenderStatus = document.getElementById("petGenderStatus");
-const confirmPetGender = document.getElementById("confirmPetGender");
-const petGenderSummary = document.getElementById("petGenderSummary");
-const petGenderStatusQuestion = document.getElementById("petGenderStatusQuestion");
-const petGenderTypeTrigger = document.getElementById("petGenderTypeTrigger");
-const petGenderTypeDropdown = document.getElementById("petGenderTypeDropdown");
-const petGenderTypeMenu = document.getElementById("petGenderTypeMenu");
-const petGenderStatusTrigger = document.getElementById("petGenderStatusTrigger");
-const petGenderStatusDropdown = document.getElementById("petGenderStatusDropdown");
-const petGenderStatusMenu = document.getElementById("petGenderStatusMenu");
-
-function setPetGenderMenuOpen(dropdown, menu, trigger, open) {
-  dropdown.dataset.open = String(open);
-  menu.hidden = !open;
-  trigger.setAttribute("aria-expanded", String(open));
-}
-
-function closePetGenderMenus() {
-  setPetGenderMenuOpen(petGenderTypeDropdown, petGenderTypeMenu, petGenderTypeTrigger, false);
-  setPetGenderMenuOpen(petGenderStatusDropdown, petGenderStatusMenu, petGenderStatusTrigger, false);
-}
-
-function syncPetGenderMenu(select, trigger, menu, placeholder) {
-  const value = select.value;
-  const selectedOption = select.selectedOptions[0];
-  trigger.textContent = value ? (selectedOption?.textContent || value) : placeholder;
-  trigger.dataset.selected = String(Boolean(value));
-  menu.querySelectorAll('[role="option"]').forEach(option => {
-    option.setAttribute("aria-selected", String(option.dataset.value === value));
-  });
-}
-
-function createPetGenderOption(value) {
-  const option = document.createElement("button");
-  option.type = "button";
-  option.className = "pet-gender-menu-option";
-  option.setAttribute("role", "option");
-  option.dataset.value = value;
-  option.textContent = value;
-  return option;
-}
-
-function bindPetGenderMenu(select, dropdown, menu, trigger, placeholder) {
-  setPetGenderMenuOpen(dropdown, menu, trigger, false);
-  trigger.addEventListener("click", () => {
-    const shouldOpen = dropdown.dataset.open !== "true";
-    closePetGenderMenus();
-    if (shouldOpen) setPetGenderMenuOpen(dropdown, menu, trigger, true);
-  });
-  menu.addEventListener("click", event => {
-    const option = event.target.closest('[role="option"]');
-    if (!option) return;
-    select.value = option.dataset.value;
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-    syncPetGenderMenu(select, trigger, menu, placeholder);
-    closePetGenderMenus();
-  });
-}
-
-bindPetGenderMenu(petGenderType, petGenderTypeDropdown, petGenderTypeMenu, petGenderTypeTrigger, "gender");
-bindPetGenderMenu(petGenderStatus, petGenderStatusDropdown, petGenderStatusMenu, petGenderStatusTrigger, "choose one");
-
-document.addEventListener("click", event => {
-  if (!event.target.closest("#petGenderEntry")) closePetGenderMenus();
-});
-
-function renderPetGenderFollowup({ resetStatus = true } = {}) {
-  const gender = petGenderType.value;
-  const question = gender === "female"
-    ? "is your pet spayed?"
-    : gender === "male" ? "is your pet neutered?" : "";
-  const choices = gender ? ["yes", "no", "unknown"] : [];
-
-  petGenderStatusQuestion.textContent = question;
-  petGenderStatusQuestion.hidden = !question;
-  petGenderStatus.setAttribute("aria-label", question || "Reproductive status");
-  petGenderStatus.replaceChildren(new Option("choose one", ""));
-  petGenderStatusMenu.replaceChildren(...choices.map(createPetGenderOption));
-  choices.forEach(value => petGenderStatus.add(new Option(value, value)));
-
-  if (resetStatus) petGenderStatus.value = "";
-  syncPetGenderMenu(petGenderType, petGenderTypeTrigger, petGenderTypeMenu, "gender");
-  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
-
-  petGenderStatus.hidden = true;
-  petGenderStatusDropdown.hidden = !gender;
-  petGenderTypeDropdown.hidden = false;
-  confirmPetGender.hidden = !petGenderStatus.value;
-  closePetGenderMenus();
-}
-
-petGenderType.addEventListener("change", () => {
-  renderPetGenderFollowup();
-  if (petGenderType.value) {
-    requestAnimationFrame(() => petGenderStatusDropdown.scrollIntoView({ block: "nearest", behavior: "smooth" }));
-  }
-});
-
-petGenderStatus.addEventListener("change", () => {
-  confirmPetGender.hidden = !petGenderStatus.value;
-  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
-});
-
-confirmPetGender.addEventListener("click", () => {
-  const gender = petGenderType.value;
-  const status = petGenderStatus.value;
-  if (!gender || !status) {
-    petGenderStatusTrigger.focus();
-    return;
-  }
-
-  const summary = gender === "female"
-    ? (status === "yes" ? "spayed female" : status === "no" ? "intact female" : "female")
-    : (status === "yes" ? "neutered male" : status === "no" ? "intact male" : "male");
-
-  petGenderSummary.dataset.gender = gender;
-  petGenderSummary.dataset.status = status;
-  petGenderSummary.textContent = summary;
-  petGenderTypeDropdown.hidden = true;
-  petGenderStatusDropdown.hidden = true;
-  petGenderStatusQuestion.hidden = true;
-  confirmPetGender.hidden = true;
-  closePetGenderMenus();
-  petGenderSummary.hidden = false;
-
-  const nextSection = document.getElementById("familyContactSection");
-  if (nextSection) {
-    nextSection.open = true;
-    nextSection.scrollIntoView({ block: "start", behavior: "smooth" });
-    const firstField = nextSection.querySelector("input.text-input:not([hidden]), select.text-input:not([hidden]), textarea.text-input:not([hidden])");
-    if (firstField?.matches("input, textarea")) firstField.focus({ preventScroll: true });
-  }
-});
-
-petGenderSummary.addEventListener("click", () => {
-  petGenderType.value = petGenderSummary.dataset.gender || "";
-  renderPetGenderFollowup({ resetStatus: false });
-  petGenderStatus.value = petGenderSummary.dataset.status || "";
-  syncPetGenderMenu(petGenderStatus, petGenderStatusTrigger, petGenderStatusMenu, "choose one");
-  petGenderSummary.hidden = true;
-  petGenderStatusQuestion.hidden = false;
-  petGenderTypeDropdown.hidden = false;
-  petGenderStatusDropdown.hidden = false;
-});
-
-
 const familyContactAgeType = document.getElementById("familyContactAgeType");
 const familyContactAgeSummary = document.getElementById("familyContactAgeSummary");
 const familyContactDobEntry = document.getElementById("familyContactDobEntry");
@@ -1759,51 +1533,6 @@ confirmFamilyContactEstimate.addEventListener("click",()=>{
 });
 familyContactEstimatedAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmFamilyContactEstimate.click();}});
 
-
-
-
-// Gender and reproductive status are confirmed together and can be reopened to edit.
-const familyContactGenderType = document.getElementById("familyContactGenderType");
-const familyContactGenderStatus = document.getElementById("familyContactGenderStatus");
-const confirmFamilyContactGender = document.getElementById("confirmFamilyContactGender");
-const familyContactGenderSummary = document.getElementById("familyContactGenderSummary");
-familyContactGenderType.addEventListener("change", () => {
-  familyContactGenderStatus.replaceChildren(new Option("choose one", ""));
-  const choices = familyContactGenderType.value === "male"
-    ? [["neutered","neutered"],["intact","intact"],["unknown","unknown"]]
-    : familyContactGenderType.value === "female"
-      ? [["spayed","spayed"],["intact","intact"],["unknown","unknown"]]
-      : [];
-  choices.forEach(([value,label]) => familyContactGenderStatus.add(new Option(label,value)));
-  familyContactGenderStatus.hidden = !choices.length;
-  confirmFamilyContactGender.hidden = true;
-});
-familyContactGenderStatus.addEventListener("click", () => {
-  if (!familyContactGenderStatus.hidden && familyContactGenderType.value) confirmFamilyContactGender.hidden = false;
-});
-confirmFamilyContactGender.addEventListener("click", () => {
-  if (!familyContactGenderType.value || !familyContactGenderStatus.value) {
-    familyContactGenderStatus.focus();
-    return;
-  }
-  familyContactGenderSummary.textContent = familyContactGenderType.value + ", " + familyContactGenderStatus.value;
-  familyContactGenderType.hidden = true;
-  familyContactGenderStatus.hidden = true;
-  confirmFamilyContactGender.hidden = true;
-  familyContactGenderSummary.hidden = false;
-});
-familyContactGenderSummary.addEventListener("click", () => {
-  const [gender,status] = familyContactGenderSummary.textContent.split(", ");
-  familyContactGenderType.value = gender;
-  familyContactGenderType.hidden = false;
-  familyContactGenderStatus.replaceChildren(new Option("choose one",""));
-  const values = gender === "male" ? ["neutered","intact","unknown"] : ["spayed","intact","unknown"];
-  values.forEach(value => familyContactGenderStatus.add(new Option(value,value)));
-  familyContactGenderStatus.value = status;
-  familyContactGenderStatus.hidden = false;
-  familyContactGenderSummary.hidden = true;
-  confirmFamilyContactGender.hidden = true;
-});
 
 
 
@@ -2086,8 +1815,6 @@ const petInformationFields = {
   dogSize: document.getElementById("petDogSize"),
   otherType: document.getElementById("petTypeOther"),
   breed: document.getElementById("petBreed"),
-  gender: document.getElementById("petGenderType"),
-  genderStatus: document.getElementById("petGenderStatus"),
   ageType: document.getElementById("petAgeType"),
   dob: document.getElementById("petApproxAge"),
   estimate: document.getElementById("petEstimatedAge")
@@ -2172,7 +1899,7 @@ function petInformationComplete() {
   const ageComplete=f.ageType.value==="unsure" || (f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false);
-  return !!(f.name.value.trim() && typeComplete && f.gender.value && f.genderStatus.value && ageComplete);
+  return !!(f.name.value.trim() && typeComplete && ageComplete);
 }
 function familyContactComplete() {
   const requiredComplete=familyContactFields.every(field=>field.value.trim());
@@ -2194,7 +1921,6 @@ document.querySelectorAll("#petInformationSection input,#petInformationSection s
 });
 confirmPetInformation.addEventListener("click",()=>{
   if(!petInformationComplete()){updateSectionConfirmations();return;}
-  if(petGenderSummary.hidden) confirmPetGender.click();
   if(petInformationFields.ageType.value==="dob" && petAgeSummary.hidden) document.getElementById("confirmPetDob").click();
   else if(petInformationFields.ageType.value==="estimate" && petAgeSummary.hidden) document.getElementById("confirmPetEstimate").click();
   confirmPetInformation.hidden=true;
