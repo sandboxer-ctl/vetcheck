@@ -69,6 +69,7 @@ test("serves the authenticated workspace and its extracted assets", async ({ pag
 test("admin shows the clinic details saved during setup", async ({ page }) => {
   await signIn(page);
   await expect(page.locator("#clinicInformationSection")).toBeVisible();
+  await page.locator("#clinicInformationSection > summary").click();
   await expect(page.locator("#adminClinicName")).toHaveText("Example Emergency Animal Hospital");
   await expect(page.locator("#adminClinicEmail")).toHaveText("clinic@example.com");
 });
