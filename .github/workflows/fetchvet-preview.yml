@@ -79,8 +79,9 @@ jobs:
           DATABASE_ID: ${{ steps.d1.outputs.database_id }}
         run: |
           set -euo pipefail
-          jq --arg id "${DATABASE_ID}" '. + {"env":{"preview":{"d1_databases":[{"binding":"FETCHVET_DB","database_name":"fetchvet-shared-preview","database_id":$id,"migrations_dir":"./migrations"}]}}}' wrangler.jsonc > wrangler.preview.jsonc
-          npx wrangler d1 migrations apply fetchvet-shared-preview --remote --env preview --config wrangler.preview.jsonc
+          jq --arg id "${DATABASE_ID}" '. + {"env":{"preview":{"d1_databases":[{"binding":"FETCHVET_DB","database_name":"fetchvet-shared-preview","database_id":$id,"migrations_dir":"./migrations"}]}}}' wrangler.jsonc > wrangler.generated.jsonc
+          mv wrangler.generated.jsonc wrangler.jsonc
+          npx wrangler d1 migrations apply fetchvet-shared-preview --remote --env preview
 
       - name: Configure intake rate-limit secret
         env:
@@ -94,4 +95,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          npx wrangler pages deploy public --config wrangler.preview.jsonc --project-name fetchvet-preview --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-message "${GITHUB_SHA}"
+          npx wrangler pages deploy public --project-name fetchvet-preview --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-message "${GITHUB_SHA}"
