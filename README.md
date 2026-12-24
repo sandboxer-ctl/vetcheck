@@ -1,24 +1,30 @@
 # fetchvet
 
-An iPhone-first veterinary patient-care interface.
+An iPhone-first veterinary urgent-care and emergency workflow prototype.
 
-## Current app structure
+## Current interface
 
-- **Patient Information** — patient identity and signalment.
-- **Patient Care Team** — people responsible for the patient's care.
-- **Patient Care Plan** — care-plan workspace.
+- **admitpet** — patient information, family contact, CPR status, and check-in.
+- **fetchvet** — hospital location and care-team workflow.
+- **admin** — clinic-level settings.
 
-The application is a patient-care organization interface. It does not replace clinical judgment or verification by the responsible veterinary professional.
+The interface is currently a client-side prototype. The login screen is a visual placeholder, not authentication. Form values are not submitted to a clinical database. Do not enter real client or patient information until authentication, authorization, secure persistence, audit logging, backup, and privacy controls are implemented and reviewed.
+
+The interface does not replace clinical judgment or verification by the responsible veterinary professional.
 
 ## Runtime and deployment
 
-- `server.js` runs the Express application server and exposes `/health`.
-- `wrangler.jsonc` configures the connected Cloudflare Worker named `fetch` as an assets-only Worker serving `public/`.
-- The Cloudflare Pages preview workflow deploys each `fetchvet-*` branch to an isolated preview project.
+- `server.js` provides a local Express static-file server and a `/health` endpoint.
+- `public/index.html` contains the semantic page structure.
+- `public/styles.css` contains presentation rules.
+- `public/app.js` contains client-side interactions.
+- `public/google-maps-config.js` supplies the browser-side Maps configuration.
+- `wrangler.jsonc` is a separate Workers Static Assets configuration.
+- `.github/workflows/fetchvet-preview.yml` deploys `fetchvet-*` branches to the isolated Cloudflare Pages preview project.
 
-The Worker serves the static interface. It does not attempt to run the Express server inside the Workers runtime.
+The preview workflow uses the Pages deployment command. It does not publish the Worker configured in `wrangler.jsonc`.
 
-## Run locally
+## Local development
 
 ```sh
 npm install
@@ -27,15 +33,15 @@ npm start
 
 The Express server listens on `PORT` (default `3000`).
 
-## Validate source
+## Validation
 
-Run `npm test` to check inline JavaScript syntax, CSS structure, duplicate HTML IDs, and document boundaries. The preview workflow also runs `wrangler deploy --dry-run` to validate the Worker configuration and asset bundle without publishing it.
+```sh
+npm test
+npm run test:e2e
+```
 
-## Project structure
+The source validator checks JavaScript syntax, CSS structure, duplicate IDs, missing DOM references, local assets, accessible field names, and required patient-information flows. Playwright runs browser-level smoke and workflow tests in Chromium and WebKit, including a mobile WebKit profile. WebKit testing is useful Safari-engine coverage, but it is not a substitute for testing on physical iOS Safari.
 
-- `public/index.html` — application interface.
-- `server.js` — Express static-file server and health endpoint.
-- `wrangler.jsonc` — Cloudflare Worker and static-assets configuration.
-- `package.json` — Node.js project metadata and dependencies.
+## Production-readiness boundary
 
-Before clinical use, verify patient information and care-plan details with the responsible veterinary professional.
+Before clinical use, the application needs a reviewed backend and data model, real identity and role-based access, secure session handling, server-side validation, encryption in transit and at rest, immutable clinical audit trails, backups and recovery tests, monitoring, and a documented privacy/security assessment. Any Maps browser key must be restricted to approved origins and only the required APIs, with quotas and billing alerts.
