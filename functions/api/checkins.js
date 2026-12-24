@@ -96,7 +96,7 @@ export async function onRequestPost({ request, env }) {
     const rate = await env.FETCHVET_DB.prepare(
       "INSERT INTO intake_rate_limits (ip_hash, window_started_at, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash) DO UPDATE SET window_started_at = CASE WHEN window_started_at <= ? THEN ? ELSE window_started_at END, request_count = CASE WHEN window_started_at <= ? THEN 1 ELSE request_count + 1 END RETURNING request_count"
     ).bind(ipHash, now, cutoff, now, cutoff).first();
-    if (!rate || rate.request_count > 5) return json({ error: "Too many check-in attempts. Please wait a few minutes or ask the front desk for help." }, 429);
+    if (!rate || rate.request_count > 20) return json({ error: "Too many check-in attempts. Please wait a few minutes or ask the front desk for help." }, 429);
     await env.FETCHVET_DB.prepare("DELETE FROM intake_rate_limits WHERE window_started_at < ?").bind(now - 24 * 60 * 60 * 1000).run();
 
     const id = crypto.randomUUID();
