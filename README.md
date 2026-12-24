@@ -13,7 +13,7 @@ An iPhone-first veterinary urgent-care and emergency workflow application protot
 Client submissions are sent to a Cloudflare Pages Function and stored in Cloudflare D1. The whiteboard reads the same database, so a client device and a staff device can see the same submitted check-in.
 
 - `migrations/0001_initial.sql` creates the check-in, append-only event, and short-window rate-limit tables; `0002` adds the remaining pet/family details; `0003` adds safe retry idempotency.
-- `functions/api/checkins.js` validates and stores client submissions; its GET route returns only the limited whiteboard fields.
+- `functions/api/checkins.js` validates and stores public client submissions. `functions/api/whiteboard/checkins.js` returns only limited whiteboard fields, and `functions/api/whiteboard/checkins/[id].js` returns the selected intake details.
 - `functions/api/checkins/[id].js` returns full intake details to authenticated staff.
 - `functions/_middleware.js` validates Cloudflare Access JWT assertions before any staff GET request.
 - The preview workflow creates or reuses a US-jurisdiction D1 database named `fetchvet-shared-preview`, applies migrations, binds it as `FETCHVET_DB`, configures a rate-limit salt, and deploys the Pages Functions.
@@ -27,7 +27,7 @@ The GitHub Actions Cloudflare API token must include:
 - **D1 Metadata Read** (to look up the preview database).
 - **Cloudflare Pages Edit** (to deploy the preview and set its secret).
 
-The Pages project must have a Cloudflare Access application protecting the preview API path `/api/checkins*`. Configure its policy to allow only authorized clinic staff. Then add these variables to the **Preview** environment for the `fetchvet-preview` Pages project:
+The Pages project must have a Cloudflare Access application protecting only the staff API path `/api/whiteboard/checkins*`. The public client submission route is `/api/checkins` and must remain outside that Access application. Configure its policy to allow only authorized clinic staff. Then add these variables to the **Preview** environment for the `fetchvet-preview` Pages project:
 
 - `CF_ACCESS_TEAM_DOMAIN` — the team domain, such as `your-team.cloudflareaccess.com`.
 - `CF_ACCESS_AUD` — the Access application audience tag.
