@@ -60,7 +60,7 @@ assert(appJs.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMen
 assert(appJs.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the native picker.");
 assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu"'), "Dog Size and Cat Haircoat controls must exist.");
 assert(!/gender|spayed|neutered|reproductive/i.test(source), "Gender UI and related code must be fully removed.");
-assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must remain session-only in this prototype.");
+assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must be staged before the final server submission.");
 assert(!appJs.includes("fetchvet.communicationConsent.v1") && !appJs.includes("fetchvet.cprConsent.v1"), "Client and patient consent records must not be persisted to localStorage.");
 
 try { new vm.Script(appJs, { filename: "public/app.js" }); }
@@ -91,6 +91,11 @@ assert(appJs.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') 
 assert(appJs.includes('["unsure"].includes(petBreedInput.value.trim().toLowerCase())'), "Unsure dog/cat breed choice must route to Size or Haircoat follow-up.");
 assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
+assert(html.includes('id="whiteboard"') && html.includes("whiteboard-patient"), "The staff whiteboard must replace the admin panel.");
+assert(appJs.includes('fetch("/api/checkins?limit=75"') && appJs.includes('fetch("/api/checkins",'), "Client submission and staff whiteboard API calls are required.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "checkins.js")), "D1 check-in API is missing.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "_middleware.js")), "Staff API access middleware is missing.");
+assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0001_initial.sql")), "Versioned D1 schema migration is missing.");
 assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
 
 const controls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
