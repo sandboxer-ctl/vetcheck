@@ -1,4 +1,4 @@
-import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../_clinical.js";
+import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../_clinical.js";
 const STATUSES=new Set(["ordered","due","in-progress","completed","held","cancelled"]);
 
 export async function onRequestPatch({request,params,env}) {
