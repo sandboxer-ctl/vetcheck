@@ -199,12 +199,12 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body" id="cprStatusBody">
               <div class="cpr-status-control">
                 <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                  <option value="" disabled selected>what is CPR</option>
+                  <option value="" disabled selected>choose CPR status</option>
+                  <option value="explain">what is CPR</option>
                   <option value="yes">yes, I want CPR</option>
                   <option value="no">no, I do not want CPR</option>
                   <option value="unsure">unsure</option>
                 </select>
-                <button type="button" id="cprInfoTrigger" aria-label="what is CPR">what is CPR</button>
               </div>
             </div>
           </details>
@@ -491,17 +491,12 @@ const cprConsentAgree = document.getElementById("cprConsentAgree");
 const cprConsentStatement = document.getElementById("cprConsentStatement");
 const cprConsentCopyNote = document.getElementById("cprConsentCopyNote");
 const cprConsentStorageKey = "fetchvet.cprConsent.v1";
-const cprInfoTrigger = document.getElementById("cprInfoTrigger");
 function openCprStatusMessage() {
   cprStatusMessage.hidden = false;
 }
-cprInfoTrigger.addEventListener("click",openCprStatusMessage);
-cprStatusSelect.addEventListener("change",() => {
-  cprInfoTrigger.hidden = cprStatusSelect.value !== "";
-});
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
-  cprInfoTrigger.hidden = true;
+  cprStatusSelect.value = "";
 });
 const cprConsentUnsure = document.getElementById("cprConsentUnsure");
 function openCprConsentMessage() {
@@ -511,6 +506,7 @@ function openCprConsentMessage() {
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
 cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "explain") { openCprStatusMessage(); return; }
   if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, I do not want CPR";
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
