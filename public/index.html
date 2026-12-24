@@ -38,7 +38,7 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .text-input{display:block;width:100%;min-height:var(--field-height);padding:12px 14px;border:1px solid var(--field-border);border-radius:var(--field-radius);background:var(--canvas);color:var(--field-value);outline:none;transition:border-color .18s,box-shadow .18s}
 .text-input::placeholder{color:var(--field-placeholder);font-size:12pt}
 #patientIdType{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background-color:var(--canvas);background-image:none;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}#patientIdType:has(option:checked:not([value=""])){color:#43564A}#patientIdType option{background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400}
-#cprStatusSelect{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 42px 12px 14px;border:1px solid #DCE6DE;border-radius:10px;background-color:var(--canvas);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M3 5.25L7 9.25L11 5.25%27 stroke=%27%23006db4%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}
+#cprStatusSelect{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 42px 12px 14px;border:1px solid #DCE6DE;border-radius:10px;background-color:var(--canvas);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M3 5.25L7 9.25L11 5.25%27 stroke=%27%234F735F%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}
 #cprStatusSelect:has(option:checked:not([value=""])){color:#43564A}
 #cprStatusSelect option{background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400}
 .cpr-status-control{position:relative}
@@ -51,8 +51,7 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 
 .text-input:focus{border-color:#7C9B84;box-shadow:0 0 0 3px rgba(79,115,95,.12)}
 .location-autocomplete{position:relative;z-index:1001}
-.section:has(#patientLocation){position:relative;z-index:1000;overflow:visible}
-.module-body{position:relative}
+
 .location-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:1002;max-height:none;overflow:hidden;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);box-shadow:0 10px 24px rgba(35,72,58,.13)}
 
 .location-suggestion{display:block;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #E8EEE8;background:var(--canvas);color:#43564A;text-align:left;font-size:14px;cursor:pointer}
@@ -82,14 +81,14 @@ main{padding-top:72px}
 .chevron{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;border-radius:50%;background:var(--sage);color:var(--forest);font-size:21px;font-weight:400;line-height:1}
 .chevron::before{content:"+"}
 details[open]>summary .chevron::before{content:"−"}
-.module-body{padding:0 18px 20px;border-top:1px solid #EEF2EE}
+.module-body{position:relative;padding:0 18px 20px;border-top:1px solid #EEF2EE}
 .form-intro{padding:18px 4px 13px;color:var(--muted);font-size:12px}
 .section{margin:0 0 9px;border:1px solid var(--line);border-radius:12px;background:var(--canvas);overflow:hidden}
 .section:has(#patientLocation){position:relative;z-index:20;overflow:visible}.section:has(#patientLocation)>.section-body.input-stack{padding:2px 15px 16px;gap:10px}.section:has(#patientLocation) .location-autocomplete{margin:0;padding:0}
 .section>summary,.role>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 15px;cursor:pointer}
-.section>summary{background:#FFFFFF}
+.section>summary{background:var(--sage)}
 .section-name{font-size:12pt;line-height:1.1;font-weight:350;letter-spacing:-.35px;color:#43564A}
-.section .chevron{width:26px;height:26px;flex:0 0 26px;font-size:17px;font-weight:400;line-height:1;background:#FFFFFF}
+.section .chevron{width:26px;height:26px;flex:0 0 26px;font-size:17px;font-weight:400;line-height:1;background:var(--sage)}
 .section-body{padding:0 15px 16px}
 .input-stack{display:grid;gap:10px;padding-top:2px}
 .option-list{display:grid;gap:8px;padding-top:3px}
@@ -99,7 +98,7 @@ details[open]>summary .chevron::before{content:"−"}
 .conditional{margin-top:10px}
 .helper{margin:9px 0 0;color:#8A94A4;font-size:11px}
 #paperCheckInMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#paperCheckInMessage[hidden]{display:none!important}#paperCheckInCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,58,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#paperCheckInCard span,#cprStatusCard span{flex:1;text-align:left}#cprStatusMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#cprStatusMessage[hidden]{display:none!important}#cprStatusCard{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,58,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#cprStatusDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}.cpr-agree-option{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--ink);font-size:13pt;font-weight:400;cursor:pointer}.cpr-agree-option input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--forest)}#cprUnsureMessage,#petAgeUnitReminder{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#cprUnsureMessage[hidden],#petAgeUnitReminder[hidden]{display:none!important}#cprUnsureCard,#petAgeUnitReminder .consent-dialog{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,58,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#cprUnsureCard span,#petAgeUnitReminder .consent-dialog span{flex:1;text-align:left}#cprUnsureDismiss,#petAgeUnitReminderDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
-#cprConsentMessage{z-index:6000}#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
 .role{margin:0 0 8px;border:1px solid #E8EEE8;border-radius:10px;overflow:hidden}
 .role>summary{min-height:51px;padding:12px 13px;background:var(--canvas)}
 .role-name{font-size:12pt;line-height:1.1;font-weight:350;letter-spacing:-.35px;color:#43564A}
@@ -123,11 +122,6 @@ details[open]>summary .chevron::before{content:"−"}
 /* Shared surface and field tokens keep controls visually consistent. */
 #admitpet>.module-body,#fetchvet>.module-body{padding-top:29px}
 .module,.module-body,.section,.section-body,.role,.role-body,.future-panel,.option,.team-picker,.text-input,.add-btn{background:var(--canvas)}
-.module>summary{background:var(--forest)}
-.section>summary{background:var(--sage)}
-.section .chevron{background:var(--sage)}
-#patientIdType{appearance:none;-webkit-appearance:none;padding-right:14px;background-color:var(--canvas);background-image:none}
-.option:has(input:checked){background:var(--canvas)}
 .consent-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(25,38,58,.48)}.consent-overlay[hidden]{display:none!important}.consent-dialog{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--canvas);box-shadow:0 18px 55px rgba(20,38,66,.22)}.consent-dialog h2{margin:0 0 14px;color:var(--ink);font-size:16px;font-weight:700;text-transform:lowercase}.consent-dialog p{margin:0 0 13px;color:var(--ink);font-size:13px;line-height:1.55}.consent-dialog .consent-footnote{color:var(--muted);font-size:11px}.consent-actions{display:flex;gap:10px;margin-top:20px}.consent-btn{flex:1;min-height:46px;padding:10px 14px;border:1px solid #C9D8CC;border-radius:10px;font:inherit;font-size:13px;font-weight:650}.consent-decline{background:var(--canvas);color:var(--ink)}.consent-accept{background:var(--forest);border-color:var(--forest);color:#fff}
 
 /* Match every CPR popup to the communication-consent dialog styling. */
