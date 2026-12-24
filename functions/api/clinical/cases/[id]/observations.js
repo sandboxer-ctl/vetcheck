@@ -1,4 +1,4 @@
-import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../../_clinical.js";
+import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../_clinical.js";
 
 const KINDS=new Set(["vital","exam","note","diagnostic-result","handoff"]);
 
