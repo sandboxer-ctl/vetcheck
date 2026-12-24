@@ -1091,6 +1091,19 @@ petTypeSelect.addEventListener("change", () => {
     const otherConfirm = petTypeOther.nextElementSibling;
     if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = true;
   }
+  // Reopening the breed-labelled Type field and choosing dog/cat returns to breed selection.
+  if (petTypeSelect.value === "dog" || petTypeSelect.value === "cat") {
+    petBreedChoice.value = "";
+    petBreedChoice.hidden = false;
+    petBreedEntry.hidden = true;
+    petBreedSuggestions.hidden = true;
+    petDogSizeMenu.hidden = true;
+    petDogSize.value = "";
+    petColorsInput.hidden = true;
+    petColorsInput.value = "";
+    petBreedInput.value = "";
+    petBreedChoice.focus();
+  }
 });
 
 const petAgeType = document.getElementById("petAgeType");
