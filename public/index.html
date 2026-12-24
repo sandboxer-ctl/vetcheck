@@ -935,9 +935,17 @@ teamMemberInput.addEventListener("keydown", (event) => {
 const petTypeSelect = document.getElementById("petTypeSelect");
 const petTypeOther = document.getElementById("petTypeOther");
 petTypeSelect.addEventListener("change", () => {
-  petTypeOther.hidden = petTypeSelect.value !== "other";
-  if (petTypeSelect.value === "other") petTypeOther.focus();
-  else petTypeOther.value = "";
+  const isOther = petTypeSelect.value === "other";
+  petTypeOther.hidden = !isOther;
+  if (isOther) {
+    const otherConfirm = petTypeOther.nextElementSibling;
+    if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = false;
+    petTypeOther.focus();
+  } else {
+    petTypeOther.value = "";
+    const otherConfirm = petTypeOther.nextElementSibling;
+    if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = true;
+  }
 });
 
 const petAgeType = document.getElementById("petAgeType");
