@@ -205,6 +205,13 @@ details[open]>summary .chevron::before{content:"−"}
 /* Confirmed patient check-in summaries. Confirm buttons reuse the age confirm style. */
 .patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:#43516A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
 .patient-entry-summary:focus-visible{outline:3px solid rgba(0,109,180,.16);outline-offset:2px}
+
+/* One completion button per information section; hide per-field confirmations. */
+#petInformationSection .pet-age-confirm,
+#familyContactSection .pet-age-confirm{display:none!important}
+.section-final-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}
+.section-final-confirm[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -257,7 +264,7 @@ details[open]>summary .chevron::before{content:"−"}
 
           
 
-          <details class="section">
+          <details class="section" id="petInformationSection">
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
@@ -297,7 +304,7 @@ details[open]>summary .chevron::before{content:"−"}
 
           
 
-          <details class="section">
+          <details class="section" id="familyContactSection">
             <summary><span class="section-name">family contact</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="familyContactName" placeholder="your first name" aria-label="Your first name">
@@ -305,6 +312,7 @@ details[open]>summary .chevron::before{content:"−"}
               <input class="text-input" type="tel" id="familyContactPhone" placeholder="phone" aria-label="Phone">
               <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
               <input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address">
+              <button type="button" id="confirmFamilyContact" class="section-final-confirm" hidden>confirm</button>
               <div id="familyContactPetDetails" hidden>
                 <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
                 <div id="familyContactGenderEntry" class="pet-gender-entry">
@@ -1428,6 +1436,74 @@ familyContactTypeSelect.addEventListener("change", () => {
   const typeConfirm = familyContactTypeSelect.nextElementSibling;
   if (familyContactTypeSelect.value === "other" && typeConfirm?.matches("button.pet-age-confirm")) typeConfirm.hidden = true;
 });
+
+
+// Section-level confirmation replaces all individual Patient Information and Family Contact confirms.
+const petInformationFields = {
+  name: document.getElementById("cprPatientPetName"),
+  type: document.getElementById("petTypeSelect"),
+  otherType: document.getElementById("petTypeOther"),
+  gender: document.getElementById("petGenderType"),
+  genderStatus: document.getElementById("petGenderStatus"),
+  ageType: document.getElementById("petAgeType"),
+  dob: document.getElementById("petApproxAge"),
+  estimate: document.getElementById("petEstimatedAge")
+};
+const confirmPetInformation = document.getElementById("confirmPetInformation");
+const confirmFamilyContact = document.getElementById("confirmFamilyContact");
+const familyContactFields = ["familyContactName","familyContactLastName","familyContactPhone","familyContactAddress"].map(id=>document.getElementById(id));
+const familyContactEmailField = document.getElementById("familyContactEmail");
+
+function petInformationComplete() {
+  const f=petInformationFields;
+  const typeComplete=f.type.value && (f.type.value!=="other" || f.otherType.value.trim());
+  const ageComplete=f.ageType.value==="dob"
+    ? !!calculatePetAgeFromDob(f.dob.value.trim())
+    : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false;
+  return !!(f.name.value.trim() && typeComplete && f.gender.value && f.genderStatus.value && ageComplete);
+}
+function familyContactComplete() {
+  const requiredComplete=familyContactFields.every(field=>field.value.trim());
+  const emailValid=!familyContactEmailField.value.trim() || familyContactEmailField.validity.valid;
+  return requiredComplete && emailValid;
+}
+function updateSectionConfirmations() {
+  confirmPetInformation.hidden=!petInformationComplete();
+  confirmFamilyContact.hidden=!familyContactComplete();
+}
+document.querySelectorAll("#petInformationSection input,#petInformationSection select,#familyContactSection input").forEach(field=>{
+  field.addEventListener("input",updateSectionConfirmations);
+  field.addEventListener("change",updateSectionConfirmations);
+});
+confirmPetInformation.addEventListener("click",()=>{
+  if(!petInformationComplete()){updateSectionConfirmations();return;}
+  // Complete the existing summary transitions without exposing their individual buttons.
+  const nameConfirm=petInformationFields.name.nextElementSibling;
+  if(nameConfirm?.matches("button.pet-age-confirm")) nameConfirm.click();
+  if(petInformationFields.type.value==="other") {
+    const otherConfirm=petInformationFields.otherType.nextElementSibling;
+    if(otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.click();
+  } else {
+    const typeConfirm=petInformationFields.type.nextElementSibling;
+    if(typeConfirm?.matches("button.pet-age-confirm")) typeConfirm.click();
+  }
+  confirmPetGender.click();
+  if(petInformationFields.ageType.value==="dob") document.getElementById("confirmPetDob").click();
+  else document.getElementById("confirmPetEstimate").click();
+  confirmPetInformation.hidden=true;
+});
+confirmFamilyContact.addEventListener("click",()=>{
+  if(!familyContactComplete()){updateSectionConfirmations();return;}
+  familyContactFields.forEach(field=>{
+    field.readOnly=true;
+    field.style.color="#43516A";
+  });
+  familyContactEmailField.readOnly=true;
+  familyContactEmailField.style.color="#43516A";
+  confirmFamilyContact.hidden=true;
+});
+updateSectionConfirmations();
+
 
 </script>
  </div>
