@@ -1393,6 +1393,11 @@ petGenderType.addEventListener("change", () => {
   choices.forEach(([value,label]) => petGenderStatus.add(new Option(label,value)));
   petGenderStatus.hidden = !choices.length;
   confirmPetGender.hidden = true;
+  if (choices.length) {
+    // After male/female is chosen, move directly into the reproductive-status menu.
+    petGenderStatus.scrollIntoView({block:"nearest",behavior:"smooth"});
+    petGenderStatus.focus();
+  }
 });
 petGenderStatus.addEventListener("click", () => {
   if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
@@ -1734,10 +1739,10 @@ function finishPetBreedSelection(value) {
   resetPetColors();
 if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
    petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
-   petBreedEntry.hidden=true;
- }else{
-   petBreedEntry.hidden=false;
  }
+ // "unknown" is a completed breed choice: keep the breed text box closed
+ // and expose the species-specific follow-up selector below it.
+ petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
  petDogSize.hidden=true;
@@ -1842,6 +1847,7 @@ document.getElementById("petCatCoatMenu").addEventListener("change",()=>{
  petDogSize.value=size;
  const descriptor=size+" mix";
  petBreedInput.value=descriptor;
+ petBreedInput.dataset.unknownSpecies="false";
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=descriptor;
  petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
