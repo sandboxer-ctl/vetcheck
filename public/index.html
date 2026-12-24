@@ -192,7 +192,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet name" aria-label="Pet Name">
-              <div class="pet-age-field"><input class="text-input" type="text" id="petApproxAge" placeholder="approximate age or date of birth" aria-label="Approximate age or date of birth" autocomplete="off"><span id="petAgeCalculated" class="pet-age-result" aria-live="polite"></span></div>
+              <div class="pet-age-field"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petAgeCalculated" class="pet-age-result" aria-live="polite"></span></div>
               <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
             </div>
           </details>
@@ -337,7 +337,6 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
   </div>
 
-<div id="petAgeUnitMessage" role="dialog" aria-modal="true" aria-labelledby="petAgeUnitQuestion" hidden><div id="petAgeUnitCard"><button id="petAgeUnitDismiss" type="button" aria-label="Close">×</button><p id="petAgeUnitQuestion"></p><div id="petAgeUnitChoices"><button type="button" data-age-unit="years">years old</button><button type="button" data-age-unit="months">months old</button><button type="button" data-age-unit="weeks">weeks old</button><button type="button" data-age-unit="days">days old</button></div></div></div>
 <script>
 let pageScrollLocked = false;
 let savedPageScrollY = 0;
@@ -728,41 +727,21 @@ teamMemberInput.addEventListener("keydown", (event) => {
 
 const petApproxAge = document.getElementById("petApproxAge");
 const petAgeCalculated = document.getElementById("petAgeCalculated");
-const petAgeUnitMessage = document.getElementById("petAgeUnitMessage");
-const petAgeUnitQuestion = document.getElementById("petAgeUnitQuestion");
-let pendingPetAgeNumber = null;
-function petAgeText(number, unit) {
-  const n = Number(number);
-  const plural = n === 1 ? unit.replace(/s$/, "") : (unit.endsWith("s") ? unit : unit + "s");
-  return n + " " + plural + " old";
-}
-function parsePetAgeDuration(value) {
-  const match = value.trim().match(/^(\\d+(?:\\.\\d+)?)\\s*(years?|yrs?|y|months?|mos?|weeks?|wks?|w|days?|d)(?:\\s*old)?[.!]?$/i);
-  if (!match) return null;
-  const raw = match[2].toLowerCase();
-  const unit = /^(y|yr|yrs|year|years)$/.test(raw) ? "years" :
-    /^(mo|mos|month|months)$/.test(raw) ? "months" :
-    /^(w|wk|wks|week|weeks)$/.test(raw) ? "weeks" : "days";
-  return {number:Number(match[1]),unit};
+function formatPetBirthDate(value) {
+  const digits=value.replace(/[^0-9]/g,"").slice(0,6);
+  if(digits.length<=2) return digits;
+  if(digits.length<=4) return digits.slice(0,2)+"/"+digits.slice(2);
+  return digits.slice(0,2)+"/"+digits.slice(2,4)+"/"+digits.slice(4);
 }
 function parsePetBirthDate(value) {
-  const input = value.trim();
-  let year, month, day, match;
-  if ((match=input.match(/^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})$/))) {
-    year=Number(match[1]); month=Number(match[2]); day=Number(match[3]);
-  } else if ((match=input.match(/^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{2}|\\d{4})$/))) {
-    let first=Number(match[1]), second=Number(match[2]);
-    year=Number(match[3]); month=first; day=second;
-    if (first>12 && second<=12) { day=first; month=second; }
-    if (year<100) year += year<=69 ? 2000 : 1900;
-  } else {
-    const parsed = new Date(input);
-    if (!Number.isFinite(parsed.getTime()) || !/[a-z]/i.test(input)) return null;
-    year=parsed.getFullYear(); month=parsed.getMonth()+1; day=parsed.getDate();
-  }
-  if (year<1900 || year>new Date().getFullYear() || month<1 || month>12 || day<1 || day>31) return null;
+  const parts=value.split("/");
+  if(parts.length!==3||parts[0].length!==2||parts[1].length!==2||parts[2].length!==2) return null;
+  const month=Number(parts[0]),day=Number(parts[1]),shortYear=Number(parts[2]);
+  const year=shortYear<=69?2000+shortYear:1900+shortYear;
   const date=new Date(year,month-1,day);
-  if(date.getFullYear()!==year || date.getMonth()!==month-1 || date.getDate()!==day || date>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())) return null;
+  const today=new Date();
+  const todayDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  if(month<1||month>12||day<1||date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day||date>todayDate) return null;
   return {year,month,day,date};
 }
 function calculatedPetAge(birth) {
@@ -771,50 +750,26 @@ function calculatedPetAge(birth) {
   let months=(now.getFullYear()-birth.year)*12+(now.getMonth()+1-birth.month);
   if(now.getDate()<birth.day) months--;
   if(months>=12) {
-    const years=Math.floor(months/12), remaining=months%12;
-    return remaining ? years+" "+(years===1?"year":"years")+", "+remaining+" "+(remaining===1?"month":"months") : years+" "+(years===1?"year":"years");
+    const years=Math.floor(months/12),remaining=months%12;
+    return remaining?years+" "+(years===1?"year":"years")+", "+remaining+" "+(remaining===1?"month":"months"):years+" "+(years===1?"year":"years");
   }
   if(months>=1) return months+" "+(months===1?"month":"months");
   const days=Math.floor((now-birth.date)/86400000);
   if(days>=7) { const weeks=Math.floor(days/7); return weeks+" "+(weeks===1?"week":"weeks"); }
   return days+" "+(days===1?"day":"days");
 }
-function applyPetAge(value, unit) {
-  petApproxAge.value=petAgeText(value,unit);
-  petAgeCalculated.textContent="Approximate age: "+Number(value)+" "+unit;
-  petAgeUnitMessage.hidden=true;
-  pendingPetAgeNumber=null;
-}
-function processPetAge() {
+petApproxAge.addEventListener("input",()=>{
+  petApproxAge.value=formatPetBirthDate(petApproxAge.value);
+  petAgeCalculated.textContent="";
+});
+function processPetBirthDate() {
   const value=petApproxAge.value.trim();
   if(!value) { petAgeCalculated.textContent=""; return; }
-  const duration=parsePetAgeDuration(value);
-  if(duration) {
-    petApproxAge.value=petAgeText(duration.number,duration.unit);
-    petAgeCalculated.textContent="Approximate age: "+duration.number+" "+duration.unit;
-    return;
-  }
   const birth=parsePetBirthDate(value);
-  if(birth) {
-    petApproxAge.value=String(birth.month).padStart(2,"0")+"/"+String(birth.day).padStart(2,"0")+"/"+String(birth.year).slice(-2);
-    petAgeCalculated.textContent="Calculated age: "+calculatedPetAge(birth);
-    return;
-  }
-  const numberOnly=value.match(/^(\\d+(?:\\.\\d+)?)$/);
-  if(numberOnly) {
-    pendingPetAgeNumber=Number(numberOnly[1]);
-    petAgeUnitQuestion.textContent="Is your pet "+pendingPetAgeNumber+" years, months, weeks, or days old?";
-    petAgeUnitMessage.hidden=false;
-    document.getElementById("petAgeUnitDismiss").focus();
-    return;
-  }
-  petAgeCalculated.textContent="Enter an age (for example, 8 years or 8y) or a date of birth.";
+  petAgeCalculated.textContent=birth?"Calculated age: "+calculatedPetAge(birth):"Enter date of birth as mm/dd/yy.";
 }
-petApproxAge.addEventListener("blur",processPetAge);
-petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();processPetAge();petApproxAge.blur();}});
-document.querySelectorAll("#petAgeUnitChoices [data-age-unit]").forEach(button=>button.addEventListener("click",()=>{if(pendingPetAgeNumber!==null)applyPetAge(pendingPetAgeNumber,button.dataset.ageUnit);}));
-document.getElementById("petAgeUnitDismiss").addEventListener("click",()=>{petAgeUnitMessage.hidden=true;pendingPetAgeNumber=null;});
-petAgeUnitMessage.addEventListener("click",event=>{if(event.target===petAgeUnitMessage){petAgeUnitMessage.hidden=true;pendingPetAgeNumber=null;}});
+petApproxAge.addEventListener("blur",processPetBirthDate);
+petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();processPetBirthDate();petApproxAge.blur();}});
 
 </script>
   <div class="consent-overlay" id="communicationConsentModal" role="dialog" aria-modal="true" aria-labelledby="communicationConsentTitle" hidden>
