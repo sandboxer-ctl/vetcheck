@@ -1729,6 +1729,14 @@ const petBreedEntry=document.getElementById("petBreedEntry");
 const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petDogSize=document.getElementById("petDogSize");
+function resetPetTypeDependents(){
+ petBreedChoice.value="";petBreedChoiceMenu.hidden=true;petBreedTrigger.hidden=true;petBreedTrigger.textContent="breed";petBreedTrigger.setAttribute("aria-expanded","false");
+ petBreedEntry.hidden=true;petBreedSuggestions.hidden=true;petBreedInput.value="";petBreedInput.dataset.breedChosen="false";petBreedInput.dataset.unknownSpecies="false";
+ const breedNext=document.getElementById("petBreedNext");if(breedNext)breedNext.hidden=true;
+ petDogSize.value="";const sizeMenu=document.getElementById("petDogSizeMenu");sizeMenu.value="";sizeMenu.hidden=true;
+ const coatMenu=document.getElementById("petCatCoatMenu");coatMenu.value="";coatMenu.hidden=true;petDogSize.hidden=true;
+ resetPetColors();petTypeOther.value="";petTypeOther.hidden=true;confirmPetTypeOther.hidden=true;
+}
 function syncPetTypeChoices(){
  petTypeChoiceGroup.querySelectorAll("[data-pet-type]").forEach(button=>{
   button.setAttribute("aria-checked",String(button.dataset.petType===petTypeSelect.value));
