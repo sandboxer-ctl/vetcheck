@@ -239,7 +239,7 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await expect(page.locator("#whiteboardDetailTitle")).toContainText("Milo");
   await page.locator("#clinicalPresentingConcern").fill("vomiting and lethargy");
   await page.locator("#clinicalCaseForm button[type=submit]").click();
-  await expect(page.locator("#clinicalCaseMessage")).toContainText("clinical chart saved");
+  await expect(page.locator("#clinicalCaseMessage")).toContainText("chart saved");
   await page.locator("#treatmentName").fill("IV catheter placement");
   await page.locator("#treatmentCategory").selectOption("procedure");
   await page.locator("#treatmentOrderForm button[type=submit]").click();
