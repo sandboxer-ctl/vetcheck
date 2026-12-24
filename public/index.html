@@ -307,7 +307,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy</option><option value="small">small</option><option value="medium">medium</option><option value="large">large</option><option value="x-large">x-large</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1535,6 +1535,7 @@ const petBreedEntry=document.getElementById("petBreedEntry");
 const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petColorsInput=document.getElementById("petColors");
+const petDogSize=document.getElementById("petDogSize");
 const petColorOptions={
  dog:["black","brown","white","cream","tan","golden","red","rust","gray","blue","brindle","sable","merle","tricolor","black and tan","black and white","brown and white","parti-color"],
  cat:["black","white","gray","blue","brown","chocolate","cream","orange","ginger","red","buff","lilac","cinnamon","fawn","tabby","calico","tortoiseshell","tuxedo","colorpoint","bicolor","tricolor"],
@@ -1614,6 +1615,8 @@ function finishPetBreedSelection(value) {
  petBreedEntry.hidden=false;
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
+ petDogSize.hidden=!(petTypeSelect.value==="dog" && value.toLowerCase()==="unknown");
+ if(!petDogSize.hidden) petDogSize.value="";
  petColorsInput.hidden=false;
  updateSectionConfirmations();
 }
@@ -1649,6 +1652,8 @@ petTypeSelect.addEventListener("change",()=>{
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.hidden=selected==="other"||!selected;
  petBreedEntry.hidden=true;
+ petDogSize.hidden=true;
+ petDogSize.value="";
  petColorsInput.hidden=true;
  petBreedChoice.value="";
  petBreedInput.value="";
@@ -1660,6 +1665,7 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
+petDogSize.addEventListener("change",updateSectionConfirmations);
 petColorsInput.addEventListener("change",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
@@ -1685,6 +1691,7 @@ document.addEventListener("click",event=>{
 const petInformationFields = {
   name: document.getElementById("cprPatientPetName"),
   type: document.getElementById("petTypeSelect"),
+  dogSize: document.getElementById("petDogSize"),
   otherType: document.getElementById("petTypeOther"),
   breed: document.getElementById("petBreed"),
   gender: document.getElementById("petGenderType"),
@@ -1715,7 +1722,7 @@ function maybeShowPatientInfoCompletion() {
 
 function petInformationComplete() {
   const f=petInformationFields;
-  const typeComplete=f.type.value && (f.type.value==="other" ? f.otherType.value.trim() : !!f.breed.value.trim());
+  const typeComplete=f.type.value && (f.type.value==="other" ? f.otherType.value.trim() : !!f.breed.value.trim() && (f.type.value!=="dog" || f.breed.value.trim().toLowerCase()!=="unknown" || !!f.dogSize.value));
   const ageComplete=f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false;
