@@ -62,6 +62,9 @@ export async function onRequestPost({ request, env }) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid check-in." }, 400);
   if (clean(body.website, 200)) return json({ error: "Invalid check-in." }, 400);
 
+  const submissionKey = clean(body.submissionKey, 36);
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionKey)) return json({ error: "Check-in session is invalid. Please review and submit again." }, 400);
+
   const petName = clean(body.petName, 100);
   const petType = clean(body.petType, 80);
   const familyFirstName = clean(body.familyFirstName, 100);
@@ -87,6 +90,13 @@ export async function onRequestPost({ request, env }) {
   if (!validPhone(familyPhone) || !validEmail(familyEmail)) return json({ error: "Family contact information is invalid." }, 400);
   if (!["yes", "no", "unsure"].includes(cprStatus) || !cprRecord) return json({ error: "A confirmed CPR decision is required." }, 400);
 
+  try {
+    const existing = await env.FETCHVET_DB.prepare("SELECT id, submitted_at, status FROM checkins WHERE submission_key = ?").bind(submissionKey).first();
+    if (existing) return json({ id: existing.id, submittedAt: existing.submitted_at, status: existing.status, duplicate: true }, 200);
+  } catch {
+    return json({ error: "Check-in could not be checked for a previous submission." }, 500);
+  }
+
   const remoteAddress = request.headers.get("cf-connecting-ip") || "unknown";
   const salt = env.INTAKE_RATE_LIMIT_SALT;
   if (!salt) return json({ error: "Online check-in security is not configured." }, 503);
@@ -105,12 +115,12 @@ export async function onRequestPost({ request, env }) {
     const cprJson = JSON.stringify(cprRecord);
     const consentJson = JSON.stringify(communicationConsent);
     const insert = env.FETCHVET_DB.prepare(
-      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns, submission_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
       id, petName, petType, clean(body.breed, 120), clean(body.ageText, 100),
       familyFirstName, familyLastName, familyPhone, familyEmail, mailingAddress,
       contactMethod, contactValue, cprStatus, cprJson, consentJson, submittedAt,
-      petSize, petHaircoat, petColor, familyPronouns
+      petSize, petHaircoat, petColor, familyPronouns, submissionKey
     );
     const event = env.FETCHVET_DB.prepare(
       "INSERT INTO checkin_events (id, checkin_id, event_type, event_at, actor_type, payload_json) VALUES (?, ?, 'checkin_submitted', ?, 'client', ?)"
