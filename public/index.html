@@ -1744,7 +1744,7 @@ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||pet
  sizeMenu.hidden=!unknownDog;
  // iOS Safari does not reliably allow scripts to open a native select popup.
  // Expand this single select in place so every size choice is immediately visible.
- sizeMenu.size=unknownDog?5:1;
+ sizeMenu.size=1;
  const coatMenu=document.getElementById("petCatCoatMenu");
  coatMenu.hidden=!unknownCat;
  coatMenu.size=1;
