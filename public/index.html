@@ -136,7 +136,6 @@ details[open]>summary .chevron::before{content:"−"}
 #admitpet #paperCheckInMessage{display:block;width:100%;margin:9px 0 0!important;padding:0!important;text-align:left!important;text-indent:0!important}
 \n.pet-age-field{display:grid;gap:5px}.pet-age-result{min-height:0;color:#43516A;font-size:12px;line-height:1.35}.pet-age-result:empty{display:none}#petAgeUnitMessage{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#petAgeUnitMessage[hidden]{display:none!important}#petAgeUnitCard{position:relative;width:min(100%,390px);padding:22px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#fff;text-align:left}#petAgeUnitQuestion{margin:0 34px 16px 0;font-size:13pt;line-height:1.4}#petAgeUnitDismiss{position:absolute;top:13px;right:13px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:var(--forest);font-size:21px;line-height:1}#petAgeUnitChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}#petAgeUnitChoices button{min-height:43px;padding:9px;border:1px solid rgba(255,255,255,.65);border-radius:9px;background:transparent;color:#fff;font-size:13px}
 
-#petInformationNext{width:100%;margin-top:2px;min-height:46px}
 </style>
 </head>
 <body>
@@ -195,7 +194,6 @@ details[open]>summary .chevron::before{content:"−"}
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet name" aria-label="Pet Name">
               <div class="pet-age-field"><input class="text-input" type="text" id="petApproxAge" placeholder="approximate age or date of birth" aria-label="Approximate age or date of birth" autocomplete="off"><span id="petAgeCalculated" class="pet-age-result" aria-live="polite"></span></div>
               <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
-              <button class="primary-btn" type="button" id="petInformationNext">Next</button>
             </div>
           </details>
 
@@ -728,7 +726,6 @@ teamMemberInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") { event.preventDefault(); addTeamMember(); }
 });
 
-document.getElementById("petInformationNext").addEventListener("click",()=>{const nextSection=document.getElementById("cprStatusSection");const parentModule=document.getElementById("admitpet");if(parentModule)parentModule.open=true;if(nextSection){nextSection.open=true;requestAnimationFrame(()=>nextSection.scrollIntoView({behavior:"smooth",block:"start"}));}});
 const petApproxAge = document.getElementById("petApproxAge");
 const petAgeCalculated = document.getElementById("petAgeCalculated");
 const petAgeUnitMessage = document.getElementById("petAgeUnitMessage");
