@@ -25,3 +25,8 @@ CREATE TABLE IF NOT EXISTS staff_sessions (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_staff_sessions_expiry ON staff_sessions(expires_at);
+CREATE TABLE IF NOT EXISTS staff_login_attempts (
+  attempt_key TEXT PRIMARY KEY,
+  window_started_at INTEGER NOT NULL,
+  attempt_count INTEGER NOT NULL
+);
