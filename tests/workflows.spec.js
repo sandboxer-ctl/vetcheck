@@ -105,7 +105,7 @@ test("Next moves focus without opening the next native menu", async ({ page }) =
   await last.fill("Taylor");
   await last.locator("xpath=following-sibling::button[1]").click();
   await expect(pronouns).toBeFocused();
-  await expect(pronouns).toHaveJSProperty("size",1);
+  await expect(pronouns).toHaveJSProperty("size",0);
 });
 
 test("does not persist CPR decisions in browser storage", async ({ page }) => {
