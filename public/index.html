@@ -500,7 +500,13 @@ cprStatusSelect.addEventListener("change",() => {
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
-  else if(cprStatusSelect.value === "unsure") cprUnsureMessage.hidden = false;
+  else if(cprStatusSelect.value === "unsure") {
+    cprUnsureMessage.querySelector("span").textContent = "no problem! ask one of your pet’s veterinary care team members to discuss this decision together.";
+    cprUnsureMessage.hidden = false;
+  } else if(cprStatusSelect.value === "no") {
+    cprUnsureMessage.querySelector("span").textContent = "you can change your response at any time.";
+    cprUnsureMessage.hidden = false;
+  }
 });
 document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
   cprUnsureMessage.hidden = true;
