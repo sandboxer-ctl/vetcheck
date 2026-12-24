@@ -2,7 +2,8 @@ import {json,getCookie,digest} from "./api/_auth.js";
 export async function onRequest({request,env,next}) {
   const url=new URL(request.url);
   const isStaffRead=request.method==="GET" && /^\/api\/whiteboard\/checkins(?:\/|$)/.test(url.pathname);
-  if(!isStaffRead) return next();
+  const isClinicalApi=url.pathname.startsWith("/api/clinical/");
+  if(!isStaffRead && !isClinicalApi) return next();
   if(!env.FETCHVET_DB) return json({error:"Staff authentication is not configured."},503);
   const token=getCookie(request,"fetchvet_session");
   if(!token) return json({error:"Please sign in with your clinic username and password."},401);
