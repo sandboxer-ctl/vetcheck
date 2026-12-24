@@ -501,6 +501,7 @@ function openCheckInReview() {
 const confirmContactDetails = document.getElementById("confirmContactDetails");
 const contactDetailsSummary = document.getElementById("contactDetailsSummary");
 let confirmedContactValue = "";
+let contactDetailsConfirmed = false;
 if(completeCheckInSection) {
   completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
@@ -519,6 +520,7 @@ confirmContactDetails.addEventListener("click",()=>{
     return;
   }
   confirmedContactValue = patientIdType.value === "phone" ? patientPhone.value.trim() : patientEmail.value.trim();
+  contactDetailsConfirmed = true;
   contactDetailsSummary.textContent = patientIdType.value;
   contactDetailsSummary.hidden = false;
   patientIdType.hidden = true;
@@ -528,6 +530,7 @@ confirmContactDetails.addEventListener("click",()=>{
   openCommunicationConsent();
 });
 contactDetailsSummary.addEventListener("click",()=>{
+  contactDetailsConfirmed = false;
   contactDetailsSummary.hidden = true;
   patientIdType.hidden = false;
   if(patientIdType.value === "phone") { patientPhone.hidden = false; patientPhone.focus(); }
@@ -562,6 +565,7 @@ let paperCheckInDismissed = false;
 function updatePatientIdField() {
   const channels = selectedContactChannels();
   confirmedContactValue = "";
+  contactDetailsConfirmed = false;
   contactDetailsSummary.hidden = true;
   patientIdType.hidden = false;
   patientPhone.hidden = !channels.phone;
@@ -596,7 +600,7 @@ function validContactDetails() {
 }
 function openCommunicationConsent() {
   const channels = selectedContactChannels();
-  if ((!channels.phone && !channels.email) || !consentModal.hidden) return;
+  if (!contactDetailsConfirmed || (!channels.phone && !channels.email) || !consentModal.hidden) return;
   const contactKey = JSON.stringify({type:patientIdType.value});
   let lastPrompted = "";
   try { lastPrompted = window.sessionStorage.getItem(consentPromptKey) || ""; } catch (_) {}
