@@ -505,6 +505,7 @@ teamMemberInput.addEventListener("keydown", (event) => {
 const petTypeSelect = document.getElementById("petTypeSelect");
 const petTypeOther = document.getElementById("petTypeOther");
 const confirmPetTypeOther = document.getElementById("confirmPetTypeOther");
+const petColorOptions=document.getElementById("petColorOptions");
 petTypeOther.addEventListener("input",()=>{
   confirmPetTypeOther.hidden = !petTypeOther.value.trim();
 });
@@ -1023,7 +1024,6 @@ const petBreedEntry=document.getElementById("petBreedEntry");
 const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petDogSize=document.getElementById("petDogSize");
-const petColorOptions=document.getElementById("petColorOptions");
 const dogColorVariants=["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle","parti","black and tan","black and white","brown and white","red and white","tricolor","mostly white","mostly black"];
 const catColorVariants=["black","blue","brown","chocolate","cream","gray","lilac","orange","red","silver","white","fawn","cinnamon","smoke","tabby","tortoiseshell","calico","torbie","pointed","bi-color","tri-color","mostly white","mostly black"];
 const breedColorVariants={
