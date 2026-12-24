@@ -16,9 +16,9 @@ export async function onRequestPost({request,env}) {
     ).bind(key,now,cutoff,now,cutoff).first()));
     if(attempts.some(row=>!row || row.attempt_count>10)) return json({error:"Too many sign-in attempts. Wait 15 minutes and try again."},429);
     await env.FETCHVET_DB.prepare("DELETE FROM staff_login_attempts WHERE window_started_at<?").bind(now-24*60*60*1000).run();
-    const user=await env.FETCHVET_DB.prepare("SELECT id,username,password_salt,password_hash,password_iterations,role,active FROM staff_users WHERE username=? COLLATE NOCASE LIMIT 1").bind(username).first();
+    const user=await env.FETCHVET_DB.prepare("SELECT u.id,u.username,u.password_salt,u.password_hash,u.password_iterations,u.role,u.active,c.name AS clinic_name,c.email AS clinic_email FROM staff_users u JOIN clinics c ON c.id=u.clinic_id WHERE u.username=? COLLATE NOCASE LIMIT 1").bind(username).first();
     if(!user || !user.active || !await verifyPassword(password,user.password_salt,user.password_hash,user.password_iterations)) return json({error:"Username or password is incorrect."},401);
     const session=await createSession(env.FETCHVET_DB,user.id);
-    return json({ok:true,user:{username:user.username,role:user.role}},200,{"set-cookie":sessionCookie(session.token)});
+    return json({ok:true,user:{username:user.username,role:user.role,clinic_name:user.clinic_name,clinic_email:user.clinic_email}},200,{"set-cookie":sessionCookie(session.token)});
   } catch { return json({error:"Unable to sign in. Please try again."},503); }
 }
