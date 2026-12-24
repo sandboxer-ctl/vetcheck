@@ -96,6 +96,7 @@ assert(appJs.includes('fetch("/api/checkins?limit=75"') && appJs.includes('fetch
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "checkins.js")), "D1 check-in API is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "_middleware.js")), "Staff API access middleware is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0001_initial.sql")), "Versioned D1 schema migration is missing.");
+assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0002_add_intake_details.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0003_checkin_idempotency.sql")), "Follow-up D1 migrations are missing.");
 assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
 
 const controls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
