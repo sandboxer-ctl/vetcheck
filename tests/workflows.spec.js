@@ -23,7 +23,7 @@ async function openPetInformation(page) {
   await page.locator("#petInformationSection > summary").click();
 }
 
-test("clients can open intake without staff login", async ({ page }) => {
+test("home shows fetchvet and admin without a full-page login", async ({ page }) => {
   const authLoginRequests = [];
   page.on("request", request => {
     if (request.method() === "POST" && request.url().includes("/api/auth/login")) authLoginRequests.push(request.url());
@@ -32,8 +32,8 @@ test("clients can open intake without staff login", async ({ page }) => {
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#loginScreen")).toBeHidden();
   await expect(page.locator("#admitpet")).toBeVisible();
-  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
-  await expect(page.locator("#fetchvet")).toBeHidden();
+  await expect(page.locator("#admitpet")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#fetchvet")).toBeVisible();
   await expect(page.locator("#whiteboard")).toBeHidden();
   expect(authLoginRequests).toEqual([]);
   const intakeResponse = await page.evaluate(async () => {
@@ -83,6 +83,25 @@ test("first-run clinic initiation creates the administrator account", async ({ p
   await page.locator("#setupPassword").fill("a-long-test-password");
   await page.locator(".login-form button[type=submit]").click();
   await expect(page.locator("#workspace")).toBeVisible();
+});
+
+
+test("preview clinic name 091811 opens the test workspace without a password", async ({ page }) => {
+  await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
+  await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true,setupEnabled:false,testMode:true})}));
+  let bypassPayload=null;
+  await page.route("**/api/auth/test-bypass", async route => {
+    bypassPayload=route.request().postDataJSON();
+    await route.fulfill({status:200,contentType:"application/json",headers:{"set-cookie":"fetchvet_session=test-session; Path=/; HttpOnly; Secure; SameSite=Strict"},body:JSON.stringify({ok:true,testMode:true})});
+  });
+  await page.goto("/");
+  await page.locator("#fetchvet").locator("> summary").click();
+  await expect(page.locator("#loginScreen")).toBeVisible();
+  await expect(page.locator("#setupClinicName")).toBeVisible();
+  await page.locator("#setupClinicName").fill("091811");
+  await expect.poll(()=>bypassPayload).toEqual({clinicName:"091811"});
+  await expect(page.locator("#loginScreen")).toBeHidden();
+  await expect(page.locator("#whiteboard")).toBeVisible();
 });
 
 test("dog unsure breed reveals the dog-size follow-up", async ({ page }) => {
@@ -155,7 +174,7 @@ test("does not persist CPR decisions in browser storage", async ({ page }) => {
   expect(keys.some(key => key.toLowerCase().includes("consent"))).toBe(false);
 });
 
-test("admin is replaced by a whiteboard that fails closed without staff setup", async ({ page }) => {
+test("admin opens the password-protected staff workspace and whiteboard", async ({ page }) => {
   await signIn(page);
   const whiteboard = page.locator("#whiteboard");
   await expect(whiteboard).toBeVisible();
