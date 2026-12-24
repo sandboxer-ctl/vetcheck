@@ -72,7 +72,8 @@ test("admin shows the clinic details saved during setup", async ({ page }) => {
   await expect(page.locator("#adminClinicName")).toHaveText("Example Emergency Animal Hospital");
   await expect(page.locator("#adminClinicEmail")).toHaveText("clinic@example.com");
 });
-\ntest("first-run clinic initiation creates the administrator account", async ({ page }) => {
+
+test("first-run clinic initiation creates the administrator account", async ({ page }) => {
   await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
   await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true,setupEnabled:true})}));
   await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin",clinic_name:"Example Emergency Veterinary Clinic",clinic_email:"clinic@example.com"}})}));
