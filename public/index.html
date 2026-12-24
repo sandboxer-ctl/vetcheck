@@ -885,29 +885,30 @@ confirmPetDob.addEventListener("click",()=>{
 });
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
 function normalizeEstimatedPetAge(value) {
-  const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\\s+/g," ");
-  const decimalYears=input.match(/^(\\d+(?:\\.\\d+)?)\\s*years?$/);
-  if(decimalYears) {
-    const totalMonths=Math.round(Number(decimalYears[1])*12);
+  const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\\s+/g," ").trim();
+  const unitPattern="years?|yrs?|y|months?|mos?|weeks?|wks?|w|days?|d";
+  const matches=[...input.matchAll(new RegExp("(\\\\d+(?:\\\\.\\\\d+)?)\\\\s*("+unitPattern+")","g"))];
+  if(!matches.length) return null;
+  const residue=input.replace(new RegExp("(\\\\d+(?:\\\\.\\\\d+)?)\\\\s*("+unitPattern+")","g"),"").replace(/[\\s,]+/g,"");
+  if(residue) return null;
+  const aliases={y:0,yr:0,yrs:0,year:0,years:0,mo:1,mos:1,month:1,months:1,w:2,wk:2,wks:2,week:2,weeks:2,d:3,day:3,days:3};
+  if(matches.length===1&&aliases[matches[0][2]]===0&&matches[0][1].includes(".")) {
+    const totalMonths=Math.round(Number(matches[0][1])*12);
     if(!Number.isFinite(totalMonths)||totalMonths<=0) return null;
     const years=Math.floor(totalMonths/12),months=totalMonths%12;
     return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
   }
-  const matches=[...input.matchAll(/(\\d+)\\s*(years?|months?|weeks?|days?)/g)];
-  if(!matches.length||matches.map(m=>m[0]).join(" ").replace(/\\s+/g," ").trim()!==input) return null;
-  const order={year:0,years:0,month:1,months:1,week:2,weeks:2,day:3,days:3};
   const values=[];
   let previous=-1,total=0;
   for(const match of matches) {
-    const amount=Number(match[1]),unit=match[2],rank=order[unit];
-    if(!Number.isSafeInteger(amount)||amount<=0||rank<=previous) return null;
+    const amount=Number(match[1]),rank=aliases[match[2]];
+    if(!Number.isSafeInteger(amount)||amount<=0||rank===undefined||rank<=previous) return null;
     previous=rank;
-    const singular=unit.replace(/s$/,"");
+    const singular=["year","month","week","day"][rank];
     values.push(amount+" "+singular+(amount===1?"":"s"));
     total+=amount;
   }
-  if(total<=0) return null;
-  return values.join(", ");
+  return total>0?values.join(", "):null;
 }
 petEstimatedAge.addEventListener("input",()=>{
   petConfirmedEstimate.textContent="";
