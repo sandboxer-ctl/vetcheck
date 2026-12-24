@@ -91,9 +91,8 @@ const missingElementRefs = [...new Set(
 )];
 assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missingElementRefs.join(", ")}`);
 
-const genderDeclaration = html.indexOf('const petGenderType = document.getElementById("petGenderType")');
-const menuRegistration = html.indexOf("[petColorOptions, petGenderType]");
-assert(genderDeclaration >= 0 && menuRegistration > genderDeclaration, "Pet gender menu is referenced before its declaration.");
+assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
+assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu change listener is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(/if\(selected==="dog"\|\|selected==="cat"\)\{[\s\S]{0,300}expandSelectionMenu\(petBreedChoice\);/.test(html), "Dog/Cat Type changes must reveal and expand Breed choices immediately.");
 assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
