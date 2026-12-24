@@ -61,6 +61,8 @@ export async function onRequestPost({ request, env }) {
   const petSize = clean(body.petSize, 40);
   const petHaircoat = clean(body.petHaircoat, 40);
   const petColor = clean(body.petColor, 80);
+  const petGender = clean(body.petGender, 20);
+  const petFixedStatus = clean(body.petFixedStatus, 20);
   const mailingAddress = clean(body.mailingAddress, 300);
   const contactMethod = clean(body.contactMethod, 20);
   const contactValue = clean(body.contactValue, 254);
@@ -68,7 +70,7 @@ export async function onRequestPost({ request, env }) {
   const cprRecord = body.cprRecord && typeof body.cprRecord === "object" ? body.cprRecord : null;
   const communicationConsent = body.communicationConsent && typeof body.communicationConsent === "object" ? body.communicationConsent : null;
 
-  if (!petName || !petType || !clean(body.ageText, 100) || !familyFirstName || !familyLastName || !familyPhone || !mailingAddress) return json({ error: "Pet and required family contact details are required." }, 400);
+  if (!petName || !petType || !clean(body.ageText, 100) || !["male","female","unknown"].includes(petGender) || (petGender === "male" && !["yes","no","unsure"].includes(petFixedStatus)) || (petGender === "female" && !["yes","no","unsure"].includes(petFixedStatus)) || !familyFirstName || !familyLastName || !familyPhone || !mailingAddress) return json({ error: "Pet and required family contact details are required." }, 400);
   if (!["phone", "email", "in-person"].includes(contactMethod)) return json({ error: "Choose a valid check-in contact method." }, 400);
   if (contactMethod !== "in-person" && !contactValue) return json({ error: "Contact information is required." }, 400);
   if (contactMethod === "phone" && !validPhone(contactValue)) return json({ error: "Enter a valid phone number." }, 400);
@@ -119,7 +121,7 @@ export async function onRequestPost({ request, env }) {
       method: clean(communicationConsent.method, 100)
     } : null);
     const insert = env.FETCHVET_DB.prepare(
-      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns, submission_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns, submission_key, pet_gender, pet_fixed_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
       id, petName, petType, clean(body.breed, 120), clean(body.ageText, 100),
       familyFirstName, familyLastName, familyPhone, familyEmail, mailingAddress,
