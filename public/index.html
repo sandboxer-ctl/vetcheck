@@ -250,7 +250,7 @@ details[open]>summary .chevron::before{content:"−"}
                 <option value="email">email</option>
                 <option value="in-person">in-person</option>
               </select>
-              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number" hidden>
+              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1234" autocomplete="tel" inputmode="tel" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
               <button type="button" id="contactDetailsSummary" class="pet-age-summary" hidden></button>
               <button type="button" id="confirmContactDetails" class="pet-age-confirm" hidden>confirm</button>
@@ -550,7 +550,6 @@ const adminClinicLocation = document.getElementById("adminClinicLocation");
 const adminAreaCode = document.getElementById("adminAreaCode");
 const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
 const consentStorageKey = "fetchvet.communicationConsent.v1";
-const consentPromptKey = "fetchvet.communicationConsentPrompted.v1";
 const consentModal = document.getElementById("communicationConsentModal");
 const consentQuestion = document.getElementById("communicationConsentQuestion");
 const consentYes = document.getElementById("communicationConsentYes");
@@ -586,8 +585,18 @@ function formatPhoneNumber(value) {
   return digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
 }
 patientPhone.addEventListener("input",()=>{
+  const cursor = patientPhone.selectionStart ?? patientPhone.value.length;
+  const digitsBeforeCursor = patientPhone.value.slice(0,cursor).replace(/\D/g,"").length;
   const formatted = formatPhoneNumber(patientPhone.value);
   patientPhone.value = formatted;
+  let nextCursor = 0;
+  let digitsPlaced = 0;
+  while (nextCursor < formatted.length && digitsPlaced < digitsBeforeCursor) {
+    if (/\d/.test(formatted[nextCursor])) digitsPlaced++;
+    nextCursor++;
+  }
+  while (formatted[nextCursor] === "-") nextCursor++;
+  patientPhone.setSelectionRange(nextCursor,nextCursor);
 });
 function validContactDetails() {
   const channels = selectedContactChannels();
@@ -601,16 +610,11 @@ function validContactDetails() {
 function openCommunicationConsent() {
   const channels = selectedContactChannels();
   if (!contactDetailsConfirmed || (!channels.phone && !channels.email) || !consentModal.hidden) return;
-  const contactKey = JSON.stringify({type:patientIdType.value});
-  let lastPrompted = "";
-  try { lastPrompted = window.sessionStorage.getItem(consentPromptKey) || ""; } catch (_) {}
-  if (lastPrompted === contactKey) return;
-  activeConsentDetails = {channels,phone:patientPhone.value.trim(),email:patientEmail.value.trim(),contactKey};
+  activeConsentDetails = {channels,phone:patientPhone.value.trim(),email:patientEmail.value.trim()};
   const channelText = channels.phone ? "text messages" : "email";
   consentQuestion.textContent = "Do you consent to receive " + channelText + " about your pet’s treatment and care updates today? " +
     (channels.phone ? "Message and data rates may apply. You can reply STOP to a text at any time to stop texts. " : "You can ask the clinic to stop email updates at any time. ") +
     "Message frequency may vary. Consent is optional and is not a condition of receiving veterinary services.";
-  try { window.sessionStorage.setItem(consentPromptKey,contactKey); } catch (_) {}
   consentModal.hidden = false;
   consentYes.focus();
 }
