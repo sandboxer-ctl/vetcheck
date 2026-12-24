@@ -275,3 +275,8 @@ details[open]>summary .chevron::before{content:"−"}
 #checkInReviewConfirm:disabled{opacity:.65;cursor:wait}
 
 .client-submission-success{margin:10px 0 0;padding:12px 14px;border:1px solid var(--field-border);border-radius:10px;background:var(--sage);color:var(--forest-dark);font-size:12px;line-height:1.45}
+
+/* Admin access is an overlay from the two-choice home screen, never a standalone landing page. */
+.login-wrap{position:fixed;inset:0;z-index:4000;min-height:100dvh;display:grid;place-items:center;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px));background:rgba(20,32,50,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.admin-access-close{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:20px;z-index:4001;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--forest);font-size:26px;line-height:1}
+.login-card{max-height:calc(100dvh - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto}
