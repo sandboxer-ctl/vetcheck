@@ -1337,17 +1337,30 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     );
     if (nextField) {
       nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
-      if (nextField.id === "petTypeSelect") {
-        // Show dog, cat, and other immediately after the pet-name Next action.
-        // An expanded select is reliable on iOS where scripts cannot open the
-        // native picker programmatically.
-        nextField.size = 3;
+      if (nextField.matches("select")) {
+        // Automatically expose the next menu's choices in the page. iOS Safari
+        // does not reliably allow scripts to open a native picker, so use a
+        // short in-flow list that the user can tap directly.
+        const options = Array.from(nextField.options).filter(option => !option.disabled && option.value !== "");
+        nextField.size = Math.max(2, Math.min(5, options.length + (nextField.querySelector('option[value=""]') ? 1 : 0)));
         nextField.dataset.autoExpanded = "true";
         const placeholder = nextField.querySelector('option[value=""]');
         if (placeholder) placeholder.hidden = true;
         nextField.style.height = "auto";
+        if (nextField.dataset.autoCollapseReady !== "true") {
+          nextField.dataset.autoCollapseReady = "true";
+          nextField.addEventListener("change", () => {
+            if (nextField.dataset.autoExpanded !== "true") return;
+            nextField.size = 1;
+            nextField.style.height = "";
+            delete nextField.dataset.autoExpanded;
+            const prompt = nextField.querySelector('option[value=""]');
+            if (prompt) prompt.hidden = false;
+          });
+        }
         nextField.focus({preventScroll:true});
       } else if (nextField.matches("input, textarea")) {
+        // Focusing a text field brings up the on-screen keyboard on iOS.
         nextField.focus({preventScroll:true});
       }
       return;
