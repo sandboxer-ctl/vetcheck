@@ -1728,11 +1728,138 @@ async function loadWhiteboardDetail(id) {
     });
     whiteboardDetail.hidden = false;
     whiteboardList.hidden = true;
+    await loadClinicalChart(id);
     whiteboardStatus.textContent = "patient details";
   } catch (error) {
     whiteboardStatus.textContent = error.message || "patient details could not be loaded.";
   }
 }
+
+let activeClinicalCheckinId="";
+let activeClinicalCaseId="";
+async function clinicalRequest(path,method="GET",payload=null) {
+  const options={method,credentials:"same-origin",cache:"no-store",headers:{}};
+  if(payload!==null){options.headers["content-type"]="application/json";options.body=JSON.stringify(payload);}
+  const response=await fetch(path,options);
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||"Clinical record request failed.");
+  return result;
+}
+function addClinicalRecord(container,title,meta,detail) {
+  const card=document.createElement("article");card.className="clinical-record";
+  const head=document.createElement("div");head.className="clinical-record-head";
+  const name=document.createElement("strong");name.className="clinical-record-title";name.textContent=title;
+  const time=document.createElement("span");time.className="clinical-record-meta";time.textContent=meta||"";
+  head.append(name,time);card.append(head);
+  if(detail){const text=document.createElement("div");text.className="clinical-record-detail";text.textContent=detail;card.append(text);}
+  container.append(card);return card;
+}
+function renderClinicalOrders(orders) {
+  const list=document.getElementById("treatmentOrderList");list.replaceChildren();
+  if(!orders.length){list.textContent="no treatment orders yet.";return;}
+  orders.forEach(order=>{
+    const details=[order.dose,order.route,order.frequency,order.due_at?("due "+formatWhiteboardTime(order.due_at)):"",order.instructions].filter(Boolean).join(" · ");
+    const card=addClinicalRecord(list,order.name,order.category+" · "+formatWhiteboardTime(order.created_at),details);
+    const status=document.createElement("select");status.setAttribute("aria-label","Status for "+order.name);
+    [["ordered","ordered"],["due","due"],["in-progress","in progress"],["completed","completed"],["held","held"],["cancelled","cancelled"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});
+    status.value=order.status;status.addEventListener("change",async()=>{status.disabled=true;try{await clinicalRequest("/api/clinical/orders/"+encodeURIComponent(order.id),"PATCH",{status:status.value});await loadClinicalChart(activeClinicalCheckinId);}catch(error){document.getElementById("treatmentOrderMessage").textContent=error.message;status.value=order.status;status.disabled=false;}});
+    card.append(status);
+  });
+}
+function renderClinicalObservations(observations) {
+  const list=document.getElementById("clinicalObservationList");list.replaceChildren();
+  if(!observations.length){list.textContent="no vitals or clinical notes recorded yet.";return;}
+  observations.forEach(item=>addClinicalRecord(list,item.label,item.kind+" · "+formatWhiteboardTime(item.recorded_at),[item.value,item.unit,item.notes].filter(Boolean).join(" · ")));
+}
+function renderClinicalEvents(events) {
+  const list=document.getElementById("clinicalEventList");list.replaceChildren();
+  if(!events.length){list.textContent="no activity recorded yet.";return;}
+  events.forEach(event=>{
+    const item=document.createElement("div");item.className="clinical-event";
+    let payload={};try{payload=JSON.parse(event.payload_json||"{}");}catch{}
+    const description=event.event_type.replaceAll("_"," ");
+    item.textContent=formatWhiteboardTime(event.event_at)+" · "+description+" · "+(event.actor||"staff")+(payload.name?" · "+payload.name:"")+(payload.to?" · "+payload.to:"");
+    list.append(item);
+  });
+}
+async function loadClinicalChart(checkinId) {
+  activeClinicalCheckinId=checkinId;
+  const message=document.getElementById("clinicalCaseMessage");
+  message.textContent="loading clinical chart…";
+  try {
+    let result=await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(checkinId));
+    if(!result.clinicalCase){
+      await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(checkinId),"POST",{});
+      result=await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(checkinId));
+    }
+    const c=result.clinicalCase;activeClinicalCaseId=c.id;
+    document.getElementById("clinicalTriage").value=c.triage_level;
+    document.getElementById("clinicalPatientStatus").value=c.patient_status;
+    document.getElementById("clinicalLocation").value=c.location||"";
+    document.getElementById("clinicalPresentingConcern").value=c.presenting_concern||"";
+    document.getElementById("clinicalAssessment").value=c.assessment||"";
+    document.getElementById("clinicalPlan").value=c.plan||"";
+    document.getElementById("clinicalAssignedDvm").value=c.assigned_dvm||"";
+    document.getElementById("clinicalPrimaryCaretaker").value=c.primary_caretaker||"";
+    renderClinicalOrders(result.orders||[]);
+    renderClinicalObservations(result.observations||[]);
+    renderClinicalEvents(result.events||[]);
+    message.textContent="chart saved · updated "+formatWhiteboardTime(c.updated_at);
+  } catch(error) { message.textContent=error.message||"clinical chart could not be loaded."; }
+}
+document.getElementById("clinicalCaseForm").addEventListener("submit",async event=>{
+  event.preventDefault();const message=document.getElementById("clinicalCaseMessage");
+  const button=event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;message.textContent="saving chart…";
+  try {
+    await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId),"POST",{
+      triageLevel:document.getElementById("clinicalTriage").value,
+      patientStatus:document.getElementById("clinicalPatientStatus").value,
+      location:document.getElementById("clinicalLocation").value,
+      presentingConcern:document.getElementById("clinicalPresentingConcern").value,
+      assessment:document.getElementById("clinicalAssessment").value,
+      plan:document.getElementById("clinicalPlan").value,
+      assignedDvm:document.getElementById("clinicalAssignedDvm").value,
+      primaryCaretaker:document.getElementById("clinicalPrimaryCaretaker").value
+    });
+    message.textContent="clinical chart saved.";
+    loadClinicalChart(activeClinicalCheckinId);loadWhiteboard();
+  } catch(error){message.textContent=error.message||"clinical chart could not be saved.";}
+  finally{button.disabled=false;}
+});
+document.getElementById("treatmentOrderForm").addEventListener("submit",async event=>{
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),message=document.getElementById("treatmentOrderMessage");
+  button.disabled=true;message.textContent="saving order…";
+  try{
+    const dueValue=document.getElementById("treatmentDueAt").value;
+    await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/orders","POST",{
+      category:document.getElementById("treatmentCategory").value,
+      name:document.getElementById("treatmentName").value,
+      dose:document.getElementById("treatmentDose").value,
+      route:document.getElementById("treatmentRoute").value,
+      frequency:document.getElementById("treatmentFrequency").value,
+      dueAt:dueValue?new Date(dueValue).toISOString():"",
+      instructions:document.getElementById("treatmentInstructions").value
+    });
+    form.reset();message.textContent="order added to treatment sheet.";await loadClinicalChart(activeClinicalCheckinId);
+  }catch(error){message.textContent=error.message||"order could not be saved.";}
+  finally{button.disabled=false;}
+});
+document.getElementById("clinicalObservationForm").addEventListener("submit",async event=>{
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),message=document.getElementById("clinicalObservationMessage");
+  button.disabled=true;message.textContent="saving observation…";
+  try{
+    await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{
+      kind:document.getElementById("clinicalObservationKind").value,
+      label:document.getElementById("clinicalObservationLabel").value,
+      value:document.getElementById("clinicalObservationValue").value,
+      unit:document.getElementById("clinicalObservationUnit").value,
+      notes:document.getElementById("clinicalObservationNotes").value
+    });
+    form.reset();message.textContent="observation saved.";await loadClinicalChart(activeClinicalCheckinId);
+  }catch(error){message.textContent=error.message||"observation could not be saved.";}
+  finally{button.disabled=false;}
+});
+
 document.getElementById("whiteboardDetailBack").addEventListener("click", () => {
   whiteboardDetail.hidden = true;
   whiteboardList.hidden = false;
