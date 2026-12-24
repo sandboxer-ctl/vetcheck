@@ -116,6 +116,7 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))') && !html.includes("[petColorOptions, petGenderType]"), "Only the color selector may use the generic auto-expand menu handler; gender must remain iOS-native.");
 assert(html.includes("// Keep this as a native, single-row select") && !html.includes("petGenderStatus.addEventListener(\"click\""), "Gender follow-up must not use size-expanded selects or click-dependent controls on iOS Safari.");
+assert(html.includes("#workspace #petGenderType") && html.includes("font-size:12pt") && html.includes("#workspace #petGenderType option") && html.includes("color:#9AA69C"), "Gender menus must match the Age menu field and option styling.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
