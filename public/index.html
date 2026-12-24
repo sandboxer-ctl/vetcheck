@@ -546,9 +546,7 @@ cprConsentAgree.addEventListener("change",() => {
     const body = encodeURIComponent(statement + "\n\nAgreed: " + record.recordedAt);
     window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + subject + "&body=" + body;
   } else {
-    cprConsentCopyNote.textContent = "Your agreement is recorded on this device, but no phone number or email address was entered, so a copy could not be prepared.";
-    cprConsentMessage.hidden = false;
-    cprConsentAgree.checked = true;
+    cprConsentCopyNote.textContent = "Your agreement is recorded on this device. Add a phone number or email address if you would like a copy prepared.";
   }
 });
 patientPhone.addEventListener("blur",openCommunicationConsent);
