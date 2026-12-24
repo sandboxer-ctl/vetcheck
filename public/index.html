@@ -217,36 +217,36 @@
               <form id="clinicalCaseForm" class="clinical-form">
                 <div class="clinical-grid">
                   <label>triage
-                    <select class="text-input" id="clinicalTriage"><option value="not-assigned">not assigned</option><option value="immediate">immediate</option><option value="emergent">emergent</option><option value="urgent">urgent</option><option value="standard">standard</option><option value="non-urgent">non-urgent</option></select>
+                    <select class="text-input" id="clinicalTriage" aria-label="Triage level"><option value="not-assigned">not assigned</option><option value="immediate">immediate</option><option value="emergent">emergent</option><option value="urgent">urgent</option><option value="standard">standard</option><option value="non-urgent">non-urgent</option></select>
                   </label>
                   <label>patient status
-                    <select class="text-input" id="clinicalPatientStatus"><option value="checked-in">checked-in</option><option value="triage">triage</option><option value="exam">exam</option><option value="in-treatment">in-treatment</option><option value="monitoring">monitoring</option><option value="ready-for-discharge">ready for discharge</option><option value="discharged">discharged</option></select>
+                    <select class="text-input" id="clinicalPatientStatus" aria-label="Patient status"><option value="checked-in">checked-in</option><option value="triage">triage</option><option value="exam">exam</option><option value="in-treatment">in-treatment</option><option value="monitoring">monitoring</option><option value="ready-for-discharge">ready for discharge</option><option value="discharged">discharged</option></select>
                   </label>
                 </div>
-                <label>location<input class="text-input" id="clinicalLocation" maxlength="100" placeholder="e.g. exam room 2"></label>
-                <label>presenting concern<textarea class="text-input" id="clinicalPresentingConcern" rows="2" maxlength="2000" placeholder="reason for visit / presenting complaint"></textarea></label>
+                <label>location<input class="text-input" id="clinicalLocation" aria-label="Patient location" maxlength="100" placeholder="e.g. exam room 2"></label>
+                <label>presenting concern<textarea class="text-input" id="clinicalPresentingConcern" aria-label="Presenting concern" rows="2" maxlength="2000" placeholder="reason for visit / presenting complaint"></textarea></label>
                 <div class="clinical-grid">
-                  <label>assigned dvm<input class="text-input" id="clinicalAssignedDvm" maxlength="120" placeholder="dvm"></label>
-                  <label>primary caretaker<input class="text-input" id="clinicalPrimaryCaretaker" maxlength="120" placeholder="lvt or assistant"></label>
+                  <label>assigned dvm<input class="text-input" id="clinicalAssignedDvm" aria-label="Assigned veterinarian" maxlength="120" placeholder="dvm"></label>
+                  <label>primary caretaker<input class="text-input" id="clinicalPrimaryCaretaker" aria-label="Primary caretaker" maxlength="120" placeholder="lvt or assistant"></label>
                 </div>
-                <label>assessment<textarea class="text-input" id="clinicalAssessment" rows="3" maxlength="5000" placeholder="clinical assessment"></textarea></label>
-                <label>plan<textarea class="text-input" id="clinicalPlan" rows="3" maxlength="5000" placeholder="plan"></textarea></label>
+                <label>assessment<textarea class="text-input" id="clinicalAssessment" aria-label="Clinical assessment" rows="3" maxlength="5000" placeholder="clinical assessment"></textarea></label>
+                <label>plan<textarea class="text-input" id="clinicalPlan" aria-label="Treatment plan" rows="3" maxlength="5000" placeholder="plan"></textarea></label>
                 <button class="pet-age-confirm" type="submit">save chart</button>
                 <p id="clinicalCaseMessage" class="helper" role="status" aria-live="polite"></p>
               </form>
               <h3>treatment sheet</h3>
               <form id="treatmentOrderForm" class="clinical-form">
-                <label>order type<select class="text-input" id="treatmentCategory"><option value="medication">medication</option><option value="fluid">fluid</option><option value="procedure">procedure</option><option value="diagnostic">diagnostic</option><option value="nursing">nursing</option><option value="monitoring">monitoring</option></select></label>
-                <label>order / treatment<input class="text-input" id="treatmentName" maxlength="160" placeholder="enter order name" required></label>
+                <label>order type<select class="text-input" id="treatmentCategory" aria-label="Treatment order type"><option value="medication">medication</option><option value="fluid">fluid</option><option value="procedure">procedure</option><option value="diagnostic">diagnostic</option><option value="nursing">nursing</option><option value="monitoring">monitoring</option></select></label>
+                <label>order / treatment<input class="text-input" id="treatmentName" aria-label="Treatment order name" maxlength="160" placeholder="enter order name" required></label>
                 <div class="clinical-grid">
-                  <label>dose<input class="text-input" id="treatmentDose" maxlength="120" placeholder="dose / amount"></label>
-                  <label>route<input class="text-input" id="treatmentRoute" maxlength="80" placeholder="route"></label>
+                  <label>dose<input class="text-input" id="treatmentDose" aria-label="Dose" maxlength="120" placeholder="dose / amount"></label>
+                  <label>route<input class="text-input" id="treatmentRoute" aria-label="Route" maxlength="80" placeholder="route"></label>
                 </div>
                 <div class="clinical-grid">
-                  <label>frequency<input class="text-input" id="treatmentFrequency" maxlength="120" placeholder="frequency / interval"></label>
-                  <label>due<input class="text-input" id="treatmentDueAt" type="datetime-local"></label>
+                  <label>frequency<input class="text-input" id="treatmentFrequency" aria-label="Frequency" maxlength="120" placeholder="frequency / interval"></label>
+                  <label>due<input class="text-input" id="treatmentDueAt" aria-label="Treatment due date and time" type="datetime-local"></label>
                 </div>
-                <label>instructions<textarea class="text-input" id="treatmentInstructions" rows="2" maxlength="2000" placeholder="additional instructions"></textarea></label>
+                <label>instructions<textarea class="text-input" id="treatmentInstructions" aria-label="Treatment instructions" rows="2" maxlength="2000" placeholder="additional instructions"></textarea></label>
                 <button class="pet-age-confirm" type="submit">add to treatment sheet</button>
                 <p class="helper">Orders are entered by the clinical team. Verify dose, concentration, route, and patient weight before administration.</p>
                 <p id="treatmentOrderMessage" class="helper" role="status" aria-live="polite"></p>
@@ -254,13 +254,13 @@
               <div id="treatmentOrderList" class="clinical-record-list" aria-live="polite"></div>
               <h3>vitals & clinical notes</h3>
               <form id="clinicalObservationForm" class="clinical-form">
-                <label>record type<select class="text-input" id="clinicalObservationKind"><option value="vital">vital</option><option value="exam">exam finding</option><option value="note">clinical note</option><option value="diagnostic-result">diagnostic result</option><option value="handoff">handoff</option></select></label>
+                <label>record type<select class="text-input" id="clinicalObservationKind" aria-label="Clinical observation type"><option value="vital">vital</option><option value="exam">exam finding</option><option value="note">clinical note</option><option value="diagnostic-result">diagnostic result</option><option value="handoff">handoff</option></select></label>
                 <div class="clinical-grid">
-                  <label>measurement / label<input class="text-input" id="clinicalObservationLabel" maxlength="120" placeholder="e.g. heart rate" required></label>
-                  <label>value<input class="text-input" id="clinicalObservationValue" maxlength="1000" placeholder="value" required></label>
+                  <label>measurement / label<input class="text-input" id="clinicalObservationLabel" aria-label="Measurement or clinical observation label" maxlength="120" placeholder="e.g. heart rate" required></label>
+                  <label>value<input class="text-input" id="clinicalObservationValue" aria-label="Measurement value" maxlength="1000" placeholder="value" required></label>
                 </div>
-                <label>unit<input class="text-input" id="clinicalObservationUnit" maxlength="40" placeholder="e.g. bpm, °C, mmHg"></label>
-                <label>notes<textarea class="text-input" id="clinicalObservationNotes" rows="2" maxlength="2000" placeholder="context / notes"></textarea></label>
+                <label>unit<input class="text-input" id="clinicalObservationUnit" aria-label="Measurement unit" maxlength="40" placeholder="e.g. bpm, °C, mmHg"></label>
+                <label>notes<textarea class="text-input" id="clinicalObservationNotes" aria-label="Clinical observation notes" rows="2" maxlength="2000" placeholder="context / notes"></textarea></label>
                 <button class="pet-age-confirm" type="submit">save observation</button>
                 <p id="clinicalObservationMessage" class="helper" role="status" aria-live="polite"></p>
               </form>
