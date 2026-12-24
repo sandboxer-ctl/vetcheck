@@ -269,7 +269,7 @@ function saveCprPatientRecord(decision, method) {
   const record = {
     patient: {petName, petType},
     decision,
-    statement: decision === "yes" ? cprConsentStatement.textContent : "",
+    statement: decision === "unsure" ? "" : cprConsentStatement.textContent,
     recordedAt: new Date().toISOString(),
     method
   };
