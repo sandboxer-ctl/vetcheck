@@ -111,7 +111,7 @@ function showClientWorkspace() {
   clientModule.open=false;
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function showWorkspace() {
+function showWorkspace(user) {
   staffAuthenticated=true;
   loginScreen.hidden=true;
   workspace.hidden=false;
@@ -119,6 +119,8 @@ function showWorkspace() {
   staffModule.hidden=false;
   whiteboardModuleElement.hidden=false;
   clientModule.hidden=false;
+  document.getElementById("adminClinicName").textContent=user?.clinic_name || user?.clinic?.name || "not available";
+  document.getElementById("adminClinicEmail").textContent=user?.clinic_email || user?.clinic?.email || "not available";
   clientModule.open=true;
   staffModule.open=true;
   window.scrollTo({top:0,behavior:"smooth"});
@@ -151,7 +153,7 @@ async function refreshAuthScreen() {
   try {
     const sessionResponse=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"});
     const session=sessionResponse.ok?await sessionResponse.json():{authenticated:false};
-    if(session.authenticated) { showWorkspace(); return; }
+    if(session.authenticated) { showWorkspace(session.user); return; }
     const response=await fetch("/api/auth/status",{credentials:"same-origin",cache:"no-store"});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Admin access is unavailable.");
@@ -188,9 +190,9 @@ loginForm.addEventListener("submit",async(event)=>{
   const submit=loginForm.querySelector('button[type="submit"]');
   submit.disabled=true;
   try {
-    await postAuth("/api/auth/login",{username:usernameInput.value.trim(),password:passwordInput.value});
+    const result=await postAuth("/api/auth/login",{username:usernameInput.value.trim(),password:passwordInput.value});
     passwordInput.value="";
-    showWorkspace();
+    showWorkspace(result.user);
   } catch(error) { authMessage.textContent=error.message; }
   finally { submit.disabled=false; }
 });
@@ -204,8 +206,8 @@ testClinicNameInput.addEventListener("input",async()=>{
   if(!message.parentNode) setupForm.append(message);
   message.textContent="opening preview test workspace…";
   try {
-    await postAuth("/api/auth/test-bypass",{clinicName:testClinicNameInput.value.trim()});
-    showWorkspace();
+    const result=await postAuth("/api/auth/test-bypass",{clinicName:testClinicNameInput.value.trim()});
+    showWorkspace(result.user);
   } catch(error) {
     testBypassRequested=false;
     message.textContent=error.message||"Preview test access is unavailable.";
@@ -221,7 +223,7 @@ setupForm.addEventListener("submit",async(event)=>{
   if(!message.parentNode) setupForm.append(message);
   message.textContent="creating clinic account…";
   try {
-    await postAuth("/api/auth/setup",{
+    const result=await postAuth("/api/auth/setup",{
       setupCode:document.getElementById("setupCode").value,
       clinicName:document.getElementById("setupClinicName").value.trim(),
       clinicEmail:document.getElementById("setupClinicEmail").value.trim(),
@@ -230,7 +232,7 @@ setupForm.addEventListener("submit",async(event)=>{
     });
     document.getElementById("setupPassword").value="";
     document.getElementById("setupCode").value="";
-    showWorkspace();
+    showWorkspace(result.user);
   } catch(error) { message.textContent=error.message; }
   finally { submit.disabled=false; }
 });
