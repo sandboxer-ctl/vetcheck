@@ -68,6 +68,10 @@ export async function onRequestPost({ request, env }) {
   const familyLastName = clean(body.familyLastName, 100);
   const familyPhone = clean(body.familyPhone, 30);
   const familyEmail = clean(body.familyEmail, 254);
+  const familyPronouns = clean(body.familyPronouns, 80);
+  const petSize = clean(body.petSize, 40);
+  const petHaircoat = clean(body.petHaircoat, 40);
+  const petColor = clean(body.petColor, 80);
   const mailingAddress = clean(body.mailingAddress, 300);
   const contactMethod = clean(body.contactMethod, 20);
   const contactValue = clean(body.contactValue, 254);
@@ -101,11 +105,12 @@ export async function onRequestPost({ request, env }) {
     const cprJson = JSON.stringify(cprRecord);
     const consentJson = JSON.stringify(communicationConsent);
     const insert = env.FETCHVET_DB.prepare(
-      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
       id, petName, petType, clean(body.breed, 120), clean(body.ageText, 100),
       familyFirstName, familyLastName, familyPhone, familyEmail, mailingAddress,
-      contactMethod, contactValue, cprStatus, cprJson, consentJson, submittedAt
+      contactMethod, contactValue, cprStatus, cprJson, consentJson, submittedAt,
+      petSize, petHaircoat, petColor, familyPronouns
     );
     const event = env.FETCHVET_DB.prepare(
       "INSERT INTO checkin_events (id, checkin_id, event_type, event_at, actor_type, payload_json) VALUES (?, ?, 'checkin_submitted', ?, 'client', ?)"
