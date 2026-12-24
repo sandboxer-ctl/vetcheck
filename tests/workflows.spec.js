@@ -46,3 +46,14 @@ test("other pet type reveals its text entry and confirmation", async ({ page }) 
   await page.locator("#petTypeOther").fill("rabbit");
   await expect(page.locator("#confirmPetTypeOther")).toBeVisible();
 });
+
+test("does not persist CPR decisions in browser storage", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#admitpet > summary").click();
+  await page.locator("#cprStatusSection > summary").click();
+  await page.locator("#cprStatusSelect").selectOption("yes");
+  await expect(page.locator("#cprConsentMessage")).toBeVisible();
+  await page.locator("#cprConsentAgree").click();
+  const keys = await page.evaluate(() => Object.keys(window.localStorage));
+  expect(keys.some(key => key.toLowerCase().includes("consent"))).toBe(false);
+});
