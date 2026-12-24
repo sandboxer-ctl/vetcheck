@@ -839,7 +839,7 @@ petApproxAge.addEventListener("input",()=>{
 });
 confirmPetDob.addEventListener("click",()=>{
   const age=calculatePetAgeFromDob(petApproxAge.value.trim());
-  petCalculatedAge.textContent=age?"Age: "+age:"Please enter a valid date of birth.";
+  petCalculatedAge.textContent=age?age:"Please enter a valid date of birth.";
 });
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
 
