@@ -1924,6 +1924,7 @@ function syncPetTypeChoices(){
  const selected=buttons.find(button=>button.dataset.petType===petTypeSelect.value);
  buttons.forEach((button,index)=>{const active=button===selected;button.setAttribute("aria-checked",String(active));button.tabIndex=active||(!selected&&index===0)?0:-1;});
 }
+syncPetTypeChoices();
 petTypeChoiceGroup.addEventListener("keydown",event=>{
  const buttons=[...petTypeChoiceGroup.querySelectorAll("[data-pet-type]")],current=buttons.indexOf(document.activeElement);let next=-1;
  if(event.key==="ArrowRight"||event.key==="ArrowDown")next=(current+1)%buttons.length;
