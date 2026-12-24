@@ -1446,9 +1446,9 @@ function expandSelectionMenu(menu) {
     menu.dataset.autoCollapseReady = "true";
     menu.addEventListener("change", () => collapseExpandedSelect(menu));
   }
-  const options = Array.from(menu.options).filter(option => !option.disabled && option.value !== "");
+  const options = Array.from(menu.options).filter(option => !option.disabled && !option.hidden && option.value !== "");
   const placeholder = menu.querySelector('option[value=""]');
-  menu.size = Math.max(2, Math.min(5, options.length + (placeholder ? 1 : 0)));
+  menu.size = Math.max(2, Math.min(5, options.length));
   menu.dataset.autoExpanded = "true";
   if (placeholder) placeholder.hidden = true;
   menu.style.height = "auto";
