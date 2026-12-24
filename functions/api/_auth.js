@@ -1,4 +1,4 @@
-const ITERATIONS = 310000;
+const ITERATIONS = 600000;
 const encoder = new TextEncoder();
 export function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), { status, headers: {
