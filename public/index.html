@@ -1861,15 +1861,23 @@ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||pet
  document.getElementById("petDogSizeMenu").hidden=true;
  petDogSize.size=1;
  const sizeMenu=document.getElementById("petDogSizeMenu");
+ sizeMenu.value="";
  sizeMenu.hidden=!unknownDog;
- // iOS Safari does not reliably allow scripts to open a native select popup.
- // Expand this single select in place so every size choice is immediately visible.
  sizeMenu.size=1;
  const coatMenu=document.getElementById("petCatCoatMenu");
+ coatMenu.value="";
  coatMenu.hidden=!unknownCat;
  coatMenu.size=1;
+
+ // Unknown breed must immediately reveal the correct species-specific
+ // follow-up and expand its choices inline (including on iOS Safari).
+ const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;
+ if(followUpMenu){
+  followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
+  expandSelectionMenu(followUpMenu);
+ }
  updatePetColorField();
-  updateSectionConfirmations();
+ updateSectionConfirmations();
 }
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") {
