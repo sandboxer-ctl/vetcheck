@@ -167,6 +167,32 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petTypeSelect option{font-family:inherit;font-size:15px;font-weight:400;color:#43516A;background:var(--canvas);}
 #workspace #petTypeSelect option[value=""]{color:#A0AABA;}
 
+/* Match the colors dropdown to the other patient fields and remove its arrow. */
+#workspace #petColors{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:none!important;
+  padding:12px 14px;
+  padding-right:14px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1.5;
+  color:#A0AABA;
+  width:100%;
+  min-height:46px;
+}
+#workspace #petColors:has(option:checked:not([value=""])){color:#43516A!important;}
+#workspace #petColors option{
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  color:#43516A;
+  background:var(--canvas);
+}
+#workspace #petColors option[value=""]{color:#A0AABA;}
+
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
