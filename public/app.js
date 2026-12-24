@@ -1679,7 +1679,7 @@ async function loadWhiteboard() {
       const name = document.createElement("strong");
       name.textContent = record.pet_name || "unnamed pet";
       const meta = document.createElement("span");
-      meta.textContent = [record.pet_type, formatWhiteboardTime(record.submitted_at), record.status].filter(Boolean).join(" · ");
+      meta.textContent = [record.pet_type,record.triage_level && record.triage_level!=="not-assigned" ? record.triage_level+" triage" : "",record.location,record.assigned_dvm,record.pending_orders ? record.pending_orders+" pending orders" : "",formatWhiteboardTime(record.submitted_at),record.patient_status||record.status].filter(Boolean).join(" · ");
       button.append(name, meta);
       button.addEventListener("click", () => loadWhiteboardDetail(record.id));
       whiteboardList.append(button);
