@@ -516,14 +516,17 @@ confirmContactDetails.addEventListener("click",()=>{
     return;
   }
   confirmedContactValue = patientIdType.value === "phone" ? patientPhone.value.trim() : patientEmail.value.trim();
-  contactDetailsSummary.textContent = confirmedContactValue;
+  contactDetailsSummary.textContent = patientIdType.value;
   contactDetailsSummary.hidden = false;
+  patientIdType.hidden = true;
   patientPhone.hidden = true;
   patientEmail.hidden = true;
   confirmContactDetails.hidden = true;
+  openCommunicationConsent();
 });
 contactDetailsSummary.addEventListener("click",()=>{
   contactDetailsSummary.hidden = true;
+  patientIdType.hidden = false;
   if(patientIdType.value === "phone") { patientPhone.hidden = false; patientPhone.focus(); }
   if(patientIdType.value === "email") { patientEmail.hidden = false; patientEmail.focus(); }
   confirmContactDetails.hidden = false;
@@ -557,6 +560,7 @@ function updatePatientIdField() {
   const channels = selectedContactChannels();
   confirmedContactValue = "";
   contactDetailsSummary.hidden = true;
+  patientIdType.hidden = false;
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
   confirmContactDetails.hidden = !patientIdType.value;
@@ -621,11 +625,6 @@ function saveCommunicationConsent(consented, declinedToInPerson = false) {
   try { window.localStorage.setItem(consentStorageKey,JSON.stringify(records)); } catch (_) {}
   consentModal.hidden = true;
   activeConsentDetails = null;
-  if (declinedToInPerson) {
-    patientIdType.value = "in-person";
-    paperCheckInDismissed = false;
-    updatePatientIdField();
-  }
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
@@ -693,8 +692,6 @@ cprConsentAgree.addEventListener("click",() => {
   saveCprPatientRecord("yes", "CPR consent agreement");
   cprConsentMessage.hidden = true;
 });
-patientPhone.addEventListener("focus",openCommunicationConsent);
-patientEmail.addEventListener("focus",openCommunicationConsent);
 patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();confirmContactDetails.click();}});
 patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();confirmContactDetails.click();}});
 consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
