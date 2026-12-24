@@ -570,6 +570,49 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
  
 
+<script>
+/* Keep the Breed menu responsive even if a later intake script fails to initialize. */
+(() => {
+  const typeField = document.getElementById("petTypeSelect");
+  const breedField = document.getElementById("petBreedChoice");
+  if (!typeField || !breedField) return;
+
+  const syncBreedMenu = () => {
+    const hasBreedStep = typeField.value === "dog" || typeField.value === "cat";
+    breedField.hidden = !hasBreedStep;
+    if (!hasBreedStep) {
+      breedField.value = "";
+      breedField.size = 1;
+      breedField.style.height = "";
+      breedField.style.minHeight = "";
+      delete breedField.dataset.autoExpanded;
+      const placeholder = breedField.querySelector('option[value=""]');
+      if (placeholder) placeholder.hidden = false;
+      return;
+    }
+
+    breedField.value = "";
+    breedField.size = 2;
+    breedField.dataset.autoExpanded = "true";
+    breedField.style.height = "auto";
+    breedField.style.minHeight = "0";
+    const placeholder = breedField.querySelector('option[value=""]');
+    if (placeholder) placeholder.hidden = true;
+    breedField.scrollIntoView({block: "nearest", behavior: "smooth"});
+  };
+
+  typeField.addEventListener("change", syncBreedMenu);
+  breedField.addEventListener("change", () => {
+    if (breedField.dataset.autoExpanded !== "true") return;
+    breedField.size = 1;
+    breedField.style.height = "";
+    breedField.style.minHeight = "";
+    delete breedField.dataset.autoExpanded;
+    const placeholder = breedField.querySelector('option[value=""]');
+    if (placeholder) placeholder.hidden = false;
+  });
+})();
+</script>
 <script src="/google-maps-config.js"></script>
 <script>
 let pageScrollLocked = false;
@@ -1403,9 +1446,9 @@ function expandSelectionMenu(menu) {
     menu.dataset.autoCollapseReady = "true";
     menu.addEventListener("change", () => collapseExpandedSelect(menu));
   }
-  const options = Array.from(menu.options).filter(option => !option.disabled && option.value !== "");
+  const options = Array.from(menu.options).filter(option => !option.disabled && !option.hidden && option.value !== "");
   const placeholder = menu.querySelector('option[value=""]');
-  menu.size = Math.max(2, Math.min(5, options.length + (placeholder ? 1 : 0)));
+  menu.size = Math.max(2, Math.min(5, options.length));
   menu.dataset.autoExpanded = "true";
   if (placeholder) placeholder.hidden = true;
   menu.style.height = "auto";
