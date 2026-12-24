@@ -366,8 +366,10 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="cprConsentMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR consent" hidden>
     <div class="consent-dialog">
       <p id="cprConsentStatement">by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR if you choose yes, then your veterinarian will talk you through the next recommended steps.</p>
-      <label class="cpr-agree-option"><input id="cprConsentAgree" type="checkbox"> <span>yes, i agree</span></label>
-      <label class="cpr-agree-option"><input id="cprConsentUnsure" type="checkbox"> <span>no, i’m unsure</span></label>
+      <div class="consent-actions">
+        <button class="consent-btn consent-decline" type="button" id="cprConsentUnsure">no, i’m unsure</button>
+        <button class="consent-btn consent-accept" type="button" id="cprConsentAgree">yes, i agree</button>
+      </div>
     </div>
   </div>
 
@@ -623,8 +625,6 @@ document.getElementById("cprStatusDismiss").addEventListener("click",() => {
 });
 const cprConsentUnsure = document.getElementById("cprConsentUnsure");
 function openCprConsentMessage() {
-  cprConsentAgree.checked = false;
-  cprConsentUnsure.checked = false;
   cprConsentMessage.hidden = false;
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
@@ -648,18 +648,14 @@ document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet DNR";
 });
-cprConsentUnsure.addEventListener("change",() => {
-  if(!cprConsentUnsure.checked) return;
-  cprConsentAgree.checked = false;
+cprConsentUnsure.addEventListener("click",() => {
   cprStatusSelect.value = "unsure";
   saveCprPatientRecord("unsure", "CPR consent response");
   cprConsentMessage.hidden = true;
   cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
 });
-cprConsentAgree.addEventListener("change",() => {
-  if(!cprConsentAgree.checked) return;
-  cprConsentUnsure.checked = false;
+cprConsentAgree.addEventListener("click",() => {
   cprStatusSelect.value = "yes";
   saveCprPatientRecord("yes", "CPR consent agreement");
   cprConsentMessage.hidden = true;
