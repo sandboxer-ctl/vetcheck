@@ -429,7 +429,7 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="paperCheckInMessage" role="dialog" aria-modal="true" aria-label="Check-in information" hidden>
     <div id="paperCheckInCard">
       <button id="paperCheckInDismiss" type="button" aria-label="Close message">×</button>
-      <span>ask a member of your pet’s veterinary care team for paper copies of their visit summary or discharge orders before checking out.</span>
+      <span>ask a member of your pet’s care team for paper copies of their visit summary or discharge orders before checking out.</span>
     </div>
   </div>
   <div id="cprStatusMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
@@ -441,7 +441,7 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="cprUnsureMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR decision support" hidden>
     <div id="cprUnsureCard" class="consent-dialog">
       <button id="cprUnsureDismiss" type="button" aria-label="Close message">×</button>
-      <span>no problem. speak with one of your pet’s veterinary care team members and make this decision together.</span>
+      <span>no problem. speak with one of your pet’s care team members and make this decision together.</span>
     </div>
   </div>
   <div id="cprConsentMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR consent" hidden>
@@ -760,10 +760,10 @@ cprStatusSelect.addEventListener("change",() => {
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
   else if(cprStatusSelect.value === "unsure") {
     saveCprPatientRecord("unsure", "CPR status changed");
-    cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
+    cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
-    document.getElementById("cprConsentStatement").textContent = "by choosing yes, you confirm that you do not want CPR started if your pet experiences cardiac or respiratory arrest. you understand that your pet’s care team will not begin CPR, and that you may discuss or change this decision with a member of your pet’s veterinary care team.";
+    document.getElementById("cprConsentStatement").textContent = "by choosing yes, you confirm that you do not want CPR started if your pet experiences cardiac or respiratory arrest. you understand that your pet’s care team will not begin CPR, and that you may discuss or change this decision with a member of your pet’s care team.";
     openCprConsentMessage();
   } else {
     document.getElementById("cprConsentStatement").textContent = "by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR if you choose yes, then your veterinarian will talk you through the next recommended steps.";
@@ -777,7 +777,7 @@ cprConsentUnsure.addEventListener("click",() => {
   cprStatusSelect.value = "unsure";
   saveCprPatientRecord("unsure", "CPR consent response");
   cprConsentMessage.hidden = true;
-  cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
+  cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
 });
 cprConsentAgree.addEventListener("click",() => {
