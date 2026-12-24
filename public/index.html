@@ -1297,7 +1297,7 @@ petEstimatedAge.addEventListener("blur",()=>{
 
 // Show a Next control while a data-entry field is active. Next advances to the
 // next visible field without hiding the value just entered or opening native menus.
-function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) {
+function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, onConfirm = null) {
   const field = document.getElementById(fieldId);
   if (!field || field.dataset.confirmationReady === "true") return;
   field.dataset.confirmationReady = "true";
@@ -1368,6 +1368,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
       if (field.matches("input, textarea")) field.focus();
       return;
     }
+    if (typeof onConfirm === "function") onConfirm(field.value);
     advanceToNextField();
   });
 }
@@ -1376,8 +1377,33 @@ addPatientEntryConfirmation("cprPatientPetName", "pet name");
 // a breed (or the explicit unknown choice) has actually been selected.
 addPatientEntryConfirmation("petBreed", "breed");
 // The dedicated Next button below petTypeOther confirms this field.
-addPatientEntryConfirmation("petDogSizeMenu", "size");
-addPatientEntryConfirmation("petCatCoatMenu", "haircoat length");
+addPatientEntryConfirmation("petDogSizeMenu", "size", false, value => {
+  if (!value || petTypeSelect.value !== "dog" || petBreedInput.value.trim().toLowerCase() !== "unknown") return;
+  petDogSize.value = value;
+  const descriptor = value + " mix";
+  petBreedInput.value = descriptor;
+  petBreedInput.dataset.unknownSpecies = "false";
+  if (petTypeSelect.selectedIndex >= 0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent = descriptor;
+  petBreedEntry.hidden = true;
+  petBreedChoice.hidden = true;
+  petBreedSuggestions.hidden = true;
+  document.getElementById("petDogSizeMenu").hidden = true;
+  updatePetColorField();
+  updateSectionConfirmations();
+});
+addPatientEntryConfirmation("petCatCoatMenu", "haircoat length", false, value => {
+  if (!value || petTypeSelect.value !== "cat" || petBreedInput.value.trim().toLowerCase() !== "unknown") return;
+  const breed = value === "short" ? "domestic shorthair" : value === "medium" ? "domestic mediumhair" : "domestic longhair";
+  petBreedInput.value = breed;
+  petBreedInput.dataset.unknownSpecies = "false";
+  if (petTypeSelect.selectedIndex >= 0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent = breed;
+  document.getElementById("petCatCoatMenu").hidden = true;
+  petBreedEntry.hidden = true;
+  petBreedChoice.hidden = true;
+  petBreedSuggestions.hidden = true;
+  updatePetColorField();
+  updateSectionConfirmations();
+});
 addPatientEntryConfirmation("petColorOptions", "color");
 addPatientEntryConfirmation("familyContactName", "first name");
 addPatientEntryConfirmation("familyContactLastName", "last name");
@@ -1868,35 +1894,7 @@ petTypeSelect.addEventListener("pointerdown",showPetTypeUndoOption);
 petTypeSelect.addEventListener("focus",showPetTypeUndoOption);
 petTypeSelect.addEventListener("blur",restorePetTypeBreedLabel);
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-document.getElementById("petCatCoatMenu").addEventListener("change",()=>{
- const coat=document.getElementById("petCatCoatMenu").value;
- if(!coat || petTypeSelect.value!=="cat" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
- const breed=coat==="short"?"domestic shorthair":coat==="medium"?"domestic mediumhair":"domestic longhair";
- petBreedInput.value=breed;
- petBreedInput.dataset.unknownSpecies="false";
- if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
- document.getElementById("petCatCoatMenu").hidden=true;
- petBreedEntry.hidden=true;
- petBreedChoice.hidden=true;
- petBreedSuggestions.hidden=true;
-  updatePetColorField();
-   updateSectionConfirmations();
- });
- document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
- const size=document.getElementById("petDogSizeMenu").value;
- if(!size || petTypeSelect.value!=="dog" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
- petDogSize.value=size;
- const descriptor=size+" mix";
- petBreedInput.value=descriptor;
- petBreedInput.dataset.unknownSpecies="false";
- if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=descriptor;
- petBreedEntry.hidden=true;
- petBreedChoice.hidden=true;
- petBreedSuggestions.hidden=true;
- document.getElementById("petDogSizeMenu").hidden=true;
-  updatePetColorField();
-   updateSectionConfirmations();
-});
+// Size and haircoat selections are finalized only when their adjacent Next button is pressed.
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
 petBreedInput.addEventListener("keydown",event=>{
