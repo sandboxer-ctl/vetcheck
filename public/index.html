@@ -47,7 +47,7 @@
     </form>
   </section>
 
-  <section class="workspace" id="workspace" aria-labelledby="workspaceTitle" hidden>
+  <section class="workspace" id="workspace" aria-labelledby="workspaceTitle">
       <h1 id="workspaceTitle" class="sr-only">FetchVet workspace</h1>
     <div class="workspace-list">
       <details class="module" id="admitpet">
@@ -140,6 +140,13 @@
           </span>
         </summary>
         <div class="module-body">
+          <details class="section" id="clinicInformationSection">
+            <summary><span class="section-name">clinic information</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body input-stack clinic-information">
+              <div class="clinic-info-row"><span>clinic name</span><strong id="adminClinicName">not available</strong></div>
+              <div class="clinic-info-row"><span>clinic email</span><strong id="adminClinicEmail">not available</strong></div>
+            </div>
+          </details>
           <details class="section">
             <summary><span class="section-name">location</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
