@@ -276,7 +276,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="breed" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="begin typing" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><input class="text-input" type="text" id="petColors" placeholder="colors" aria-label="Colors" hidden>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1499,9 +1499,28 @@ familyContactTypeSelect.addEventListener("change", () => {
 
 
 
+const petBreedChoice=document.getElementById("petBreedChoice");
 const petBreedEntry=document.getElementById("petBreedEntry");
 const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
+const petColorsInput=document.getElementById("petColors");
+function finishPetBreedSelection(value) {
+ petBreedInput.value=value;
+ petBreedEntry.hidden=true;
+ petBreedChoice.hidden=true;
+ petBreedSuggestions.hidden=true;
+ petColorsInput.hidden=false;
+ updateSectionConfirmations();
+ petColorsInput.focus();
+}
+petBreedChoice.addEventListener("change",()=>{
+ if(petBreedChoice.value==="unknown") finishPetBreedSelection("unknown");
+ else if(petBreedChoice.value==="select"){
+   petBreedEntry.hidden=false;
+   petBreedInput.placeholder="begin typing";
+   petBreedInput.focus();
+ }
+});
 const dogBreedOptions=[
  ["Airedale Terrier","Airedale"],["Akita","Akita"],["Alaskan Malamute","Malamute"],["American Bulldog","American Bulldog"],["American Pit Bull Terrier","Pit Bull","APBT","Pitbull"],["American Staffordshire Terrier","AmStaff"],["Australian Cattle Dog","Heeler","Blue Heeler","ACD"],["Australian Shepherd","Aussie"],["Basset Hound","Basset"],["Beagle","Beagle"],["Belgian Malinois","Malinois"],["Bernese Mountain Dog","Bernese","Berner"],["Bichon Frise","Bichon"],["Bloodhound","Bloodhound"],["Border Collie","Border Collie"],["Boston Terrier","Boston"],["Boxer","Boxer"],["Boykin Spaniel","Boykin"],["Brittany","Brittany Spaniel"],["Brussels Griffon","Brussels"],["Bull Terrier","Bull Terrier"],["Bulldog","English Bulldog"],["Bullmastiff","Bullmastiff"],["Cane Corso","Corso"],["Cavalier King Charles Spaniel","Cavalier","Cav"],["Chihuahua","Chi"],["Chinese Crested","Chinese Crested"],["Chow Chow","Chow"],["Cocker Spaniel","Cocker"],["Collie","Collie"],["Corgi","Pembroke Welsh Corgi","Cardigan Welsh Corgi"],["Dachshund","Doxie","Dachsie","Weiner Dog"],["Dalmatian","Dal"],["Doberman Pinscher","Doberman","Dobie"],["English Springer Spaniel","Springer"],["French Bulldog","Frenchie","Frenchie"],["German Shepherd Dog","German Shepherd","GSD"],["German Shorthaired Pointer","GSP"],["Golden Retriever","Golden","Goldie"],["Goldendoodle","Golden Doodle"],["Great Dane","Dane"],["Great Pyrenees","Pyr"],["Havanese","Havanese"],["Husky","Siberian Husky"],["Irish Setter","Irish Setter"],["Jack Russell Terrier","Jack Russell","JRT"],["Labrador Retriever","Lab","Labrador"],["Labradoodle","Lab Doodle"],["Maltese","Maltese"],["Mastiff","English Mastiff"],["Miniature Pinscher","Min Pin"],["Miniature Schnauzer","Mini Schnauzer"],["Newfoundland","Newfie"],["Papillon","Pap"],["Pekingese","Peke"],["Pembroke Welsh Corgi","Corgi"],["Pomeranian","Pom"],["Poodle","Standard Poodle","Miniature Poodle","Toy Poodle"],["Pug","Pug"],["Rhodesian Ridgeback","Ridgeback"],["Rottweiler","Rottie","Rott"],["Saint Bernard","St Bernard"],["Samoyed","Sammy"],["Schnauzer","Schnauzer"],["Shetland Sheepdog","Sheltie"],["Shiba Inu","Shiba"],["Shih Tzu","Shih Tzu"],["Staffordshire Bull Terrier","Staffy","Staffie"],["Weimaraner","Weim"],["Welsh Terrier","Welsh Terrier"],["West Highland White Terrier","Westie"],["Whippet","Whippet"],["Yorkshire Terrier","Yorkie","York"]];
 const catBreedOptions=[
@@ -1515,24 +1534,34 @@ function renderPetBreedSuggestions(){
  matches.forEach(([name,...aliases])=>{
    const option=document.createElement("button");option.type="button";option.className="pet-breed-option";option.role="option";option.textContent=name;
    option.addEventListener("mousedown",event=>event.preventDefault());
-   option.addEventListener("click",()=>{petBreedInput.value=name;petBreedSuggestions.hidden=true;petBreedInput.dispatchEvent(new Event("input",{bubbles:true}));petBreedInput.focus();});
+   option.addEventListener("click",()=>{petBreedInput.dispatchEvent(new Event("input",{bubbles:true}));finishPetBreedSelection(name);});
    petBreedSuggestions.append(option);
  });
  petBreedSuggestions.hidden=matches.length===0;
 }
 petTypeSelect.addEventListener("change",()=>{
  const selected=petTypeSelect.value;
- petBreedEntry.hidden=selected==="other"||!selected;
- petTypeOther.hidden=selected!=="other";
+ petBreedChoice.hidden=selected==="other"||!selected;
+ petBreedEntry.hidden=true;
+ petColorsInput.hidden=true;
+ petBreedChoice.value="";
  petBreedInput.value="";
+ petTypeOther.hidden=selected!=="other";
  petTypeOther.value="";
  petBreedSuggestions.hidden=true;
  if(selected==="other") petTypeOther.focus();
- else if(selected==="dog"||selected==="cat") petBreedInput.focus();
+ else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-petBreedInput.addEventListener("focus",renderPetBreedSuggestions);
+petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="begin typing";renderPetBreedSuggestions();});
+petBreedInput.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&petBreedInput.value.trim()){
+   event.preventDefault();
+   petBreedSuggestions.hidden=true;
+   finishPetBreedSelection(petBreedInput.value.trim());
+ }
+});
 petBreedInput.addEventListener("keydown",event=>{
  if(event.key==="Escape") petBreedSuggestions.hidden=true;
  if(event.key==="ArrowDown"&&!petBreedSuggestions.hidden){event.preventDefault();petBreedSuggestions.querySelector("button")?.focus();}
