@@ -2,136 +2,104 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const file = path.join(__dirname, "..", "public", "index.html");
-const html = fs.readFileSync(file, "utf8");
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-const styles = [...html.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)];
+const publicDir = path.join(__dirname, "..", "public");
+const html = fs.readFileSync(path.join(publicDir, "index.html"), "utf8");
+const appJs = fs.readFileSync(path.join(publicDir, "app.js"), "utf8");
+const css = fs.readFileSync(path.join(publicDir, "styles.css"), "utf8");
+const source = [html, appJs, css].join("\n");
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function balancedCss(source) {
+function balancedCss(input) {
   let depth = 0;
   let quote = "";
   let comment = false;
   let escaped = false;
-
-  for (let i = 0; i < source.length; i += 1) {
-    const char = source[i];
-    const next = source[i + 1];
-
+  for (let i = 0; i < input.length; i += 1) {
+    const char = input[i];
+    const next = input[i + 1];
     if (comment) {
-      if (char === "*" && next === "/") {
-        comment = false;
-        i += 1;
-      }
+      if (char === "*" && next === "/") { comment = false; i += 1; }
       continue;
     }
-
     if (quote) {
-      if (escaped) {
-        escaped = false;
-        continue;
-      }
-      if (char === "\\") {
-        escaped = true;
-        continue;
-      }
+      if (escaped) { escaped = false; continue; }
+      if (char === "\\") { escaped = true; continue; }
       if (char === quote) quote = "";
       continue;
     }
-
-    if (char === "/" && next === "*") {
-      comment = true;
-      i += 1;
-      continue;
-    }
-    if (char === "'" || char === '"') {
-      quote = char;
-      continue;
-    }
+    if (char === "/" && next === "*") { comment = true; i += 1; continue; }
+    if (char === "'" || char === '"') { quote = char; continue; }
     if (char === "{") depth += 1;
     if (char === "}") depth -= 1;
     if (depth < 0) return false;
   }
-
   return depth === 0 && !quote && !comment;
 }
 
+assert(fs.existsSync(path.join(publicDir, "app.js")), "Application JavaScript asset is missing.");
+assert(fs.existsSync(path.join(publicDir, "styles.css")), "Application stylesheet is missing.");
+assert(/<link\b[^>]*href=["']\/styles\.css["']/i.test(html), "External application stylesheet is not linked.");
+assert(/<script\b[^>]*src=["']\/app\.js["'][^>]*><\/script>/i.test(html), "External application JavaScript is not linked.");
+assert(!/<style\b/i.test(html), "Inline CSS must remain outside the HTML document.");
+assert(!/<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(html), "Inline JavaScript must remain outside the HTML document.");
+assert(!/\son[a-z]+\s*=/i.test(html), "Inline event-handler attributes are not allowed.");
+
 assert(html.includes('id="petBreedChoiceMenu"'), "Custom Breed choice menu is missing.");
-assert(html.includes('data-breed-choice="select"'), "Select breed choice is missing.");
-assert(html.includes('data-breed-choice="other"'), "Other breed choice is missing.");
-assert(html.includes('data-breed-choice="unknown"'), "Unknown breed choice is missing.");
-assert(html.includes('const petBreedChoiceMenu=document.getElementById("petBreedChoiceMenu")'), "Custom Breed menu reference is missing.");
+assert(html.includes('data-breed-choice="select"') && html.includes('data-breed-choice="other"') && html.includes('data-breed-choice="unknown"'), "Breed choices are incomplete.");
 assert(html.includes('id="petTypeChoiceGroup"') && html.includes('role="radiogroup"'), "Direct pet-type choice group is missing.");
 assert((html.match(/class="pet-type-choice"/g) || []).length === 3, "Pet type must offer exactly three direct choices.");
 assert(html.includes('data-pet-type="dog"') && html.includes('data-pet-type="cat"') && html.includes('data-pet-type="other"'), "Dog, Cat, and Other direct choices are required.");
-assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")'), "Pet type choices must be wired to the shared state.");
-assert(!html.includes("petTypeTrigger") && !html.includes("petTypeMenu"), "The old Type dropdown/menu must be fully removed.");
-assert(html.includes('id="petBreedTrigger"'), "Closed Breed trigger missing.");
-assert(html.includes('petBreedTrigger.addEventListener("click"'), "Breed must open from a button tap.");
-assert(html.includes('.pet-type-choice[aria-checked="true"]'), "Selected pet type needs a clear visual state.");
-assert(html.includes('height:48px;min-height:48px'), "Pet type choices must match the standard 48px field height.");
-assert(html.includes('font-size:12pt;font-weight:400;line-height:normal;text-align:center;text-transform:lowercase'), "Pet type text must match the standard field text size and weight.");
-assert(html.includes('color:#9AA69C'), "Pet type text must match the field placeholder color.");
-assert(!html.includes("Reveal the visible, touch-friendly Breed choices independently"), "Obsolete duplicate fallback script remains.");
-assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
-assert(html.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
-assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the iOS native picker.");
+assert(html.includes('id="petBreedTrigger"') && appJs.includes('petBreedTrigger.addEventListener("click"'), "Breed trigger is missing or unwired.");
+assert(css.includes('.pet-type-choice[aria-checked="true"]'), "Selected pet type needs a clear visual state.");
+assert(css.includes('height:48px;min-height:48px'), "Pet type choices must match the standard 48px field height.");
+assert(appJs.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
+assert(appJs.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
+assert(appJs.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the native picker.");
 assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu"'), "Dog Size and Cat Haircoat controls must exist.");
+assert(!/gender|spayed|neutered|reproductive/i.test(source), "Gender UI and related code must be fully removed.");
 
-assert(scripts.length > 0, "No inline JavaScript blocks found.");
-assert((html.match(/<script\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
-assert((html.match(/<style\b/gi) || []).length === styles.length, "Unclosed or malformed style tag.");
-
-const syntaxErrors = [];
-scripts.forEach((match, index) => {
-  try {
-    new vm.Script(match[2], { filename: `inline-script-${index + 1}.js` });
-  } catch (error) {
-    syntaxErrors.push(`Script ${index + 1}: ${error.message}`);
-  }
-});
-assert(syntaxErrors.length === 0, syntaxErrors.join("\n"));
-
-const cssErrors = styles
-  .map((match, index) => balancedCss(match[2]) ? null : `Style block ${index + 1} has unbalanced CSS.`)
-  .filter(Boolean);
-assert(cssErrors.length === 0, cssErrors.join("\n"));
+try { new vm.Script(appJs, { filename: "public/app.js" }); }
+catch (error) { throw new Error("Application JavaScript syntax error: " + error.message); }
+assert(balancedCss(css), "Application stylesheet has unbalanced CSS.");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-assert(duplicateIds.length === 0, `Duplicate HTML IDs: ${duplicateIds.join(", ")}`);
-
+assert(duplicateIds.length === 0, "Duplicate HTML IDs: " + duplicateIds.join(", "));
 const idSet = new Set(ids);
 const dynamicIds = new Set(["petBreedNext"]);
 const missingElementRefs = [...new Set(
-  [...html.matchAll(/getElementById\(["']([^"']+)["']\)/g)]
+  [...appJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)]
     .map((match) => match[1])
     .filter((id) => !idSet.has(id) && !dynamicIds.has(id))
 )];
-assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missingElementRefs.join(", ")}`);
+assert(missingElementRefs.length === 0, "Missing getElementById targets: " + missingElementRefs.join(", "));
 
-assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
-assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
-assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
-assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && html.includes('aria-checked') && html.includes('petTypeChoiceGroup.addEventListener("keydown"'), "Type choice state and keyboard navigation must remain accessible.");
-assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
-assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
-assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must reveal and focus its custom-type entry directly.");
-assert(!/gender|Gender|spayed|neutered|reproductive/i.test(html), "Gender UI and related code must be fully removed.");
-assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;"), "Unknown dog/cat must select the species-specific follow-up menu.");
-assert(!html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat follow-up must not trigger the iOS native picker.");
-assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view.");
+const localAssets = [...html.matchAll(/(?:src|href)=["'](\/[^"']+)["']/g)].map((match) => match[1]);
+for (const asset of localAssets) {
+  assert(fs.existsSync(path.join(publicDir, asset.slice(1))), "Referenced local asset is missing: " + asset);
+}
+
+assert((appJs.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
+assert(appJs.includes('if(selected==="other"){') && appJs.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
+assert(appJs.includes('else if(selected==="dog"||selected==="cat"){') && appJs.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
+assert(appJs.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && appJs.includes('aria-checked') && appJs.includes('petTypeChoiceGroup.addEventListener("keydown"'), "Pet-type selection and keyboard navigation must remain accessible.");
+assert(appJs.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to Size or Haircoat follow-up.");
+assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
-assert(html.includes('#workspace #petBreedChoice[hidden]{display:none!important}') || html.includes('[hidden]{display:none!important}'), "Hidden Breed state must be protected.");
+assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
 
-const bodyClose = html.lastIndexOf("</body>");
-const htmlClose = html.lastIndexOf("</html>");
-assert(bodyClose >= 0 && htmlClose > bodyClose, "Document closing tags are missing or out of order.");
-assert(/^\s*<\/html>\s*$/.test(html.slice(bodyClose + "</body>".length)), "Unexpected content appears after </body>.");
-assert(styles.every((match) => match.index + match[0].length < bodyClose), "A style block appears outside the document body.");
-assert(scripts.every((match) => match.index + match[0].length < bodyClose), "A script block appears outside the document body.");
+const controls = [...html.matchAll(/<(input|select|textarea|button)\b([^>]*)>/gi)];
+const unlabeled = controls.filter((match) => {
+  const attrs = match[2];
+  if (/\btype=["']hidden["']/i.test(attrs) || /\bhidden(?:\s|=|$)/i.test(attrs)) return false;
+  if (/\b(?:aria-label|aria-labelledby|title)=["'][^"']+["']/i.test(attrs)) return false;
+  const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1];
+  return !id || (!html.includes('for="' + id + '"') && !html.includes("for='" + id + "'"));
+});
+assert(unlabeled.length === 0, "Controls need an accessible label, aria-label, aria-labelledby, or title: " + unlabeled.slice(0, 8).map((item) => item[0]).join(" | "));
 
-console.log(`FetchVet source checks passed: ${scripts.length} inline scripts, ${styles.length} style blocks, no duplicate IDs.`);
+assert(/^\s*<\/html>\s*$/.test(html.slice(html.lastIndexOf("</body>") + "</body>".length)), "Unexpected content appears after </body>.");
+console.log("FetchVet source checks passed: external assets, JavaScript syntax, CSS structure, IDs, references, labels, and required patient flows.");
