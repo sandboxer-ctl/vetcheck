@@ -195,7 +195,8 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                <option value="">yes or no</option>
+                <option value="info">what is CPR</option>
+                <option value="">what is CPR</option>
                 <option value="yes">yes, I want CPR</option>
                 <option value="no">no, I do not want CPR</option>
                 <option value="unsure">unsure</option>
@@ -486,15 +487,20 @@ const cprConsentStatement = document.getElementById("cprConsentStatement");
 const cprConsentCopyNote = document.getElementById("cprConsentCopyNote");
 const cprConsentStorageKey = "fetchvet.cprConsent.v1";
 function openCprStatusMessage() {
-  cprStatusSelect.disabled = true;
   cprStatusMessage.hidden = false;
 }
-cprStatusSection.addEventListener("toggle",() => {
-  if(cprStatusSection.open) openCprStatusMessage();
+cprStatusSelect.addEventListener("pointerdown",event => {
+  if(cprStatusSelect.value === "info") {
+    event.preventDefault();
+    openCprStatusMessage();
+  }
+});
+cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "info") openCprStatusMessage();
 });
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
-  cprStatusSelect.disabled = false;
+  if(cprStatusSelect.value === "info") cprStatusSelect.value = "";
 });
 const cprConsentUnsure = document.getElementById("cprConsentUnsure");
 function openCprConsentMessage() {
