@@ -326,6 +326,33 @@ function syncPageScrolling() {
 }
 document.addEventListener("toggle", syncPageScrolling, true);
 syncPageScrolling();
+
+function getVisibleTextFields() {
+  return Array.from(document.querySelectorAll("#workspace input.text-input, #workspace textarea.text-input"))
+    .filter((field) => !field.disabled && !field.readOnly && !field.hidden && field.getClientRects().length);
+}
+document.addEventListener("focusin", (event) => {
+  const field = event.target;
+  if (!field.matches("#workspace input.text-input, #workspace textarea.text-input")) return;
+  const fields = getVisibleTextFields();
+  const index = fields.indexOf(field);
+  field.setAttribute("enterkeyhint", index >= 0 && index < fields.length - 1 ? "next" : "done");
+});
+document.addEventListener("keydown", (event) => {
+  const field = event.target;
+  if (event.key !== "Enter" || !field.matches("#workspace input.text-input, #workspace textarea.text-input")) return;
+  if (field.tagName === "TEXTAREA" && !event.shiftKey) return;
+  event.preventDefault();
+  const fields = getVisibleTextFields();
+  const index = fields.indexOf(field);
+  const nextField = index >= 0 ? fields[index + 1] : null;
+  if (nextField) {
+    nextField.focus();
+    nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
+  } else {
+    field.blur();
+  }
+});
 document.getElementById("backButton").addEventListener("click", () => {
   if (window.history.length > 1) window.history.back();
 });
