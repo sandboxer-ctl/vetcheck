@@ -1486,6 +1486,8 @@ addPatientEntryConfirmation("initialExaminer", "initial examiner");
 addPatientEntryConfirmation("adminClinicLocation", "clinic location");
 addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
+petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
+
 // Gender and reproductive status share one rendering path and one menu controller.
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
