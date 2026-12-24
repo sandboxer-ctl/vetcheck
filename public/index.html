@@ -1659,7 +1659,9 @@ function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
- if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
+   petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
+  resetPetColors();
+if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
    petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
    petBreedEntry.hidden=true;
  }else{
@@ -1679,7 +1681,8 @@ function finishPetBreedSelection(value) {
  const coatMenu=document.getElementById("petCatCoatMenu");
  coatMenu.hidden=!unknownCat;
  coatMenu.size=1;
- updateSectionConfirmations();
+ updatePetColorField();
+  updateSectionConfirmations();
 }
 function openDogSizeOptions(){
  const sizeMenu=document.getElementById("petDogSizeMenu");
@@ -1725,7 +1728,9 @@ petTypeSelect.addEventListener("change",()=>{
  petDogSize.value="";
  petBreedChoice.value="";
  petBreedInput.value="";
- petTypeOther.hidden=selected!=="other";
+ petBreedInput.dataset.unknownSpecies="false";
+  resetPetColors();
+  petTypeOther.hidden=selected!=="other";
  petTypeOther.value="";
  petBreedSuggestions.hidden=true;
  if(selected==="other") petTypeOther.focus();
@@ -1763,9 +1768,10 @@ document.getElementById("petCatCoatMenu").addEventListener("change",()=>{
  petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
-  updateSectionConfirmations();
-});
-document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
+  updatePetColorField();
+   updateSectionConfirmations();
+ });
+ document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
  const size=document.getElementById("petDogSizeMenu").value;
  if(!size || petTypeSelect.value!=="dog" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
  petDogSize.value=size;
@@ -1776,7 +1782,8 @@ document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
  document.getElementById("petDogSizeMenu").hidden=true;
-  updateSectionConfirmations();
+  updatePetColorField();
+   updateSectionConfirmations();
 });
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
