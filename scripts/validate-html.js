@@ -60,6 +60,8 @@ assert(appJs.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMen
 assert(appJs.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the native picker.");
 assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu"'), "Dog Size and Cat Haircoat controls must exist.");
 assert(!/gender|spayed|neutered|reproductive/i.test(source), "Gender UI and related code must be fully removed.");
+assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must remain session-only in this prototype.");
+assert(!appJs.includes("fetchvet.communicationConsent.v1") && !appJs.includes("fetchvet.cprConsent.v1"), "Client and patient consent records must not be persisted to localStorage.");
 
 try { new vm.Script(appJs, { filename: "public/app.js" }); }
 catch (error) { throw new Error("Application JavaScript syntax error: " + error.message); }
