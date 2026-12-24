@@ -33,6 +33,22 @@ test("serves the authenticated workspace and its extracted assets", async ({ pag
   expect(errors).toEqual([]);
 });
 
+
+test("first-run clinic initiation creates the administrator account", async ({ page }) => {
+  await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
+  await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true})}));
+  await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin"}})}));
+  await page.goto("/");
+  await expect(page.locator("#loginTitle")).toHaveText("Clinic initiation");
+  await expect(page.locator("#setupClinicEmail")).toBeVisible();
+  await page.locator("#setupClinicName").fill("Example Emergency Veterinary Clinic");
+  await page.locator("#setupClinicEmail").fill("clinic@example.com");
+  await page.locator("#setupUsername").fill("clinic-admin");
+  await page.locator("#setupPassword").fill("a-long-test-password");
+  await page.locator(".login-form button[type=submit]").click();
+  await expect(page.locator("#workspace")).toBeVisible();
+});
+
 test("dog unsure breed reveals the dog-size follow-up", async ({ page }) => {
   await openPetInformation(page);
   await page.locator('[data-pet-type="dog"]').click();
