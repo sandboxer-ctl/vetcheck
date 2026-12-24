@@ -1637,8 +1637,12 @@ function populatePetColorOptions(species,breed=""){
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  populatePetColorOptions(petTypeSelect.value,value);
- if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
- petBreedEntry.hidden=false;
+ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
+   petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
+   petBreedEntry.hidden=true;
+ }else{
+   petBreedEntry.hidden=false;
+ }
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
  petDogSize.hidden=!(petTypeSelect.value==="dog" && value.toLowerCase()==="unknown");
