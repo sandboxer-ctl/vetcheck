@@ -27,12 +27,9 @@ The GitHub Actions Cloudflare API token must include:
 - **D1 Metadata Read** (to look up the preview database).
 - **Cloudflare Pages Edit** (to deploy the preview and set its secret).
 
-The Pages project must have a Cloudflare Access application protecting only the staff API path `/api/whiteboard/checkins*`. The public client submission route is `/api/checkins` and must remain outside that Access application. Configure its policy to allow only authorized clinic staff. Then add these variables to the **Preview** environment for the `fetchvet-preview` Pages project:
+The first visit to the preview opens clinic initiation. An authorized clinic administrator creates the clinic name, clinic email, administrator username, and a password of at least 12 characters. The first administrator can be created only once per database. Passwords are salted and hashed with PBKDF2-HMAC-SHA-256; only the password hash is stored. Successful sign-in creates a 12-hour Secure, HttpOnly, SameSite=Strict session cookie. Whiteboard list and detail routes require a valid active staff session. The public client submission route remains unauthenticated and never returns patient records.
 
-- `CF_ACCESS_TEAM_DOMAIN` — the team domain, such as `your-team.cloudflareaccess.com`.
-- `CF_ACCESS_AUD` — the Access application audience tag.
-
-The preview workflow sets `INTAKE_RATE_LIMIT_SALT` as an encrypted Pages secret. The D1 binding is generated for the preview deployment. Production must use a separate D1 database, a separate Access application/policy, its own binding and secrets, and a reviewed deployment workflow; preview data must not be used as production clinical data.
+The preview workflow applies the versioned staff-auth migration. Production must use a separate D1 database, unique secrets, a reviewed deployment workflow, staff account lifecycle and role-management UI, backups, retention controls, and a privacy/security review; preview data must not be used as production clinical data.
 
 ## Local development
 
