@@ -242,9 +242,7 @@ details[open]>summary .chevron::before{content:"−"}
 .patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#43564A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
 .patient-entry-summary:focus-visible{outline:3px solid rgba(79,115,95,.16);outline-offset:2px}
 
-/* One completion button per information section; hide per-field confirmations. */
-#petInformationSection .pet-age-confirm,
-#familyContactSection .pet-age-confirm{display:none!important}
+/* Per-field Next controls appear only while their field is active. */
 /* The custom pet-type flow uses its own visible Next control. */
 #petInformationSection #confirmPetTypeOther:not([hidden]){display:block!important}
 #petInformationSection #confirmPetTypeOther[hidden]{display:none!important}
@@ -1101,7 +1099,6 @@ petTypeSelect.addEventListener("change", () => {
   if (isOther) {
     petTypeOther.hidden = false;
     confirmPetTypeOther.hidden = false;
-    petTypeOther.focus();
   } else {
     petTypeOther.value = "";
     petTypeOther.hidden = true;
@@ -1117,7 +1114,6 @@ petTypeSelect.addEventListener("change", () => {
     petDogSizeMenu.hidden = true;
     petDogSize.value = "";
 petBreedInput.value = "";
-    petBreedChoice.focus();
   }
 });
 confirmPetTypeOther.addEventListener("click",()=>{
@@ -1129,6 +1125,7 @@ confirmPetTypeOther.addEventListener("click",()=>{
  resetPetColors();
  updatePetColorField();
  updateSectionConfirmations();
+ petColorOptions.scrollIntoView({block:"nearest",behavior:"smooth"});
 });
 
 
@@ -1290,7 +1287,8 @@ petEstimatedAge.addEventListener("blur",()=>{
 
 
 
-// Patient check-in confirmation appears only after the entry field is activated.
+// Show a Next control while a data-entry field is active. Next advances to the
+// next visible field without hiding the value just entered or opening native menus.
 function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) {
   const field = document.getElementById(fieldId);
   if (!field || field.dataset.confirmationReady === "true") return;
@@ -1300,40 +1298,51 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
   next.className = "pet-age-confirm";
   next.textContent = "next";
   next.hidden = true;
-  const summary = document.createElement("button");
-  summary.type = "button";
-  summary.className = "patient-entry-summary";
-  summary.hidden = true;
-  summary.setAttribute("aria-label", "Change " + summaryLabel);
   field.insertAdjacentElement("afterend", next);
-  next.insertAdjacentElement("afterend", summary);
+
   function currentValue() {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
     return field.value.trim();
   }
   function revealNext() {
-    if (field.id === "familyContactPronouns" && field.value === "other") { next.hidden = true; return; }
-    if (!field.hidden && summary.hidden) next.hidden = false;
+    if (field.id === "familyContactPronouns" && field.value === "other") {
+      next.hidden = true;
+      return;
+    }
+    if (!field.hidden) next.hidden = false;
   }
+  function advanceToNextField() {
+    const scope = field.closest(".section-body") || field.parentElement;
+    const fields = Array.from(scope.querySelectorAll("input.text-input, select.text-input, textarea.text-input"));
+    const currentIndex = fields.indexOf(field);
+    field.blur();
+    const nextField = fields.slice(currentIndex + 1).find(candidate =>
+      !candidate.disabled && !candidate.hidden && candidate.getClientRects().length
+    );
+    if (!nextField) return;
+    nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
+    // Focusing a native select can open its picker on iOS; scroll it into view
+    // and let the user tap it instead. Text fields receive focus directly.
+    if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
+  }
+
+  field.addEventListener("focus", revealNext);
   field.addEventListener("click", revealNext);
+  field.addEventListener("input", revealNext);
+  field.addEventListener("change", revealNext);
   next.addEventListener("click", () => {
-    const value = currentValue();
-    if (!value && !allowEmpty) { field.focus(); return; }
-    summary.textContent = value || field.placeholder || summaryLabel;
-    field.hidden = true;
+    if (!currentValue() && !allowEmpty) {
+      if (field.matches("input, textarea")) field.focus();
+      return;
+    }
     next.hidden = true;
-    summary.hidden = false;
+    advanceToNextField();
   });
-  summary.addEventListener("click", () => {
-    summary.hidden = true;
-    field.hidden = false;
-    next.hidden = true;
-    field.focus();
-  });
-  field.addEventListener("input", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; next.hidden = false; } });
-  field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; next.hidden = false; } });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
+addPatientEntryConfirmation("petTypeSelect", "type");
+addPatientEntryConfirmation("petBreedChoice", "breed");
+addPatientEntryConfirmation("petBreed", "breed");
 // The dedicated Next button below petTypeOther confirms this field.
 addPatientEntryConfirmation("petDogSizeMenu", "size");
 addPatientEntryConfirmation("petCatCoatMenu", "haircoat length");
@@ -1600,7 +1609,6 @@ familyContactTypeSelect.addEventListener("change", () => {
   if (isOther) {
     const otherConfirm = familyContactTypeOther.nextElementSibling;
     if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = false;
-    familyContactTypeOther.focus();
   } else {
     familyContactTypeOther.value = "";
     const otherConfirm = familyContactTypeOther.nextElementSibling;
@@ -1736,28 +1744,21 @@ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||pet
  sizeMenu.hidden=!unknownDog;
  // iOS Safari does not reliably allow scripts to open a native select popup.
  // Expand this single select in place so every size choice is immediately visible.
- sizeMenu.size=unknownDog?5:1;
+ sizeMenu.size=1;
  const coatMenu=document.getElementById("petCatCoatMenu");
  coatMenu.hidden=!unknownCat;
  coatMenu.size=1;
  updatePetColorField();
   updateSectionConfirmations();
 }
-function openDogSizeOptions(){
- const sizeMenu=document.getElementById("petDogSizeMenu");
- if(!sizeMenu || sizeMenu.hidden) return;
- sizeMenu.size=5;
- sizeMenu.focus();
-}
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") {
    finishPetBreedSelection("unknown");
-   openDogSizeOptions();
+
  }
  else if(petBreedChoice.value==="select"){
    petBreedEntry.hidden=false;
    petBreedInput.placeholder="start typing…";
-   petBreedInput.focus();
  }
 });
 const dogBreedOptions=[
@@ -1792,8 +1793,7 @@ petTypeSelect.addEventListener("change",()=>{
   petTypeOther.hidden=selected!=="other";
  petTypeOther.value="";
  petBreedSuggestions.hidden=true;
- if(selected==="other") petTypeOther.focus();
- else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
+
  updateSectionConfirmations();
 });
 // Keep the selected breed as the closed Type-field label, but show the
@@ -1928,8 +1928,7 @@ const familyContactPronouns = document.getElementById("familyContactPronouns");
 const familyContactPronounsOther = document.getElementById("familyContactPronounsOther");
 familyContactPronouns.addEventListener("change",()=>{
   familyContactPronounsOther.hidden=familyContactPronouns.value!=="other";
-  if(familyContactPronouns.value==="other") familyContactPronounsOther.focus();
-  else familyContactPronounsOther.value="";
+  if(familyContactPronouns.value!=="other") familyContactPronounsOther.value="";
 });
 familyContactPronouns.addEventListener("change",()=>{ const next=familyContactPronouns.nextElementSibling; if(next?.matches("button.pet-age-confirm")) next.hidden=familyContactPronouns.value==="other"; });
 const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
