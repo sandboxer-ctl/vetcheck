@@ -1234,11 +1234,13 @@ function showPetAgeUnitReminder(){
 function isNumberOnlyPetAge(value){
   return /^\d+(?:\.\d+)?$/.test(value.trim());
 }
-document.getElementById("petAgeUnitReminderDismiss").addEventListener("click",()=>{
+function closePetAgeUnitReminder(){
   document.getElementById("petAgeUnitReminder").hidden=true;
-});
+  petEstimatedAge.focus({preventScroll:true});
+}
+document.getElementById("petAgeUnitReminderDismiss").addEventListener("click",closePetAgeUnitReminder);
 document.getElementById("petAgeUnitReminder").addEventListener("click",event=>{
-  if(event.target.id==="petAgeUnitReminder") event.currentTarget.hidden=true;
+  if(event.target.id==="petAgeUnitReminder") closePetAgeUnitReminder();
 });
 confirmPetEstimate.addEventListener("click",()=>{
   const value=petEstimatedAge.value.trim();
