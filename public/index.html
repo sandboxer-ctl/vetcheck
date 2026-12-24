@@ -211,6 +211,8 @@ details[open]>summary .chevron::before{content:"−"}
               <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
               <button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
             </div>
+              <input class="text-input" type="text" id="petGender" placeholder="gender" aria-label="Gender" autocomplete="off">
+            </div>
           </details>
 
           <details class="section" id="cprStatusSection">
@@ -461,7 +463,8 @@ function openCheckInReview() {
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
-  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value : contactType === "email" ? document.getElementById("patientEmail").value : contactType === "in-person" ? "In-person" : "";
+  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value.trim() : contactType === "email" ? document.getElementById("patientEmail").value.trim() : "";
+  if (!contactValue || (contactType === "phone" && !document.getElementById("patientPhone").checkValidity()) || (contactType === "email" && !document.getElementById("patientEmail").checkValidity())) return;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
     ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
@@ -488,7 +491,16 @@ if(completeCheckInSection) {
   summary.addEventListener("click",event=>{
     event.preventDefault();
     if(!checkInReview.hidden){checkInReview.hidden=true;completeCheckInSection.open=false;}
-    else{openCheckInReview();}
+    else{
+      if(!validContactDetails()) {
+        const contactType=document.getElementById("patientIdType").value;
+        if(contactType==="phone") patientPhone.reportValidity();
+        else if(contactType==="email") patientEmail.reportValidity();
+        else patientIdType.focus();
+        return;
+      }
+      openCheckInReview();
+    }
   });
 }
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
@@ -896,13 +908,13 @@ confirmPetDob.addEventListener("click",()=>{
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
 function normalizeEstimatedPetAge(value) {
   const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();
-  const unitPattern="years?|yrs?|y|months?|mos?|weeks?|wks?|w|days?|d";
+  const unitPattern="years?|yrs?|y|months?|mos?|m|weeks?|wks?|w|days?|d";
   const tokenPattern="(\\d+(?:\\.\\d+)?)\\s*("+unitPattern+")";
   const matches=[...input.matchAll(new RegExp(tokenPattern,"g"))];
   if(!matches.length) return null;
   const residue=input.replace(new RegExp(tokenPattern,"g"),"").replace(/[\s,]+/g,"");
   if(residue) return null;
-  const aliases={y:0,yr:0,yrs:0,year:0,years:0,mo:1,mos:1,month:1,months:1,w:2,wk:2,wks:2,week:2,weeks:2,d:3,day:3,days:3};
+  const aliases={y:0,yr:0,yrs:0,year:0,years:0,m:1,mo:1,mos:1,month:1,months:1,w:2,wk:2,wks:2,week:2,weeks:2,d:3,day:3,days:3};
   if(matches.length===1&&aliases[matches[0][2]]===0&&matches[0][1].includes(".")) {
     const totalMonths=Math.round(Number(matches[0][1])*12);
     if(!Number.isFinite(totalMonths)||totalMonths<=0) return null;
