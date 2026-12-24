@@ -250,6 +250,11 @@ details[open]>summary .chevron::before{content:"−"}
 .section-final-confirm[hidden]{display:none!important}
 
 
+.pet-breed-choice-menu{width:100%;overflow:hidden;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas)}
+.pet-breed-choice-menu[hidden]{display:none!important}
+.pet-breed-choice-option{display:block;width:100%;min-height:46px;padding:12px 14px;border:0;border-bottom:1px solid #E8EEE8;background:var(--canvas);color:#43564A;text-align:left;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}
+.pet-breed-choice-option:last-child{border-bottom:0}
+.pet-breed-choice-option:focus,.pet-breed-choice-option:active{background:#EAF1EA;outline:none}
 .pet-breed-entry{position:relative;width:100%}
 .pet-breed-suggestions{position:relative;z-index:5;width:100%;max-height:190px;overflow-y:auto;margin-top:4px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);box-shadow:0 5px 16px rgba(34,55,62,.09)}
 .pet-breed-suggestions[hidden]{display:none!important}
@@ -333,7 +338,7 @@ details[open]>summary .chevron::before{content:"−"}
           <details class="section" id="petInformationSection">
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name"><select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="select">select breed</option><option value="other">other</option><option value="unknown">unknown</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petCatCoatMenu" class="text-input" aria-label="Haircoat length" hidden><option value="" selected disabled>haircoat length</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select><select class="text-input pet-color-select" id="petColorOptions" aria-label="Color" hidden><option value="" selected disabled>color</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><button type="button" class="pet-age-confirm" id="confirmPetTypeOther" hidden>next</button><button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option><option value="unsure">unsure</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
+              <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name"><select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="select">select breed</option><option value="other">other</option><option value="unknown">unknown</option></select><div id="petBreedChoiceMenu" class="pet-breed-choice-menu" hidden><button type="button" class="pet-breed-choice-option" data-breed-choice="select">select breed</button><button type="button" class="pet-breed-choice-option" data-breed-choice="other">other</button></div><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petCatCoatMenu" class="text-input" aria-label="Haircoat length" hidden><option value="" selected disabled>haircoat length</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select><select class="text-input pet-color-select" id="petColorOptions" aria-label="Color" hidden><option value="" selected disabled>color</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><button type="button" class="pet-age-confirm" id="confirmPetTypeOther" hidden>next</button><button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option><option value="unsure">unsure</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -571,44 +576,22 @@ details[open]>summary .chevron::before{content:"−"}
  
 
 <script>
-/* Keep the Breed menu responsive even if a later intake script fails to initialize. */
+/* Reveal the visible, touch-friendly Breed choices independently of the intake script. */
 (() => {
   const typeField = document.getElementById("petTypeSelect");
-  const breedField = document.getElementById("petBreedChoice");
-  if (!typeField || !breedField) return;
+  const choiceMenu = document.getElementById("petBreedChoiceMenu");
+  const hiddenChoiceState = document.getElementById("petBreedChoice");
+  if (!typeField || !choiceMenu || !hiddenChoiceState) return;
+  hiddenChoiceState.hidden = true;
 
   const syncBreedMenu = () => {
     const hasBreedStep = ["dog", "cat", "other"].includes(typeField.value);
-    breedField.hidden = !hasBreedStep;
-    breedField.value = "";
-    breedField.size = 1;
-    breedField.style.height = "";
-    breedField.style.minHeight = "";
-    delete breedField.dataset.autoExpanded;
-    const placeholder = breedField.querySelector('option[value=""]');
-    const unknown = breedField.querySelector('option[value="unknown"]');
-    if (placeholder) placeholder.hidden = false;
-    if (unknown) unknown.hidden = typeField.value === "other";
-    if (!hasBreedStep) return;
-
-    breedField.size = 2;
-    breedField.dataset.autoExpanded = "true";
-    breedField.style.height = "auto";
-    breedField.style.minHeight = "0";
-    if (placeholder) placeholder.hidden = true;
-    breedField.scrollIntoView({block: "nearest", behavior: "smooth"});
+    hiddenChoiceState.value = "";
+    hiddenChoiceState.hidden = true;
+    choiceMenu.hidden = !hasBreedStep;
+    if (hasBreedStep) choiceMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
   };
-
   typeField.addEventListener("change", syncBreedMenu);
-  breedField.addEventListener("change", () => {
-    if (breedField.dataset.autoExpanded !== "true") return;
-    breedField.size = 1;
-    breedField.style.height = "";
-    breedField.style.minHeight = "";
-    delete breedField.dataset.autoExpanded;
-    const placeholder = breedField.querySelector('option[value=""]');
-    if (placeholder) placeholder.hidden = false;
-  });
 })();
 </script>
 <script src="/google-maps-config.js"></script>
@@ -1138,6 +1121,7 @@ confirmPetTypeOther.addEventListener("click",()=>{
  if(!enteredType){petTypeOther.focus();return;}
  petTypeSelect.options[petTypeSelect.selectedIndex].textContent=enteredType;
  petBreedChoice.hidden=true;
+ petBreedChoiceMenu.hidden=true;
  petTypeOther.hidden=true;
  confirmPetTypeOther.hidden=true;
  resetPetColors();
@@ -1848,13 +1832,14 @@ function finishPetBreedSelection(value) {
  const unknownCat=petTypeSelect.value==="cat" && (selectedBreed==="unknown"||selectedBreed==="other");
  petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
   resetPetColors();
-if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
+if(value && !["unknown","other"].includes(value.toLowerCase()) && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
    petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
  }
  // "unknown" is a completed breed choice: keep the breed text box closed
  // and expose the species-specific follow-up selector below it.
  petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
+ petBreedChoiceMenu.hidden=true;
  petBreedSuggestions.hidden=true;
  petDogSize.hidden=true;
  petDogSize.value="";
@@ -1879,33 +1864,39 @@ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||pet
  updatePetColorField();
  updateSectionConfirmations();
 }
-petBreedChoice.addEventListener("change",()=>{
- const choice=petBreedChoice.value;
- if(choice==="unknown"||choice==="other") {
+// The visible two-choice menu uses buttons rather than a multi-row native
+// select, which iOS Safari otherwise collapses into its own picker UI.
+document.querySelectorAll("#petBreedChoiceMenu [data-breed-choice]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const choice=button.dataset.breedChoice;
+  petBreedChoice.value=choice;
+  petBreedChoiceMenu.hidden=true;
+  if(choice==="other"){
    if(petTypeSelect.value==="dog"||petTypeSelect.value==="cat"){
-     finishPetBreedSelection(choice);
-   } else if(petTypeSelect.value==="other"){
-     petBreedEntry.hidden=true;
-     petBreedSuggestions.hidden=true;
-     petTypeOther.hidden=false;
-     confirmPetTypeOther.hidden=true;
-     petTypeOther.focus();
-   }
- } else if(choice==="select"){
-   if(petTypeSelect.value==="other"){
-     petBreedEntry.hidden=true;
-     petTypeOther.hidden=false;
-     confirmPetTypeOther.hidden=true;
-     petTypeOther.focus();
+    finishPetBreedSelection("other");
    } else {
-     petBreedInput.dataset.breedChosen="false";
-     const breedNext=document.getElementById("petBreedNext");
-     if(breedNext) breedNext.hidden=true;
-     petBreedEntry.hidden=false;
-     petBreedInput.placeholder="start typing…";
-     petBreedInput.focus();
+    petBreedEntry.hidden=true;
+    petBreedSuggestions.hidden=true;
+    petTypeOther.hidden=false;
+    confirmPetTypeOther.hidden=true;
+    petTypeOther.focus();
    }
- }
+   return;
+  }
+  if(petTypeSelect.value==="other"){
+   petBreedEntry.hidden=true;
+   petTypeOther.hidden=false;
+   confirmPetTypeOther.hidden=true;
+   petTypeOther.focus();
+   return;
+  }
+  petBreedInput.dataset.breedChosen="false";
+  const breedNext=document.getElementById("petBreedNext");
+  if(breedNext) breedNext.hidden=true;
+  petBreedEntry.hidden=false;
+  petBreedInput.placeholder="start typing…";
+  petBreedInput.focus();
+ });
 });
 const dogBreedOptions=[
  ["airedale terrier","Airedale"],["akita","Akita"],["alaskan malamute","Malamute"],["american bulldog","American Bulldog"],["american pit bull terrier","Pit Bull","APBT","Pitbull"],["american staffordshire terrier","AmStaff"],["australian cattle dog","Heeler","Blue Heeler","ACD"],["australian shepherd","Aussie"],["basset hound","Basset"],["beagle","Beagle"],["belgian malinois","Malinois"],["bernese mountain dog","Bernese","Berner"],["bichon frise","Bichon"],["bloodhound","Bloodhound"],["border collie","Border Collie"],["boston terrier","Boston"],["boxer","Boxer"],["boykin spaniel","Boykin"],["brittany","Brittany Spaniel"],["brussels griffon","Brussels"],["bull terrier","Bull Terrier"],["bulldog","English Bulldog"],["bullmastiff","Bullmastiff"],["cane corso","Corso"],["cavalier king charles spaniel","Cavalier","Cav"],["chihuahua","Chi"],["chinese crested","Chinese Crested"],["chow chow","Chow"],["cocker spaniel","Cocker"],["collie","Collie"],["corgi","Pembroke Welsh Corgi","Cardigan Welsh Corgi"],["dachshund","Doxie","Dachsie","Wiener Dog"],["dalmatian","Dal"],["doberman pinscher","Doberman","Dobie"],["english springer spaniel","Springer"],["french bulldog","Frenchie"],["german shepherd dog","German Shepherd","GSD"],["german shorthaired pointer","GSP"],["golden retriever","Golden","Goldie"],["goldendoodle","Golden Doodle"],["great dane","Dane"],["great pyrenees","Pyr"],["havanese","Havanese"],["husky","Siberian Husky"],["irish setter","Irish Setter"],["jack russell terrier","Jack Russell","JRT"],["labrador retriever","Lab","Labrador"],["labradoodle","Lab Doodle"],["maltese","Maltese"],["mastiff","English Mastiff"],["miniature pinscher","Min Pin"],["miniature schnauzer","Mini Schnauzer"],["newfoundland","Newfie"],["papillon","Pap"],["pekingese","Peke"],["pembroke welsh corgi","Corgi"],["pomeranian","Pom"],["poodle","Standard Poodle","Miniature Poodle","Toy Poodle"],["pug","Pug"],["rhodesian ridgeback","Ridgeback"],["rottweiler","Rottie","Rott"],["saint bernard","St Bernard"],["samoyed","Sammy"],["schnauzer","Schnauzer"],["shetland sheepdog","Sheltie"],["shiba inu","Shiba"],["shih tzu","Shih Tzu"],["staffordshire bull terrier","Staffy","Staffie"],["weimaraner","Weim"],["welsh terrier","Welsh Terrier"],["west highland white terrier","Westie"],["whippet","Whippet"],["yorkshire terrier","Yorkie","York"]];
@@ -1929,9 +1920,8 @@ petTypeSelect.addEventListener("change",()=>{
  const selected=petTypeSelect.value;
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.value="";
- petBreedChoice.hidden=!["dog","cat","other"].includes(selected);
- const unknownBreedOption=petBreedChoice.querySelector('option[value="unknown"]');
- if(unknownBreedOption) unknownBreedOption.hidden=selected==="other";
+ petBreedChoice.hidden=true;
+ petBreedChoiceMenu.hidden=!["dog","cat","other"].includes(selected);
  petBreedEntry.hidden=true;
  petBreedSuggestions.hidden=true;
  petBreedInput.value="";
@@ -1955,9 +1945,8 @@ petTypeSelect.addEventListener("change",()=>{
  // Every selected Type reveals its Breed menu immediately. "Other" then
  // routes to the custom-type entry; dog/cat "other" routes to size/coat.
  if(["dog","cat","other"].includes(selected)){
-  petBreedChoice.hidden=false;
-  petBreedChoice.scrollIntoView({block:"nearest",behavior:"smooth"});
-  expandSelectionMenu(petBreedChoice);
+  petBreedChoiceMenu.hidden=false;
+  petBreedChoiceMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
  }
 });
 // Keep the selected breed as the closed Type-field label, but show the
