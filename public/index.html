@@ -337,6 +337,18 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
   </div>
 
+  <div class="consent-overlay" id="communicationConsentModal" role="dialog" aria-modal="true" aria-labelledby="communicationConsentTitle" hidden>
+    <div class="consent-dialog">
+      <h2 id="communicationConsentTitle">communication preference</h2>
+      <p id="communicationConsentQuestion"></p>
+      <p class="consent-footnote">Your choice applies only to today’s treatment and care updates. You may change your preference by contacting the clinic.</p>
+      <div class="consent-actions">
+        <button class="consent-btn consent-decline" type="button" id="communicationConsentNo">No</button>
+        <button class="consent-btn consent-accept" type="button" id="communicationConsentYes">Yes, I consent</button>
+      </div>
+    </div>
+ 
+
 <script>
 let pageScrollLocked = false;
 let savedPageScrollY = 0;
@@ -772,16 +784,6 @@ petApproxAge.addEventListener("blur",processPetBirthDate);
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();processPetBirthDate();petApproxAge.blur();}});
 
 </script>
-  <div class="consent-overlay" id="communicationConsentModal" role="dialog" aria-modal="true" aria-labelledby="communicationConsentTitle" hidden>
-    <div class="consent-dialog">
-      <h2 id="communicationConsentTitle">communication preference</h2>
-      <p id="communicationConsentQuestion"></p>
-      <p class="consent-footnote">Your choice applies only to today’s treatment and care updates. You may change your preference by contacting the clinic.</p>
-      <div class="consent-actions">
-        <button class="consent-btn consent-decline" type="button" id="communicationConsentNo">No</button>
-        <button class="consent-btn consent-accept" type="button" id="communicationConsentYes">Yes, I consent</button>
-      </div>
-    </div>
-  </div>
+ </div>
 </body>
 </html>
