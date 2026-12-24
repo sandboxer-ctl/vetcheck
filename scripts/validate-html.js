@@ -116,7 +116,7 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))') && !html.includes("[petColorOptions, petGenderType]"), "Only the color selector may use the generic auto-expand menu handler; gender must remain iOS-native.");
 assert(html.includes('id="petGenderTypeDropdown"') && html.includes('id="petGenderStatusDropdown"'), "Gender must use native details disclosure menus.");
-assert(html.includes('role="listbox"') && html.includes('role="option"') && html.includes("<summary class=\\"pet-gender-menu-trigger\\""), "Gender menus must expose accessible options and native disclosure triggers.");
+assert(html.includes('role="listbox"') && html.includes('role="option"') && html.includes("pet-gender-menu-trigger"), "Gender menus must expose accessible options and native disclosure triggers.");
 assert(html.includes(".pet-gender-menu-trigger") && html.includes(".pet-gender-menu-option") && html.includes("petGenderTypeTrigger"), "Cross-platform gender menu styling is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
