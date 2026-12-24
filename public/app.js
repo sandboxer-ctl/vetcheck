@@ -60,12 +60,96 @@ document.getElementById("backButton").addEventListener("click", () => {
 const loginForm = document.getElementById("loginForm");
 const loginScreen = document.getElementById("loginScreen");
 const workspace = document.getElementById("workspace");
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+const loginCard = loginForm.closest(".login-card");
+const loginTitle = document.getElementById("loginTitle");
+const loginCopy = loginCard.querySelector(".login-copy");
+const usernameInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const usernameLabel = loginCard.querySelector('label[for="email"]');
+usernameInput.type = "text";
+usernameInput.name = "username";
+usernameInput.autocomplete = "username";
+usernameInput.placeholder = "clinic username";
+usernameLabel.textContent = "Username";
+usernameInput.required = true;
+passwordInput.required = true;
+let authMode = "login";
+const authMessage = document.createElement("p");
+authMessage.className = "login-copy";
+authMessage.setAttribute("role","status");
+authMessage.setAttribute("aria-live","polite");
+loginForm.append(authMessage);
+const setupForm = document.createElement("form");
+setupForm.className = "login-form";
+setupForm.hidden = true;
+setupForm.innerHTML = '<div class="login-field"><label class="field-label" for="setupClinicName">Clinic name</label><input class="text-input" id="setupClinicName" name="clinicName" maxlength="120" autocomplete="organization" required></div><div class="login-field"><label class="field-label" for="setupClinicEmail">Clinic email</label><input class="text-input" id="setupClinicEmail" name="clinicEmail" type="email" maxlength="254" autocomplete="email" required></div><div class="login-field"><label class="field-label" for="setupUsername">Create administrator username</label><input class="text-input" id="setupUsername" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div><div class="login-field"><label class="field-label" for="setupPassword">Create password</label><input class="text-input" id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="login-copy">Use at least 12 characters. This password is stored as a salted, one-way hash.</p></div><button class="primary-btn" type="submit">Create clinic account</button>';
+loginForm.before(setupForm);
+function showWorkspace() {
   loginScreen.hidden = true;
   workspace.hidden = false;
   window.scrollTo({top:0,behavior:"smooth"});
+  const whiteboard=document.getElementById("whiteboard");
+  if(whiteboard && whiteboard.open) loadWhiteboard();
+}
+async function refreshAuthScreen() {
+  loginScreen.hidden = false;
+  workspace.hidden = true;
+  try {
+    const response=await fetch("/api/auth/status",{credentials:"same-origin",cache:"no-store"});
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||"Account setup is unavailable.");
+    authMode=result.setupRequired?"setup":"login";
+    setupForm.hidden=!result.setupRequired;
+    loginForm.hidden=!!result.setupRequired;
+    loginTitle.textContent=result.setupRequired?"Clinic initiation":"Login";
+    loginCopy.textContent=result.setupRequired?"Create the clinic’s first administrator account.":"Sign in with your clinic username and password.";
+    authMessage.textContent="";
+  } catch(error) {
+    setupForm.hidden=true;
+    loginForm.hidden=false;
+    authMessage.textContent=error.message||"Sign-in is unavailable.";
+  }
+}
+async function postAuth(path,payload) {
+  const response=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(result.error||"Account action failed.");
+  return result;
+}
+loginForm.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  authMessage.textContent="signing in…";
+  const submit=loginForm.querySelector('button[type="submit"]');
+  submit.disabled=true;
+  try {
+    await postAuth("/api/auth/login",{username:usernameInput.value.trim(),password:passwordInput.value});
+    passwordInput.value="";
+    showWorkspace();
+  } catch(error) { authMessage.textContent=error.message; }
+  finally { submit.disabled=false; }
 });
+setupForm.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  const submit=setupForm.querySelector('button[type="submit"]');
+  submit.disabled=true;
+  const message=setupForm.querySelector(".setup-error")||document.createElement("p");
+  message.className="login-copy setup-error";
+  message.setAttribute("role","alert");
+  if(!message.parentNode) setupForm.append(message);
+  message.textContent="creating clinic account…";
+  try {
+    await postAuth("/api/auth/setup",{
+      clinicName:document.getElementById("setupClinicName").value.trim(),
+      clinicEmail:document.getElementById("setupClinicEmail").value.trim(),
+      username:document.getElementById("setupUsername").value.trim(),
+      password:document.getElementById("setupPassword").value
+    });
+    document.getElementById("setupPassword").value="";
+    showWorkspace();
+  } catch(error) { message.textContent=error.message; }
+  finally { submit.disabled=false; }
+});
+void refreshAuthScreen();
 
 const checkInReview = document.getElementById("checkInReview");
 const checkInReviewRows = document.getElementById("checkInReviewRows");
