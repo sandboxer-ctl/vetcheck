@@ -12,13 +12,13 @@ An iPhone-first veterinary urgent-care and emergency workflow application protot
 
 Client submissions are sent to a Cloudflare Pages Function and stored in Cloudflare D1. The whiteboard reads the same database, so a client device and a staff device can see the same submitted check-in.
 
-- `migrations/0001_initial.sql` creates the check-in and append-only event tables; `0002` adds pet/family details; `0003` adds safe retry idempotency; `0004` creates clinic, administrator, staff-session, and login-rate-limit tables.
+- `migrations/0001_initial.sql` creates the check-in and append-only event tables; `0002` adds pet/family details; `0003` adds safe retry idempotency; `0004` creates clinic, administrator, staff-session, and login-rate-limit tables; `0005` adds pet gender and sex-specific fixed status.
 - `functions/api/checkins.js` validates and stores public client submissions. `functions/api/whiteboard/checkins.js` returns only limited whiteboard fields, and `functions/api/whiteboard/checkins/[id].js` returns the selected intake details.
 - `functions/api/checkins/[id].js` returns full intake details to authenticated staff.
 - `functions/_middleware.js` validates the opaque, hashed staff session before any whiteboard GET request. `functions/api/auth/` contains first-admin setup, username/password sign-in, session status, and sign-out routes.
 - The preview workflow creates or reuses a US-jurisdiction D1 database named `fetchvet-shared-preview`, applies migrations, binds it as `FETCHVET_DB`, configures a rate-limit salt, and deploys the Pages Functions.
 
-The public intake endpoint accepts new submissions but never returns patient records. It checks same-origin requests, validates bounded fields, uses a honeypot, and applies a per-IP rate limit. Staff list and detail reads fail closed unless Cloudflare Access is configured and a valid Access JWT is supplied. The whiteboard intentionally shows only pet name, type, check-in time, and status until a staff member opens a record.
+The public intake endpoint accepts new submissions but never returns patient records. It checks same-origin requests, validates bounded fields, uses a honeypot, and applies a per-IP rate limit. Staff list and detail reads fail closed unless a valid clinic staff session is present. The whiteboard intentionally shows only pet name, type, check-in time, and status until a staff member opens a record.
 
 ## Required Cloudflare setup
 
