@@ -626,6 +626,7 @@ checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(com
 checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
+const familyContactPhone = document.getElementById("familyContactPhone");
 const patientEmail = document.getElementById("patientEmail");
 const paperCheckInMessage = document.getElementById("paperCheckInMessage");
 const cprStatusMessage = document.getElementById("cprStatusMessage");
@@ -682,6 +683,20 @@ patientPhone.addEventListener("input",()=>{
   }
   while (formatted[nextCursor] === "-") nextCursor++;
   patientPhone.setSelectionRange(nextCursor,nextCursor);
+});
+familyContactPhone.addEventListener("input",()=>{
+  const cursor = familyContactPhone.selectionStart ?? familyContactPhone.value.length;
+  const digitsBeforeCursor = familyContactPhone.value.slice(0,cursor).replace(/\D/g,"").length;
+  const formatted = formatPhoneNumber(familyContactPhone.value);
+  familyContactPhone.value = formatted;
+  let nextCursor = 0;
+  let digitsPlaced = 0;
+  while (nextCursor < formatted.length && digitsPlaced < digitsBeforeCursor) {
+    if (/\d/.test(formatted[nextCursor])) digitsPlaced++;
+    nextCursor++;
+  }
+  while (formatted[nextCursor] === "-") nextCursor++;
+  familyContactPhone.setSelectionRange(nextCursor,nextCursor);
 });
 function validContactDetails() {
   const channels = selectedContactChannels();
