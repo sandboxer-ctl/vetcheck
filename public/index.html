@@ -1337,9 +1337,19 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     );
     if (nextField) {
       nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
-      // Focus text entry automatically; leave native selects closed so iOS
-      // Safari doesn't unexpectedly open its picker.
-      if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
+      if (nextField.id === "petTypeSelect") {
+        // Show dog, cat, and other immediately after the pet-name Next action.
+        // An expanded select is reliable on iOS where scripts cannot open the
+        // native picker programmatically.
+        nextField.size = 3;
+        nextField.dataset.autoExpanded = "true";
+        const placeholder = nextField.querySelector('option[value=""]');
+        if (placeholder) placeholder.hidden = true;
+        nextField.style.height = "auto";
+        nextField.focus({preventScroll:true});
+      } else if (nextField.matches("input, textarea")) {
+        nextField.focus({preventScroll:true});
+      }
       return;
     }
     const currentSection = field.closest("details.section");
@@ -1856,6 +1866,13 @@ function renderPetBreedSuggestions(){
  petBreedSuggestions.hidden=matches.length===0;
 }
 petTypeSelect.addEventListener("change",()=>{
+ if(petTypeSelect.dataset.autoExpanded==="true"){
+  petTypeSelect.size=1;
+  petTypeSelect.style.height="";
+  delete petTypeSelect.dataset.autoExpanded;
+  const placeholder=petTypeSelect.querySelector('option[value=""]');
+  if(placeholder) placeholder.hidden=false;
+ }
  const selected=petTypeSelect.value;
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.hidden=selected==="other"||!selected;
