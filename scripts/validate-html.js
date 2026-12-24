@@ -1,3 +1,4 @@
+// Keep this validation entry point in the preview workflow path filter for deployment retries.
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
