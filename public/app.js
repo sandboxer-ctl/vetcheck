@@ -93,20 +93,45 @@ document.querySelector(".top-actions").append(logoutButton);
 logoutButton.addEventListener("click",async()=>{
   logoutButton.disabled=true;
   try { await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"}); }
-  finally { logoutButton.disabled=false; logoutButton.hidden=true; await refreshAuthScreen(); }
+  finally { logoutButton.disabled=false; logoutButton.hidden=true; staffAuthenticated=false; showClientWorkspace(); }
 });
+const clientModule=document.getElementById("admitpet");
+const staffModule=document.getElementById("fetchvet");
+const whiteboardModuleElement=document.getElementById("whiteboard");
+let staffAuthenticated=false;
+function showClientWorkspace() {
+  staffAuthenticated=false;
+  loginScreen.hidden=true;
+  workspace.hidden=false;
+  logoutButton.hidden=true;
+  staffModule.hidden=true;
+  whiteboardModuleElement.hidden=true;
+  clientModule.hidden=false;
+  clientModule.open=true;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function showWorkspace() {
-  loginScreen.hidden = true;
-  workspace.hidden = false;
-  logoutButton.hidden = false;
+  staffAuthenticated=true;
+  loginScreen.hidden=true;
+  workspace.hidden=false;
+  logoutButton.hidden=false;
+  staffModule.hidden=false;
+  whiteboardModuleElement.hidden=false;
+  clientModule.hidden=false;
   window.scrollTo({top:0,behavior:"smooth"});
   const whiteboard=document.getElementById("whiteboard");
   if(whiteboard && whiteboard.open) loadWhiteboard();
 }
+document.getElementById("fourthButton").setAttribute("aria-label","Staff login or clinic setup");
+document.getElementById("fourthButton").title="Staff login or clinic setup";
+document.getElementById("fourthButton").addEventListener("click",async()=>{
+  if(staffAuthenticated) return;
+  await refreshAuthScreen();
+  workspace.hidden=true;
+  loginScreen.hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 async function refreshAuthScreen() {
-  logoutButton.hidden = true;
-  loginScreen.hidden = false;
-  workspace.hidden = true;
   try {
     const sessionResponse=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"});
     const session=sessionResponse.ok?await sessionResponse.json():{authenticated:false};
@@ -122,8 +147,9 @@ async function refreshAuthScreen() {
   } catch(error) {
     setupForm.hidden=true;
     loginForm.hidden=false;
-    authMessage.textContent=error.message||"Sign-in is unavailable.";
+    authMessage.textContent=error.message||"Staff sign-in is unavailable.";
   }
+  showClientWorkspace();
 }
 async function postAuth(path,payload) {
   const response=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});
