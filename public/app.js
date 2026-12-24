@@ -79,7 +79,7 @@ function openCheckInReview() {
   const calculatedAgeValue = document.getElementById("petCalculatedAge").textContent.trim();
   const estimateValue = document.getElementById("petEstimatedAge").value.trim();
   const confirmedEstimate = document.getElementById("petConfirmedEstimate").textContent.trim();
-  const ageValue = ageType === "dob" ? dobValue + (calculatedAgeValue ? " (" + calculatedAgeValue + ")" : "") : ageType === "estimate" ? estimateValue + (confirmedEstimate ? " (" + confirmedEstimate + ")" : "") : "";
+  const ageValue = ageType === "dob" ? dobValue + (calculatedAgeValue ? " (" + calculatedAgeValue + ")" : "") : ageType === "estimate" ? estimateValue + (confirmedEstimate ? " (" + confirmedEstimate + ")" : "") : ageType === "unsure" ? "unsure" : "";
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
