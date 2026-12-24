@@ -13,7 +13,7 @@ export async function requireStaff(request,env) {
   } catch { return {error:json({error:"Staff sign-in could not be verified."},503)}; }
 }
 
-export async function readJson(request,max=12000) {
+export async function readJson(request,max=32000) {
   if(request.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json") throw new Error("A JSON request is required.");
   const raw=await request.text();
   if(raw.length>max) throw new Error("The request is too large.");
