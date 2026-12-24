@@ -1291,51 +1291,66 @@ petEstimatedAge.addEventListener("blur",()=>{
 
 
 // Patient check-in confirmation appears only after the entry field is activated.
-function addPatientEntryConfirmation(fieldId, summaryLabel) {
+function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) {
   const field = document.getElementById(fieldId);
   if (!field || field.dataset.confirmationReady === "true") return;
   field.dataset.confirmationReady = "true";
-  const confirm = document.createElement("button");
-  confirm.type = "button";
-  confirm.className = "pet-age-confirm";
-  confirm.textContent = "confirm";
-  confirm.hidden = true;
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "pet-age-confirm";
+  next.textContent = "next";
+  next.hidden = true;
   const summary = document.createElement("button");
   summary.type = "button";
   summary.className = "patient-entry-summary";
   summary.hidden = true;
   summary.setAttribute("aria-label", "Change " + summaryLabel);
-  field.insertAdjacentElement("afterend", confirm);
-  confirm.insertAdjacentElement("afterend", summary);
+  field.insertAdjacentElement("afterend", next);
+  next.insertAdjacentElement("afterend", summary);
   function currentValue() {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
     return field.value.trim();
   }
-  function revealConfirm() {
-    // The type selector only chooses the "other" path; its confirm belongs below the text-entry field.
-    if (field.id === "petTypeSelect" && field.value === "other") { confirm.hidden = true; return; }
-    if (!field.hidden && summary.hidden) confirm.hidden = false;
+  function revealNext() {
+    if (field.id === "familyContactPronouns" && field.value === "other") { next.hidden = true; return; }
+    if (!field.hidden && summary.hidden) next.hidden = false;
   }
-  field.addEventListener("click", revealConfirm);
-  confirm.addEventListener("click", () => {
+  field.addEventListener("click", revealNext);
+  next.addEventListener("click", () => {
     const value = currentValue();
-    if (!value) { field.focus(); return; }
-    summary.textContent = value;
+    if (!value && !allowEmpty) { field.focus(); return; }
+    summary.textContent = value || field.placeholder || summaryLabel;
     field.hidden = true;
-    confirm.hidden = true;
+    next.hidden = true;
     summary.hidden = false;
   });
   summary.addEventListener("click", () => {
     summary.hidden = true;
     field.hidden = false;
-    confirm.hidden = true;
+    next.hidden = true;
     field.focus();
   });
-  field.addEventListener("input", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
-  field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
+  field.addEventListener("input", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; next.hidden = false; } });
+  field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; next.hidden = false; } });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
 // The dedicated Next button below petTypeOther confirms this field.
+addPatientEntryConfirmation("petDogSizeMenu", "size");
+addPatientEntryConfirmation("petCatCoatMenu", "haircoat length");
+addPatientEntryConfirmation("petColorOptions", "color");
+addPatientEntryConfirmation("familyContactName", "first name");
+addPatientEntryConfirmation("familyContactLastName", "last name");
+addPatientEntryConfirmation("familyContactPronouns", "pronouns", true);
+addPatientEntryConfirmation("familyContactPronounsOther", "pronouns");
+addPatientEntryConfirmation("familyContactPhone", "phone");
+addPatientEntryConfirmation("familyContactEmail", "email", true);
+addPatientEntryConfirmation("familyContactAddress", "mailing address");
+addPatientEntryConfirmation("patientPhone", "phone");
+addPatientEntryConfirmation("patientEmail", "email", true);
+addPatientEntryConfirmation("patientLocation", "location");
+addPatientEntryConfirmation("initialExaminer", "initial examiner");
+addPatientEntryConfirmation("adminClinicLocation", "clinic location");
+addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
 // When "other" is selected, use the confirmation directly below its text-entry field.
 petTypeSelect.addEventListener("change", () => {
@@ -1916,6 +1931,7 @@ familyContactPronouns.addEventListener("change",()=>{
   if(familyContactPronouns.value==="other") familyContactPronounsOther.focus();
   else familyContactPronounsOther.value="";
 });
+familyContactPronouns.addEventListener("change",()=>{ const next=familyContactPronouns.nextElementSibling; if(next?.matches("button.pet-age-confirm")) next.hidden=familyContactPronouns.value==="other"; });
 const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
 const patientInfoNameCard = document.getElementById("patientInfoNameCard");
 const patientInfoCompleteEdit = document.getElementById("patientInfoCompleteEdit");
