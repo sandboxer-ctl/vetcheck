@@ -53,13 +53,16 @@ export async function onRequestPost({request,params,env}) {
       await env.FETCHVET_DB.prepare("INSERT INTO clinical_cases (id,checkin_id,triage_level,patient_status,location,presenting_concern,weight_value,weight_unit,allergies,current_medications,medical_history,assessment,plan,assigned_dvm,primary_caretaker,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
         .bind(id,checkinId,triage||"not-assigned",status||"checked-in",fields.location,fields.presenting_concern,fields.weight_value,fields.weight_unit,fields.allergies,fields.current_medications,fields.medical_history,fields.assessment,fields.plan,fields.assigned_dvm,fields.primary_caretaker,now,now).run();
       clinicalCase=await env.FETCHVET_DB.prepare("SELECT * FROM clinical_cases WHERE id=?").bind(id).first();
-      await appendClinicalEvent(env.FETCHVET_DB,id,"clinical_case_created",auth.user.username,{});
+      await appendClinicalEvent(env.FETCHVET_DB,id,"clinical_case_created",auth.user.username,{changedFields:Object.keys(fields)});
     } else {
       const next={...fields,triage_level:triage||clinicalCase.triage_level,patient_status:status||clinicalCase.patient_status};
+      const changedFields=Object.keys(fields).filter(key=>String(fields[key]??"")!==String(clinicalCase[key]??""));
+      if(next.triage_level!==clinicalCase.triage_level) changedFields.push("triage_level");
+      if(next.patient_status!==clinicalCase.patient_status) changedFields.push("patient_status");
       await env.FETCHVET_DB.prepare("UPDATE clinical_cases SET triage_level=?,patient_status=?,location=?,presenting_concern=?,weight_value=?,weight_unit=?,allergies=?,current_medications=?,medical_history=?,assessment=?,plan=?,assigned_dvm=?,primary_caretaker=?,updated_at=? WHERE id=?")
         .bind(next.triage_level,next.patient_status,next.location,next.presenting_concern,next.weight_value,next.weight_unit,next.allergies,next.current_medications,next.medical_history,next.assessment,next.plan,next.assigned_dvm,next.primary_caretaker,now,clinicalCase.id).run();
       clinicalCase=await env.FETCHVET_DB.prepare("SELECT * FROM clinical_cases WHERE id=?").bind(clinicalCase.id).first();
-      await appendClinicalEvent(env.FETCHVET_DB,clinicalCase.id,"clinical_case_updated",auth.user.username,{triageLevel:next.triage_level,patientStatus:next.patient_status});
+      await appendClinicalEvent(env.FETCHVET_DB,clinicalCase.id,"clinical_case_updated",auth.user.username,{changedFields,triageLevel:next.triage_level,patientStatus:next.patient_status});
     }
     if(clinicalCase.patient_status==="in-treatment") await env.FETCHVET_DB.prepare("UPDATE checkins SET status='in-treatment' WHERE id=? AND status='checked-in'").bind(checkinId).run();
     if(clinicalCase.patient_status==="discharged") await env.FETCHVET_DB.prepare("UPDATE checkins SET status='discharged' WHERE id=?").bind(checkinId).run();
