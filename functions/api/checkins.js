@@ -82,13 +82,16 @@ export async function onRequestPost({ request, env }) {
   const cprRecord = body.cprRecord && typeof body.cprRecord === "object" ? body.cprRecord : null;
   const communicationConsent = body.communicationConsent && typeof body.communicationConsent === "object" ? body.communicationConsent : null;
 
-  if (!petName || !petType || !familyFirstName || !familyLastName) return json({ error: "Pet and family contact details are required." }, 400);
+  if (!petName || !petType || !clean(body.ageText, 100) || !familyFirstName || !familyLastName || !familyPhone || !mailingAddress) return json({ error: "Pet and required family contact details are required." }, 400);
   if (!["phone", "email", "in-person"].includes(contactMethod)) return json({ error: "Choose a valid check-in contact method." }, 400);
   if (contactMethod !== "in-person" && !contactValue) return json({ error: "Contact information is required." }, 400);
   if (contactMethod === "phone" && !validPhone(contactValue)) return json({ error: "Enter a valid phone number." }, 400);
   if (contactMethod === "email" && !validEmail(contactValue)) return json({ error: "Enter a valid email address." }, 400);
   if (!validPhone(familyPhone) || !validEmail(familyEmail)) return json({ error: "Family contact information is invalid." }, 400);
   if (!["yes", "no", "unsure"].includes(cprStatus) || !cprRecord) return json({ error: "A confirmed CPR decision is required." }, 400);
+  const cprDecision = clean(cprRecord.decision, 20);
+  const expectedDecision = cprStatus === "no" ? "DNR" : cprStatus;
+  if (cprDecision !== expectedDecision) return json({ error: "CPR decision details do not match the selected status." }, 400);
 
   try {
     const existing = await env.FETCHVET_DB.prepare("SELECT id, submitted_at, status FROM checkins WHERE submission_key = ?").bind(submissionKey).first();
@@ -112,8 +115,23 @@ export async function onRequestPost({ request, env }) {
 
     const id = crypto.randomUUID();
     const submittedAt = new Date(now).toISOString();
-    const cprJson = JSON.stringify(cprRecord);
-    const consentJson = JSON.stringify(communicationConsent);
+    const cprJson = JSON.stringify({
+      patient: { petName, petType },
+      decision: cprDecision,
+      statement: clean(cprRecord.statement, 3000),
+      recordedAt: clean(cprRecord.recordedAt, 40),
+      method: clean(cprRecord.method, 100)
+    });
+    const consentJson = JSON.stringify(communicationConsent ? {
+      channels: {
+        phone: communicationConsent.channels?.phone === true,
+        email: communicationConsent.channels?.email === true
+      },
+      purpose: clean(communicationConsent.purpose, 200),
+      decision: ["consented", "declined"].includes(clean(communicationConsent.decision, 20)) ? clean(communicationConsent.decision, 20) : "declined",
+      recordedAt: clean(communicationConsent.recordedAt, 40),
+      method: clean(communicationConsent.method, 100)
+    } : null);
     const insert = env.FETCHVET_DB.prepare(
       "INSERT INTO checkins (id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, pet_size, pet_haircoat, pet_color, family_pronouns, submission_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(
