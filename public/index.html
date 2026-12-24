@@ -287,12 +287,12 @@ details[open]>summary .chevron::before{content:"−"}
 
 /* Pet type: three direct, thumb-friendly choices. */
 .pet-type-field{width:100%;margin:0}.pet-type-heading{margin:0 0 7px 2px;color:#687A82;font-size:10.5pt;font-weight:500;line-height:1.25}.pet-type-choice-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0}
-.pet-type-choice{min-width:0;min-height:52px;padding:12px 8px;border:1px solid #D8E3E8;border-radius:12px;background:#FFFFFF;color:#53656D;font-family:inherit;font-size:12pt;font-weight:500;line-height:1.2;text-align:center;text-transform:lowercase;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
-.pet-type-choice[aria-checked="true"]{border-color:#78AFCF;background:#EAF4FA;color:#145B83;box-shadow:inset 0 0 0 1px #78AFCF}
+.pet-type-choice{display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:12px 14px;border:1px solid #D8E3E8;border-radius:10px;background:#FFFFFF;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;text-align:center;text-transform:lowercase;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+.pet-type-choice[aria-checked="true"]{border-color:#78AFCF;background:#EAF4FA;color:#9AA69C;box-shadow:inset 0 0 0 1px #78AFCF}
 .pet-type-choice:focus-visible{outline:2px solid #287EAE;outline-offset:2px}
 .pet-type-choice:active{background:#E2EFF6}
 #workspace #petTypeSelect[hidden]{display:none!important}
-@media(max-width:360px){.pet-type-choice-group{gap:6px}.pet-type-choice{padding-left:4px;padding-right:4px;font-size:11.5pt}}
+@media(max-width:360px){.pet-type-choice-group{gap:6px}.pet-type-choice{padding-left:8px;padding-right:8px;font-size:12pt}}
 @media(prefers-reduced-motion:reduce){.pet-type-choice{transition:none}}
 </style>
 <!-- iOS breed-menu fix: custom choices and species-specific follow-up fields -->
