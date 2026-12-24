@@ -96,3 +96,23 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           npx wrangler pages deploy public --project-name fetchvet-preview --branch "${GITHUB_REF_NAME}" --commit-hash "${GITHUB_SHA}" --commit-message "${GITHUB_SHA}"
+
+      - name: Smoke-test public intake and protected whiteboard routes
+        run: |
+          set -euo pipefail
+          BASE="https://${GITHUB_REF_NAME}.fetchvet-preview.pages.dev"
+          POST_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-post.json --write-out '%{http_code}' --request POST "${BASE}/api/checkins" --header "Origin: ${BASE}" --header "Content-Type: application/json" --data '{}')"
+          if [ "${POST_STATUS}" != "400" ]; then
+            cat /tmp/fetchvet-post.json
+            echo "Expected public intake validation response 400; received ${POST_STATUS}."
+            exit 1
+          fi
+          GET_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-get.json --write-out '%{http_code}' "${BASE}/api/whiteboard/checkins")"
+          case "${GET_STATUS}" in
+            401|403|302|503) ;;
+            *)
+              cat /tmp/fetchvet-get.json
+              echo "Whiteboard read did not fail closed; received ${GET_STATUS}."
+              exit 1
+              ;;
+          esac
