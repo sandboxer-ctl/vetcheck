@@ -1514,14 +1514,76 @@ const petColorOptions={
  cat:["black","white","gray","blue","brown","chocolate","cream","orange","ginger","red","buff","lilac","cinnamon","fawn","tabby","calico","tortoiseshell","tuxedo","colorpoint","bicolor","tricolor"],
  other:["black","white","gray","brown","tan","cream","red","orange","yellow","gold","blue","green","multi-colored","spotted","striped"]
 };
-function populatePetColorOptions(species){
+const breedSpecificPetColors={
+ "airedale terrier":["grizzle and tan"],
+ "akita":["red and white","brindle and white","sesame","white"],
+ "alaskan malamute":["wolf gray and white","seal and white","sable and white","red and white"],
+ "american pit bull terrier":["blue","fawn","blue fawn","red nose","buckskin"," brindle"],
+ "australian cattle dog":["blue mottled","blue speckled","red mottled","red speckled"],
+ "australian shepherd":["blue merle","red merle","black tri","red tri"],
+ "bernese mountain dog":["black rust and white"],
+ "bichon frise":["white","white and cream","white and apricot","white and buff"],
+ "border collie":["black and white","blue merle","red merle","sable and white","lilac","brindle"],
+ "boxer":["fawn and white","brindle and white"],
+ "brittany":["orange and white","liver and white","roan","piebald"],
+ "bull terrier":["white","brindle and white","fawn and white","red and white","tricolor"],
+ "cane corso":["black brindle","gray brindle","chestnut brindle","formentino"],
+ "chihuahua":["black and tan","chocolate and tan","blue and tan","cream and white","merle"],
+ "chow chow":["red","cinnamon","blue","cream"],
+ "dachshund":["red","cream","black and tan","chocolate and tan","blue and tan","dapple","brindle","piebald","sable"],
+ "dalmatian":["black spotted","liver spotted"],
+ "doberman pinscher":["black and rust","red and rust","blue and rust","fawn and rust"],
+ "french bulldog":["brindle","fawn","cream","pied","blue","lilac","blue fawn","isabella"],
+ "german shepherd dog":["black and tan","sable","black","bi-color","black and red","blue","liver"],
+ "german shorthaired pointer":["liver","liver and white","liver roan","liver ticked"],
+ "golden retriever":["light golden","golden","dark golden"],
+ "great dane":["fawn","brindle","blue","black","harlequin","mantle","merle"],
+ "great pyrenees":["white","badger markings","gray markings","tan markings"],
+ "labrador retriever":["black","chocolate","yellow","fox red","silver","charcoal"],
+ "pomeranian":["orange sable","cream sable","wolf sable","blue","beaver","chocolate","black and tan","parti-color"],
+ "poodle":["black","white","apricot","red","silver","blue","brown","cafe au lait","phantom","parti-color"],
+ "pug":["fawn","black","silver fawn","apricot fawn"],
+ "rottweiler":["black and mahogany","black and tan","black and rust"],
+ "shetland sheepdog":["sable","blue merle","bi-black","bi-blue","black and tan"],
+ "shiba inu":["red","sesame","black and tan","cream"],
+ "siberian husky":["black and white","gray and white","red and white","agouti and white","sable and white","pure white"],
+ "weimaraner":["mouse gray","silver gray","blue gray"],
+ "yorkshire terrier":["blue and tan","black and gold","black and tan","gold and blue"],
+ "abyssinian":["ruddy","red","blue","fawn"],
+ "american shorthair":["silver tabby","brown tabby","blue","red tabby","calico","smoke"],
+ "bengal":["brown spotted tabby","snow","silver","charcoal","marble"],
+ "birman":["seal point","blue point","chocolate point","lilac point"],
+ "bombay":["black"],
+ "british shorthair":["blue","lilac","cream","silver tabby","golden","colorpoint"],
+ "burmese":["sable","champagne","blue","platinum"],
+ "chartreux":["blue"],
+ "cornish rex":["solid","smoke","tabby","tortoiseshell","calico","pointed"],
+ "devon rex":["solid","smoke","tabby","tortoiseshell","calico","pointed"],
+ "egyptian mau":["silver","bronze","smoke"],
+ "maine coon":["brown tabby","silver tabby","red tabby","blue","smoke","tortoiseshell"],
+ "norwegian forest cat":["brown tabby and white","red tabby and white","blue","silver tabby"],
+ "persian":["white","black","blue","cream","chocolate","silver","golden","smoke","calico","colorpoint"],
+ "ragdoll":["seal point","blue point","chocolate point","lilac point","mitted","bicolor"],
+ "russian blue":["blue"],
+ "savannah":["brown spotted tabby","silver spotted tabby","black","smoke"],
+ "siamese":["seal point","chocolate point","blue point","lilac point","flame point"],
+ "siberian":["brown tabby","silver tabby","blue","red","colorpoint"],
+ "sphynx":["black","blue","red","cream","tortoiseshell","tabby","pointed"],
+ "turkish angora":["white","black","blue","red","tabby","tortoiseshell"]
+};
+function populatePetColorOptions(species,breed=""){
  const options=petColorOptions[species]||petColorOptions.other;
+ const normalizedBreed=breed.trim().toLowerCase().replace(/\\s+/g," ");
+ const specific=breedSpecificPetColors[normalizedBreed]||[];
+ const combined=[...new Set([...specific,...options])];
+ const previous=petColorsInput.value;
  petColorsInput.replaceChildren(new Option("colors",""));
- options.forEach(color=>petColorsInput.add(new Option(color,color)));
- petColorsInput.value="";
+ combined.forEach(color=>petColorsInput.add(new Option(color,color)));
+ petColorsInput.value=combined.includes(previous)?previous:"";
 }
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
+ populatePetColorOptions(petTypeSelect.value,value);
  if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
  petBreedEntry.hidden=false;
  petBreedChoice.hidden=true;
@@ -1557,7 +1619,7 @@ function renderPetBreedSuggestions(){
 }
 petTypeSelect.addEventListener("change",()=>{
  const selected=petTypeSelect.value;
- populatePetColorOptions(selected);
+ populatePetColorOptions(selected,"");
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.hidden=selected==="other"||!selected;
  petBreedEntry.hidden=true;
