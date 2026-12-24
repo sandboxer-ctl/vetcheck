@@ -137,3 +137,10 @@ assert(styles.every((match) => match.index + match[0].length < bodyClose), "A st
 assert(scripts.every((match) => match.index + match[0].length < bodyClose), "A script block appears outside the document body.");
 
 console.log(`FetchVet source checks passed: ${scripts.length} inline scripts, ${styles.length} style blocks, no duplicate IDs.`);
+
+assert(html.includes('id="petGenderStatusQuestion"'), "Gender-specific spay/neuter question is missing.");
+assert(html.includes('gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?"'), "Gender-specific reproductive question text is incorrect.");
+assert(html.includes('["yes","no","unknown"].forEach(value => petGenderStatus.add(new Option(value,value)))'), "Reproductive status choices must be yes, no, and unknown.");
+assert(html.includes('status === "yes" ? "spayed female" : status === "no" ? "intact female" : "female"'), "Female reproductive status must map to the correct final patient label.");
+assert(html.includes('status === "yes" ? "neutered male" : status === "no" ? "intact male" : "male"'), "Male reproductive status must map to the correct final patient label.");
+assert(html.includes('petGenderSummary.dataset.gender = gender') && html.includes('petGenderSummary.dataset.status = status'), "Editing a confirmed gender must preserve the original selections.");
