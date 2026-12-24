@@ -165,14 +165,16 @@ details[open]>summary .chevron::before{content:"−"}
         <div class="module-body">
 
           <details class="section">
-            <summary><span class="section-name">check-in number</span><span class="chevron" aria-hidden="true"></span></summary>
+            <summary><span class="section-name">check-in</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <select class="text-input" id="patientIdType" aria-label="Contact method">
                 <option value="">phone, email, or both</option>
                 <option value="phone">phone</option>
                 <option value="email">email</option>
                 <option value="both">both</option>
+                <option value="other">other</option>
               </select>
+              <p class="helper" id="paperCheckInMessage" role="status" hidden>Paper check-in requested. Please fill out the check-in form in person.</p>
               <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
             </div>
@@ -327,6 +329,7 @@ loginForm.addEventListener("submit", (event) => {
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
 const patientEmail = document.getElementById("patientEmail");
+const paperCheckInMessage = document.getElementById("paperCheckInMessage");
 const adminClinicLocation = document.getElementById("adminClinicLocation");
 const adminAreaCode = document.getElementById("adminAreaCode");
 const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
@@ -346,6 +349,7 @@ function updatePatientIdField() {
   const channels = selectedContactChannels();
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
+  paperCheckInMessage.hidden = patientIdType.value !== "other";
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
   patientPhone.value = "";
