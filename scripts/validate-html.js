@@ -113,14 +113,6 @@ const missingElementRefs = [...new Set(
 )];
 assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missingElementRefs.join(", ")}`);
 
-assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
-assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))') && !html.includes("[petColorOptions, petGenderType]"), "Only the color selector may use the generic auto-expand menu handler; gender uses its shared accessible button menus.");
-assert(html.includes('id="petGenderTypeDropdown"') && html.includes('id="petGenderStatusDropdown"'), "Both gender dropdown containers must exist.");
-assert(html.includes('function createPetGenderOption(value)') && html.includes('function renderPetGenderFollowup({ resetStatus = true } = {})'), "Gender options must be created through one shared renderer.");
-assert(!html.includes("function populatePetGenderStatus()"), "Duplicate gender status population function must be removed.");
-assert((html.match(/function createPetGenderOption\(/g) || []).length === 1, "Gender option creation must have one implementation.");
-assert(html.includes('role="listbox"') && html.includes('role="option"') && html.includes("pet-gender-menu-trigger"), "Gender menus must expose accessible button options and listbox semantics.");
-assert(html.includes(".pet-gender-menu-trigger") && html.includes(".pet-gender-menu-option") && html.includes("petGenderTypeTrigger"), "Cross-platform gender menu styling is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
@@ -128,7 +120,7 @@ assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') &
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must reveal and focus its custom-type entry directly.");
-assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
+assert(!/gender|Gender|spayed|neutered|reproductive/i.test(html), "Gender UI and related code must be fully removed.");
 assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;"), "Unknown dog/cat must select the species-specific follow-up menu.");
 assert(!html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat follow-up must not trigger the iOS native picker.");
 assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view.");
