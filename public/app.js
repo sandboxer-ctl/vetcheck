@@ -80,7 +80,7 @@ authMessage.setAttribute("role","status");
 authMessage.setAttribute("aria-live","polite");
 loginForm.append(authMessage);
 const setupForm = document.createElement("form");
-setupForm.className = "login-form";
+setupForm.className = "login-card login-form";
 setupForm.hidden = true;
 setupForm.innerHTML = '<div class="login-field"><label class="field-label" for="setupClinicName">Clinic name</label><input class="text-input" id="setupClinicName" name="clinicName" maxlength="120" autocomplete="organization" required></div><div class="login-field"><label class="field-label" for="setupClinicEmail">Clinic email</label><input class="text-input" id="setupClinicEmail" name="clinicEmail" type="email" maxlength="254" autocomplete="email" required></div><div class="login-field"><label class="field-label" for="setupUsername">Create administrator username</label><input class="text-input" id="setupUsername" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div><div class="login-field"><label class="field-label" for="setupPassword">Create password</label><input class="text-input" id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="login-copy">Use at least 12 characters. This password is stored as a salted, one-way hash.</p></div><button class="primary-btn" type="submit">Create clinic account</button>';
 loginForm.before(setupForm);
