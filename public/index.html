@@ -1429,6 +1429,47 @@ addPatientEntryConfirmation("petCatCoatMenu", "haircoat length", false, value =>
   updatePetColorField();
   updateSectionConfirmations();
 });
+
+// A completed choice in a pop-up selector immediately opens the next
+// applicable selector; this progression does not depend on a Next button.
+function autoExpandSelectionMenu(menu) {
+  if (!menu || menu.tagName !== "SELECT" || menu.hidden || menu.disabled) return;
+  const options = Array.from(menu.options).filter(option => !option.disabled && option.value !== "");
+  menu.size = Math.max(2, Math.min(5, options.length + (menu.querySelector('option[value=""]') ? 1 : 0)));
+  menu.dataset.autoExpanded = "true";
+  const placeholder = menu.querySelector('option[value=""]');
+  if (placeholder) placeholder.hidden = true;
+  menu.style.height = "auto";
+  menu.focus({preventScroll:true});
+}
+function autoOpenNextTypeMenu(menu) {
+  window.setTimeout(() => {
+    let nextMenu = null;
+    if (menu === petTypeSelect && petTypeSelect.value !== "other") {
+      nextMenu = petBreedChoice;
+    } else if (menu === petBreedChoice && petBreedChoice.value === "unknown") {
+      nextMenu = petTypeSelect.value === "dog" ? document.getElementById("petDogSizeMenu") : document.getElementById("petCatCoatMenu");
+    } else if (menu === document.getElementById("petDogSizeMenu") || menu === document.getElementById("petCatCoatMenu")) {
+      const value = menu.value;
+      if (!value) return;
+      const confirm = menu.parentElement.querySelector("button.pet-age-confirm");
+      if (confirm && !confirm.hidden) confirm.click();
+      nextMenu = petColorOptions;
+    } else if (menu === petColorOptions) {
+      nextMenu = document.getElementById("petAgeType");
+    } else if (menu === petGenderType) {
+      nextMenu = document.getElementById("petGenderStatus");
+    }
+    if (nextMenu && !nextMenu.hidden && nextMenu.getClientRects().length) {
+      nextMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
+      autoExpandSelectionMenu(nextMenu);
+    }
+  }, 0);
+}
+[petTypeSelect, petBreedChoice, document.getElementById("petDogSizeMenu"), document.getElementById("petCatCoatMenu"), petColorOptions, petGenderType].forEach(menu => {
+  menu?.addEventListener("change", () => autoOpenNextTypeMenu(menu));
+});
+
 addPatientEntryConfirmation("petColorOptions", "color");
 addPatientEntryConfirmation("familyContactName", "first name");
 addPatientEntryConfirmation("familyContactLastName", "last name");
