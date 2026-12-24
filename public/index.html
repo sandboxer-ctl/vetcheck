@@ -160,8 +160,13 @@ details[open]>summary .chevron::before{content:"−"}
 
           <details class="section">
             <summary><span class="section-name">id</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body">
-              <input class="text-input" type="text" placeholder="502-111-3333" aria-label="ID">
+            <div class="section-body input-stack">
+              <select class="text-input" id="patientIdType" aria-label="Patient ID type">
+                <option value="">choose phone or email</option>
+                <option value="phone">phone</option>
+                <option value="email">email</option>
+              </select>
+              <input class="text-input" id="patientIdValue" type="text" aria-label="Patient ID" placeholder="" autocomplete="off" hidden>
             </div>
           </details>
 
@@ -252,6 +257,26 @@ details[open]>summary .chevron::before{content:"−"}
           </div>
         </div>
       </details>
+
+      <details class="module" id="admin">
+        <summary>
+          <span>
+            <span class="module-title"><span class="strong">admin</span></span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <details class="section" open>
+            <summary><span class="section-name">clinic profile</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body input-stack">
+              <label class="field-label" for="adminClinicLocation">Clinic location</label>
+              <input class="text-input" id="adminClinicLocation" type="text" placeholder="enter clinic address or location" autocomplete="street-address">
+              <label class="field-label" for="adminAreaCode">Clinic area code</label>
+              <input class="text-input" id="adminAreaCode" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="enter 3-digit area code" aria-describedby="adminAreaCodeHelp">
+              <p class="helper" id="adminAreaCodeHelp">Set the area code for this clinic. It is used in the patient phone placeholder and is not taken from device location.</p>
+            </div>
+          </details>
+        </div>
+      </details>
     </div>
   </section>
 </main>
@@ -297,6 +322,61 @@ loginForm.addEventListener("submit", (event) => {
   workspace.hidden = false;
   window.scrollTo({top:0,behavior:"smooth"});
 });
+
+const patientIdType = document.getElementById("patientIdType");
+const patientIdValue = document.getElementById("patientIdValue");
+const adminClinicLocation = document.getElementById("adminClinicLocation");
+const adminAreaCode = document.getElementById("adminAreaCode");
+const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
+function validClinicAreaCode(value) { return /^[0-9]{3}$/.test(value); }
+function updatePatientIdField() {
+  const type = patientIdType.value;
+  patientIdValue.hidden = !type;
+  patientIdValue.value = "";
+  if (type === "email") {
+    patientIdValue.type = "email";
+    patientIdValue.inputMode = "email";
+    patientIdValue.placeholder = "enter email";
+    patientIdValue.autocomplete = "email";
+  } else if (type === "phone") {
+    patientIdValue.type = "tel";
+    patientIdValue.inputMode = "tel";
+    patientIdValue.autocomplete = "tel";
+    const areaCode = adminAreaCode.value.trim();
+    patientIdValue.placeholder = validClinicAreaCode(areaCode) ? areaCode + "-555-1313" : "set clinic area code in Admin";
+  }
+}
+function updatePatientPhonePlaceholder() {
+  if (patientIdType.value === "phone") {
+    const areaCode = adminAreaCode.value.trim();
+    patientIdValue.placeholder = validClinicAreaCode(areaCode) ? areaCode + "-555-1313" : "set clinic area code in Admin";
+  }
+}
+try {
+  const savedAdminSettings = JSON.parse(window.localStorage.getItem(adminSettingsKey) || "{}");
+  if (savedAdminSettings && typeof savedAdminSettings === "object") {
+    adminClinicLocation.value = typeof savedAdminSettings.clinicLocation === "string" ? savedAdminSettings.clinicLocation : "";
+    adminAreaCode.value = typeof savedAdminSettings.areaCode === "string" && validClinicAreaCode(savedAdminSettings.areaCode) ? savedAdminSettings.areaCode : "";
+  }
+} catch (_) {}
+function saveAdminSettings() {
+  const settings = {
+    clinicLocation: adminClinicLocation.value.trim(),
+    areaCode: validClinicAreaCode(adminAreaCode.value.trim()) ? adminAreaCode.value.trim() : ""
+  };
+  try { window.localStorage.setItem(adminSettingsKey,JSON.stringify(settings)); } catch (_) {}
+  updatePatientPhonePlaceholder();
+}
+patientIdType.addEventListener("change",updatePatientIdField);
+adminClinicLocation.addEventListener("change",saveAdminSettings);
+adminClinicLocation.addEventListener("blur",saveAdminSettings);
+adminAreaCode.addEventListener("input",() => {
+  adminAreaCode.value = adminAreaCode.value.replace(/[^0-9]/g,"").slice(0,3);
+  saveAdminSettings();
+});
+adminAreaCode.addEventListener("change",saveAdminSettings);
+updatePatientIdField();
+
 const patientLocation = document.getElementById("patientLocation");
 const locationSuggestions = document.getElementById("locationSuggestions");
 const locationStorageKey = "fetchvet.patientLocations.v1";
