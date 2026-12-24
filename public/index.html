@@ -252,6 +252,7 @@ details[open]>summary .chevron::before{content:"−"}
               </select>
               <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
+              <button type="button" id="contactDetailsSummary" class="pet-age-summary" hidden></button>
               <button type="button" id="confirmContactDetails" class="pet-age-confirm" hidden>confirm</button>
             </div>
           </details>
@@ -474,8 +475,8 @@ function openCheckInReview() {
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
-  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value.trim() : contactType === "email" ? document.getElementById("patientEmail").value.trim() : "";
-  if (!contactValue || (contactType === "phone" && !document.getElementById("patientPhone").checkValidity()) || (contactType === "email" && !document.getElementById("patientEmail").checkValidity())) return;
+  const contactValue = contactType === "phone" ? confirmedContactValue : contactType === "email" ? confirmedContactValue : contactType === "in-person" ? "in-person" : "";
+  if (!contactType || (contactType !== "in-person" && !contactValue)) return;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
     ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
@@ -498,17 +499,34 @@ function openCheckInReview() {
   checkInReview.hidden=false;
 }
 const confirmContactDetails = document.getElementById("confirmContactDetails");
+const contactDetailsSummary = document.getElementById("contactDetailsSummary");
+let confirmedContactValue = "";
 if(completeCheckInSection) {
   completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
 confirmContactDetails.addEventListener("click",()=>{
+  if(patientIdType.value === "in-person") {
+    openCheckInReview();
+    return;
+  }
   if(!validContactDetails()) {
     const contactType=patientIdType.value;
     if(contactType==="phone") patientPhone.reportValidity();
     else if(contactType==="email") patientEmail.reportValidity();
     return;
   }
-  openCheckInReview();
+  confirmedContactValue = patientIdType.value === "phone" ? patientPhone.value.trim() : patientEmail.value.trim();
+  contactDetailsSummary.textContent = confirmedContactValue;
+  contactDetailsSummary.hidden = false;
+  patientPhone.hidden = true;
+  patientEmail.hidden = true;
+  confirmContactDetails.hidden = true;
+});
+contactDetailsSummary.addEventListener("click",()=>{
+  contactDetailsSummary.hidden = true;
+  if(patientIdType.value === "phone") { patientPhone.hidden = false; patientPhone.focus(); }
+  if(patientIdType.value === "email") { patientEmail.hidden = false; patientEmail.focus(); }
+  confirmContactDetails.hidden = false;
 });
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
 checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
@@ -537,9 +555,11 @@ function selectedContactChannels() {
 let paperCheckInDismissed = false;
 function updatePatientIdField() {
   const channels = selectedContactChannels();
+  confirmedContactValue = "";
+  contactDetailsSummary.hidden = true;
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
-  confirmContactDetails.hidden = !channels.phone && !channels.email;
+  confirmContactDetails.hidden = !patientIdType.value;
   paperCheckInMessage.hidden = patientIdType.value !== "in-person" || paperCheckInDismissed;
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
