@@ -1096,15 +1096,18 @@ petTypeSelect.addEventListener("change", () => {
   }
   const isOther = petTypeSelect.value === "other";
   petTypeOther.hidden = !isOther;
+  confirmPetTypeOther.hidden = true;
   if (isOther) {
+    petTypeOther.value = "";
     petTypeOther.hidden = false;
-    confirmPetTypeOther.hidden = false;
   } else {
     petTypeOther.value = "";
     petTypeOther.hidden = true;
-    confirmPetTypeOther.hidden = true;
     petColorOptions.hidden = true;
   }
+  petBreedInput.dataset.breedChosen = "false";
+  const breedNext = petBreedInput.parentElement.querySelector("button.pet-age-confirm");
+  if (breedNext) breedNext.hidden = true;
   // Reopening the breed-labelled Type field and choosing dog/cat returns to breed selection.
   if (petTypeSelect.value === "dog" || petTypeSelect.value === "cat") {
     petBreedChoice.value = "";
@@ -1116,6 +1119,11 @@ petTypeSelect.addEventListener("change", () => {
 petBreedInput.value = "";
   }
 });
+petTypeOther.addEventListener("input",()=>{
+  confirmPetTypeOther.hidden = !petTypeOther.value.trim();
+});
+confirmPetTypeOther.hidden = true;
+
 confirmPetTypeOther.addEventListener("click",()=>{
  const enteredType=petTypeOther.value.trim();
  if(!enteredType){petTypeOther.focus();return;}
@@ -1309,7 +1317,14 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
       next.hidden = true;
       return;
     }
-    if (field.id === "petBreed" && field.dataset.breedChosen !== "true") return;
+    if (field.id === "petBreed" && field.dataset.breedChosen !== "true") {
+      next.hidden = true;
+      return;
+    }
+    if (field.id === "petTypeOther" && !field.value.trim()) {
+      next.hidden = true;
+      return;
+    }
     if (!field.hidden) next.hidden = false;
   }
   function advanceToNextField() {
@@ -1333,9 +1348,6 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
       const firstField = Array.from(nextSection.querySelectorAll("input.text-input, select.text-input, textarea.text-input")).find(candidate => !candidate.disabled && !candidate.hidden && candidate.getClientRects().length);
       if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
     }
-    // Focusing a native select can open its picker on iOS; scroll it into view
-    // and let the user tap it instead. Text fields receive focus directly.
-    if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
   }
 
   field.addEventListener("focus", revealNext);
@@ -1784,6 +1796,9 @@ petBreedChoice.addEventListener("change",()=>{
 
  }
  else if(petBreedChoice.value==="select"){
+   petBreedInput.dataset.breedChosen="false";
+   const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
+   if(breedNext) breedNext.hidden=true;
    petBreedEntry.hidden=false;
    petBreedInput.placeholder="start typing…";
  }
