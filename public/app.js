@@ -157,7 +157,7 @@ async function refreshAuthScreen() {
     if(!response.ok) throw new Error(result.error||"Admin access is unavailable.");
     testModeEnabled=result.testMode===true;
     setupForm.hidden=!testModeEnabled && (!result.setupRequired || !result.setupEnabled);
-    loginForm.hidden=testModeEnabled || !!result.setupRequired;
+    loginForm.hidden=testModeEnabled || (!!result.setupRequired && !!result.setupEnabled);
     const setupLocked=!!result.setupRequired && !result.setupEnabled && !testModeEnabled;
     usernameInput.disabled=setupLocked;
     passwordInput.disabled=setupLocked;
@@ -166,8 +166,8 @@ async function refreshAuthScreen() {
     const setupCodeInput=document.getElementById("setupCode");
     setupCodeField.hidden=testModeEnabled;
     setupCodeInput.required=!testModeEnabled;
-    loginTitle.textContent=result.setupRequired?"Clinic information":"Admin password";
-    loginCopy.textContent=result.setupRequired?(testModeEnabled?"Enter clinic details. For preview testing only, clinic name 091811 opens the test workspace.":"Create the clinic’s first administrator account."):"Enter your clinic username and password.";
+    loginTitle.textContent=result.setupRequired?(result.setupEnabled || testModeEnabled?"Clinic information":"Clinic setup unavailable"):"Admin password";
+    loginCopy.textContent=result.setupRequired?(testModeEnabled?"Enter clinic details. For preview testing only, clinic name 091811 opens the test workspace.":result.setupEnabled?"Create the clinic’s first administrator account.":"Clinic initiation is locked until the preview setup secret is configured."):"Enter your clinic username and password.";
     authMessage.textContent="";
   } catch(error) {
     setupForm.hidden=true;
