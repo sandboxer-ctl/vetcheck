@@ -103,12 +103,17 @@ export async function onRequestPost({ request, env }) {
 
     const id = crypto.randomUUID();
     const submittedAt = new Date(now).toISOString();
+    const cprStatements = {
+      yes: "by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR if you choose yes, then your veterinarian will talk you through the next recommended steps.",
+      DNR: "by choosing yes, you confirm that you do not want CPR started if your pet experiences cardiac or respiratory arrest. you understand that your pet’s care team will not begin CPR, and that you may discuss or change this decision with a member of your pet’s care team."
+    };
     const cprJson = JSON.stringify({
       patient: { petName, petType },
       decision: cprDecision,
-      statement: clean(cprRecord.statement, 3000),
-      recordedAt: clean(cprRecord.recordedAt, 40),
-      method: clean(cprRecord.method, 100)
+      consentVersion: "cpr-v1-2026-12-24",
+      statement: cprStatements[cprDecision] || "",
+      recordedAt: submittedAt,
+      method: cprDecision === "unsure" ? "client_unsure_selection" : "client_modal_confirmation"
     });
     const consentJson = JSON.stringify(communicationConsent ? {
       channels: {
