@@ -302,7 +302,7 @@ details[open]>summary .chevron::before{content:"−"}
 .clinical-record-title{color:var(--ink);font-size:13px;font-weight:700}
 .clinical-record-meta{color:var(--muted);font-size:11px}
 .clinical-record-detail{color:#43564A;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.clinical-record select{width:100%;min-height:36px;padding:6px 9px;border:1px solid var(--field-border);border-radius:8px;background:#fff;color:#43564A;font:12px inherit}
+.clinical-record select{width:100%;min-height:36px;padding:6px 9px;border:1px solid var(--field-border);border-radius:8px;background:#fff;color:#43564A;font:inherit;font-size:12px}
 .clinical-event-list{display:grid;gap:8px}
 .clinical-event{padding:9px 11px;border-left:3px solid var(--sage-mid);background:#FBFDFB;color:#59665D;font-size:11px}
 .clinical-chart .pet-age-confirm{min-height:42px;padding:9px 14px}
