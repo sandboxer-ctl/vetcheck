@@ -1667,19 +1667,16 @@ function finishPetBreedSelection(value) {
  petColorsInput.hidden=!unknownDog;
  const sizeMenu=document.getElementById("petDogSizeMenu");
  sizeMenu.hidden=!unknownDog;
+ // iOS Safari does not reliably allow scripts to open a native select popup.
+ // Expand this single select in place so every size choice is immediately visible.
+ sizeMenu.size=unknownDog?5:1;
  updateSectionConfirmations();
 }
 function openDogSizeOptions(){
  const sizeMenu=document.getElementById("petDogSizeMenu");
  if(!sizeMenu || sizeMenu.hidden) return;
+ sizeMenu.size=5;
  sizeMenu.focus();
- // Use the native picker while the breed-choice change still has user activation.
- try {
-   if(typeof sizeMenu.showPicker==="function") sizeMenu.showPicker();
-   else sizeMenu.click();
- } catch(error) {
-   try { sizeMenu.click(); } catch(ignored) {}
- }
 }
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") {
