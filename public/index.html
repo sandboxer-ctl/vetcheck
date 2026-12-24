@@ -1080,6 +1080,15 @@ teamMemberInput.addEventListener("keydown", (event) => {
 const petTypeSelect = document.getElementById("petTypeSelect");
 const petTypeOther = document.getElementById("petTypeOther");
 petTypeSelect.addEventListener("change", () => {
+  if (petTypeSelect.value === "__undo_breed__") {
+    const previousType = petTypeSelect.dataset.undoType || "dog";
+    const selectedOption = petTypeSelect.options[petTypeSelect.selectedIndex];
+    selectedOption.value = previousType;
+    selectedOption.textContent = previousType;
+    petTypeSelect.value = previousType;
+    petBreedInput.value = "";
+    petBreedChoice.value = "";
+  }
   const isOther = petTypeSelect.value === "other";
   petTypeOther.hidden = !isOther;
   if (isOther) {
@@ -1725,21 +1734,29 @@ petTypeSelect.addEventListener("change",()=>{
  else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
  updateSectionConfirmations();
 });
-// Restore dog, cat, and other as the visible choices when the breed-labelled type field is reopened.
-function restorePetTypeOptionLabels(){
- Array.from(petTypeSelect.options).forEach(option=>{
-  if(option.value) option.textContent=option.value;
- });
-}
-petTypeSelect.addEventListener("pointerdown",restorePetTypeOptionLabels);
-petTypeSelect.addEventListener("focus",restorePetTypeOptionLabels);
-petTypeSelect.addEventListener("blur",()=>{
- const breed=petBreedInput.value.trim();
+// Keep the chosen breed on the Type field. Reopening it temporarily offers "undo"
+// in place of the selected breed; dismissing the menu restores the breed label.
+function showPetTypeUndoOption(){
  const selected=petTypeSelect.value;
- if((selected==="dog"||selected==="cat") && breed && petTypeSelect.selectedIndex>=0){
-  petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
+ const breed=petBreedInput.value.trim();
+ if((selected!=="dog"&&selected!=="cat") || !breed || petTypeSelect.selectedIndex<0) return;
+ const option=petTypeSelect.options[petTypeSelect.selectedIndex];
+ petTypeSelect.dataset.undoType=selected;
+ option.value="__undo_breed__";
+ option.textContent="undo";
+}
+function restorePetTypeBreedLabel(){
+ const option=Array.from(petTypeSelect.options).find(item=>item.value==="__undo_breed__");
+ if(option){
+  const originalType=petTypeSelect.dataset.undoType||"dog";
+  option.value=originalType;
+  option.textContent=petBreedInput.value.trim()||originalType;
+  petTypeSelect.value=originalType;
  }
-});
+}
+petTypeSelect.addEventListener("pointerdown",showPetTypeUndoOption);
+petTypeSelect.addEventListener("focus",showPetTypeUndoOption);
+petTypeSelect.addEventListener("blur",restorePetTypeBreedLabel);
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
 document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
  const size=document.getElementById("petDogSizeMenu").value;
