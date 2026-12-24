@@ -115,7 +115,10 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))') && !html.includes("[petColorOptions, petGenderType]"), "Only the color selector may use the generic auto-expand menu handler; gender must remain iOS-native.");
-assert(html.includes('id="petGenderTypeDropdown"') && html.includes('id="petGenderStatusDropdown"'), "Gender must use native details disclosure menus.");
+assert(html.includes('id="petGenderTypeDropdown"') && html.includes('id="petGenderStatusDropdown"'), "Both gender dropdown containers must exist.");
+assert(html.includes('function createPetGenderOption(value)') && html.includes('function renderPetGenderFollowup({ resetStatus = true } = {})'), "Gender options must be created through one shared renderer.");
+assert(!html.includes("function populatePetGenderStatus()"), "Duplicate gender status population function must be removed.");
+assert((html.match(/function createPetGenderOption\(/g) || []).length === 1, "Gender option creation must have one implementation.");
 assert(html.includes('role="listbox"') && html.includes('role="option"') && html.includes("pet-gender-menu-trigger"), "Gender menus must expose accessible options and native disclosure triggers.");
 assert(html.includes(".pet-gender-menu-trigger") && html.includes(".pet-gender-menu-option") && html.includes("petGenderTypeTrigger"), "Cross-platform gender menu styling is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
@@ -142,8 +145,8 @@ assert(scripts.every((match) => match.index + match[0].length < bodyClose), "A s
 console.log(`FetchVet source checks passed: ${scripts.length} inline scripts, ${styles.length} style blocks, no duplicate IDs.`);
 
 assert(html.includes('id="petGenderStatusQuestion"'), "Gender-specific spay/neuter question is missing.");
-assert(html.includes('gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?"'), "Gender-specific reproductive question text is incorrect.");
-assert(html.includes('["yes","no","unknown"].forEach(value => petGenderStatus.add(new Option(value,value)))'), "Reproductive status choices must be yes, no, and unknown.");
+assert(html.includes('gender === "female"') && html.includes('"is your pet spayed?"') && html.includes('"is your pet neutered?"'), "Gender-specific reproductive question text is incorrect.");
+assert(html.includes('const choices = gender ? ["yes", "no", "unknown"] : [];') && html.includes('choices.forEach(value => petGenderStatus.add(new Option(value, value)))'), "Reproductive status choices must be yes, no, and unknown.");
 assert(html.includes('status === "yes" ? "spayed female" : status === "no" ? "intact female" : "female"'), "Female reproductive status must map to the correct final patient label.");
 assert(html.includes('status === "yes" ? "neutered male" : status === "no" ? "intact male" : "male"'), "Male reproductive status must map to the correct final patient label.");
 assert(html.includes('petGenderSummary.dataset.gender = gender') && html.includes('petGenderSummary.dataset.status = status'), "Editing a confirmed gender must preserve the original selections.");
