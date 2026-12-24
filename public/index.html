@@ -226,6 +226,13 @@
                 <label>location<input class="text-input" id="clinicalLocation" aria-label="Patient location" maxlength="100" placeholder="e.g. exam room 2"></label>
                 <label>presenting concern<textarea class="text-input" id="clinicalPresentingConcern" aria-label="Presenting concern" rows="2" maxlength="2000" placeholder="reason for visit / presenting complaint"></textarea></label>
                 <div class="clinical-grid">
+                  <label>current weight<input class="text-input" id="clinicalWeightValue" aria-label="Current patient weight" inputmode="decimal" maxlength="30" placeholder="weight"></label>
+                  <label>weight unit<select class="text-input" id="clinicalWeightUnit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+                </div>
+                <label>allergies / adverse reactions<textarea class="text-input" id="clinicalAllergies" aria-label="Allergies and adverse reactions" rows="2" maxlength="2000" placeholder="known allergies or adverse reactions; enter none if confirmed"></textarea></label>
+                <label>current medications<textarea class="text-input" id="clinicalCurrentMedications" aria-label="Current medications" rows="2" maxlength="2000" placeholder="current medications"></textarea></label>
+                <label>relevant medical history<textarea class="text-input" id="clinicalMedicalHistory" aria-label="Relevant medical history" rows="2" maxlength="3000" placeholder="relevant history"></textarea></label>
+                <div class="clinical-grid">
                   <label>assigned dvm<input class="text-input" id="clinicalAssignedDvm" aria-label="Assigned veterinarian" maxlength="120" placeholder="dvm"></label>
                   <label>primary caretaker<input class="text-input" id="clinicalPrimaryCaretaker" aria-label="Primary caretaker" maxlength="120" placeholder="lvt or assistant"></label>
                 </div>
