@@ -1726,7 +1726,7 @@ petColorOptions.addEventListener("change",()=>{
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  petBreedInput.dataset.breedChosen="true";
- const breedNext=petBreedInput.nextElementSibling;
+ const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
  if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
