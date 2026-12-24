@@ -92,8 +92,10 @@ assert(appJs.includes('["unsure"].includes(petBreedInput.value.trim().toLowerCas
 assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
 assert(html.includes('id="whiteboard"') && html.includes('id="whiteboardList"') && appJs.includes('className = "whiteboard-patient"'), "The staff whiteboard must replace the admin panel.");
-assert(appJs.includes('fetch("/api/checkins?limit=75"') && appJs.includes('fetch("/api/checkins",'), "Client submission and staff whiteboard API calls are required.");
-assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "checkins.js")), "D1 check-in API is missing.");
+assert(appJs.includes('fetch("/api/whiteboard/checkins?limit=75"') && appJs.includes('fetch("/api/checkins",'), "Client submission and staff whiteboard API calls are required.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "checkins.js")), "Public D1 check-in API is missing.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "whiteboard", "checkins.js")), "Staff whiteboard list API is missing.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "whiteboard", "checkins", "[id].js")), "Staff whiteboard detail API is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "_middleware.js")), "Staff API access middleware is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0001_initial.sql")), "Versioned D1 schema migration is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0002_add_intake_details.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0003_checkin_idempotency.sql")), "Follow-up D1 migrations are missing.");
