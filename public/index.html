@@ -278,6 +278,8 @@ details[open]>summary .chevron::before{content:"−"}
             </div>
           </details>
 
+
+
           <details class="section" id="cprStatusSection">
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
@@ -294,6 +296,27 @@ details[open]>summary .chevron::before{content:"−"}
           </details>
 
           
+
+          <details class="section">
+            <summary><span class="section-name">family contact</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body input-stack">
+              <input class="text-input" type="text" id="familyContactName" placeholder="name" aria-label="Name">
+              <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
+              <div id="familyContactGenderEntry" class="pet-gender-entry">
+                <select class="text-input" id="familyContactGenderType" aria-label="Gender">
+                  <option value="" selected>gender</option>
+                  <option value="male">male</option>
+                  <option value="female">female</option>
+                </select>
+                <select class="text-input" id="familyContactGenderStatus" aria-label="Reproductive status" hidden>
+                  <option value="" selected>choose one</option>
+                </select>
+                <button type="button" id="confirmFamilyContactGender" class="pet-age-confirm" hidden>confirm</button>
+                <button type="button" id="familyContactGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
+              </div>
+              <button type="button" class="pet-age-summary" id="familyContactAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="familyContactAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="familyContactDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="familyContactDob" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="familyContactCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactDob" class="pet-age-confirm">confirm</button></div><div id="familyContactEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="familyContactEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="familyContactConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactEstimate" class="pet-age-confirm">confirm</button></div>
+            </div>
+          </details>
 
           <details class="section">
             <summary><span class="section-name">complete check-in</span><span class="chevron" aria-hidden="true"></span></summary>
@@ -1179,6 +1202,210 @@ petGenderSummary.addEventListener("click", () => {
   petGenderStatus.hidden = false;
   petGenderSummary.hidden = true;
   confirmPetGender.hidden = true;
+});
+
+
+
+const familyContactAgeType = document.getElementById("familyContactAgeType");
+const familyContactAgeSummary = document.getElementById("familyContactAgeSummary");
+const familyContactDobEntry = document.getElementById("familyContactDobEntry");
+const familyContactEstimateEntry = document.getElementById("familyContactEstimateEntry");
+const familyContactDob = document.getElementById("familyContactDob");
+const confirmFamilyContactDob = document.getElementById("confirmFamilyContactDob");
+const familyContactCalculatedAge = document.getElementById("familyContactCalculatedAge");
+const familyContactEstimatedAge = document.getElementById("familyContactEstimatedAge");
+const confirmFamilyContactEstimate = document.getElementById("confirmFamilyContactEstimate");
+const familyContactConfirmedEstimate = document.getElementById("familyContactConfirmedEstimate");
+function showFamilyContactAgeEntry() {
+  familyContactAgeSummary.hidden = true;
+  familyContactAgeType.hidden = false;
+  familyContactDobEntry.hidden = familyContactAgeType.value !== "dob";
+  familyContactEstimateEntry.hidden = familyContactAgeType.value !== "estimate";
+}
+function resetFamilyContactAgeSelection() {
+  familyContactAgeType.value = "";
+  familyContactAgeSummary.hidden = true;
+  familyContactAgeType.hidden = false;
+  familyContactDobEntry.hidden = true;
+  familyContactEstimateEntry.hidden = true;
+  familyContactDob.value = "";
+  familyContactCalculatedAge.textContent = "";
+  confirmFamilyContactDob.hidden = false;
+  familyContactEstimatedAge.value = "";
+  familyContactConfirmedEstimate.textContent = "";
+  confirmFamilyContactEstimate.hidden = false;
+}
+familyContactAgeType.addEventListener("change",showFamilyContactAgeEntry);
+familyContactAgeSummary.addEventListener("click",() => {
+  resetFamilyContactAgeSelection();
+  familyContactAgeType.focus();
+});
+function finishFamilyContactAgeSelection(label, age) {
+  familyContactAgeSummary.replaceChildren();
+  const labelSpan=document.createElement("span");
+  labelSpan.className="pet-age-summary-label";
+  labelSpan.textContent=label;
+  const ageSpan=document.createElement("span");
+  ageSpan.className="pet-age-summary-value";
+  ageSpan.textContent=age;
+  familyContactAgeSummary.append(labelSpan,ageSpan);
+  familyContactAgeSummary.hidden = false;
+  familyContactAgeType.hidden = true;
+  familyContactDobEntry.hidden = true;
+  familyContactEstimateEntry.hidden = true;
+}
+function formatFamilyContactBirthDate(value) {
+  const digits=value.replace(/[^0-9]/g,"").slice(0,6);
+  if(digits.length<=2) return digits;
+  if(digits.length<=4) return digits.slice(0,2)+"/"+digits.slice(2);
+  return digits.slice(0,2)+"/"+digits.slice(2,4)+"/"+digits.slice(4);
+}
+function calculateFamilyContactAgeFromDob(value) {
+  const parts=value.split("/");
+  if(parts.length!==3||parts[0].length!==2||parts[1].length!==2||parts[2].length!==2) return null;
+  const month=Number(parts[0]),day=Number(parts[1]),shortYear=Number(parts[2]);
+  const year=shortYear<=69?2000+shortYear:1900+shortYear;
+  const birth=new Date(year,month-1,day);
+  const today=new Date();
+  const now=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  if(month<1||month>12||day<1||birth.getFullYear()!==year||birth.getMonth()!==month-1||birth.getDate()!==day||birth>now) return null;
+  let months=(now.getFullYear()-year)*12+(now.getMonth()+1-month);
+  if(now.getDate()<day) months--;
+  if(months>=12) {
+    const years=Math.floor(months/12),remaining=months%12;
+    return remaining?years+" "+(years===1?"year":"years")+", "+remaining+" "+(remaining===1?"month":"months"):years+" "+(years===1?"year":"years");
+  }
+  if(months>=1) return months+" "+(months===1?"month":"months");
+  const days=Math.floor((now-birth)/86400000);
+  if(days>=7) {const weeks=Math.floor(days/7);return weeks+" "+(weeks===1?"week":"weeks");}
+  return days+" "+(days===1?"day":"days");
+}
+familyContactDob.addEventListener("input",()=>{
+  familyContactDob.value=formatFamilyContactBirthDate(familyContactDob.value);
+  familyContactCalculatedAge.textContent="";
+  confirmFamilyContactDob.hidden=false;
+});
+confirmFamilyContactDob.addEventListener("click",()=>{
+  const age=calculateFamilyContactAgeFromDob(familyContactDob.value.trim());
+  if(age){familyContactCalculatedAge.textContent=age;confirmFamilyContactDob.hidden=true;finishFamilyContactAgeSelection(familyContactDob.value.trim(),age);}
+  else{familyContactCalculatedAge.textContent="";confirmFamilyContactDob.hidden=false;familyContactDob.setCustomValidity("Please enter a valid date of birth.");familyContactDob.reportValidity();familyContactDob.setCustomValidity("");}
+});
+familyContactDob.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmFamilyContactDob.click();}});
+function normalizeFamilyContactEstimatedAge(value) {
+  const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();
+  const unitPattern="years?|yrs?|y|months?|mos?|m|weeks?|wks?|w|days?|d";
+  const tokenPattern="(\\d+(?:\\.\\d+)?)\\s*("+unitPattern+")";
+  const matches=[...input.matchAll(new RegExp(tokenPattern,"g"))];
+  if(!matches.length) return null;
+  const residue=input.replace(new RegExp(tokenPattern,"g"),"").replace(/[\s,]+/g,"");
+  if(residue) return null;
+  const aliases={y:0,yr:0,yrs:0,year:0,years:0,m:1,mo:1,mos:1,month:1,months:1,w:2,wk:2,wks:2,week:2,weeks:2,d:3,day:3,days:3};
+  if(matches.length===1&&aliases[matches[0][2]]===0&&matches[0][1].includes(".")) {
+    const totalMonths=Math.round(Number(matches[0][1])*12);
+    if(!Number.isFinite(totalMonths)||totalMonths<=0) return null;
+    const years=Math.floor(totalMonths/12),months=totalMonths%12;
+    return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
+  }
+  const values=[];
+  let previous=-1,total=0;
+  for(const match of matches) {
+    const amount=Number(match[1]),rank=aliases[match[2]];
+    if(!Number.isSafeInteger(amount)||amount<=0||rank===undefined||rank<=previous) return null;
+    previous=rank;
+    const singular=["year","month","week","day"][rank];
+    values.push(amount+" "+singular+(amount===1?"":"s"));
+    total+=amount;
+  }
+  return total>0?values.join(", "):null;
+}
+familyContactEstimatedAge.addEventListener("input",()=>{
+  familyContactConfirmedEstimate.textContent="";
+  confirmFamilyContactEstimate.hidden=false;
+});
+confirmFamilyContactEstimate.addEventListener("click",()=>{
+  const age=normalizeFamilyContactEstimatedAge(familyContactEstimatedAge.value);
+  if(age){familyContactConfirmedEstimate.textContent=age;confirmFamilyContactEstimate.hidden=true;finishFamilyContactAgeSelection("estimate",age);}
+  else{familyContactConfirmedEstimate.textContent="";confirmFamilyContactEstimate.hidden=false;familyContactEstimatedAge.setCustomValidity("Please enter an age in years, months, weeks, or days.");familyContactEstimatedAge.reportValidity();familyContactEstimatedAge.setCustomValidity("");}
+});
+familyContactEstimatedAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmFamilyContactEstimate.click();}});
+
+
+
+
+// Gender and reproductive status are confirmed together and can be reopened to edit.
+const familyContactGenderType = document.getElementById("familyContactGenderType");
+const familyContactGenderStatus = document.getElementById("familyContactGenderStatus");
+const confirmFamilyContactGender = document.getElementById("confirmFamilyContactGender");
+const familyContactGenderSummary = document.getElementById("familyContactGenderSummary");
+function resetFamilyContactGender() {
+  familyContactGenderType.hidden = false;
+  familyContactGenderType.value = "";
+  familyContactGenderStatus.hidden = true;
+  familyContactGenderStatus.replaceChildren(new Option("choose one", ""));
+  confirmFamilyContactGender.hidden = true;
+  familyContactGenderSummary.hidden = true;
+}
+familyContactGenderType.addEventListener("change", () => {
+  familyContactGenderStatus.replaceChildren(new Option("choose one", ""));
+  const choices = familyContactGenderType.value === "male"
+    ? [["neutered","neutered"],["intact","intact"],["unknown","unknown"]]
+    : familyContactGenderType.value === "female"
+      ? [["spayed","spayed"],["intact","intact"],["unknown","unknown"]]
+      : [];
+  choices.forEach(([value,label]) => familyContactGenderStatus.add(new Option(label,value)));
+  familyContactGenderStatus.hidden = !choices.length;
+  confirmFamilyContactGender.hidden = true;
+});
+familyContactGenderStatus.addEventListener("click", () => {
+  if (!familyContactGenderStatus.hidden && familyContactGenderType.value) confirmFamilyContactGender.hidden = false;
+});
+confirmFamilyContactGender.addEventListener("click", () => {
+  if (!familyContactGenderType.value || !familyContactGenderStatus.value) {
+    familyContactGenderStatus.focus();
+    return;
+  }
+  familyContactGenderSummary.textContent = familyContactGenderType.value + ", " + familyContactGenderStatus.value;
+  familyContactGenderType.hidden = true;
+  familyContactGenderStatus.hidden = true;
+  confirmFamilyContactGender.hidden = true;
+  familyContactGenderSummary.hidden = false;
+});
+familyContactGenderSummary.addEventListener("click", () => {
+  const [gender,status] = familyContactGenderSummary.textContent.split(", ");
+  familyContactGenderType.value = gender;
+  familyContactGenderType.hidden = false;
+  familyContactGenderStatus.replaceChildren(new Option("choose one",""));
+  const values = gender === "male" ? ["neutered","intact","unknown"] : ["spayed","intact","unknown"];
+  values.forEach(value => familyContactGenderStatus.add(new Option(value,value)));
+  familyContactGenderStatus.value = status;
+  familyContactGenderStatus.hidden = false;
+  familyContactGenderSummary.hidden = true;
+  confirmFamilyContactGender.hidden = true;
+});
+
+
+
+const familyContactTypeSelect = document.getElementById("familyContactTypeSelect");
+const familyContactTypeOther = document.getElementById("familyContactTypeOther");
+familyContactTypeSelect.addEventListener("change", () => {
+  const isOther = familyContactTypeSelect.value === "other";
+  familyContactTypeOther.hidden = !isOther;
+  if (isOther) {
+    const otherConfirm = familyContactTypeOther.nextElementSibling;
+    if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = false;
+    familyContactTypeOther.focus();
+  } else {
+    familyContactTypeOther.value = "";
+    const otherConfirm = familyContactTypeOther.nextElementSibling;
+    if (otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.hidden = true;
+  }
+});
+addPatientEntryConfirmation("familyContactName", "family contact name");
+addPatientEntryConfirmation("familyContactTypeSelect", "family contact type");
+addPatientEntryConfirmation("familyContactTypeOther", "family contact type");
+familyContactTypeSelect.addEventListener("change", () => {
+  const typeConfirm = familyContactTypeSelect.nextElementSibling;
+  if (familyContactTypeSelect.value === "other" && typeConfirm?.matches("button.pet-age-confirm")) typeConfirm.hidden = true;
 });
 
 </script>
