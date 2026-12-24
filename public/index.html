@@ -161,8 +161,11 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petConfirmedEstimate:not(:empty),
 #workspace .pet-age-result:not(:empty) { color:#43516A!important; }
 
-/* Match the pet type selector typography and spacing exactly to the pet name field. */
-#workspace #petTypeSelect{font-family:inherit;font-size:inherit;font-weight:400;letter-spacing:inherit;line-height:normal;padding:12px 14px;}
+/* Match pet type to pet name, including placeholder styling, without a dropdown arrow. */
+#workspace #petTypeSelect{-webkit-appearance:none;appearance:none;background-image:none!important;padding:12px 14px;padding-right:14px;font-family:inherit;font-size:15px;font-weight:400;letter-spacing:normal;line-height:1.5;color:#A0AABA;}
+#workspace #petTypeSelect:has(option:checked:not([value=""])){color:#43516A!important;}
+#workspace #petTypeSelect option{font-family:inherit;font-size:15px;font-weight:400;color:#43516A;background:var(--canvas);}
+#workspace #petTypeSelect option[value=""]{color:#A0AABA;}
 
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
