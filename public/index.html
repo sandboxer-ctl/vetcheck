@@ -1738,24 +1738,21 @@ petTypeSelect.addEventListener("change",()=>{
  else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
  updateSectionConfirmations();
 });
-// Keep the chosen breed on the Type field. Reopening it temporarily offers "undo"
-// in place of the selected breed; dismissing the menu restores the breed label.
+// Keep the selected breed as the closed Type-field label, but show the
+// original dog/cat/other choices whenever the Type selector is reopened.
 function showPetTypeUndoOption(){
  const selected=petTypeSelect.value;
  const breed=petBreedInput.value.trim();
  if((selected!=="dog"&&selected!=="cat") || !breed || petTypeSelect.selectedIndex<0) return;
  const option=petTypeSelect.options[petTypeSelect.selectedIndex];
- petTypeSelect.dataset.undoType=selected;
- option.value="__undo_breed__";
- option.textContent="undo";
+ option.value=selected;
+ option.textContent=selected;
 }
 function restorePetTypeBreedLabel(){
- const option=Array.from(petTypeSelect.options).find(item=>item.value==="__undo_breed__");
- if(option){
-  const originalType=petTypeSelect.dataset.undoType||"dog";
-  option.value=originalType;
-  option.textContent=petBreedInput.value.trim()||originalType;
-  petTypeSelect.value=originalType;
+ const selected=petTypeSelect.value;
+ const breed=petBreedInput.value.trim();
+ if((selected==="dog"||selected==="cat") && breed && petTypeSelect.selectedIndex>=0){
+  petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
  }
 }
 petTypeSelect.addEventListener("pointerdown",showPetTypeUndoOption);
