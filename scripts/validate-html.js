@@ -112,7 +112,7 @@ assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.h
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
-assert(html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus();'), "Other pet type must reveal and focus its custom-type entry after the Breed menu choice.");
+assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must reveal and focus its custom-type entry directly.");
 assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
 assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;"), "Unknown dog/cat must select the species-specific follow-up menu.");
 assert(!html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat follow-up must not trigger the iOS native picker.");
