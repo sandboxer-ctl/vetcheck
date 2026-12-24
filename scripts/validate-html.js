@@ -115,8 +115,10 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes('petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions))') && !html.includes("[petColorOptions, petGenderType]"), "Only the color selector may use the generic auto-expand menu handler; gender must remain iOS-native.");
-assert(html.includes("// Keep this as a native, single-row select") && !html.includes("petGenderStatus.addEventListener(\"click\""), "Gender follow-up must not use size-expanded selects or click-dependent controls on iOS Safari.");
-assert(html.includes("#workspace #petGenderType") && html.includes("font-size:12pt") && html.includes("#workspace #petGenderType option") && html.includes("color:#9AA69C"), "Gender menus must match the Age menu field and option styling.");
+assert(html.includes('id="petGenderTypeTrigger"') && html.includes('id="petGenderTypeMenu"') && html.includes('id="petGenderStatusTrigger"') && html.includes('id="petGenderStatusMenu"'), "Gender must use shared custom cross-platform menus.");
+assert(html.includes('role="listbox"') && html.includes('role="option"') && html.includes("ArrowDown") && html.includes("ArrowUp") && html.includes("Escape"), "Gender menus must support accessible keyboard navigation.");
+assert(html.includes("petGenderStatus.hidden = true;") && html.includes("petGenderType.hidden = true;"), "Native gender selects must remain hidden backing controls.");
+assert(html.includes(".pet-gender-menu-trigger") && html.includes(".pet-gender-menu-option") && html.includes("petGenderTypeTrigger"), "Cross-platform gender menu styling is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
