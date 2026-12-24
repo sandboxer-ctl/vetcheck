@@ -522,7 +522,6 @@ cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
   cprConsentAgree.checked = false;
   cprStatusSelect.value = "unsure";
-  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
@@ -531,7 +530,6 @@ cprConsentAgree.addEventListener("change",() => {
   if(!cprConsentAgree.checked) return;
   cprConsentUnsure.checked = false;
   cprStatusSelect.value = "yes";
-  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   const channels = selectedContactChannels();
   const phone = channels.phone ? patientPhone.value.trim() : "";
