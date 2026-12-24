@@ -334,7 +334,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><select class="text-input" id="petDogSize" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petDogSizeMenu" class="text-input" aria-label="Dog size" hidden><option value="" selected disabled>size</option><option value="toy">toy (10 lb or less)</option><option value="small">small (11–30 lb)</option><option value="medium">medium (31–50 lb)</option><option value="large">large (51–110 lb)</option><option value="x-large">x-large (111 lb or more)</option></select><select id="petCatCoatMenu" class="text-input" aria-label="Haircoat length" hidden><option value="" selected disabled>haircoat length</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1661,6 +1661,7 @@ function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  populatePetColorOptions(petTypeSelect.value,value);
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
+ const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
  if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
    petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
    petBreedEntry.hidden=true;
@@ -1679,6 +1680,9 @@ function finishPetBreedSelection(value) {
  // iOS Safari does not reliably allow scripts to open a native select popup.
  // Expand this single select in place so every size choice is immediately visible.
  sizeMenu.size=unknownDog?5:1;
+ const coatMenu=document.getElementById("petCatCoatMenu");
+ coatMenu.hidden=!unknownCat;
+ coatMenu.size=unknownCat?4:1;
  updateSectionConfirmations();
 }
 function openDogSizeOptions(){
@@ -1758,6 +1762,21 @@ petTypeSelect.addEventListener("pointerdown",showPetTypeUndoOption);
 petTypeSelect.addEventListener("focus",showPetTypeUndoOption);
 petTypeSelect.addEventListener("blur",restorePetTypeBreedLabel);
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
+document.getElementById("petCatCoatMenu").addEventListener("change",()=>{
+ const coat=document.getElementById("petCatCoatMenu").value;
+ if(!coat || petTypeSelect.value!=="cat" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
+ const breed=coat==="short"?"domestic shorthair":coat==="medium"?"domestic mediumhair":"domestic longhair";
+ petBreedInput.value=breed;
+ if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
+ document.getElementById("petCatCoatMenu").hidden=true;
+ petBreedEntry.hidden=true;
+ petBreedChoice.hidden=true;
+ petBreedSuggestions.hidden=true;
+ petColorsInput.hidden=false;
+ populatePetColorOptions("cat",breed);
+ updateSectionConfirmations();
+ petColorsInput.focus();
+});
 document.getElementById("petDogSizeMenu").addEventListener("change",()=>{
  const size=document.getElementById("petDogSizeMenu").value;
  if(!size || petTypeSelect.value!=="dog" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
