@@ -777,11 +777,11 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
 // Pet type uses direct, accessible choices. Breed advances only after
-// a breed (or the explicit unknown choice) has actually been selected.
+// a breed (or the explicit unsure choice) has actually been selected.
 addPatientEntryConfirmation("petBreed", "breed");
 // The dedicated Next button below petTypeOther confirms this field.
 addPatientEntryConfirmation("petDogSizeMenu", "size", false, value => {
-  if (!value || petTypeSelect.value !== "dog" || !["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())) return;
+  if (!value || petTypeSelect.value !== "dog" || !["unsure"].includes(petBreedInput.value.trim().toLowerCase())) return;
   petDogSize.value = value;
   const descriptor = value + " mix";
   petBreedInput.value = descriptor;
@@ -1087,7 +1087,7 @@ function updatePetColorField(){
  }
  const dogUnknownReady=species!=="dog"||!unknown||!!petDogSize.value;
  const catUnknownReady=species!=="cat"||!unknown||document.getElementById("petCatCoatMenu").hidden;
- const ready=(species==="dog"||species==="cat")&&!!breed&&breed!=="unknown"&&dogUnknownReady&&catUnknownReady;
+ const ready=(species==="dog"||species==="cat")&&!!breed&&breed!=="unsure"&&dogUnknownReady&&catUnknownReady;
  if(!ready){petColorOptions.hidden=true;return;}
  const baseVariants=unknown?(species==="dog"?dogColorVariants:catColorVariants):(breedColorVariants[breed]||(species==="dog"?dogColorVariants:catColorVariants));
   const variants=[...baseVariants,...["mostly white","mostly black"].filter(color=>!baseVariants.includes(color))];
@@ -1121,12 +1121,12 @@ function finishPetBreedSelection(value) {
  const breedNext=document.getElementById("petBreedNext");
  if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const selectedBreed=value.toLowerCase();
- const unknownDog=petTypeSelect.value==="dog" && (selectedBreed==="unknown"||selectedBreed==="other");
+ const unknownDog=petTypeSelect.value==="dog" && selectedBreed==="unsure";
  const unknownCat=petTypeSelect.value==="cat" && (selectedBreed==="unknown"||selectedBreed==="other");
  petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
   resetPetColors();
 petBreedTrigger.textContent=value;petBreedTrigger.hidden=false;petBreedTrigger.setAttribute("aria-expanded","false");
- // "unknown" is a completed breed choice: keep the breed text box closed
+ // "unsure" is a completed breed choice: keep the breed text box closed
  // and expose the species-specific follow-up selector below it.
  petBreedEntry.hidden=true;
  petBreedChoice.hidden=true;
@@ -1160,7 +1160,7 @@ document.querySelectorAll("#petBreedChoiceMenu [data-breed-choice]").forEach(but
   petBreedChoice.value=choice;
   petBreedChoiceMenu.hidden=true;
   petBreedTrigger.setAttribute("aria-expanded","false");
-  if(choice==="unknown"||choice==="other"){
+  if(choice==="unsure"){
    if(petTypeSelect.value==="dog"||petTypeSelect.value==="cat"){
     finishPetBreedSelection(choice);
    } else {
