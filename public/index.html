@@ -143,6 +143,15 @@ details[open]>summary .chevron::before{content:"−"}
 
 .pet-age-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}.pet-age-calculated{margin:8px 0 0;color:var(--muted);font-size:12pt;line-height:1.35}.pet-age-calculated:empty{display:none}
 #petCalculatedAge,#petConfirmedEstimate{color:#A0AABA}
+
+/* Completed data-entry fields use the same dark text as patient information; placeholders stay light. */
+#workspace input.text-input:not(:placeholder-shown),
+#workspace textarea.text-input:not(:placeholder-shown),
+#workspace select.text-input:has(option:checked:not([value=""])),
+#workspace #petAgeType:has(option:checked:not([value=""])) { color:#43516A!important; }
+#workspace #petCalculatedAge:not(:empty),
+#workspace #petConfirmedEstimate:not(:empty),
+#workspace .pet-age-result:not(:empty) { color:#43516A!important; }
 </style>
 </head>
 <body>
