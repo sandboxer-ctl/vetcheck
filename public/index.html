@@ -1306,7 +1306,12 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
   next.className = "pet-age-confirm";
   next.textContent = "next";
   next.hidden = true;
-  field.insertAdjacentElement("afterend", next);
+  if (fieldId === "petBreed") {
+    next.id = "petBreedNext";
+    field.parentElement.insertAdjacentElement("afterend", next);
+  } else {
+    field.insertAdjacentElement("afterend", next);
+  }
 
   function currentValue() {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
@@ -1382,7 +1387,9 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
   field.addEventListener("blur", () => {
     // Size and haircoat are native pickers: keep Next visible after a choice
     // closes the picker so the user can explicitly confirm that selection.
-    const keepSelectionNext = (field.id === "petDogSizeMenu" || field.id === "petCatCoatMenu") && Boolean(field.value);
+    const keepSelectionNext =
+      (field.id === "petBreed" && field.dataset.breedChosen === "true") ||
+      ((field.id === "petDogSizeMenu" || field.id === "petCatCoatMenu") && Boolean(field.value));
     if (next.dataset.nextPress !== "true" && !keepSelectionNext) next.hidden = true;
   });
   next.addEventListener("pointerdown", () => { next.dataset.nextPress = "true"; });
@@ -1466,7 +1473,7 @@ function autoOpenNextTypeMenu(menu) {
     }
   }, 0);
 }
-[petTypeSelect, petBreedChoice, document.getElementById("petDogSizeMenu"), document.getElementById("petCatCoatMenu"), petColorOptions, petGenderType].forEach(menu => {
+[petTypeSelect, document.getElementById("petDogSizeMenu"), document.getElementById("petCatCoatMenu"), petColorOptions, petGenderType].forEach(menu => {
   menu?.addEventListener("change", () => autoOpenNextTypeMenu(menu));
 });
 
@@ -1861,7 +1868,7 @@ petColorOptions.addEventListener("change",()=>{
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  petBreedInput.dataset.breedChosen="true";
- const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
+ const breedNext=document.getElementById("petBreedNext");
  if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
@@ -1897,7 +1904,7 @@ petBreedChoice.addEventListener("change",()=>{
  }
  else if(petBreedChoice.value==="select"){
    petBreedInput.dataset.breedChosen="false";
-   const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
+   const breedNext=document.getElementById("petBreedNext");
    if(breedNext) breedNext.hidden=true;
    petBreedEntry.hidden=false;
    petBreedInput.placeholder="start typing…";
