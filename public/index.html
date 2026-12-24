@@ -172,7 +172,7 @@ details[open]>summary .chevron::before{content:"−"}
                 <option value="phone">phone</option>
                 <option value="email">email</option>
                 <option value="both">both</option>
-                <option value="other">other</option>
+                <option value="in-person">in-person</option>
               </select>
               <p class="helper" id="paperCheckInMessage" role="status" hidden>Paper check-in requested. Please fill out the check-in form in person.</p>
               <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
@@ -349,7 +349,7 @@ function updatePatientIdField() {
   const channels = selectedContactChannels();
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
-  paperCheckInMessage.hidden = patientIdType.value !== "other";
+  paperCheckInMessage.hidden = patientIdType.value !== "in-person";
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
   patientPhone.value = "";
