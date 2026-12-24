@@ -1751,16 +1751,10 @@ if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||pet
  updatePetColorField();
   updateSectionConfirmations();
 }
-function openDogSizeOptions(){
- const sizeMenu=document.getElementById("petDogSizeMenu");
- if(!sizeMenu || sizeMenu.hidden) return;
- sizeMenu.size=5;
- sizeMenu.focus();
-}
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") {
    finishPetBreedSelection("unknown");
-   openDogSizeOptions();
+
  }
  else if(petBreedChoice.value==="select"){
    petBreedEntry.hidden=false;
@@ -1799,8 +1793,7 @@ petTypeSelect.addEventListener("change",()=>{
   petTypeOther.hidden=selected!=="other";
  petTypeOther.value="";
  petBreedSuggestions.hidden=true;
- if(selected==="other") petTypeOther.focus();
- else if(selected==="dog"||selected==="cat") petBreedChoice.focus();
+
  updateSectionConfirmations();
 });
 // Keep the selected breed as the closed Type-field label, but show the
