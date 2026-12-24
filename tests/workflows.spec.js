@@ -19,7 +19,7 @@ async function signIn(page) {
 async function openPetInformation(page) {
   await signIn(page);
   await expect(page.locator("#workspace")).toBeVisible();
-  await page.locator("#admitpet > summary").click();
+  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
   await page.locator("#petInformationSection > summary").click();
 }
 
@@ -127,7 +127,7 @@ test("gender selection reveals the matching fixed-status choices", async ({ page
 
 test("Next moves focus without opening the next native menu", async ({ page }) => {
   await signIn(page);
-  await page.locator("#admitpet > summary").click();
+  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
   await page.locator("#familyContactSection > summary").click();
   const first=page.locator("#familyContactName");
   const last=page.locator("#familyContactLastName");
@@ -143,7 +143,7 @@ test("Next moves focus without opening the next native menu", async ({ page }) =
 
 test("does not persist CPR decisions in browser storage", async ({ page }) => {
   await signIn(page);
-  await page.locator("#admitpet > summary").click();
+  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
   await page.locator("#cprStatusSection > summary").click();
   await page.locator("#cprStatusSelect").selectOption("yes");
   await expect(page.locator("#cprConsentMessage")).toBeVisible();
