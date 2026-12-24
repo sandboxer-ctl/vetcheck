@@ -520,7 +520,7 @@ cprStatusSelect.addEventListener("change",() => {
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
-    cprUnsureMessage.querySelector("span").textContent = "you can change your response at anytime. your pet is currently DNR, this means we will not administer CPR.";
+    cprUnsureMessage.querySelector("span").textContent = "you have chosen DNR, or do not resuscitate. this means we will not immediately begin CPR on your pet.";
     cprUnsureMessage.hidden = false;
   }
 });
