@@ -93,6 +93,7 @@ function openCheckInReview() {
     ["Contact method",reviewValue(contactType)],
     ["Contact information",reviewValue(contactValue)]
   ];
+  document.getElementById("checkInSubmissionStatus").textContent = "";
   checkInReviewRows.replaceChildren();
   rows.forEach(([label,value]) => {
     const row=document.createElement("div");
@@ -148,7 +149,7 @@ contactDetailsSummary.addEventListener("click",()=>{
   confirmContactDetails.hidden = false;
 });
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
-checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
+checkInReviewConfirm.addEventListener("click",submitClientCheckIn);
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
 const familyContactPhone = document.getElementById("familyContactPhone");
@@ -157,16 +158,12 @@ const paperCheckInMessage = document.getElementById("paperCheckInMessage");
 const cprStatusMessage = document.getElementById("cprStatusMessage");
 const cprStatusSection = document.getElementById("cprStatusSection");
 const cprStatusSelect = document.getElementById("cprStatusSelect");
-const adminClinicLocation = document.getElementById("adminClinicLocation");
-const adminAreaCode = document.getElementById("adminAreaCode");
-const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
 const communicationConsentRecords = [];
 const consentModal = document.getElementById("communicationConsentModal");
 const consentQuestion = document.getElementById("communicationConsentQuestion");
 const consentYes = document.getElementById("communicationConsentYes");
 const consentNo = document.getElementById("communicationConsentNo");
 let activeConsentDetails = null;
-function validClinicAreaCode(value) { return /^[0-9]{3}$/.test(value); }
 function selectedContactChannels() {
   const type = patientIdType.value;
   return {phone:type === "phone",email:type === "email"};
@@ -343,29 +340,6 @@ consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
 consentNo.addEventListener("click",()=>saveCommunicationConsent(false,true));
 consentModal.addEventListener("click",event=>{if(event.target===consentModal)saveCommunicationConsent(false);});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!consentModal.hidden)saveCommunicationConsent(false);});
-try {
-  const savedAdminSettings = JSON.parse(window.localStorage.getItem(adminSettingsKey) || "{}");
-  if (savedAdminSettings && typeof savedAdminSettings === "object") {
-    adminClinicLocation.value = typeof savedAdminSettings.clinicLocation === "string" ? savedAdminSettings.clinicLocation : "";
-    adminAreaCode.value = typeof savedAdminSettings.areaCode === "string" && validClinicAreaCode(savedAdminSettings.areaCode) ? savedAdminSettings.areaCode : "";
-  }
-} catch (_) {}
-function saveAdminSettings() {
-  const settings = {
-    clinicLocation: adminClinicLocation.value.trim(),
-    areaCode: validClinicAreaCode(adminAreaCode.value.trim()) ? adminAreaCode.value.trim() : ""
-  };
-  try { window.localStorage.setItem(adminSettingsKey,JSON.stringify(settings)); } catch (_) {}
-}
-adminClinicLocation.addEventListener("change",saveAdminSettings);
-adminClinicLocation.addEventListener("blur",saveAdminSettings);
-adminAreaCode.addEventListener("input",() => {
-  adminAreaCode.value = adminAreaCode.value.replace(/[^0-9]/g,"").slice(0,3);
-  saveAdminSettings();
-});
-adminAreaCode.addEventListener("change",saveAdminSettings);
-updatePatientIdField();
-
 const patientLocation = document.getElementById("patientLocation");
 const locationSuggestions = document.getElementById("locationSuggestions");
 const locationStorageKey = "fetchvet.patientLocations.v1";
@@ -861,8 +835,6 @@ addPatientEntryConfirmation("patientPhone", "phone");
 addPatientEntryConfirmation("patientEmail", "email", true);
 addPatientEntryConfirmation("patientLocation", "location");
 addPatientEntryConfirmation("initialExaminer", "initial examiner");
-addPatientEntryConfirmation("adminClinicLocation", "clinic location");
-addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
 petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 
@@ -1422,4 +1394,169 @@ patientInfoCompleteEdit.addEventListener("click",()=>{
   if(patientSection) patientSection.open=true;
   if(familySection) familySection.open=true;
 });
+
+let clientIntakeSubmitted = false;
+async function submitClientCheckIn() {
+  const status = document.getElementById("checkInSubmissionStatus");
+  if (clientIntakeSubmitted) return;
+  if (!patientInformationConfirmed || !familyContactConfirmed || !cprChoiceConfirmed) {
+    status.textContent = "Please complete pet information, family contact, and CPR status before submitting.";
+    return;
+  }
+  const contactMethod = patientIdType.value;
+  const contactValue = contactMethod === "phone" ? patientPhone.value.trim() : contactMethod === "email" ? patientEmail.value.trim() : "";
+  const ageType = document.getElementById("petAgeType").value;
+  const ageText = ageType === "dob"
+    ? document.getElementById("petApproxAge").value.trim()
+    : ageType === "estimate"
+      ? document.getElementById("petEstimatedAge").value.trim()
+      : "unsure";
+  const petType = document.getElementById("petTypeSelect").value === "other"
+    ? document.getElementById("petTypeOther").value.trim()
+    : document.getElementById("petTypeSelect").value;
+  const latestCprRecord = cprConsentRecords[cprConsentRecords.length - 1];
+  const latestCommunicationConsent = communicationConsentRecords[communicationConsentRecords.length - 1] || null;
+  const payload = {
+    petName: document.getElementById("cprPatientPetName").value.trim(),
+    petType,
+    breed: document.getElementById("petBreed").value.trim(),
+    ageText,
+    familyFirstName: document.getElementById("familyContactName").value.trim(),
+    familyLastName: document.getElementById("familyContactLastName").value.trim(),
+    familyPhone: document.getElementById("familyContactPhone").value.trim(),
+    familyEmail: document.getElementById("familyContactEmail").value.trim(),
+    mailingAddress: document.getElementById("familyContactAddress").value.trim(),
+    contactMethod,
+    contactValue,
+    cprStatus: cprStatusSelect.value,
+    cprRecord: latestCprRecord,
+    communicationConsent: latestCommunicationConsent,
+    website: document.getElementById("intakeWebsite").value
+  };
+  checkInReviewConfirm.disabled = true;
+  checkInReviewConfirm.textContent = "submitting…";
+  status.textContent = "sending your check-in securely…";
+  try {
+    const response = await fetch("/api/checkins", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "same-origin"
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Check-in could not be submitted.");
+    clientIntakeSubmitted = true;
+    status.textContent = "check-in submitted. your care team has received it.";
+    checkInReviewConfirm.textContent = "submitted";
+    checkInReview.hidden = true;
+  } catch (error) {
+    status.textContent = error.message || "Check-in could not be submitted. Please ask the front desk for help.";
+    checkInReviewConfirm.disabled = false;
+    checkInReviewConfirm.textContent = "Yes, confirm";
+  }
+}
+
+const whiteboardModule = document.getElementById("whiteboard");
+const whiteboardStatus = document.getElementById("whiteboardStatus");
+const whiteboardList = document.getElementById("whiteboardList");
+const whiteboardDetail = document.getElementById("whiteboardDetail");
+const whiteboardDetailTitle = document.getElementById("whiteboardDetailTitle");
+const whiteboardDetailRows = document.getElementById("whiteboardDetailRows");
+let whiteboardRefreshTimer = null;
+function formatWhiteboardTime(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "time unavailable" : date.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+async function loadWhiteboard() {
+  if (!whiteboardModule.open) return;
+  whiteboardStatus.textContent = "loading check-ins…";
+  try {
+    const response = await fetch("/api/checkins?limit=75", {credentials:"same-origin",cache:"no-store"});
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 403) throw new Error("staff sign-in is required to view the whiteboard.");
+      if (response.status === 503) throw new Error("whiteboard setup is incomplete. staff access and the database must be connected.");
+      throw new Error(result.error || "whiteboard could not be loaded.");
+    }
+    whiteboardList.replaceChildren();
+    const records = Array.isArray(result.checkins) ? result.checkins : [];
+    if (!records.length) {
+      whiteboardStatus.textContent = "no checked-in patients yet.";
+      return;
+    }
+    records.forEach(record => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "whiteboard-patient";
+      button.setAttribute("role", "listitem");
+      const name = document.createElement("strong");
+      name.textContent = record.pet_name || "unnamed pet";
+      const meta = document.createElement("span");
+      meta.textContent = [record.pet_type, formatWhiteboardTime(record.submitted_at), record.status].filter(Boolean).join(" · ");
+      button.append(name, meta);
+      button.addEventListener("click", () => loadWhiteboardDetail(record.id));
+      whiteboardList.append(button);
+    });
+    whiteboardStatus.textContent = records.length + (records.length === 1 ? " patient checked in." : " patients checked in.");
+  } catch (error) {
+    whiteboardList.replaceChildren();
+    whiteboardStatus.textContent = error.message || "whiteboard could not be loaded.";
+  }
+}
+async function loadWhiteboardDetail(id) {
+  whiteboardStatus.textContent = "loading patient details…";
+  try {
+    const response = await fetch("/api/checkins/" + encodeURIComponent(id), {credentials:"same-origin",cache:"no-store"});
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "patient details could not be loaded.");
+    const record = result.checkin;
+    whiteboardDetailTitle.textContent = record.pet_name + " · " + record.pet_type;
+    whiteboardDetailRows.replaceChildren();
+    const rows = [
+      ["Submitted",formatWhiteboardTime(record.submitted_at)],
+      ["Breed",record.breed],
+      ["Age",record.age_text],
+      ["Family",record.family_first_name + " " + record.family_last_name],
+      ["Family phone",record.family_phone],
+      ["Family email",record.family_email],
+      ["Mailing address",record.mailing_address],
+      ["Check-in method",record.contact_method],
+      ["Contact",record.contact_value],
+      ["CPR status",record.cpr_status],
+      ["CPR decision record",record.cpr_record?.decision],
+      ["Communication consent",record.communication_consent?.decision || "not recorded"]
+    ];
+    rows.forEach(([label,value]) => {
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const detail = document.createElement("dd");
+      detail.textContent = value == null || value === "" ? "not provided" : String(value);
+      whiteboardDetailRows.append(term,detail);
+    });
+    whiteboardDetail.hidden = false;
+    whiteboardList.hidden = true;
+    whiteboardStatus.textContent = "patient details";
+  } catch (error) {
+    whiteboardStatus.textContent = error.message || "patient details could not be loaded.";
+  }
+}
+document.getElementById("whiteboardDetailBack").addEventListener("click", () => {
+  whiteboardDetail.hidden = true;
+  whiteboardList.hidden = false;
+  loadWhiteboard();
+});
+document.getElementById("whiteboardRefresh").addEventListener("click", loadWhiteboard);
+whiteboardModule.addEventListener("toggle", () => {
+  if (whiteboardModule.open) {
+    loadWhiteboard();
+    if (whiteboardRefreshTimer) window.clearInterval(whiteboardRefreshTimer);
+    whiteboardRefreshTimer = window.setInterval(loadWhiteboard, 15000);
+  } else if (whiteboardRefreshTimer) {
+    window.clearInterval(whiteboardRefreshTimer);
+    whiteboardRefreshTimer = null;
+    whiteboardDetail.hidden = true;
+    whiteboardList.hidden = false;
+  }
+});
+
 updateSectionConfirmations();
