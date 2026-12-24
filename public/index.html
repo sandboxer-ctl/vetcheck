@@ -1102,6 +1102,7 @@ confirmPetTypeOther.addEventListener("click",()=>{
  updatePetColorField();
  updateSectionConfirmations();
  petColorOptions.scrollIntoView({block:"nearest",behavior:"smooth"});
+ expandSelectionMenu(petColorOptions);
 });
 
 
@@ -1913,11 +1914,12 @@ petBreedInput.addEventListener("keydown",event=>{
    event.preventDefault();
    petBreedSuggestions.hidden=true;
    finishPetBreedSelection(petBreedInput.value.trim());
+ } else if(event.key==="Escape") {
+   petBreedSuggestions.hidden=true;
+ } else if(event.key==="ArrowDown"&&!petBreedSuggestions.hidden) {
+   event.preventDefault();
+   petBreedSuggestions.querySelector("button")?.focus();
  }
-});
-petBreedInput.addEventListener("keydown",event=>{
- if(event.key==="Escape") petBreedSuggestions.hidden=true;
- if(event.key==="ArrowDown"&&!petBreedSuggestions.hidden){event.preventDefault();petBreedSuggestions.querySelector("button")?.focus();}
 });
 petBreedSuggestions.addEventListener("keydown",event=>{
  if(event.key==="Escape"){petBreedSuggestions.hidden=true;petBreedInput.focus();}
