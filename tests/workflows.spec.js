@@ -226,6 +226,11 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
     orders.push(order);
     await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({order})});
   });
+  await page.route("**/api/clinical/orders/323e4567-e89b-42d3-a456-426614174000", async route => {
+    const body=route.request().postDataJSON();
+    orders[0].status=body.status;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({order:orders[0]})});
+  });
   await page.route("**/api/clinical/cases/223e4567-e89b-42d3-a456-426614174000/observations", async route => {
     const body=route.request().postDataJSON();
     const observation={id:"423e4567-e89b-42d3-a456-426614174000",...body,recorded_at:"2026-12-24T12:02:00.000Z"};
@@ -244,6 +249,8 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await page.locator("#treatmentCategory").selectOption("procedure");
   await page.locator("#treatmentOrderForm button[type=submit]").click();
   await expect(page.locator("#treatmentOrderList")).toContainText("IV catheter placement");
+  await page.locator("#treatmentOrderList select").selectOption("completed");
+  await expect(page.locator("#treatmentOrderList select")).toHaveValue("completed");
   await page.locator("#clinicalObservationLabel").fill("heart rate");
   await page.locator("#clinicalObservationValue").fill("120");
   await page.locator("#clinicalObservationUnit").fill("bpm");
