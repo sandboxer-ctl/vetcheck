@@ -1,0 +1,2 @@
+ALTER TABLE checkins ADD COLUMN pet_gender TEXT NOT NULL DEFAULT '';
+ALTER TABLE checkins ADD COLUMN pet_fixed_status TEXT NOT NULL DEFAULT '';
