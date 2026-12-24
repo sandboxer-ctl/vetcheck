@@ -1797,6 +1797,11 @@ async function loadClinicalChart(checkinId) {
     document.getElementById("clinicalPatientStatus").value=c.patient_status;
     document.getElementById("clinicalLocation").value=c.location||"";
     document.getElementById("clinicalPresentingConcern").value=c.presenting_concern||"";
+    document.getElementById("clinicalWeightValue").value=c.weight_value||"";
+    document.getElementById("clinicalWeightUnit").value=c.weight_unit||"kg";
+    document.getElementById("clinicalAllergies").value=c.allergies||"";
+    document.getElementById("clinicalCurrentMedications").value=c.current_medications||"";
+    document.getElementById("clinicalMedicalHistory").value=c.medical_history||"";
     document.getElementById("clinicalAssessment").value=c.assessment||"";
     document.getElementById("clinicalPlan").value=c.plan||"";
     document.getElementById("clinicalAssignedDvm").value=c.assigned_dvm||"";
@@ -1816,6 +1821,11 @@ document.getElementById("clinicalCaseForm").addEventListener("submit",async even
       patientStatus:document.getElementById("clinicalPatientStatus").value,
       location:document.getElementById("clinicalLocation").value,
       presentingConcern:document.getElementById("clinicalPresentingConcern").value,
+      weightValue:document.getElementById("clinicalWeightValue").value,
+      weightUnit:document.getElementById("clinicalWeightUnit").value,
+      allergies:document.getElementById("clinicalAllergies").value,
+      currentMedications:document.getElementById("clinicalCurrentMedications").value,
+      medicalHistory:document.getElementById("clinicalMedicalHistory").value,
       assessment:document.getElementById("clinicalAssessment").value,
       plan:document.getElementById("clinicalPlan").value,
       assignedDvm:document.getElementById("clinicalAssignedDvm").value,
