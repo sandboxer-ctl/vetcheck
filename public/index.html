@@ -195,12 +195,11 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                <option value="">yes or no</option>
-                <option value="yes">yes</option>
-                <option value="no">no</option>
+                <option value="">select an option</option>
+                <option value="yes">yes, i want CPR</option>
+                <option value="no">no, i do not want CPR</option>
                 <option value="unsure">unsure</option>
               </select>
-              <p id="cprStatusResponse" aria-live="polite" hidden></p>
             </div>
           </details>
 
@@ -504,15 +503,7 @@ function openCprConsentMessage() {
   cprConsentMessage.hidden = false;
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
-const cprStatusResponse = document.getElementById("cprStatusResponse");
-function updateCprStatusResponse() {
-  const labels = {yes:"CPR",no:"DNR",unsure:"unsure"};
-  const label = labels[cprStatusSelect.value] || "";
-  cprStatusResponse.textContent = label;
-  cprStatusResponse.hidden = !label;
-}
 cprStatusSelect.addEventListener("change",() => {
-  updateCprStatusResponse();
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
