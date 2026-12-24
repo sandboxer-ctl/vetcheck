@@ -627,7 +627,7 @@ function updatePatientIdField() {
   patientIdType.hidden = false;
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
-  confirmContactDetails.hidden = !patientIdType.value;
+  confirmContactDetails.hidden = patientIdType.value !== "in-person";
   paperCheckInMessage.hidden = patientIdType.value !== "in-person" || paperCheckInDismissed;
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
@@ -953,6 +953,8 @@ const petEstimatedAge = document.getElementById("petEstimatedAge");
 const confirmPetEstimate = document.getElementById("confirmPetEstimate");
 const petConfirmedEstimate = document.getElementById("petConfirmedEstimate");
 function showPetAgeEntry() {
+  confirmPetDob.hidden = true;
+  confirmPetEstimate.hidden = true;
   petAgeSummary.hidden = true;
   petAgeType.hidden = false;
   petDobEntry.hidden = petAgeType.value !== "dob";
@@ -1021,7 +1023,6 @@ function calculatePetAgeFromDob(value) {
 petApproxAge.addEventListener("input",()=>{
   petApproxAge.value=formatPetBirthDate(petApproxAge.value);
   petCalculatedAge.textContent="";
-  confirmPetDob.hidden=false;
 });
 confirmPetDob.addEventListener("click",()=>{
   const age=calculatePetAgeFromDob(petApproxAge.value.trim());
@@ -1058,7 +1059,6 @@ function normalizeEstimatedPetAge(value) {
 }
 petEstimatedAge.addEventListener("input",()=>{
   petConfirmedEstimate.textContent="";
-  confirmPetEstimate.hidden=false;
 });
 confirmPetEstimate.addEventListener("click",()=>{
   const age=normalizeEstimatedPetAge(petEstimatedAge.value);
