@@ -195,9 +195,10 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                <option value="">yes or no</option>
+                <option value="info">what is CPR</option>
+                <option value="">what is CPR</option>
                 <option value="yes">yes, I want CPR</option>
-                <option value="no">no, make my pet DNR</option>
+                <option value="no">no, I do not want CPR</option>
                 <option value="unsure">unsure</option>
               </select>
             </div>
@@ -486,15 +487,20 @@ const cprConsentStatement = document.getElementById("cprConsentStatement");
 const cprConsentCopyNote = document.getElementById("cprConsentCopyNote");
 const cprConsentStorageKey = "fetchvet.cprConsent.v1";
 function openCprStatusMessage() {
-  cprStatusSelect.disabled = true;
   cprStatusMessage.hidden = false;
 }
-cprStatusSection.addEventListener("toggle",() => {
-  if(cprStatusSection.open) openCprStatusMessage();
+cprStatusSelect.addEventListener("pointerdown",event => {
+  if(cprStatusSelect.value === "info") {
+    event.preventDefault();
+    openCprStatusMessage();
+  }
+});
+cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "info") openCprStatusMessage();
 });
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
-  cprStatusSelect.disabled = false;
+  if(cprStatusSelect.value === "info") cprStatusSelect.value = "";
 });
 const cprConsentUnsure = document.getElementById("cprConsentUnsure");
 function openCprConsentMessage() {
@@ -504,6 +510,7 @@ function openCprConsentMessage() {
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
 cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, I do not want CPR";
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
@@ -517,6 +524,7 @@ cprStatusSelect.addEventListener("change",() => {
 });
 document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
   cprUnsureMessage.hidden = true;
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet a DNR";
 });
 cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
