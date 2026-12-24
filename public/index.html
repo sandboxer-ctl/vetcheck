@@ -204,12 +204,10 @@ details[open]>summary .chevron::before{content:"−"}
         <div class="module-body">
           <details class="section">
             <summary><span class="section-name">location</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body">
-              <div class="input-stack">
-                <div class="location-autocomplete">
-                  <input class="text-input" id="patientLocation" name="location" type="text" placeholder="search location" aria-label="Search location" autocomplete="off" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions">
-                  <div class="location-suggestions" id="locationSuggestions" role="listbox" aria-label="Common locations" hidden></div>
-                </div>
+            <div class="section-body input-stack">
+              <div class="location-autocomplete">
+                <input class="text-input" id="patientLocation" name="location" type="text" placeholder="search location" aria-label="Search location" autocomplete="off" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions">
+                <div class="location-suggestions" id="locationSuggestions" role="listbox" aria-label="Common locations" hidden></div>
               </div>
             </div>
           </details>
