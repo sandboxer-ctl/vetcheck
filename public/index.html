@@ -1823,9 +1823,7 @@ function finishPetBreedSelection(value) {
  const unknownCat=petTypeSelect.value==="cat" && (selectedBreed==="unknown"||selectedBreed==="other");
  petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
   resetPetColors();
-if(value && !["unknown","other"].includes(value.toLowerCase()) && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")){
-   petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
- }
+petBreedTrigger.textContent=value;petBreedTrigger.hidden=false;petBreedTrigger.setAttribute("aria-expanded","false");
  // "unknown" is a completed breed choice: keep the breed text box closed
  // and expose the species-specific follow-up selector below it.
  petBreedEntry.hidden=true;
@@ -1859,6 +1857,7 @@ document.querySelectorAll("#petBreedChoiceMenu [data-breed-choice]").forEach(but
   const choice=button.dataset.breedChoice;
   petBreedChoice.value=choice;
   petBreedChoiceMenu.hidden=true;
+  petBreedTrigger.setAttribute("aria-expanded","false");
   if(choice==="unknown"||choice==="other"){
    if(petTypeSelect.value==="dog"||petTypeSelect.value==="cat"){
     finishPetBreedSelection(choice);
