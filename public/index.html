@@ -1547,9 +1547,17 @@ bindPetGenderMenu(petGenderStatus,petGenderStatusDropdown,petGenderStatusMenu,pe
 document.addEventListener("click",event=>{
   if(!event.target.closest("#petGenderEntry")) closePetGenderMenus();
 });
-petGenderType.addEventListener("change", () => {
-  populatePetGenderStatus();
-  petGenderStatusMenu.replaceChildren(...["yes","no","unknown"].map(value=>{
+function renderPetGenderFollowup() {
+  const gender = petGenderType.value;
+  const question = gender === "female" ? "is your pet spayed?" : gender === "male" ? "is your pet neutered?" : "";
+  petGenderStatusQuestion.textContent = question;
+  petGenderStatusQuestion.hidden = !question;
+  petGenderStatusQuestion.style.display = question ? "block" : "none";
+  petGenderStatus.setAttribute("aria-label", question || "Reproductive status");
+  petGenderStatus.replaceChildren(new Option("choose one", ""));
+  const choices = gender ? ["yes","no","unknown"] : [];
+  choices.forEach(value => petGenderStatus.add(new Option(value,value)));
+  petGenderStatusMenu.replaceChildren(...choices.map(value=>{
     const option=document.createElement("button");
     option.type="button";
     option.className="pet-gender-menu-option";
@@ -1559,11 +1567,19 @@ petGenderType.addEventListener("change", () => {
     option.tabIndex=-1;
     return option;
   }));
+  petGenderStatus.value = "";
   syncPetGenderMenu(petGenderStatus,petGenderStatusTrigger,petGenderStatusMenu,"choose one");
-  petGenderStatusDropdown.hidden=!petGenderType.value;
-  petGenderStatusDropdown.open=false;
+  petGenderStatusDropdown.hidden = !gender;
+  petGenderStatusDropdown.style.display = gender ? "block" : "none";
+  petGenderStatusDropdown.open = false;
+  confirmPetGender.hidden = true;
   syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
-  if (petGenderType.value) petGenderStatusTrigger.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+petGenderType.addEventListener("change", () => {
+  renderPetGenderFollowup();
+  if (petGenderType.value) {
+    requestAnimationFrame(() => petGenderStatusDropdown.scrollIntoView({block:"nearest",behavior:"smooth"}));
+  }
 });
 petGenderStatus.addEventListener("change", () => {
   confirmPetGender.hidden = !petGenderStatus.value;
