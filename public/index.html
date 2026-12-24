@@ -1411,9 +1411,6 @@ function expandSelectionMenu(menu) {
   menu.style.minHeight = "0";
   menu.focus({preventScroll:true});
 }
-function autoExpandSelectionMenu(menu) {
-  expandSelectionMenu(menu);
-}
 function autoOpenNextTypeMenu(menu) {
   window.setTimeout(() => {
     let nextMenu = null;
@@ -2013,7 +2010,12 @@ function maybeShowPatientInfoCompletion() {
 
 function petInformationComplete() {
   const f=petInformationFields;
-  const typeComplete=f.type.value && (f.type.value==="other" ? f.otherType.value.trim() : !!f.breed.value.trim() && (f.type.value!=="dog" || f.breed.value.trim().toLowerCase()!=="unknown" || !!f.dogSize.value));
+  const breed=f.breed.value.trim().toLowerCase();
+  const typeComplete=f.type.value==="other"
+    ? !!f.otherType.value.trim() && f.otherType.hidden
+    : !!breed && f.breed.dataset.breedChosen==="true"
+      && (f.type.value!=="dog" || breed!=="unknown" || !!f.dogSize.value)
+      && (f.type.value!=="cat" || breed!=="unknown");
   const ageComplete=f.ageType.value==="unsure" || (f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false);
@@ -2025,33 +2027,23 @@ function familyContactComplete() {
   return requiredComplete && emailValid;
 }
 function updateSectionConfirmations() {
-  confirmPetInformation.hidden=!petInformationComplete();
-  confirmFamilyContact.hidden=!familyContactComplete();
+  confirmPetInformation.hidden=patientInformationConfirmed || !petInformationComplete();
+  confirmFamilyContact.hidden=familyContactConfirmed || !familyContactComplete();
 }
 document.querySelectorAll("#petInformationSection input,#petInformationSection select,#familyContactSection input").forEach(field=>{
-  field.addEventListener("input",()=>{
-    updateSectionConfirmations();
+  const invalidateConfirmation=()=>{
     if(field.closest("#petInformationSection")) patientInformationConfirmed=false;
     if(field.closest("#familyContactSection")) familyContactConfirmed=false;
-  });
-  field.addEventListener("change",()=>{
     updateSectionConfirmations();
-    if(field.closest("#petInformationSection")) patientInformationConfirmed=false;
-    if(field.closest("#familyContactSection")) familyContactConfirmed=false;
-  });
+  };
+  field.addEventListener("input",invalidateConfirmation);
+  field.addEventListener("change",invalidateConfirmation);
 });
 confirmPetInformation.addEventListener("click",()=>{
   if(!petInformationComplete()){updateSectionConfirmations();return;}
-  // Complete the existing summary transitions without exposing their individual buttons.
-  const nameConfirm=petInformationFields.name.nextElementSibling;
-  if(nameConfirm?.matches("button.pet-age-confirm")) nameConfirm.click();
-  if(petInformationFields.type.value==="other") {
-    const otherConfirm=petInformationFields.otherType.nextElementSibling;
-    if(otherConfirm?.matches("button.pet-age-confirm")) otherConfirm.click();
-  }
-  confirmPetGender.click();
-  if(petInformationFields.ageType.value==="dob") document.getElementById("confirmPetDob").click();
-  else document.getElementById("confirmPetEstimate").click();
+  if(petGenderSummary.hidden) confirmPetGender.click();
+  if(petInformationFields.ageType.value==="dob" && petAgeSummary.hidden) document.getElementById("confirmPetDob").click();
+  else if(petInformationFields.ageType.value==="estimate" && petAgeSummary.hidden) document.getElementById("confirmPetEstimate").click();
   confirmPetInformation.hidden=true;
   patientInformationConfirmed=true;
   maybeShowPatientInfoCompletion();
@@ -2089,8 +2081,8 @@ patientInfoCompleteEdit.addEventListener("click",()=>{
    familyContactPronouns.style.color="";
    familyContactPronounsOther.readOnly=false;
    familyContactPronounsOther.style.color="";
-  confirmPetInformation.hidden=!petInformationComplete();
-  confirmFamilyContact.hidden=!familyContactComplete();
+  confirmPetInformation.hidden=patientInformationConfirmed || !petInformationComplete();
+  confirmFamilyContact.hidden=familyContactConfirmed || !familyContactComplete();
   const patientSection=document.getElementById("petInformationSection");
   const familySection=document.getElementById("familyContactSection");
   if(patientSection) patientSection.open=true;
