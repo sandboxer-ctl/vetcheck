@@ -236,7 +236,7 @@ details[open]>summary .chevron::before{content:"−"}
   font-weight:400;
 }
 /* Cross-platform gender menus use the same custom interaction on touch, mouse, and keyboard. */
-.pet-gender-dropdown{width:100%;position:relative}.pet-gender-menu-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;text-align:left;cursor:pointer;list-style:none}.pet-gender-menu-trigger::-webkit-details-marker{display:none}.pet-gender-dropdown[open]>.pet-gender-menu-trigger{border-color:#7C9B84}.pet-gender-dropdown[hidden]{display:none!important}
+.pet-gender-dropdown{width:100%;position:relative}.pet-gender-menu-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;text-align:left;cursor:pointer}.pet-gender-dropdown[data-open="true"]>.pet-gender-menu-trigger{border-color:#7C9B84}.pet-gender-dropdown[hidden]{display:none!important}
 .pet-gender-menu-trigger::after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:1.5px solid #7D9182;border-bottom:1.5px solid #7D9182;transform:rotate(45deg) translateY(-2px)}
 .pet-gender-menu-trigger[data-selected="true"]{color:#43564A}
 .pet-gender-menu-trigger:focus-visible,.pet-gender-menu-option:focus-visible{outline:3px solid rgba(79,115,95,.18);outline-offset:2px}
@@ -369,21 +369,21 @@ details[open]>summary .chevron::before{content:"−"}
                   <option value="male">male</option>
                   <option value="female">female</option>
                 </select>
-                <details class="pet-gender-dropdown" id="petGenderTypeDropdown">
-                  <summary class="pet-gender-menu-trigger" id="petGenderTypeTrigger">gender</summary>
+                <div class="pet-gender-dropdown" id="petGenderTypeDropdown">
+                  <button type="button" class="pet-gender-menu-trigger" id="petGenderTypeTrigger" aria-haspopup="listbox" aria-expanded="false">gender</button>
                   <div class="pet-gender-menu" id="petGenderTypeMenu" role="listbox" aria-label="Gender">
                     <button type="button" role="option" class="pet-gender-menu-option" data-value="male">male</button>
                     <button type="button" role="option" class="pet-gender-menu-option" data-value="female">female</button>
                   </div>
-                </details>
+                </div>
                 <label class="pet-gender-question" id="petGenderStatusQuestion" hidden></label>
                 <select class="text-input" id="petGenderStatus" aria-label="Reproductive status" hidden tabindex="-1" aria-hidden="true">
                   <option value="" selected>choose one</option>
                 </select>
-                <details class="pet-gender-dropdown" id="petGenderStatusDropdown" hidden>
-                  <summary class="pet-gender-menu-trigger" id="petGenderStatusTrigger">choose one</summary>
+                <div class="pet-gender-dropdown" id="petGenderStatusDropdown" hidden>
+                  <button type="button" class="pet-gender-menu-trigger" id="petGenderStatusTrigger" aria-haspopup="listbox" aria-expanded="false">choose one</button>
                   <div class="pet-gender-menu" id="petGenderStatusMenu" role="listbox" aria-label="Reproductive status"></div>
-                </details>
+                </div>
                 <button type="button" id="confirmPetGender" class="pet-age-confirm" hidden>next</button>
                 <button type="button" id="petGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
               </div>
@@ -1512,9 +1512,14 @@ const petGenderTypeMenu=document.getElementById("petGenderTypeMenu");
 const petGenderStatusTrigger=document.getElementById("petGenderStatusTrigger");
 const petGenderStatusDropdown=document.getElementById("petGenderStatusDropdown");
 const petGenderStatusMenu=document.getElementById("petGenderStatusMenu");
+function setPetGenderMenuOpen(dropdown,menu,trigger,open){
+  dropdown.dataset.open=open?"true":"false";
+  menu.hidden=!open;
+  trigger.setAttribute("aria-expanded",open?"true":"false");
+}
 function closePetGenderMenus(){
-  petGenderTypeDropdown.open=false;
-  petGenderStatusDropdown.open=false;
+  setPetGenderMenuOpen(petGenderTypeDropdown,petGenderTypeMenu,petGenderTypeTrigger,false);
+  setPetGenderMenuOpen(petGenderStatusDropdown,petGenderStatusMenu,petGenderStatusTrigger,false);
 }
 function syncPetGenderMenu(select,trigger,menu,placeholder){
   const value=select.value;
@@ -1527,24 +1532,19 @@ function syncPetGenderMenu(select,trigger,menu,placeholder){
   });
 }
 function bindPetGenderMenu(select,dropdown,menu,trigger,placeholder){
-  menu.hidden = true;
+  setPetGenderMenuOpen(dropdown,menu,trigger,false);
+  trigger.addEventListener("click",()=>{
+    const opening=dropdown.dataset.open!=="true";
+    closePetGenderMenus();
+    if(opening) setPetGenderMenuOpen(dropdown,menu,trigger,true);
+  });
   menu.addEventListener("click",event=>{
     const choice=event.target.closest('[role="option"]');
     if(!choice) return;
     select.value=choice.dataset.value;
     select.dispatchEvent(new Event("change",{bubbles:true}));
     syncPetGenderMenu(select,trigger,menu,placeholder);
-    menu.hidden = true;
-    dropdown.open = false;
-  });
-  dropdown.addEventListener("toggle",()=>{
-    menu.hidden = !dropdown.open;
-    if(dropdown.open){
-      const other=dropdown===petGenderTypeDropdown?petGenderStatusDropdown:petGenderTypeDropdown;
-      other.open=false;
-      const otherMenu=dropdown===petGenderTypeDropdown?petGenderStatusMenu:petGenderTypeMenu;
-      otherMenu.hidden=true;
-    }
+    closePetGenderMenus();
   });
 }
 bindPetGenderMenu(petGenderType,petGenderTypeDropdown,petGenderTypeMenu,petGenderTypeTrigger,"gender");
@@ -1577,7 +1577,7 @@ function renderPetGenderFollowup() {
   petGenderStatusDropdown.hidden = !gender;
   petGenderStatusDropdown.style.display = gender ? "block" : "none";
   petGenderStatusMenu.hidden = true;
-  petGenderStatusDropdown.open = false;
+  setPetGenderMenuOpen(petGenderStatusDropdown,petGenderStatusMenu,petGenderStatusTrigger,false);
   confirmPetGender.hidden = true;
   syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
 }
