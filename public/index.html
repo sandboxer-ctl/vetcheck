@@ -245,6 +245,9 @@ details[open]>summary .chevron::before{content:"−"}
 /* One completion button per information section; hide per-field confirmations. */
 #petInformationSection .pet-age-confirm,
 #familyContactSection .pet-age-confirm{display:none!important}
+/* The custom pet-type flow uses its own visible Next control. */
+#petInformationSection #confirmPetTypeOther:not([hidden]){display:block!important}
+#petInformationSection #confirmPetTypeOther[hidden]{display:none!important}
 .section-final-confirm{display:block;width:100%;min-height:42px;margin-top:8px;padding:9px 14px;border:1px solid var(--forest);border-radius:9px;background:var(--forest);color:#fff;font-family:inherit;font-size:11pt;font-weight:600;text-transform:lowercase}
 .section-final-confirm[hidden]{display:none!important}
 
@@ -1332,8 +1335,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
   field.addEventListener("change", () => { if (!summary.hidden) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
-
-addPatientEntryConfirmation("petTypeOther", "pet type");
+// The dedicated Next button below petTypeOther confirms this field.
 
 // When "other" is selected, use the confirmation directly below its text-entry field.
 petTypeSelect.addEventListener("change", () => {
