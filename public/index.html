@@ -199,7 +199,7 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet name" aria-label="Pet Name">
               <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
-              <button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years or 8 years 6 months" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
+              <button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="e.g. 8 years, 6 months, 2 weeks, or 4 days" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
             </div>
           </details>
 
@@ -878,23 +878,29 @@ confirmPetDob.addEventListener("click",()=>{
 });
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
 function normalizeEstimatedPetAge(value) {
-  const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\s+/g," ");
-  let match=input.match(/^(\d+(?:\.\d+)?)\s*years?$/);
-  if(match) {
-    const totalMonths=Math.round(Number(match[1])*12);
+  const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\\s+/g," ");
+  const decimalYears=input.match(/^(\\d+(?:\\.\\d+)?)\\s*years?$/);
+  if(decimalYears) {
+    const totalMonths=Math.round(Number(decimalYears[1])*12);
     if(!Number.isFinite(totalMonths)||totalMonths<=0) return null;
     const years=Math.floor(totalMonths/12),months=totalMonths%12;
     return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
   }
-  match=input.match(/^(\d+)\s*years?\s+(\d+)\s*months?$/);
-  if(match) {
-    const years=Number(match[1]),months=Number(match[2]);
-    if(years<0||months<0||(years===0&&months===0)||months>=12) return null;
-    return years ? years+" "+(years===1?"year":"years")+(months?", "+months+" "+(months===1?"month":"months"):"") : months+" months";
+  const matches=[...input.matchAll(/(\\d+)\\s*(years?|months?|weeks?|days?)/g)];
+  if(!matches.length||matches.map(m=>m[0]).join(" ").replace(/\\s+/g," ").trim()!==input) return null;
+  const order={year:0,years:0,month:1,months:1,week:2,weeks:2,day:3,days:3};
+  const values=[];
+  let previous=-1,total=0;
+  for(const match of matches) {
+    const amount=Number(match[1]),unit=match[2],rank=order[unit];
+    if(!Number.isSafeInteger(amount)||amount<=0||rank<=previous) return null;
+    previous=rank;
+    const singular=unit.replace(/s$/,"");
+    values.push(amount+" "+singular+(amount===1?"":"s"));
+    total+=amount;
   }
-  match=input.match(/^(\d+)\s*months?$/);
-  if(match&&Number(match[1])>0) return Number(match[1])+" "+(Number(match[1])===1?"month":"months");
-  return null;
+  if(total<=0) return null;
+  return values.join(", ");
 }
 petEstimatedAge.addEventListener("input",()=>{
   petConfirmedEstimate.textContent="";
@@ -903,7 +909,7 @@ petEstimatedAge.addEventListener("input",()=>{
 confirmPetEstimate.addEventListener("click",()=>{
   const age=normalizeEstimatedPetAge(petEstimatedAge.value);
   if(age){petConfirmedEstimate.textContent=age;confirmPetEstimate.hidden=true;finishPetAgeSelection("estimate · "+age);}
-  else{petConfirmedEstimate.textContent="";confirmPetEstimate.hidden=false;petEstimatedAge.setCustomValidity("Please enter an age such as 8.5 years or 8 years 6 months.");petEstimatedAge.reportValidity();petEstimatedAge.setCustomValidity("");}
+  else{petConfirmedEstimate.textContent="";confirmPetEstimate.hidden=false;petEstimatedAge.setCustomValidity("Please enter an age in years, months, weeks, or days.");petEstimatedAge.reportValidity();petEstimatedAge.setCustomValidity("");}
 });
 petEstimatedAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetEstimate.click();}});
 
