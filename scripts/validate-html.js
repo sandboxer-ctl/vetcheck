@@ -116,7 +116,7 @@ assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu chang
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
-assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && html.includes('aria-checked',), "Type choice state must remain accessible.");
+assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && html.includes('aria-checked') && html.includes('petTypeChoiceGroup.addEventListener("keydown"'), "Type choice state and keyboard navigation must remain accessible.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must reveal and focus its custom-type entry directly.");
