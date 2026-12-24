@@ -64,9 +64,15 @@ assert(html.includes('data-breed-choice="select"'), "Select breed choice is miss
 assert(html.includes('data-breed-choice="other"'), "Other breed choice is missing.");
 assert(html.includes('data-breed-choice="unknown"'), "Unknown breed choice is missing.");
 assert(html.includes('const petBreedChoiceMenu=document.getElementById("petBreedChoiceMenu")'), "Custom Breed menu reference is missing.");
-assert(html.includes('id="petTypeTrigger"') && html.includes('id="petTypeMenu"'), "Custom Type trigger/menu missing.");
+assert(html.includes('id="petTypeChoiceGroup"') && html.includes('role="radiogroup"'), "Direct pet-type choice group is missing.");
+assert((html.match(/class="pet-type-choice"/g) || []).length === 3, "Pet type must offer exactly three direct choices.");
+assert(html.includes('data-pet-type="dog"') && html.includes('data-pet-type="cat"') && html.includes('data-pet-type="other"'), "Dog, Cat, and Other direct choices are required.");
+assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")'), "Pet type choices must be wired to the shared state.");
+assert(!html.includes("petTypeTrigger") && !html.includes("petTypeMenu"), "The old Type dropdown/menu must be fully removed.");
 assert(html.includes('id="petBreedTrigger"'), "Closed Breed trigger missing.");
-assert(html.includes('petTypeTrigger.addEventListener("click"') && html.includes('petBreedTrigger.addEventListener("click"'), "Type/Breed must open from button taps.");
+assert(html.includes('petBreedTrigger.addEventListener("click"'), "Breed must open from a button tap.");
+assert(html.includes('.pet-type-choice[aria-checked="true"]'), "Selected pet type needs a clear visual state.");
+assert(html.includes('min-height:52px'), "Pet type touch targets must be comfortably sized.");
 assert(!html.includes("Reveal the visible, touch-friendly Breed choices independently"), "Obsolete duplicate fallback script remains.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
@@ -110,6 +116,7 @@ assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu chang
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
+assert(html.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && html.includes('aria-checked',), "Type choice state must remain accessible.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
 assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must reveal and focus its custom-type entry directly.");
