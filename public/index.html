@@ -740,9 +740,10 @@ cprStatusSelect.addEventListener("change",() => {
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
-    saveCprPatientRecord("DNR", "CPR status changed");
-    cprUnsureMessage.querySelector("span").textContent = "you have chosen DNR, or do not resuscitate. this means we will not immediately begin CPR on your pet.";
-    cprUnsureMessage.hidden = false;
+    document.getElementById("cprConsentStatement").textContent = "by choosing yes, you confirm that you do not want CPR started if your pet experiences cardiac or respiratory arrest. you understand that your pet’s care team will not begin CPR, and that you may discuss or change this decision with a member of your pet’s veterinary care team.";
+    openCprConsentMessage();
+  } else {
+    document.getElementById("cprConsentStatement").textContent = "by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR if you choose yes, then your veterinarian will talk you through the next recommended steps.";
   }
 });
 document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
@@ -757,8 +758,13 @@ cprConsentUnsure.addEventListener("click",() => {
   cprUnsureMessage.hidden = false;
 });
 cprConsentAgree.addEventListener("click",() => {
-  cprStatusSelect.value = "yes";
-  saveCprPatientRecord("yes", "CPR consent agreement");
+  if(cprStatusSelect.value === "no") {
+    saveCprPatientRecord("DNR", "DNR consent agreement");
+    cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet DNR";
+  } else {
+    cprStatusSelect.value = "yes";
+    saveCprPatientRecord("yes", "CPR consent agreement");
+  }
   cprConsentMessage.hidden = true;
 });
 patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();confirmContactDetails.click();}});
