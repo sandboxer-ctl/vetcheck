@@ -459,9 +459,8 @@ function saveCommunicationConsent(consented) {
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
-const cprStatusSection = document.getElementById("cprStatusSection");
-cprStatusSection.addEventListener("toggle",() => {
-  cprStatusMessage.hidden = !cprStatusSection.open;
+cprStatusSelect.addEventListener("change",() => {
+  cprStatusMessage.hidden = cprStatusSelect.value !== "yes";
 });
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
