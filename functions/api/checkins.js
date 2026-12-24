@@ -126,7 +126,7 @@ export async function onRequestPost({ request, env }) {
       id, petName, petType, clean(body.breed, 120), clean(body.ageText, 100),
       familyFirstName, familyLastName, familyPhone, familyEmail, mailingAddress,
       contactMethod, contactValue, cprStatus, cprJson, consentJson, submittedAt,
-      petSize, petHaircoat, petColor, familyPronouns, submissionKey
+      petSize, petHaircoat, petColor, familyPronouns, submissionKey, petGender, petFixedStatus
     );
     const event = env.FETCHVET_DB.prepare(
       "INSERT INTO checkin_events (id, checkin_id, event_type, event_at, actor_type, payload_json) VALUES (?, ?, 'checkin_submitted', ?, 'client', ?)"
