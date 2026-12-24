@@ -59,6 +59,13 @@ function balancedCss(source) {
   return depth === 0 && !quote && !comment;
 }
 
+const earlyBreedScript = html.indexOf("Keep the Breed menu responsive even if a later intake script fails to initialize.");
+const mainIntakeScript = html.indexOf("<script>", html.indexOf("</script>") + 9);
+assert(earlyBreedScript >= 0 && mainIntakeScript > earlyBreedScript, "Breed menu fallback must run before the main intake script.");
+assert(html.includes('typeField.addEventListener("change", syncBreedMenu)'), "Dog/Cat Type changes must independently reveal Breed.");
+assert(html.includes("breedField.size = 2"), "Breed fallback must expose both breed choices immediately.");
+assert(html.includes('filter(option => !option.disabled && !option.hidden && option.value !== "")'), "Expanded selectors must size to visible choices only.");
+
 assert(scripts.length > 0, "No inline JavaScript blocks found.");
 assert((html.match(/<script\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
 assert((html.match(/<style\b/gi) || []).length === styles.length, "Unclosed or malformed style tag.");
