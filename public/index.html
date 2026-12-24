@@ -173,17 +173,7 @@ details[open]>summary .chevron::before{content:"−"}
             </div>
           </details>
 
-          <details class="section">
-            <summary><span class="section-name">location</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body">
-              <div class="input-stack">
-                <div class="location-autocomplete">
-                  <input class="text-input" id="patientLocation" name="location" type="text" placeholder="search location" aria-label="Search location" autocomplete="off" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions">
-                  <div class="location-suggestions" id="locationSuggestions" role="listbox" aria-label="Common locations" hidden></div>
-                </div>
-              </div>
-            </div>
-          </details>
+          
 
           <details class="section">
             <summary><span class="section-name">code status</span><span class="chevron" aria-hidden="true"></span></summary>
@@ -192,6 +182,29 @@ details[open]>summary .chevron::before{content:"−"}
                 <label class="option"><input type="radio" name="codeStatus" value="CPR">CPR</label>
                 <label class="option"><input type="radio" name="codeStatus" value="DNR">DNR</label>
                 <label class="option"><input type="radio" name="codeStatus" value="Unknown" checked>Unknown</label>
+              </div>
+            </div>
+          </details>
+
+          
+        </div>
+      </details>
+
+      <details class="module" id="fetchvet">
+        <summary>
+          <span>
+            <span class="module-title"><span class="strong">fetch</span><span class="light"> vet</span></span>
+          </span>
+        </summary>
+        <div class="module-body">
+          <details class="section">
+            <summary><span class="section-name">location</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="section-body">
+              <div class="input-stack">
+                <div class="location-autocomplete">
+                  <input class="text-input" id="patientLocation" name="location" type="text" placeholder="search location" aria-label="Search location" autocomplete="off" autocorrect="on" spellcheck="true" autocapitalize="words" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locationSuggestions">
+                  <div class="location-suggestions" id="locationSuggestions" role="listbox" aria-label="Common locations" hidden></div>
+                </div>
               </div>
             </div>
           </details>
@@ -231,16 +244,7 @@ details[open]>summary .chevron::before{content:"−"}
               </details>
             </div>
           </details>
-        </div>
-      </details>
 
-      <details class="module" id="fetchvet">
-        <summary>
-          <span>
-            <span class="module-title"><span class="strong">fetch</span><span class="light"> vet</span></span>
-          </span>
-        </summary>
-        <div class="module-body">
           <div class="future-panel">
             <span class="future-label">Treatment sheet</span>
             <h2>Patient treatment workspace</h2>
