@@ -281,7 +281,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="name" aria-label="Name">
-              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><input class="text-input" type="text" id="petColors" placeholder="colors" aria-label="Colors" hidden>
+              <select class="text-input" id="petTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><select class="text-input" id="petBreedChoice" aria-label="Breed" hidden><option value="" disabled selected>breed</option><option value="unknown">unknown</option><option value="select">select breed</option></select><div id="petBreedEntry" class="pet-breed-entry" hidden><input class="text-input" type="text" id="petBreed" placeholder="start typing…" aria-label="Breed" autocomplete="off" aria-autocomplete="list" aria-controls="petBreedSuggestions"><div id="petBreedSuggestions" class="pet-breed-suggestions" role="listbox" hidden></div></div><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden><select class="text-input" id="petColors" aria-label="Colors" hidden><option value="" selected disabled>colors</option></select>
               <div id="petGenderEntry" class="pet-gender-entry">
                 <select class="text-input" id="petGenderType" aria-label="Gender">
                   <option value="" selected>gender</option>
@@ -1509,6 +1509,17 @@ const petBreedEntry=document.getElementById("petBreedEntry");
 const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petColorsInput=document.getElementById("petColors");
+const petColorOptions={
+ dog:["black","brown","white","cream","tan","golden","red","rust","gray","blue","brindle","sable","merle","tricolor","black and tan","black and white","brown and white","parti-color"],
+ cat:["black","white","gray","blue","brown","chocolate","cream","orange","ginger","red","buff","lilac","cinnamon","fawn","tabby","calico","tortoiseshell","tuxedo","colorpoint","bicolor","tricolor"],
+ other:["black","white","gray","brown","tan","cream","red","orange","yellow","gold","blue","green","multi-colored","spotted","striped"]
+};
+function populatePetColorOptions(species){
+ const options=petColorOptions[species]||petColorOptions.other;
+ petColorsInput.replaceChildren(new Option("colors",""));
+ options.forEach(color=>petColorsInput.add(new Option(color,color)));
+ petColorsInput.value="";
+}
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
@@ -1546,6 +1557,7 @@ function renderPetBreedSuggestions(){
 }
 petTypeSelect.addEventListener("change",()=>{
  const selected=petTypeSelect.value;
+ populatePetColorOptions(selected);
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
  petBreedChoice.hidden=selected==="other"||!selected;
  petBreedEntry.hidden=true;
@@ -1560,7 +1572,7 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-petColorsInput.addEventListener("input",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
+petColorsInput.addEventListener("change",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
 petBreedInput.addEventListener("keydown",event=>{
