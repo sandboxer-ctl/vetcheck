@@ -506,7 +506,10 @@ if(completeCheckInSection) {
 }
 confirmContactDetails.addEventListener("click",()=>{
   if(patientIdType.value === "in-person") {
-    openCheckInReview();
+    contactDetailsSummary.textContent = "in-person";
+    contactDetailsSummary.hidden = false;
+    patientIdType.hidden = true;
+    confirmContactDetails.hidden = true;
     return;
   }
   if(!validContactDetails()) {
