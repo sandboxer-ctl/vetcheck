@@ -44,7 +44,8 @@ test("clients can open intake without staff login", async ({ page }) => {
     });
     return { status: response.status, body: await response.json() };
   });
-  expect(intakeResponse.status).toBe(400);
+  expect(intakeResponse.status).toBe(503);
+  expect(intakeResponse.body.error).toContain("Shared check-in storage");
   expect(intakeResponse.status).not.toBe(401);
   expect(intakeResponse.status).not.toBe(403);
 });
@@ -66,13 +67,15 @@ test("serves the authenticated workspace and its extracted assets", async ({ pag
 
 test("first-run clinic initiation creates the administrator account", async ({ page }) => {
   await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
-  await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true})}));
+  await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true,setupEnabled:true})}));
   await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin"}})}));
   await page.goto("/");
   await expect(page.locator("#admitpet")).toBeVisible();
   await page.locator("#fourthButton").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
   await expect(page.locator("#loginTitle")).toHaveText("Clinic initiation");
+  await expect(page.locator("#setupCode")).toBeVisible();
+  await page.locator("#setupCode").fill("clinic-bootstrap-test-code-123456");
   await expect(page.locator("#setupClinicEmail")).toBeVisible();
   await page.locator("#setupClinicName").fill("Example Emergency Veterinary Clinic");
   await page.locator("#setupClinicEmail").fill("clinic@example.com");
