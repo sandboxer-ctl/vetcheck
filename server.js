@@ -14,6 +14,9 @@ app.use((_req, res, next) => {
 
 app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
 
+// Local static development has no D1 binding; fail closed instead of faking a saved check-in.
+app.all("/api/*", (_req, res) => res.status(503).json({ error: "Shared check-in storage is available only in the Cloudflare preview environment." }));
+
 app.use(express.static(path.join(__dirname, "public"), {
   index: "index.html",
   maxAge: "1h"
