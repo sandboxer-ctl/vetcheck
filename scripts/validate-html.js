@@ -48,14 +48,14 @@ assert(!/<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(html), "Inline 
 assert(!/\son[a-z]+\s*=/i.test(html), "Inline event-handler attributes are not allowed.");
 
 assert(html.includes('id="petBreedChoiceMenu"'), "Custom Breed choice menu is missing.");
-assert(html.includes('data-breed-choice="select"') && html.includes('data-breed-choice="other"') && html.includes('data-breed-choice="unknown"'), "Breed choices are incomplete.");
+assert(html.includes('data-breed-choice="select"') && html.includes('data-breed-choice="unsure"') && !html.includes('data-breed-choice="other"'), "Breed choices are incomplete.");
 assert(html.includes('id="petTypeChoiceGroup"') && html.includes('role="radiogroup"'), "Direct pet-type choice group is missing.");
 assert((html.match(/class="pet-type-choice"/g) || []).length === 3, "Pet type must offer exactly three direct choices.");
 assert(html.includes('data-pet-type="dog"') && html.includes('data-pet-type="cat"') && html.includes('data-pet-type="other"'), "Dog, Cat, and Other direct choices are required.");
 assert(html.includes('id="petBreedTrigger"') && appJs.includes('petBreedTrigger.addEventListener("click"'), "Breed trigger is missing or unwired.");
 assert(css.includes('.pet-type-choice[aria-checked="true"]'), "Selected pet type needs a clear visual state.");
 assert(css.includes('height:48px;min-height:48px'), "Pet type choices must match the standard 48px field height.");
-assert(appJs.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
+assert(appJs.includes('if(choice==="unsure")'), "Breed select and unsure choices must be handled.");
 assert(appJs.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
 assert(appJs.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the native picker.");
 assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu"'), "Dog Size and Cat Haircoat controls must exist.");
@@ -88,7 +88,7 @@ assert((appJs.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).l
 assert(appJs.includes('if(selected==="other"){') && appJs.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
 assert(appJs.includes('else if(selected==="dog"||selected==="cat"){') && appJs.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
 assert(appJs.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && appJs.includes('aria-checked') && appJs.includes('petTypeChoiceGroup.addEventListener("keydown"'), "Pet-type selection and keyboard navigation must remain accessible.");
-assert(appJs.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to Size or Haircoat follow-up.");
+assert(appJs.includes('["unsure"].includes(petBreedInput.value.trim().toLowerCase())'), "Unsure dog/cat breed choice must route to Size or Haircoat follow-up.");
 assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
 assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
