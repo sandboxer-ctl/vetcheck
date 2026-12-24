@@ -1691,7 +1691,13 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-petDogSize.addEventListener("change",updateSectionConfirmations);
+petDogSize.addEventListener("change",()=>{
+ if(petTypeSelect.value==="dog" && petBreedInput.value.trim().toLowerCase()==="unknown" && petTypeSelect.selectedIndex>=0){
+   const size=petDogSize.value;
+   petTypeSelect.options[petTypeSelect.selectedIndex].textContent=size?size+" mix":"dog";
+ }
+ updateSectionConfirmations();
+});
 petColorsInput.addEventListener("change",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
