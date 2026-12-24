@@ -1481,7 +1481,7 @@ async function loadWhiteboard() {
   if (!whiteboardModule.open) return;
   whiteboardStatus.textContent = "loading check-ins…";
   try {
-    const response = await fetch("/api/checkins?limit=75", {credentials:"same-origin",cache:"no-store"});
+    const response = await fetch("/api/whiteboard/checkins?limit=75", {credentials:"same-origin",cache:"no-store"});
     const result = await response.json().catch(() => ({}));
     if (!response.ok) {
       if (response.status === 401 || response.status === 403) throw new Error("staff sign-in is required to view the whiteboard.");
@@ -1516,7 +1516,7 @@ async function loadWhiteboard() {
 async function loadWhiteboardDetail(id) {
   whiteboardStatus.textContent = "loading patient details…";
   try {
-    const response = await fetch("/api/checkins/" + encodeURIComponent(id), {credentials:"same-origin",cache:"no-store"});
+    const response = await fetch("/api/whiteboard/checkins/" + encodeURIComponent(id), {credentials:"same-origin",cache:"no-store"});
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || "patient details could not be loaded.");
     const record = result.checkin;
