@@ -470,7 +470,7 @@ if(completeCheckInSection) {
     openCheckInReview();
   });
 }
-checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;});
+checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
 checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
