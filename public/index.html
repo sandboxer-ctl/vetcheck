@@ -1712,7 +1712,10 @@ petDogSize.addEventListener("change",()=>{
      const descriptor=size+" mix";
      petBreedInput.value=descriptor;
      petTypeSelect.options[petTypeSelect.selectedIndex].textContent=descriptor;
+     petBreedEntry.hidden=true;
+     petBreedChoice.hidden=true;
      petBreedSuggestions.hidden=true;
+     petDogSize.hidden=false;
      petColorsInput.hidden=false;
      updateSectionConfirmations();
      petColorsInput.focus();
