@@ -388,6 +388,8 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="familyContactName" placeholder="your first name" aria-label="Your first name">
               <input class="text-input" type="text" id="familyContactLastName" placeholder="your last name" aria-label="Your last name">
+              <select class="text-input" id="familyContactPronouns" aria-label="Pronouns (optional)"><option value="" selected>pronouns (optional)</option><option value="he/him">he/him</option><option value="he/they">he/they</option><option value="she/her">she/her</option><option value="she/they">she/they</option><option value="they/them">they/them</option><option value="other">other</option></select>
+              <input class="text-input" type="text" id="familyContactPronounsOther" placeholder="enter pronouns" aria-label="Enter pronouns" hidden>
               <input class="text-input" type="tel" id="familyContactPhone" placeholder="phone" aria-label="Phone">
               <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
               <input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address">
@@ -1870,6 +1872,13 @@ const confirmPetInformation = document.getElementById("confirmPetInformation");
 const confirmFamilyContact = document.getElementById("confirmFamilyContact");
 const familyContactFields = ["familyContactName","familyContactLastName","familyContactPhone","familyContactAddress"].map(id=>document.getElementById(id));
 const familyContactEmailField = document.getElementById("familyContactEmail");
+const familyContactPronouns = document.getElementById("familyContactPronouns");
+const familyContactPronounsOther = document.getElementById("familyContactPronounsOther");
+familyContactPronouns.addEventListener("change",()=>{
+  familyContactPronounsOther.hidden=familyContactPronouns.value!=="other";
+  if(familyContactPronouns.value==="other") familyContactPronounsOther.focus();
+  else familyContactPronounsOther.value="";
+});
 const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
 const patientInfoNameCard = document.getElementById("patientInfoNameCard");
 const patientInfoCompleteEdit = document.getElementById("patientInfoCompleteEdit");
@@ -1939,6 +1948,10 @@ confirmFamilyContact.addEventListener("click",()=>{
   });
   familyContactEmailField.readOnly=true;
   familyContactEmailField.style.color="#43516A";
+   familyContactPronouns.disabled=true;
+   familyContactPronouns.style.color="#43516A";
+   familyContactPronounsOther.readOnly=true;
+   familyContactPronounsOther.style.color="#43516A";
   confirmFamilyContact.hidden=true;
   familyContactConfirmed=true;
   maybeShowPatientInfoCompletion();
@@ -1954,6 +1967,10 @@ patientInfoCompleteEdit.addEventListener("click",()=>{
   familyContactFields.forEach(field=>{field.readOnly=false;field.style.color="";});
   familyContactEmailField.readOnly=false;
   familyContactEmailField.style.color="";
+   familyContactPronouns.disabled=false;
+   familyContactPronouns.style.color="";
+   familyContactPronounsOther.readOnly=false;
+   familyContactPronounsOther.style.color="";
   confirmPetInformation.hidden=!petInformationComplete();
   confirmFamilyContact.hidden=!familyContactComplete();
   const patientSection=document.getElementById("petInformationSection");
