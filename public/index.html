@@ -187,23 +187,23 @@
         </div>
       </details>
 
-      <details class="module" id="admin">
+      <details class="module" id="whiteboard">
         <summary>
           <span>
-            <span class="module-title"><span class="strong">admin</span></span>
+            <span class="module-title"><span class="strong">whiteboard</span></span>
           </span>
         </summary>
         <div class="module-body">
-          <details class="section" open>
-            <summary><span class="section-name">clinic profile</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body input-stack">
-              <label class="field-label" for="adminClinicLocation">Clinic location</label>
-              <input class="text-input" id="adminClinicLocation" type="text" placeholder="enter clinic address or location" autocomplete="street-address">
-              <label class="field-label" for="adminAreaCode">Clinic area code</label>
-              <input class="text-input" id="adminAreaCode" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="enter 3-digit area code" aria-describedby="adminAreaCodeHelp">
-              <p class="helper" id="adminAreaCodeHelp">Set the area code for this clinic. It is used in the patient phone placeholder and is not taken from device location.</p>
-            </div>
-          </details>
+          <div class="whiteboard-toolbar">
+            <p id="whiteboardStatus" role="status" aria-live="polite">staff check-ins will appear here.</p>
+            <button type="button" id="whiteboardRefresh" class="pet-age-confirm">refresh</button>
+          </div>
+          <div id="whiteboardList" class="whiteboard-list" role="list" aria-label="Checked-in patients"></div>
+          <section id="whiteboardDetail" class="whiteboard-detail" aria-live="polite" hidden>
+            <button type="button" id="whiteboardDetailBack" class="whiteboard-back">back to whiteboard</button>
+            <h2 id="whiteboardDetailTitle"></h2>
+            <dl id="whiteboardDetailRows"></dl>
+          </section>
         </div>
       </details>
     </div>
@@ -213,6 +213,8 @@
     <div id="checkInReviewCard">
       <h2 id="checkInReviewTitle">Does this look correct?</h2>
       <dl id="checkInReviewRows"></dl>
+      <p id="checkInSubmissionStatus" role="status" aria-live="polite"></p>
+      <div class="intake-honeypot" aria-hidden="true"><label for="intakeWebsite">Website</label><input id="intakeWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div id="checkInReviewActions">
         <button type="button" id="checkInReviewEdit">Go back and edit</button>
         <button type="button" id="checkInReviewConfirm">Yes, confirm</button>
