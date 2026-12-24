@@ -199,7 +199,7 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body" id="cprStatusBody">
               <div class="cpr-status-control">
                 <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
-                  <option value=""></option>
+                  <option value="" disabled selected>what is CPR</option>
                   <option value="yes">yes, I want CPR</option>
                   <option value="no">no, I do not want CPR</option>
                   <option value="unsure">unsure</option>
@@ -501,6 +501,7 @@ cprStatusSelect.addEventListener("change",() => {
 });
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
+  cprInfoTrigger.hidden = true;
 });
 const cprConsentUnsure = document.getElementById("cprConsentUnsure");
 function openCprConsentMessage() {
