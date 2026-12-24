@@ -76,6 +76,38 @@ test("other pet type reveals its text entry and confirmation", async ({ page }) 
   await expect(page.locator("#confirmPetTypeOther")).toBeVisible();
 });
 
+
+test("gender selection reveals the matching fixed-status choices", async ({ page }) => {
+  await openPetInformation(page);
+  const gender=page.locator("#petGender");
+  const fixed=page.locator("#petFixedStatus");
+  await expect(gender).toBeVisible();
+  await expect(fixed).toBeHidden();
+  await gender.selectOption("male");
+  await expect(fixed).toBeVisible();
+  await expect(fixed.locator("option").allTextContents()).resolves.toEqual(["is your pet fixed?","yes, he is neutered","no, he’s intact","unsure"]);
+  await gender.selectOption("female");
+  await expect(fixed.locator("option").allTextContents()).resolves.toEqual(["is your pet fixed?","yes, she is spayed","no, she’s intact","unsure"]);
+  await gender.selectOption("unknown");
+  await expect(fixed).toBeHidden();
+});
+
+test("Next moves focus without opening the next native menu", async ({ page }) => {
+  await signIn(page);
+  await page.locator("#admitpet > summary").click();
+  await page.locator("#familyContactSection > summary").click();
+  const first=page.locator("#familyContactName");
+  const last=page.locator("#familyContactLastName");
+  const pronouns=page.locator("#familyContactPronouns");
+  await first.fill("Alex");
+  await first.locator("xpath=following-sibling::button[1]").click();
+  await expect(last).toBeFocused();
+  await last.fill("Taylor");
+  await last.locator("xpath=following-sibling::button[1]").click();
+  await expect(pronouns).toBeFocused();
+  await expect(pronouns).toHaveJSProperty("size",1);
+});
+
 test("does not persist CPR decisions in browser storage", async ({ page }) => {
   await signIn(page);
   await page.locator("#admitpet > summary").click();
