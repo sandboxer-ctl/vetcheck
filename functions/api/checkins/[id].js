@@ -10,7 +10,7 @@ export async function onRequestGet({ params, env }) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return Response.json({ error: "Check-in not found." }, { status: 404, headers: HEADERS });
   try {
     const record = await env.FETCHVET_DB.prepare(
-      "SELECT id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, status FROM checkins WHERE id = ?"
+      "SELECT id, pet_name, pet_type, breed, age_text, family_first_name, family_last_name, family_phone, family_email, mailing_address, contact_method, contact_value, cpr_status, cpr_record_json, communication_consent_json, submitted_at, status, pet_size, pet_haircoat, pet_color, family_pronouns FROM checkins WHERE id = ?"
     ).bind(id).first();
     if (!record) return Response.json({ error: "Check-in not found." }, { status: 404, headers: HEADERS });
     return Response.json({
