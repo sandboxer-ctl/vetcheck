@@ -1022,6 +1022,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
   confirm.type = "button";
   confirm.className = "patient-entry-confirm";
   confirm.textContent = "confirm";
+  confirm.hidden = field.hidden;
   const summary = document.createElement("button");
   summary.type = "button";
   summary.className = "patient-entry-summary";
@@ -1035,7 +1036,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
   }
   confirm.addEventListener("click", () => {
     const value = currentValue();
-    if (!value || (field.tagName === "SELECT" && field.value === "other")) {
+    if (!value) {
       field.focus();
       return;
     }
