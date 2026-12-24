@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node --check --input-type=module < functions/api/checkins.js && node --check --input-type=module < 'functions/api/checkins/[id].js' && node --check --input-type=module < functions/_middleware.js && node scripts/validate-html.js",
+    "test": "node --check --input-type=module < functions/api/checkins.js && node --check --input-type=module < functions/api/whiteboard/checkins.js && node --check --input-type=module < 'functions/api/whiteboard/checkins/[id].js' && node --check --input-type=module < functions/_middleware.js && node scripts/validate-html.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {
