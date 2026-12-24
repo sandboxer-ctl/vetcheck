@@ -123,11 +123,20 @@ jobs:
       - name: Smoke-test public intake and protected whiteboard routes
         run: |
           set -euo pipefail
-          BASE="https://${GITHUB_REF_NAME}.fetchvet-preview.pages.dev"
+          BRANCH_SLUG="${GITHUB_REF_NAME:0:28}"
+          BASE="https://${BRANCH_SLUG}.fetchvet-preview.pages.dev"
           POST_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-post.json --write-out '%{http_code}' --request POST "${BASE}/api/checkins" --header "Origin: ${BASE}" --header "Content-Type: application/json" --data '{}')"
           if [ "${POST_STATUS}" != "400" ]; then
             cat /tmp/fetchvet-post.json
             echo "Expected public intake validation response 400; received ${POST_STATUS}."
+            exit 1
+          fi
+          AUTH_STATUS="$(curl --fail --silent --show-error "${BASE}/api/auth/status")"
+          echo "${AUTH_STATUS}" | jq -e '.testMode == true' >/dev/null
+          TEST_BYPASS_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-test-bypass.json --write-out '%{http_code}' --request POST "${BASE}/api/auth/test-bypass" --header "Origin: ${BASE}" --header "Content-Type: application/json" --data '{"clinicName":"not-the-test-code"}')"
+          if [ "${TEST_BYPASS_STATUS}" != "403" ]; then
+            cat /tmp/fetchvet-test-bypass.json
+            echo "Expected the preview-only test route to reject an incorrect clinic name with 403; received ${TEST_BYPASS_STATUS}."
             exit 1
           fi
           GET_STATUS="$(curl --silent --show-error --output /tmp/fetchvet-get.json --write-out '%{http_code}' "${BASE}/api/whiteboard/checkins")"
