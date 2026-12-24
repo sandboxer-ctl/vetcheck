@@ -1309,6 +1309,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
       next.hidden = true;
       return;
     }
+    if (field.id === "petBreed" && field.dataset.breedChosen !== "true") return;
     if (!field.hidden) next.hidden = false;
   }
   function advanceToNextField() {
@@ -1340,8 +1341,8 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
   });
 }
 addPatientEntryConfirmation("cprPatientPetName", "pet name");
-addPatientEntryConfirmation("petTypeSelect", "type");
-addPatientEntryConfirmation("petBreedChoice", "breed");
+// Type remains a native auto-populating selector. Breed advances only after
+// a breed (or the explicit unknown choice) has actually been selected.
 addPatientEntryConfirmation("petBreed", "breed");
 // The dedicated Next button below petTypeOther confirms this field.
 addPatientEntryConfirmation("petDogSizeMenu", "size");
@@ -1724,6 +1725,9 @@ petColorOptions.addEventListener("change",()=>{
 });
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
+ petBreedInput.dataset.breedChosen="true";
+ const breedNext=petBreedInput.parentElement.querySelector("button.pet-age-confirm");
+ if(breedNext?.matches("button.pet-age-confirm")) breedNext.hidden=false;
  const unknownDog=petTypeSelect.value==="dog" && value.toLowerCase()==="unknown";
  const unknownCat=petTypeSelect.value==="cat" && value.toLowerCase()==="unknown";
    petBreedInput.dataset.unknownSpecies=(unknownDog||unknownCat)?"true":"false";
@@ -1788,6 +1792,7 @@ petTypeSelect.addEventListener("change",()=>{
  petDogSize.value="";
  petBreedChoice.value="";
  petBreedInput.value="";
+ petBreedInput.dataset.breedChosen="false";
  petBreedInput.dataset.unknownSpecies="false";
   resetPetColors();
   petTypeOther.hidden=selected!=="other";
