@@ -1448,7 +1448,7 @@ addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
 const confirmPetGender = document.getElementById("confirmPetGender");
-[petTypeSelect, petColorOptions, petGenderType].forEach(menu => {
+[petColorOptions, petGenderType].forEach(menu => {
   menu.addEventListener("change", () => autoOpenNextTypeMenu(menu));
 });
 const petGenderSummary = document.getElementById("petGenderSummary");
@@ -1884,6 +1884,13 @@ petTypeSelect.addEventListener("change",()=>{
  petTypeOther.hidden=selected!=="other";
  confirmPetTypeOther.hidden=true;
  updateSectionConfirmations();
+ // Reveal Breed synchronously from the Type change; avoid a deferred
+ // visibility check that can fail before Safari completes its layout pass.
+ if(selected==="dog"||selected==="cat"){
+  petBreedChoice.hidden=false;
+  petBreedChoice.scrollIntoView({block:"nearest",behavior:"smooth"});
+  expandSelectionMenu(petBreedChoice);
+ }
 });
 // Keep the selected breed as the closed Type-field label, but show the
 // original dog/cat/other choices whenever the Type selector is reopened.
