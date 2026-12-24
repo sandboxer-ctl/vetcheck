@@ -1656,8 +1656,23 @@ function finishPetBreedSelection(value) {
  sizeMenu.hidden=!unknownDog;
  updateSectionConfirmations();
 }
+function openDogSizeOptions(){
+ const sizeMenu=document.getElementById("petDogSizeMenu");
+ if(!sizeMenu || sizeMenu.hidden) return;
+ sizeMenu.focus();
+ // Use the native picker while the breed-choice change still has user activation.
+ try {
+   if(typeof sizeMenu.showPicker==="function") sizeMenu.showPicker();
+   else sizeMenu.click();
+ } catch(error) {
+   try { sizeMenu.click(); } catch(ignored) {}
+ }
+}
 petBreedChoice.addEventListener("change",()=>{
- if(petBreedChoice.value==="unknown") finishPetBreedSelection("unknown");
+ if(petBreedChoice.value==="unknown") {
+   finishPetBreedSelection("unknown");
+   openDogSizeOptions();
+ }
  else if(petBreedChoice.value==="select"){
    petBreedEntry.hidden=false;
    petBreedInput.placeholder="start typing…";
