@@ -193,6 +193,32 @@ details[open]>summary .chevron::before{content:"−"}
 }
 #workspace #petColors option[value=""]{color:#A0AABA;}
 
+/* Match the unknown dog size dropdown to the other patient fields and remove its arrow. */
+#workspace #petDogSize{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:none!important;
+  padding:12px 14px;
+  padding-right:14px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1.5;
+  color:#A0AABA;
+  width:100%;
+  min-height:46px;
+}
+#workspace #petDogSize:has(option:checked:not([value=""])){color:#43516A!important;}
+#workspace #petDogSize option{
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  color:#43516A;
+  background:var(--canvas);
+}
+#workspace #petDogSize option[value=""]{color:#A0AABA;}
+
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
