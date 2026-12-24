@@ -559,8 +559,6 @@ let contactDetailsConfirmed = false;
 if(completeCheckInSection) {
   completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
-patientPhone.addEventListener("click",()=>{confirmContactDetails.hidden=!confirmContactDetails.hidden;});
-patientEmail.addEventListener("click",()=>{confirmContactDetails.hidden=!confirmContactDetails.hidden;});
 confirmContactDetails.addEventListener("click",()=>{
   if(patientIdType.value === "in-person") {
     contactDetailsSummary.textContent = "in-person";
@@ -627,7 +625,7 @@ function updatePatientIdField() {
   patientIdType.hidden = false;
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
-  confirmContactDetails.hidden = patientIdType.value !== "in-person";
+  confirmContactDetails.hidden = !patientIdType.value;
   paperCheckInMessage.hidden = patientIdType.value !== "in-person" || paperCheckInDismissed;
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
@@ -953,8 +951,6 @@ const petEstimatedAge = document.getElementById("petEstimatedAge");
 const confirmPetEstimate = document.getElementById("confirmPetEstimate");
 const petConfirmedEstimate = document.getElementById("petConfirmedEstimate");
 function showPetAgeEntry() {
-  confirmPetDob.hidden = true;
-  confirmPetEstimate.hidden = true;
   petAgeSummary.hidden = true;
   petAgeType.hidden = false;
   petDobEntry.hidden = petAgeType.value !== "dob";
@@ -974,8 +970,6 @@ function resetPetAgeSelection() {
   confirmPetEstimate.hidden = false;
 }
 petAgeType.addEventListener("change",showPetAgeEntry);
-petApproxAge.addEventListener("click",()=>{confirmPetDob.hidden=!confirmPetDob.hidden;});
-petEstimatedAge.addEventListener("click",()=>{confirmPetEstimate.hidden=!confirmPetEstimate.hidden;});
 petAgeSummary.addEventListener("click",() => {
   resetPetAgeSelection();
   petAgeType.focus();
@@ -1023,6 +1017,7 @@ function calculatePetAgeFromDob(value) {
 petApproxAge.addEventListener("input",()=>{
   petApproxAge.value=formatPetBirthDate(petApproxAge.value);
   petCalculatedAge.textContent="";
+  confirmPetDob.hidden=false;
 });
 confirmPetDob.addEventListener("click",()=>{
   const age=calculatePetAgeFromDob(petApproxAge.value.trim());
@@ -1059,6 +1054,7 @@ function normalizeEstimatedPetAge(value) {
 }
 petEstimatedAge.addEventListener("input",()=>{
   petConfirmedEstimate.textContent="";
+  confirmPetEstimate.hidden=false;
 });
 confirmPetEstimate.addEventListener("click",()=>{
   const age=normalizeEstimatedPetAge(petEstimatedAge.value);
@@ -1090,8 +1086,8 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
     return field.value.trim();
   }
-  function toggleConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = !confirm.hidden; }
-  field.addEventListener("click", toggleConfirm);
+  function revealConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = false; }
+  field.addEventListener("click", revealConfirm);
   confirm.addEventListener("click", () => {
     const value = currentValue();
     if (!value) { field.focus(); return; }
@@ -1127,7 +1123,6 @@ function resetPetGender() {
   confirmPetGender.hidden = true;
   petGenderSummary.hidden = true;
 }
-petGenderType.addEventListener("click",()=>{confirmPetGender.hidden=true;});
 petGenderType.addEventListener("change", () => {
   petGenderStatus.replaceChildren(new Option("choose one", ""));
   const choices = petGenderType.value === "male"
@@ -1140,7 +1135,7 @@ petGenderType.addEventListener("change", () => {
   confirmPetGender.hidden = true;
 });
 petGenderStatus.addEventListener("click", () => {
-  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = !confirmPetGender.hidden;
+  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
 });
 confirmPetGender.addEventListener("click", () => {
   if (!petGenderType.value || !petGenderStatus.value) {
