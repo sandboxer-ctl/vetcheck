@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 async function signIn(page) {
   await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
   await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:false})}));
-  await page.route("**/api/auth/login", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"test-admin",role:"admin"}})}));
+  await page.route("**/api/auth/login", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"test-admin",role:"admin",clinic_name:"Example Emergency Animal Hospital",clinic_email:"clinic@example.com"}})}));
   await page.goto("/");
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#admitpet")).toBeVisible();
@@ -65,10 +65,17 @@ test("serves the authenticated workspace and its extracted assets", async ({ pag
 });
 
 
-test("first-run clinic initiation creates the administrator account", async ({ page }) => {
+
+test("admin shows the clinic details saved during setup", async ({ page }) => {
+  await signIn(page);
+  await expect(page.locator("#clinicInformationSection")).toBeVisible();
+  await expect(page.locator("#adminClinicName")).toHaveText("Example Emergency Animal Hospital");
+  await expect(page.locator("#adminClinicEmail")).toHaveText("clinic@example.com");
+});
+\ntest("first-run clinic initiation creates the administrator account", async ({ page }) => {
   await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
   await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:true,setupEnabled:true})}));
-  await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin"}})}));
+  await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin",clinic_name:"Example Emergency Veterinary Clinic",clinic_email:"clinic@example.com"}})}));
   await page.goto("/");
   await expect(page.locator("#admitpet")).toBeVisible();
   await page.locator("#fourthButton").click();
