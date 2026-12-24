@@ -1601,7 +1601,10 @@ const breedColorVariants={
  "russian blue":["blue"],
  "bombay":["black"],
  "abyssinian":["ruddy","red","blue","fawn"],
- "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell"]
+ "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell"],
+ "domestic shorthair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
+ "domestic mediumhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
+ "domestic longhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"]
 };
 function resetPetColors(){
  petColorOptions.replaceChildren();
@@ -1617,21 +1620,22 @@ function updatePetColorField(){
  const ready=(species==="dog"||species==="cat")&&!!breed&&breed!=="unknown"&&dogUnknownReady&&catUnknownReady;
  if(!ready){petColorOptions.hidden=true;return;}
  const variants=unknown?(species==="dog"?dogColorVariants:catColorVariants):(breedColorVariants[breed]||(species==="dog"?dogColorVariants:catColorVariants));
- const previous=new Set(Array.from(petColorOptions.selectedOptions).map(option=>option.value));
+ const previous=petColorOptions.value;
+ petColorOptions.multiple=false;
  petColorOptions.replaceChildren();
  variants.forEach(color=>{
   const option=document.createElement("option");
   option.value=color;
   option.textContent=color;
-  option.selected=previous.has(color);
+  option.selected=previous===color;
   petColorOptions.append(option);
  });
  petColorOptions.hidden=false;
  petColorOptions.dataset.unknownSpecies=unknown?"true":"false";
 }
 petColorOptions.addEventListener("change",()=>{
- const chosen=Array.from(petColorOptions.selectedOptions).map(option=>option.value);
- petColorOptions.setAttribute("aria-label",chosen.length?("Colors selected: "+chosen.join(", ")):"Colors");
+ const chosen=petColorOptions.value;
+ petColorOptions.setAttribute("aria-label",chosen?("Color selected: "+chosen):"Color");
  updateSectionConfirmations();
 });
 function finishPetBreedSelection(value) {
@@ -1742,6 +1746,7 @@ document.getElementById("petCatCoatMenu").addEventListener("change",()=>{
  if(!coat || petTypeSelect.value!=="cat" || petBreedInput.value.trim().toLowerCase()!=="unknown") return;
  const breed=coat==="short"?"domestic shorthair":coat==="medium"?"domestic mediumhair":"domestic longhair";
  petBreedInput.value=breed;
+ petBreedInput.dataset.unknownSpecies="false";
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=breed;
  document.getElementById("petCatCoatMenu").hidden=true;
  petBreedEntry.hidden=true;
