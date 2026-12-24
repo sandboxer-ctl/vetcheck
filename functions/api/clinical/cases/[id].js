@@ -43,6 +43,7 @@ export async function onRequestPost({request,params,env}) {
     assigned_dvm:clean(body.assignedDvm,120),
     primary_caretaker:clean(body.primaryCaretaker,120)
   };
+  if(fields.weight_value && (!/^\\d+(?:\\.\\d{1,3})?$/.test(fields.weight_value) || Number(fields.weight_value)<=0)) return json({error:"Enter a positive weight using numbers only."},400);
   const now=new Date().toISOString();
   try {
     const exists=await env.FETCHVET_DB.prepare("SELECT id FROM checkins WHERE id=?").bind(checkinId).first();
