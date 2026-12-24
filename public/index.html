@@ -397,7 +397,7 @@ document.addEventListener("toggle", syncPageScrolling, true);
 syncPageScrolling();
 
 function getVisibleTextFields() {
-  return Array.from(document.querySelectorAll("#workspace input.text-input, #workspace textarea.text-input"))
+  return Array.from(document.querySelectorAll("#workspace input.text-input, #workspace textarea.text-input, #workspace select.text-input"))
     .filter((field) => !field.disabled && !field.readOnly && !field.hidden && field.getClientRects().length);
 }
 document.addEventListener("focusin", (event) => {
