@@ -1393,6 +1393,11 @@ petGenderType.addEventListener("change", () => {
   choices.forEach(([value,label]) => petGenderStatus.add(new Option(label,value)));
   petGenderStatus.hidden = !choices.length;
   confirmPetGender.hidden = true;
+  if (choices.length) {
+    // After male/female is chosen, move directly into the reproductive-status menu.
+    petGenderStatus.scrollIntoView({block:"nearest",behavior:"smooth"});
+    petGenderStatus.focus();
+  }
 });
 petGenderStatus.addEventListener("click", () => {
   if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
