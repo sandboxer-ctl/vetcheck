@@ -194,6 +194,11 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petColors option[value=""]{color:#A0AABA;}
 
 #workspace #petDogSizeMenu{-webkit-appearance:none;appearance:none;background-image:none!important;padding:12px 14px;padding-right:14px;font-family:inherit;font-size:15px;font-weight:400;line-height:1.5;color:#A0AABA;width:100%;min-height:46px}#workspace #petDogSizeMenu:has(option:checked:not([value=""])){color:#43516A!important}#workspace #petDogSizeMenu option{font:inherit;color:#43516A;background:var(--canvas)}
+/* Match unknown-cat haircoat field to the other patient fields; hide the native arrow. */
+#workspace #petCatCoatMenu{-webkit-appearance:none;appearance:none;background-image:none!important;padding:12px 14px;padding-right:14px;font-family:inherit;font-size:15px;font-weight:400;line-height:1.5;color:#A0AABA;width:100%;min-height:46px;box-sizing:border-box}
+#workspace #petCatCoatMenu:has(option:checked:not([value=""])){color:#43516A!important}
+#workspace #petCatCoatMenu option{font:inherit;color:#43516A;background:var(--canvas)}
+#workspace #petCatCoatMenu option[value=""]{color:#A0AABA}
 /* Match the unknown dog size dropdown to the other patient fields and remove its arrow. */
 #workspace #petDogSize{
   -webkit-appearance:none;
@@ -1682,7 +1687,7 @@ function finishPetBreedSelection(value) {
  sizeMenu.size=unknownDog?5:1;
  const coatMenu=document.getElementById("petCatCoatMenu");
  coatMenu.hidden=!unknownCat;
- coatMenu.size=unknownCat?4:1;
+ coatMenu.size=1;
  updateSectionConfirmations();
 }
 function openDogSizeOptions(){
