@@ -8,7 +8,7 @@ An iPhone-first veterinary urgent-care and emergency workflow prototype.
 - **fetchvet** — hospital location and care-team workflow.
 - **admin** — clinic-level settings.
 
-The interface is currently a client-side prototype. The login screen is a visual placeholder, not authentication. Form values are not submitted to a clinical database. Do not enter real client or patient information until authentication, authorization, secure persistence, audit logging, backup, and privacy controls are implemented and reviewed.
+The interface is currently a client-side prototype. The login screen is a visual placeholder, not authentication. Form values are not submitted to a clinical database. CPR and communication-consent decisions remain in page memory only; they are not durable clinical records. Do not enter real client or patient information until authentication, authorization, secure persistence, audit logging, backup, and privacy controls are implemented and reviewed.
 
 The interface does not replace clinical judgment or verification by the responsible veterinary professional.
 
