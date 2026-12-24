@@ -1645,6 +1645,10 @@ function finishPetBreedSelection(value) {
  if(!petDogSize.hidden) petDogSize.value="";
  petColorsInput.hidden=false;
  updateSectionConfirmations();
+ if(petTypeSelect.value==="dog" && value.toLowerCase()==="unknown"){
+   petDogSize.focus();
+   petDogSize.click();
+ }
 }
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") finishPetBreedSelection("unknown");
