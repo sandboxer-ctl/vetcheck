@@ -94,7 +94,7 @@ details[open]>summary .chevron::before{content:"−"}
 .option input{width:16px;height:16px;margin:0;accent-color:var(--forest)}
 .conditional{margin-top:10px}
 .helper{margin:9px 0 0;color:#8A94A4;font-size:11px}
-#paperCheckInMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#paperCheckInMessage[hidden]{display:none!important}#paperCheckInCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#paperCheckInCard span,#cprStatusCard span{flex:1;text-align:left}#cprStatusMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#cprStatusMessage[hidden]{display:none!important}#cprStatusCard{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:11px;width:min(100%,430px);max-height:calc(100dvh - 40px);overflow-y:auto;padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#cprStatusDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+#paperCheckInMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#paperCheckInMessage[hidden]{display:none!important}#paperCheckInCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#paperCheckInCard span,#cprStatusCard span{flex:1;text-align:left}#cprStatusMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#cprStatusMessage[hidden]{display:none!important}#cprStatusCard{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:11px;width:min(100%,430px);max-height:calc(100dvh - 40px);overflow-y:auto;padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#cprStatusDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}.cpr-agree-option{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--ink);font-size:14px;font-weight:650;cursor:pointer}.cpr-agree-option input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--forest)}#cprConsentMessage{z-index:6000}#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
 .role{margin:0 0 8px;border:1px solid #E9EEF6;border-radius:10px;overflow:hidden}
 .role>summary{min-height:51px;padding:12px 13px;background:var(--canvas)}
 .role-name{font-size:12pt;line-height:1.1;font-weight:350;letter-spacing:-.35px;color:#43516A}
@@ -305,7 +305,14 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="cprStatusMessage" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
     <div id="cprStatusCard">
       <button id="cprStatusDismiss" type="button" aria-label="Close message">×</button>
-      <span>if your pet suffers from cardiac arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>please know that our team of veterinary professionals will always do everything we can to keep your pet safe while in our care. we will also communicate with you every step of the way, <br><br>if you have any questions, please speak with someone from your pet’s veterinary care team during your visit. we understand that it’s not an easy decision!</span>
+      <span>if your pet suffers from cardiac arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>CPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.<br><br>all of these actions can cause traumatic injuries that your pet may not recover from. most pets who successfully respond to CPR require additional nursing care for days to weeks and they may not have or regain the ability to see, stand, eat, drink, or walk.<br><br>please know that our team of veterinary professionals will always do everything we can to keep your pet safe while in our care. we will also communicate with you every step of the way, <br><br>if you have any questions, please speak with someone from your pet’s veterinary care team during your visit. we understand that it’s not an easy decision!</span>
+    </div>
+  </div>
+  <div id="cprConsentMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR consent" hidden>
+    <div class="consent-dialog">
+      <p id="cprConsentStatement">by choosing yes, you agree that you understand the risks of CPR discussed above. you also agree that the Veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions if medically justified.</p>
+      <label class="cpr-agree-option"><input id="cprConsentAgree" type="checkbox"> <span>yes, i agree</span></label>
+      <p class="consent-footnote" id="cprConsentCopyNote">when you agree, a copy will open in your text message or email app for you to send.</p>
     </div>
   </div>
 
@@ -460,6 +467,11 @@ function saveCommunicationConsent(consented) {
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
+const cprConsentMessage = document.getElementById("cprConsentMessage");
+const cprConsentAgree = document.getElementById("cprConsentAgree");
+const cprConsentStatement = document.getElementById("cprConsentStatement");
+const cprConsentCopyNote = document.getElementById("cprConsentCopyNote");
+const cprConsentStorageKey = "fetchvet.cprConsent.v1";
 function openCprStatusMessage() {
   cprStatusSelect.disabled = true;
   cprStatusMessage.hidden = false;
@@ -470,6 +482,40 @@ cprStatusSection.addEventListener("toggle",() => {
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
   cprStatusSelect.disabled = false;
+});
+function openCprConsentMessage() {
+  cprConsentAgree.checked = false;
+  cprConsentMessage.hidden = false;
+}
+cprStatusSelect.addEventListener("change",() => {
+  if(cprStatusSelect.value === "yes") openCprConsentMessage();
+  else cprConsentMessage.hidden = true;
+});
+cprConsentAgree.addEventListener("change",() => {
+  if(!cprConsentAgree.checked) return;
+  const channels = selectedContactChannels();
+  const phone = channels.phone ? patientPhone.value.trim() : "";
+  const email = channels.email ? patientEmail.value.trim() : "";
+  const statement = cprConsentStatement.textContent;
+  const record = {decision:"agreed",statement,phone,email,channel:channels.phone?"text":channels.email?"email":"not provided",recordedAt:new Date().toISOString(),method:"CPR consent checkbox"};
+  let records = [];
+  try { records = JSON.parse(window.localStorage.getItem(cprConsentStorageKey) || "[]"); } catch (_) {}
+  if(!Array.isArray(records)) records = [];
+  records.push(record);
+  try { window.localStorage.setItem(cprConsentStorageKey,JSON.stringify(records)); } catch (_) {}
+  cprConsentMessage.hidden = true;
+  if(channels.phone && phone) {
+    const body = encodeURIComponent("fetchvet CPR consent copy\n\n" + statement + "\n\nAgreed: " + record.recordedAt);
+    window.location.href = "sms:" + encodeURIComponent(phone) + "&body=" + body;
+  } else if(channels.email && email) {
+    const subject = encodeURIComponent("fetchvet CPR consent copy");
+    const body = encodeURIComponent(statement + "\n\nAgreed: " + record.recordedAt);
+    window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + subject + "&body=" + body;
+  } else {
+    cprConsentCopyNote.textContent = "Your agreement is recorded on this device, but no phone number or email address was entered, so a copy could not be prepared.";
+    cprConsentMessage.hidden = false;
+    cprConsentAgree.checked = true;
+  }
 });
 patientPhone.addEventListener("blur",openCommunicationConsent);
 patientEmail.addEventListener("blur",openCommunicationConsent);
