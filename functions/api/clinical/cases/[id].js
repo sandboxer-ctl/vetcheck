@@ -1,4 +1,4 @@
-import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../../_clinical.js";
+import {requireStaff,writeGuard,validId,appendClinicalEvent,json,clean} from "../_clinical.js";
 
 const TRIAGE=new Set(["not-assigned","immediate","emergent","urgent","standard","non-urgent"]);
 const STATUS=new Set(["checked-in","triage","exam","in-treatment","monitoring","ready-for-discharge","discharged"]);
