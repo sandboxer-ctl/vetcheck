@@ -206,35 +206,35 @@ details[open]>summary .chevron::before{content:"−"}
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
-/* Match both gender selectors to pet name typography and remove native arrows. */
+/* Match the gender menus exactly to the Age menu's native field and option styling. */
 #workspace #petGenderType,
 #workspace #petGenderStatus{
   -webkit-appearance:none;
   appearance:none;
-  background-image:none!important;
+  width:100%;
+  height:48px;
+  min-height:48px;
   padding:12px 14px;
-  padding-right:14px;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:400;
-  letter-spacing:normal;
-  line-height:1.5;
+  border:1px solid #DCE6DE;
+  border-radius:10px;
+  background-color:var(--canvas);
+  background-image:none;
   color:#9AA69C;
+  font-family:inherit;
+  font-size:12pt;
+  font-weight:400;
+  line-height:normal;
 }
 #workspace #petGenderType:has(option:checked:not([value=""])),
-#workspace #petGenderStatus:has(option:checked:not([value=""])){
-  color:#43564A!important;
-}
+#workspace #petGenderStatus:has(option:checked:not([value=""])){color:#43564A}
 #workspace #petGenderType option,
 #workspace #petGenderStatus option{
-  font-family:inherit;
-  font-size:15px;
-  font-weight:400;
-  color:#43564A;
   background:var(--canvas);
+  color:#9AA69C;
+  font-family:inherit;
+  font-size:12pt;
+  font-weight:400;
 }
-#workspace #petGenderType option[value=""],
-#workspace #petGenderStatus option[value=""]{color:#9AA69C}
 /* Gender entry follows the same field rhythm as the other patient details. */
 #petGenderEntry{display:grid;gap:10px}
 .pet-gender-question{display:block;margin:0 0 -3px;color:#48566C;font-size:12px;font-weight:600;line-height:1.35}
