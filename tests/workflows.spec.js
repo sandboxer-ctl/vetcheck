@@ -207,3 +207,46 @@ test("local check-in submission never reports success without shared storage", a
   expect(response.status).toBe(503);
   expect(response.body.error).toContain("Shared check-in storage");
 });
+
+
+test("whiteboard patient opens a clinical chart and records a treatment order and observation", async ({ page }) => {
+  await page.route("**/api/whiteboard/checkins?limit=75", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:[{id:"123e4567-e89b-42d3-a456-426614174000",pet_name:"Milo",pet_type:"dog",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in"}]})}));
+  await page.route("**/api/whiteboard/checkins/123e4567-e89b-42d3-a456-426614174000", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id:"123e4567-e89b-42d3-a456-426614174000",pet_name:"Milo",pet_type:"dog",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in"}})}));
+  let caseCreated=false;
+  let orders=[];
+  let observations=[];
+  const clinicalCase={id:"223e4567-e89b-42d3-a456-426614174000",checkin_id:"123e4567-e89b-42d3-a456-426614174000",triage_level:"not-assigned",patient_status:"checked-in",location:"",presenting_concern:"",assessment:"",plan:"",assigned_dvm:"",primary_caretaker:"",created_at:"2026-12-24T12:00:00.000Z",updated_at:"2026-12-24T12:00:00.000Z"};
+  await page.route("**/api/clinical/cases/123e4567-e89b-42d3-a456-426614174000", async route => {
+    if(route.request().method()==="POST"){caseCreated=true;return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({clinicalCase})});}
+    return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id:clinicalCase.checkin_id,pet_name:"Milo",pet_type:"dog"},clinicalCase:caseCreated?clinicalCase:null,orders,observations,events:[]})});
+  });
+  await page.route("**/api/clinical/cases/223e4567-e89b-42d3-a456-426614174000/orders", async route => {
+    const body=route.request().postDataJSON();
+    const order={id:"323e4567-e89b-42d3-a456-426614174000",...body,status:"ordered",created_at:"2026-12-24T12:01:00.000Z"};
+    orders.push(order);
+    await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({order})});
+  });
+  await page.route("**/api/clinical/cases/223e4567-e89b-42d3-a456-426614174000/observations", async route => {
+    const body=route.request().postDataJSON();
+    const observation={id:"423e4567-e89b-42d3-a456-426614174000",...body,recorded_at:"2026-12-24T12:02:00.000Z"};
+    observations.push(observation);
+    await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({observation})});
+  });
+  await signIn(page);
+  await page.locator("#whiteboard").locator("> summary").click();
+  await page.locator(".whiteboard-patient").click();
+  await expect(page.locator("#clinicalCaseForm")).toBeVisible();
+  await expect(page.locator("#whiteboardDetailTitle")).toContainText("Milo");
+  await page.locator("#clinicalPresentingConcern").fill("vomiting and lethargy");
+  await page.locator("#clinicalCaseForm button[type=submit]").click();
+  await expect(page.locator("#clinicalCaseMessage")).toContainText("clinical chart saved");
+  await page.locator("#treatmentName").fill("IV catheter placement");
+  await page.locator("#treatmentCategory").selectOption("procedure");
+  await page.locator("#treatmentOrderForm button[type=submit]").click();
+  await expect(page.locator("#treatmentOrderList")).toContainText("IV catheter placement");
+  await page.locator("#clinicalObservationLabel").fill("heart rate");
+  await page.locator("#clinicalObservationValue").fill("120");
+  await page.locator("#clinicalObservationUnit").fill("bpm");
+  await page.locator("#clinicalObservationForm button[type=submit]").click();
+  await expect(page.locator("#clinicalObservationList")).toContainText("heart rate");
+});
