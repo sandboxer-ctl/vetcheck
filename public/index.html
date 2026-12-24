@@ -166,6 +166,11 @@ details[open]>summary .chevron::before{content:"−"}
 
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
+
+/* Confirm-and-collapse controls for patient check-in fields. */
+.patient-entry-confirm{width:100%;min-height:42px;margin-top:7px;padding:9px 13px;border:1px solid #C9D8F4;border-radius:9px;background:var(--canvas);color:#43516A;font:inherit;font-size:12px;font-weight:650;text-transform:lowercase}
+.patient-entry-summary{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:#43516A;font:inherit;font-size:12pt;font-weight:400;text-align:left}
+.patient-entry-summary:focus-visible{outline:3px solid rgba(0,109,180,.16);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1007,6 +1012,50 @@ confirmPetEstimate.addEventListener("click",()=>{
 petEstimatedAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetEstimate.click();}});
 
 
+
+// Patient check-in fields require an explicit confirmation before collapsing to a saved choice.
+function addPatientEntryConfirmation(fieldId, summaryLabel) {
+  const field = document.getElementById(fieldId);
+  if (!field || field.dataset.confirmationReady === "true") return;
+  field.dataset.confirmationReady = "true";
+  const confirm = document.createElement("button");
+  confirm.type = "button";
+  confirm.className = "patient-entry-confirm";
+  confirm.textContent = "confirm";
+  const summary = document.createElement("button");
+  summary.type = "button";
+  summary.className = "patient-entry-summary";
+  summary.hidden = true;
+  summary.setAttribute("aria-label", "Change " + summaryLabel);
+  field.insertAdjacentElement("afterend", confirm);
+  confirm.insertAdjacentElement("afterend", summary);
+  function currentValue() {
+    if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
+    return field.value.trim();
+  }
+  confirm.addEventListener("click", () => {
+    const value = currentValue();
+    if (!value || (field.tagName === "SELECT" && field.value === "other")) {
+      field.focus();
+      return;
+    }
+    summary.textContent = value;
+    field.hidden = true;
+    confirm.hidden = true;
+    summary.hidden = false;
+  });
+  summary.addEventListener("click", () => {
+    summary.hidden = true;
+    field.hidden = false;
+    confirm.hidden = false;
+    field.focus();
+  });
+  field.addEventListener("input", () => { if (summary.hidden === false) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
+  field.addEventListener("change", () => { if (summary.hidden === false) { summary.hidden = true; field.hidden = false; confirm.hidden = false; } });
+}
+addPatientEntryConfirmation("cprPatientPetName", "pet name");
+addPatientEntryConfirmation("petTypeSelect", "pet type");
+addPatientEntryConfirmation("petTypeOther", "pet type");
 </script>
  </div>
 </body>
