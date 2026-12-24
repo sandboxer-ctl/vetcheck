@@ -1512,12 +1512,11 @@ const petColorsInput=document.getElementById("petColors");
 function finishPetBreedSelection(value) {
  petBreedInput.value=value;
  if(value && value.toLowerCase()!=="unknown" && (petTypeSelect.value==="dog"||petTypeSelect.value==="cat")) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=value;
- petBreedEntry.hidden=true;
+ petBreedEntry.hidden=false;
  petBreedChoice.hidden=true;
  petBreedSuggestions.hidden=true;
  petColorsInput.hidden=false;
  updateSectionConfirmations();
- petColorsInput.focus();
 }
 petBreedChoice.addEventListener("change",()=>{
  if(petBreedChoice.value==="unknown") finishPetBreedSelection("unknown");
@@ -1561,6 +1560,7 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
+petColorsInput.addEventListener("input",()=>{if(petColorsInput.value.trim()){petTypeSelect.hidden=true;petBreedChoice.hidden=true;}updateSectionConfirmations();});
 petBreedInput.addEventListener("blur",()=>{if(petBreedInput.value.trim()&&!petBreedEntry.hidden)finishPetBreedSelection(petBreedInput.value.trim());});
 petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="start typing…";renderPetBreedSuggestions();});
 petBreedInput.addEventListener("keydown",event=>{
