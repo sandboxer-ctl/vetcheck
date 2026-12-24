@@ -13,7 +13,7 @@ export async function onRequestPost({request,env}) {
     if(exists) return json({error:"Initial setup is already complete. Sign in instead."},409);
     const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
     const passwordHash=await hashPassword(password,salt,ITERATIONS);
-    const clinicId=crypto.randomUUID(), userId=crypto.randomUUID(), now=new Date().toISOString();
+    const clinicId="primary", userId=crypto.randomUUID(), now=new Date().toISOString();
     await env.FETCHVET_DB.batch([
       env.FETCHVET_DB.prepare("INSERT INTO clinics (id,name,email,created_at) VALUES (?,?,?,?)").bind(clinicId,clinicName,clinicEmail,now),
       env.FETCHVET_DB.prepare("INSERT INTO staff_users (id,clinic_id,username,password_salt,password_hash,password_iterations,role,active,created_at) VALUES (?,?,?,?,?,?,'admin',1,?)").bind(userId,clinicId,username,salt,passwordHash,ITERATIONS,now)
