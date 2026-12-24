@@ -103,6 +103,9 @@ assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu chang
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
 assert(/if\(selected==="dog"\|\|selected==="cat"\)\{[\s\S]{0,300}expandSelectionMenu\(petBreedChoice\);/.test(html), "Dog/Cat Type changes must reveal and expand Breed choices immediately.");
 assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
+assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;"), "Unknown dog/cat must select the species-specific follow-up menu.");
+assert(html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat must immediately expand Size or Haircoat length choices.");
+assert(html.includes("followUpMenu.scrollIntoView({block:\"nearest\",behavior:\"smooth\"});"), "Unknown dog/cat follow-up must be brought into view.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
 assert(html.includes('#workspace #petBreedChoice[hidden]{display:none!important}'), "Hidden Breed selector is not protected from display overrides.");
 
