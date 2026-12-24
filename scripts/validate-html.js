@@ -72,7 +72,9 @@ assert(!html.includes("petTypeTrigger") && !html.includes("petTypeMenu"), "The o
 assert(html.includes('id="petBreedTrigger"'), "Closed Breed trigger missing.");
 assert(html.includes('petBreedTrigger.addEventListener("click"'), "Breed must open from a button tap.");
 assert(html.includes('.pet-type-choice[aria-checked="true"]'), "Selected pet type needs a clear visual state.");
-assert(html.includes('min-height:52px'), "Pet type touch targets must be comfortably sized.");
+assert(html.includes('height:48px;min-height:48px'), "Pet type choices must match the standard 48px field height.");
+assert(html.includes('font-size:12pt;font-weight:400;line-height:normal;text-align:center;text-transform:lowercase'), "Pet type text must match the standard field text size and weight.");
+assert(html.includes('color:#9AA69C'), "Pet type text must match the field placeholder color.");
 assert(!html.includes("Reveal the visible, touch-friendly Breed choices independently"), "Obsolete duplicate fallback script remains.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
