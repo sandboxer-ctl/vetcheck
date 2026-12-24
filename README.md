@@ -5,7 +5,7 @@ An iPhone-first veterinary urgent-care and emergency workflow application protot
 ## Product areas
 
 - The first screen presents two choices: **fetchvet** for client intake and **admin** for clinic/staff access. The client intake opens without an account; admin access prompts for the clinic password and contains clinic initiation details.
-- The preview-only test shortcut is enabled only for branch preview deployments. Entering the exact clinic name `091811` in the clinic setup field opens an isolated test staff session. The API requires a preview-only environment flag and a branch-preview hostname, and rejects a database whose clinic name is not `091811`. This shortcut is not enabled for production and must never be copied into production configuration.
+- The preview-only test shortcut is enabled only for branch preview deployments. Entering the exact clinic name `091811` in the clinic setup field opens a preview test staff session. The API requires a preview-only environment flag and a branch-preview hostname, and rejects a database whose clinic name is not `091811`. This shortcut is not enabled for production and must never be copied into production configuration.
 
 - **fetchvet** — client-facing intake completed from the client’s own phone or tablet.
 - **admitpet** — staff-facing clinical workflow for patient location, care team, and future treatment orders.
