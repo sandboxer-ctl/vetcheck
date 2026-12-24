@@ -234,14 +234,14 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">complete check-in</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <select class="text-input" id="patientIdType" aria-label="Contact method">
-                <option value="">phone, email, or in-person</option>
+                <option value="" selected>phone, email, or in-person</option>
                 <option value="phone">phone</option>
                 <option value="email">email</option>
                 <option value="in-person">in-person</option>
               </select>
-              
               <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
+              <button type="button" id="confirmContactDetails" class="pet-age-confirm" hidden>confirm</button>
             </div>
           </details>
 
@@ -340,7 +340,7 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="paperCheckInMessage" role="dialog" aria-modal="true" aria-label="Check-in information" hidden>
     <div id="paperCheckInCard">
       <button id="paperCheckInDismiss" type="button" aria-label="Close message">×</button>
-      <span>See reception for check-in form.</span>
+      <span>See reception desk for any paper copies of your pet’s records.</span>
     </div>
   </div>
   <div id="cprStatusMessage" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
@@ -484,23 +484,19 @@ function openCheckInReview() {
   });
   checkInReview.hidden=false;
 }
+const confirmContactDetails = document.getElementById("confirmContactDetails");
 if(completeCheckInSection) {
-  const summary=completeCheckInSection.querySelector(":scope > summary");
-  summary.addEventListener("click",event=>{
-    event.preventDefault();
-    if(!checkInReview.hidden){checkInReview.hidden=true;completeCheckInSection.open=false;}
-    else{
-      if(!validContactDetails()) {
-        const contactType=document.getElementById("patientIdType").value;
-        if(contactType==="phone") patientPhone.reportValidity();
-        else if(contactType==="email") patientEmail.reportValidity();
-        else patientIdType.focus();
-        return;
-      }
-      openCheckInReview();
-    }
-  });
+  completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
+confirmContactDetails.addEventListener("click",()=>{
+  if(!validContactDetails()) {
+    const contactType=patientIdType.value;
+    if(contactType==="phone") patientPhone.reportValidity();
+    else if(contactType==="email") patientEmail.reportValidity();
+    return;
+  }
+  openCheckInReview();
+});
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
 checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
 const patientIdType = document.getElementById("patientIdType");
@@ -530,11 +526,14 @@ function updatePatientIdField() {
   const channels = selectedContactChannels();
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
+  confirmContactDetails.hidden = !channels.phone && !channels.email;
   paperCheckInMessage.hidden = patientIdType.value !== "in-person" || paperCheckInDismissed;
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
   patientPhone.value = "";
   patientEmail.value = "";
+  if (channels.phone) patientPhone.focus();
+  if (channels.email) patientEmail.focus();
 }
 function validContactDetails() {
   const channels = selectedContactChannels();
@@ -654,8 +653,8 @@ cprConsentAgree.addEventListener("change",() => {
 });
 patientPhone.addEventListener("focus",openCommunicationConsent);
 patientEmail.addEventListener("focus",openCommunicationConsent);
-patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();patientPhone.blur();}});
-patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();patientEmail.blur();}});
+patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();confirmContactDetails.click();}});
+patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();confirmContactDetails.click();}});
 consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
 consentNo.addEventListener("click",()=>saveCommunicationConsent(false));
 consentModal.addEventListener("click",event=>{if(event.target===consentModal)saveCommunicationConsent(false);});
