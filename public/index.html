@@ -94,7 +94,7 @@ details[open]>summary .chevron::before{content:"−"}
 .option input{width:16px;height:16px;margin:0;accent-color:var(--forest)}
 .conditional{margin-top:10px}
 .helper{margin:9px 0 0;color:#8A94A4;font-size:11px}
-#paperCheckInMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#paperCheckInMessage[hidden]{display:none!important}#paperCheckInCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#paperCheckInCard span{flex:1;text-align:left}#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+#paperCheckInMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#paperCheckInMessage[hidden]{display:none!important}#paperCheckInCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#paperCheckInCard span,#cprStatusCard span{flex:1;text-align:left}#cprStatusMessage{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:20px;background:rgba(20,32,50,.46);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}#cprStatusMessage[hidden]{display:none!important}#cprStatusCard{display:flex;flex-direction:row-reverse;align-items:center;gap:11px;width:min(100%,430px);padding:16px;border:1px solid var(--forest-dark);border-radius:13px;background:var(--forest);box-shadow:0 12px 34px rgba(35,72,130,.28);color:#FFFFFF;font-size:13pt;line-height:1.35;text-align:left}#cprStatusDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}#paperCheckInDismiss{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:#FFFFFF;color:var(--forest);font:400 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
 .role{margin:0 0 8px;border:1px solid #E9EEF6;border-radius:10px;overflow:hidden}
 .role>summary{min-height:51px;padding:12px 13px;background:var(--canvas)}
 .role-name{font-size:12pt;line-height:1.1;font-weight:350;letter-spacing:-.35px;color:#43516A}
@@ -206,13 +206,11 @@ details[open]>summary .chevron::before{content:"−"}
           <details class="section">
             <summary><span class="section-name">CPR status</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body" id="cprStatusBody">
-              <p id="cprStatusQuestion">if your pet suffers from cardiac arrest, meaning their heart stops, do you want our team to begin life-saving measures by administering CPR?*</p>
               <select class="text-input" id="cprStatusSelect" aria-label="CPR status">
                 <option value="">yes or no</option>
                 <option value="yes">yes</option>
                 <option value="no">no</option>
               </select>
-              <p id="cprStatusNote">*our team of veterinary professionals will <strong>always</strong> do everything we can to keep your pet safe while in our care, but we still have to ask!</p>
             </div>
           </details>
 
@@ -304,6 +302,12 @@ details[open]>summary .chevron::before{content:"−"}
       <span>See staff for check-in form.</span>
     </div>
   </div>
+  <div id="cprStatusMessage" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
+    <div id="cprStatusCard">
+      <button id="cprStatusDismiss" type="button" aria-label="Close message">×</button>
+      <span>if your pet suffers from cardiac arrest, meaning their heart stops, do you want our team to begin life-saving measures by administering CPR?<br><br>our team of veterinary professionals will always do everything we can to keep your pet safe while in our care, but we still have to ask.</span>
+    </div>
+  </div>
 
 <script>
 let pageScrollLocked = false;
@@ -379,6 +383,8 @@ const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
 const patientEmail = document.getElementById("patientEmail");
 const paperCheckInMessage = document.getElementById("paperCheckInMessage");
+const cprStatusMessage = document.getElementById("cprStatusMessage");
+const cprStatusSelect = document.getElementById("cprStatusSelect");
 const adminClinicLocation = document.getElementById("adminClinicLocation");
 const adminAreaCode = document.getElementById("adminAreaCode");
 const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
@@ -453,6 +459,15 @@ function saveCommunicationConsent(consented) {
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
+let cprStatusDismissed = false;
+cprStatusSelect.addEventListener("change",() => {
+  cprStatusDismissed = false;
+  cprStatusMessage.hidden = !cprStatusSelect.value;
+});
+document.getElementById("cprStatusDismiss").addEventListener("click",() => {
+  cprStatusDismissed = true;
+  cprStatusMessage.hidden = true;
+});
 patientPhone.addEventListener("blur",openCommunicationConsent);
 patientEmail.addEventListener("blur",openCommunicationConsent);
 patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();patientPhone.blur();}});
