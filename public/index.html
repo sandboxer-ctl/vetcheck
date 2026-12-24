@@ -260,6 +260,8 @@ details[open]>summary .chevron::before{content:"−"}
 
 /* Match the breed selector to the pet name input dimensions and typography. */
 #workspace #petBreedChoice{appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;min-height:48px;padding:12px 14px;border:1px solid #DCE6DE;border-radius:10px;background:var(--canvas);background-image:none;color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;box-sizing:border-box}
+#workspace #petBreedChoice[hidden]{display:none!important}
+#workspace #petBreedChoice[data-auto-expanded="true"]{height:auto!important;min-height:0;padding-top:8px;padding-bottom:8px}
 #workspace #petBreedChoice:has(option:checked:not([value=""])){color:#43564A}
 #workspace #petBreedChoice option{background:var(--canvas);color:#9AA69C;font-family:inherit;font-size:12pt;font-weight:400}
 
@@ -344,6 +346,7 @@ details[open]>summary .chevron::before{content:"−"}
                 <button type="button" id="confirmPetGender" class="pet-age-confirm" hidden>next</button>
                 <button type="button" id="petGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
               </div>
+              <button type="button" id="confirmPetInformation" class="section-final-confirm" hidden>confirm</button>
               
 
               
@@ -1084,41 +1087,6 @@ teamMemberInput.addEventListener("keydown", (event) => {
 const petTypeSelect = document.getElementById("petTypeSelect");
 const petTypeOther = document.getElementById("petTypeOther");
 const confirmPetTypeOther = document.getElementById("confirmPetTypeOther");
-petTypeSelect.addEventListener("change", () => {
-  if (petTypeSelect.value === "__undo_breed__") {
-    const previousType = petTypeSelect.dataset.undoType || "dog";
-    const selectedOption = petTypeSelect.options[petTypeSelect.selectedIndex];
-    selectedOption.value = previousType;
-    selectedOption.textContent = previousType;
-    petTypeSelect.value = previousType;
-    petBreedInput.value = "";
-    petBreedChoice.value = "";
-  }
-  const isOther = petTypeSelect.value === "other";
-  petTypeOther.hidden = !isOther;
-  confirmPetTypeOther.hidden = true;
-  if (isOther) {
-    petTypeOther.value = "";
-    petTypeOther.hidden = false;
-  } else {
-    petTypeOther.value = "";
-    petTypeOther.hidden = true;
-    petColorOptions.hidden = true;
-  }
-  petBreedInput.dataset.breedChosen = "false";
-  const breedNext = petBreedInput.parentElement.querySelector("button.pet-age-confirm");
-  if (breedNext) breedNext.hidden = true;
-  // Reopening the breed-labelled Type field and choosing dog/cat returns to breed selection.
-  if (petTypeSelect.value === "dog" || petTypeSelect.value === "cat") {
-    petBreedChoice.value = "";
-    petBreedChoice.hidden = false;
-    petBreedEntry.hidden = true;
-    petBreedSuggestions.hidden = true;
-    petDogSizeMenu.hidden = true;
-    petDogSize.value = "";
-petBreedInput.value = "";
-  }
-});
 petTypeOther.addEventListener("input",()=>{
   confirmPetTypeOther.hidden = !petTypeOther.value.trim();
 });
@@ -1343,27 +1311,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     if (nextField) {
       nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
       if (nextField.matches("select")) {
-        // Automatically expose the next menu's choices in the page. iOS Safari
-        // does not reliably allow scripts to open a native picker, so use a
-        // short in-flow list that the user can tap directly.
-        const options = Array.from(nextField.options).filter(option => !option.disabled && option.value !== "");
-        nextField.size = Math.max(2, Math.min(5, options.length + (nextField.querySelector('option[value=""]') ? 1 : 0)));
-        nextField.dataset.autoExpanded = "true";
-        const placeholder = nextField.querySelector('option[value=""]');
-        if (placeholder) placeholder.hidden = true;
-        nextField.style.height = "auto";
-        if (nextField.dataset.autoCollapseReady !== "true") {
-          nextField.dataset.autoCollapseReady = "true";
-          nextField.addEventListener("change", () => {
-            if (nextField.dataset.autoExpanded !== "true") return;
-            nextField.size = 1;
-            nextField.style.height = "";
-            delete nextField.dataset.autoExpanded;
-            const prompt = nextField.querySelector('option[value=""]');
-            if (prompt) prompt.hidden = false;
-          });
-        }
-        nextField.focus({preventScroll:true});
+        expandSelectionMenu(nextField);
       } else if (nextField.matches("input, textarea")) {
         // Focusing a text field brings up the on-screen keyboard on iOS.
         nextField.focus({preventScroll:true});
@@ -1439,29 +1387,38 @@ addPatientEntryConfirmation("petCatCoatMenu", "haircoat length", false, value =>
 
 // A completed choice in a pop-up selector immediately opens the next
 // applicable selector; this progression does not depend on a Next button.
-function autoExpandSelectionMenu(menu) {
-  if (!menu || menu.tagName !== "SELECT" || menu.hidden || menu.disabled) return;
-  const options = Array.from(menu.options).filter(option => !option.disabled && option.value !== "");
-  menu.size = Math.max(2, Math.min(5, options.length + (menu.querySelector('option[value=""]') ? 1 : 0)));
-  menu.dataset.autoExpanded = "true";
+function collapseExpandedSelect(menu) {
+  if (!menu || menu.dataset.autoExpanded !== "true") return;
+  menu.size = 1;
+  menu.style.height = "";
+  menu.style.minHeight = "";
+  delete menu.dataset.autoExpanded;
   const placeholder = menu.querySelector('option[value=""]');
+  if (placeholder) placeholder.hidden = false;
+}
+function expandSelectionMenu(menu) {
+  if (!menu || menu.tagName !== "SELECT" || menu.hidden || menu.disabled) return;
+  if (menu.dataset.autoCollapseReady !== "true") {
+    menu.dataset.autoCollapseReady = "true";
+    menu.addEventListener("change", () => collapseExpandedSelect(menu));
+  }
+  const options = Array.from(menu.options).filter(option => !option.disabled && option.value !== "");
+  const placeholder = menu.querySelector('option[value=""]');
+  menu.size = Math.max(2, Math.min(5, options.length + (placeholder ? 1 : 0)));
+  menu.dataset.autoExpanded = "true";
   if (placeholder) placeholder.hidden = true;
   menu.style.height = "auto";
+  menu.style.minHeight = "0";
   menu.focus({preventScroll:true});
+}
+function autoExpandSelectionMenu(menu) {
+  expandSelectionMenu(menu);
 }
 function autoOpenNextTypeMenu(menu) {
   window.setTimeout(() => {
     let nextMenu = null;
-    if (menu === petTypeSelect && petTypeSelect.value !== "other") {
+    if (menu === petTypeSelect && (petTypeSelect.value === "dog" || petTypeSelect.value === "cat")) {
       nextMenu = petBreedChoice;
-    } else if (menu === petBreedChoice && petBreedChoice.value === "unknown") {
-      nextMenu = petTypeSelect.value === "dog" ? document.getElementById("petDogSizeMenu") : document.getElementById("petCatCoatMenu");
-    } else if (menu === document.getElementById("petDogSizeMenu") || menu === document.getElementById("petCatCoatMenu")) {
-      const value = menu.value;
-      if (!value) return;
-      const confirm = menu.parentElement.querySelector("button.pet-age-confirm");
-      if (confirm && !confirm.hidden) confirm.click();
-      nextMenu = petColorOptions;
     } else if (menu === petColorOptions) {
       nextMenu = document.getElementById("petAgeType");
     } else if (menu === petGenderType) {
@@ -1469,13 +1426,10 @@ function autoOpenNextTypeMenu(menu) {
     }
     if (nextMenu && !nextMenu.hidden && nextMenu.getClientRects().length) {
       nextMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
-      autoExpandSelectionMenu(nextMenu);
+      expandSelectionMenu(nextMenu);
     }
   }, 0);
 }
-[petTypeSelect, document.getElementById("petDogSizeMenu"), document.getElementById("petCatCoatMenu"), petColorOptions, petGenderType].forEach(menu => {
-  menu?.addEventListener("change", () => autoOpenNextTypeMenu(menu));
-});
 
 addPatientEntryConfirmation("petColorOptions", "color");
 addPatientEntryConfirmation("familyContactName", "first name");
@@ -1492,27 +1446,14 @@ addPatientEntryConfirmation("initialExaminer", "initial examiner");
 addPatientEntryConfirmation("adminClinicLocation", "clinic location");
 addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 
-// When "other" is selected, use the confirmation directly below its text-entry field.
-petTypeSelect.addEventListener("change", () => {
-  const typeConfirm = petTypeSelect.nextElementSibling;
-  if (petTypeSelect.value === "other" && typeConfirm?.matches("button.pet-age-confirm")) {
-    typeConfirm.hidden = true;
-  }
-});
-
 // Gender and reproductive status are confirmed together and can be reopened to edit.
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
 const confirmPetGender = document.getElementById("confirmPetGender");
+[petTypeSelect, petColorOptions, petGenderType].forEach(menu => {
+  menu.addEventListener("change", () => autoOpenNextTypeMenu(menu));
+});
 const petGenderSummary = document.getElementById("petGenderSummary");
-function resetPetGender() {
-  petGenderType.hidden = false;
-  petGenderType.value = "";
-  petGenderStatus.hidden = true;
-  petGenderStatus.replaceChildren(new Option("choose one", ""));
-  confirmPetGender.hidden = true;
-  petGenderSummary.hidden = true;
-}
 petGenderType.addEventListener("change", () => {
   petGenderStatus.replaceChildren(new Option("choose one", ""));
   const choices = petGenderType.value === "male"
@@ -1696,14 +1637,6 @@ const familyContactGenderType = document.getElementById("familyContactGenderType
 const familyContactGenderStatus = document.getElementById("familyContactGenderStatus");
 const confirmFamilyContactGender = document.getElementById("confirmFamilyContactGender");
 const familyContactGenderSummary = document.getElementById("familyContactGenderSummary");
-function resetFamilyContactGender() {
-  familyContactGenderType.hidden = false;
-  familyContactGenderType.value = "";
-  familyContactGenderStatus.hidden = true;
-  familyContactGenderStatus.replaceChildren(new Option("choose one", ""));
-  confirmFamilyContactGender.hidden = true;
-  familyContactGenderSummary.hidden = true;
-}
 familyContactGenderType.addEventListener("change", () => {
   familyContactGenderStatus.replaceChildren(new Option("choose one", ""));
   const choices = familyContactGenderType.value === "male"
@@ -1929,28 +1862,29 @@ function renderPetBreedSuggestions(){
  petBreedSuggestions.hidden=matches.length===0;
 }
 petTypeSelect.addEventListener("change",()=>{
- if(petTypeSelect.dataset.autoExpanded==="true"){
-  petTypeSelect.size=1;
-  petTypeSelect.style.height="";
-  delete petTypeSelect.dataset.autoExpanded;
-  const placeholder=petTypeSelect.querySelector('option[value=""]');
-  if(placeholder) placeholder.hidden=false;
- }
  const selected=petTypeSelect.value;
  if(petTypeSelect.selectedIndex>=0) petTypeSelect.options[petTypeSelect.selectedIndex].textContent=selected;
- petBreedChoice.hidden=selected==="other"||!selected;
- petBreedEntry.hidden=true;
- petDogSize.hidden=true;
- petDogSize.value="";
  petBreedChoice.value="";
+ petBreedChoice.hidden=selected!=="dog"&&selected!=="cat";
+ petBreedEntry.hidden=true;
+ petBreedSuggestions.hidden=true;
  petBreedInput.value="";
  petBreedInput.dataset.breedChosen="false";
  petBreedInput.dataset.unknownSpecies="false";
-  resetPetColors();
-  petTypeOther.hidden=selected!=="other";
+ const breedNext=document.getElementById("petBreedNext");
+ if(breedNext) breedNext.hidden=true;
+ petDogSize.value="";
+ const dogSizeMenu=document.getElementById("petDogSizeMenu");
+ dogSizeMenu.value="";
+ dogSizeMenu.hidden=true;
+ const catCoatMenu=document.getElementById("petCatCoatMenu");
+ catCoatMenu.value="";
+ catCoatMenu.hidden=true;
+ petDogSize.hidden=true;
+ resetPetColors();
  petTypeOther.value="";
- petBreedSuggestions.hidden=true;
-
+ petTypeOther.hidden=selected!=="other";
+ confirmPetTypeOther.hidden=true;
  updateSectionConfirmations();
 });
 // Keep the selected breed as the closed Type-field label, but show the
