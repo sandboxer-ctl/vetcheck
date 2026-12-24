@@ -85,10 +85,24 @@ function openCheckInReview() {
   const contactType = document.getElementById("patientIdType").value;
   const contactValue = contactType === "phone" ? confirmedContactValue : contactType === "email" ? confirmedContactValue : contactType === "in-person" ? "in-person" : "";
   if (!contactType || (contactType !== "in-person" && !contactValue)) return;
+  const petTypeValue = document.getElementById("petTypeSelect").value === "other" ? document.getElementById("petTypeOther").value : document.getElementById("petTypeSelect").value;
+  const pronounsValue = document.getElementById("familyContactPronouns").value === "other"
+    ? document.getElementById("familyContactPronounsOther").value
+    : document.getElementById("familyContactPronouns").value;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
-    ["Pet type",reviewValue(document.getElementById("petTypeSelect").value === "other" ? document.getElementById("petTypeOther").value : document.getElementById("petTypeSelect").value)],
+    ["Pet type",reviewValue(petTypeValue)],
+    ["Breed",reviewValue(document.getElementById("petBreed").value)],
+    ["Size",reviewValue(document.getElementById("petDogSizeMenu").value || document.getElementById("petDogSize").value)],
+    ["Haircoat",reviewValue(document.getElementById("petCatCoatMenu").value)],
+    ["Color",reviewValue(document.getElementById("petColorOptions").value)],
     [ageType === "dob" ? "Date of birth" : "Age",reviewValue(ageValue)],
+    ["Family first name",reviewValue(document.getElementById("familyContactName").value)],
+    ["Family last name",reviewValue(document.getElementById("familyContactLastName").value)],
+    ["Pronouns",reviewValue(pronounsValue)],
+    ["Family phone",reviewValue(document.getElementById("familyContactPhone").value)],
+    ["Family email",reviewValue(document.getElementById("familyContactEmail").value)],
+    ["Mailing address",reviewValue(document.getElementById("familyContactAddress").value)],
     ["CPR status",cpr.value && cpr.value !== "explain" ? cprOption.textContent.trim() : "Not selected"],
     ["Contact method",reviewValue(contactType)],
     ["Contact information",reviewValue(contactValue)]
