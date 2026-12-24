@@ -170,6 +170,35 @@ details[open]>summary .chevron::before{content:"−"}
 /* Remove the native dropdown arrow from the check-in contact selector only. */
 #admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 
+/* Match both gender selectors to pet name typography and remove native arrows. */
+#workspace #petGenderType,
+#workspace #petGenderStatus{
+  -webkit-appearance:none;
+  appearance:none;
+  background-image:none!important;
+  padding:12px 14px;
+  padding-right:14px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1.5;
+  color:#A0AABA;
+}
+#workspace #petGenderType:has(option:checked:not([value=""])),
+#workspace #petGenderStatus:has(option:checked:not([value=""])){
+  color:#43516A!important;
+}
+#workspace #petGenderType option,
+#workspace #petGenderStatus option{
+  font-family:inherit;
+  font-size:15px;
+  font-weight:400;
+  color:#43516A;
+  background:var(--canvas);
+}
+#workspace #petGenderType option[value=""],
+#workspace #petGenderStatus option[value=""]{color:#A0AABA}
 /* Gender entry follows the same field rhythm as the other patient details. */
 #petGenderEntry{display:grid;gap:10px}
 #petGenderEntry[hidden],#petGenderStatus[hidden],#confirmPetGender[hidden],#petGenderSummary[hidden]{display:none!important}
