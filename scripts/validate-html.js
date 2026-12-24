@@ -62,8 +62,11 @@ function balancedCss(source) {
 const earlyBreedScript = html.indexOf("Keep the Breed menu responsive even if a later intake script fails to initialize.");
 const mainIntakeScript = html.indexOf("<script>", html.indexOf("</script>") + 9);
 assert(earlyBreedScript >= 0 && mainIntakeScript > earlyBreedScript, "Breed menu fallback must run before the main intake script.");
-assert(html.includes('typeField.addEventListener("change", syncBreedMenu)'), "Dog/Cat Type changes must independently reveal Breed.");
-assert(html.includes("breedField.size = 2"), "Breed fallback must expose both breed choices immediately.");
+assert(html.includes('typeField.addEventListener("change", syncBreedMenu)'), "Type changes must independently reveal Breed.");
+assert(html.includes("breedField.size = 2"), "Breed fallback must expose its choices immediately.");
+assert(html.includes('<option value="select">select breed</option><option value="other">other</option><option value="unknown">unknown</option>'), "Breed menu must offer select breed and other, while preserving unknown.");
+assert(html.includes('const hasBreedStep = ["dog", "cat", "other"].includes(typeField.value);'), "Dog, Cat, and Other Type choices must all reveal the Breed menu.");
+assert(html.includes('if(unknownBreedOption) unknownBreedOption.hidden=selected==="other";'), "Unknown breed must be hidden for non-species Other.");
 assert(html.includes('filter(option => !option.disabled && !option.hidden && option.value !== "")'), "Expanded selectors must size to visible choices only.");
 
 assert(scripts.length > 0, "No inline JavaScript blocks found.");
@@ -101,7 +104,10 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu change listener is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
-assert(/if\(selected==="dog"\|\|selected==="cat"\)\{[\s\S]{0,300}expandSelectionMenu\(petBreedChoice\);/.test(html), "Dog/Cat Type changes must reveal and expand Breed choices immediately.");
+assert(/if\(\["dog","cat","other"\]\.includes\(selected\)\)\{[\s\S]{0,300}expandSelectionMenu\(petBreedChoice\);/.test(html), "Dog/Cat/Other Type changes must reveal and expand Breed choices immediately.");
+assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
+assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
+assert(html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus();'), "Other pet type must reveal and focus its custom-type entry after the Breed menu choice.");
 assert(!html.includes("[petTypeSelect, petColorOptions, petGenderType]"), "Type menu must not depend on deferred generic menu expansion.");
 assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;"), "Unknown dog/cat must select the species-specific follow-up menu.");
 assert(html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat must immediately expand Size or Haircoat length choices.");
