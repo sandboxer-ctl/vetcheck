@@ -59,15 +59,15 @@ function balancedCss(source) {
   return depth === 0 && !quote && !comment;
 }
 
-const earlyBreedScript = html.indexOf("Keep the Breed menu responsive even if a later intake script fails to initialize.");
-const mainIntakeScript = html.indexOf("<script>", html.indexOf("</script>") + 9);
-assert(earlyBreedScript >= 0 && mainIntakeScript > earlyBreedScript, "Breed menu fallback must run before the main intake script.");
-assert(html.includes('typeField.addEventListener("change", syncBreedMenu)'), "Type changes must independently reveal Breed.");
-assert(html.includes("breedField.size = 2"), "Breed fallback must expose its choices immediately.");
-assert(html.includes('<option value="select">select breed</option><option value="other">other</option><option value="unknown">unknown</option>'), "Breed menu must offer select breed and other, while preserving unknown.");
-assert(html.includes('const hasBreedStep = ["dog", "cat", "other"].includes(typeField.value);'), "Dog, Cat, and Other Type choices must all reveal the Breed menu.");
-assert(html.includes('if(unknownBreedOption) unknownBreedOption.hidden=selected==="other";'), "Unknown breed must be hidden for non-species Other.");
-assert(html.includes('filter(option => !option.disabled && !option.hidden && option.value !== "")'), "Expanded selectors must size to visible choices only.");
+assert(html.includes('id="petBreedChoiceMenu"'), "Custom Breed choice menu is missing.");
+assert(html.includes('data-breed-choice="select"'), "Select breed choice is missing.");
+assert(html.includes('data-breed-choice="other"'), "Other breed choice is missing.");
+assert(html.includes('data-breed-choice="unknown"'), "Unknown breed choice is missing.");
+assert(html.includes('const petBreedChoiceMenu=document.getElementById("petBreedChoiceMenu")'), "Custom Breed menu reference is missing.");
+assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
+assert(html.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
+assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the iOS native picker.");
+assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu"'), "Dog Size and Cat Haircoat controls must exist.");
 
 assert(scripts.length > 0, "No inline JavaScript blocks found.");
 assert((html.match(/<script\b/gi) || []).length === scripts.length, "Unclosed or malformed script tag.");
