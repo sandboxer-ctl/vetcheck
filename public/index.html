@@ -1532,7 +1532,8 @@ petTypeSelect.addEventListener("change",()=>{
  updateSectionConfirmations();
 });
 petBreedInput.addEventListener("input",()=>{renderPetBreedSuggestions();updateSectionConfirmations();});
-petBreedInput.addEventListener("focus",renderPetBreedSuggestions);
+petBreedInput.addEventListener("focus",()=>{petBreedInput.placeholder="begin typing";renderPetBreedSuggestions();});
+ petBreedInput.addEventListener("blur",()=>{if(!petBreedInput.value.trim())petBreedInput.placeholder="breed";});
 petBreedInput.addEventListener("keydown",event=>{
  if(event.key==="Escape") petBreedSuggestions.hidden=true;
  if(event.key==="ArrowDown"&&!petBreedSuggestions.hidden){event.preventDefault();petBreedSuggestions.querySelector("button")?.focus();}
