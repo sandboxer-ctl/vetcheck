@@ -73,7 +73,7 @@ test("first-run clinic initiation creates the administrator account", async ({ p
   await expect(page.locator("#admitpet")).toBeVisible();
   await page.locator("#fourthButton").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
-  await expect(page.locator("#loginTitle")).toHaveText("Clinic initiation");
+  await expect(page.locator("#loginTitle")).toHaveText("Clinic information");
   await expect(page.locator("#setupCode")).toBeVisible();
   await page.locator("#setupCode").fill("clinic-bootstrap-test-code-123456");
   await expect(page.locator("#setupClinicEmail")).toBeVisible();
