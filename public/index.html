@@ -1581,33 +1581,33 @@ const petColorOptions=document.getElementById("petColorOptions");
 const dogColorVariants=["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle","parti","black and tan","black and white","brown and white","red and white","tricolor","mostly white","mostly black"];
 const catColorVariants=["black","blue","brown","chocolate","cream","gray","lilac","orange","red","silver","white","fawn","cinnamon","smoke","tabby","tortoiseshell","calico","torbie","pointed","bi-color","tri-color","mostly white","mostly black"];
 const breedColorVariants={
- "labrador retriever":["black","chocolate","yellow","mostly white","mostly black"],
- "golden retriever":["light golden","golden","dark golden","mostly white","mostly black"],
- "german shepherd dog":["black and tan","black and red","sable","solid black","solid white","mostly white","mostly black"],
- "australian shepherd":["black","blue merle","red","red merle","mostly white","mostly black"],
- "border collie":["black and white","red and white","blue merle","red merle","tricolor","sable","mostly white","mostly black"],
- "french bulldog":["brindle","fawn","cream","white","pied","blue","blue fawn","chocolate","lilac","mostly white","mostly black"],
- "poodle":["black","white","apricot","cream","brown","silver","gray","red","blue","parti","mostly white","mostly black"],
- "dachshund":["red","cream","black and tan","chocolate and tan","black and cream","chocolate and cream","dapple","brindle","sable","mostly white","mostly black"],
- "rottweiler":["black and tan","mostly white","mostly black"],
- "doberman pinscher":["black and rust","red and rust","blue and rust","fawn and rust","mostly white","mostly black"],
- "beagle":["tricolor","lemon","red and white","mostly white","mostly black"],
- "siberian husky":["black and white","gray and white","red and white","agouti","white","mostly white","mostly black"],
- "pembroke welsh corgi":["red","sable","fawn","black and tan","mostly white","mostly black"],
- "chihuahua":["black","white","cream","fawn","chocolate","blue","red","brindle","merle","mostly white","mostly black"],
- "siamese":["seal point","blue point","chocolate point","lilac point","mostly white","mostly black"],
- "ragdoll":["seal","blue","chocolate","lilac","flame","cream","mostly white","mostly black"],
- "bengal":["brown tabby","silver tabby","snow","charcoal","mostly white","mostly black"],
- "persian":["white","black","blue","red","cream","chocolate","lilac","silver","golden","smoke","tabby","calico","tortoiseshell","mostly white","mostly black"],
- "maine coon":["brown tabby","silver tabby","red","cream","blue","black","white","tortoiseshell","smoke","mostly white","mostly black"],
- "british shorthair":["blue","black","white","cream","red","chocolate","lilac","silver tabby","golden","mostly white","mostly black"],
- "russian blue":["blue","mostly white","mostly black"],
- "bombay":["black","mostly white","mostly black"],
- "abyssinian":["ruddy","red","blue","fawn","mostly white","mostly black"],
- "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell","mostly white","mostly black"],
- "domestic shorthair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"],
- "domestic mediumhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"],
- "domestic longhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"]
+ "labrador retriever":["black","chocolate","yellow"],
+ "golden retriever":["light golden","golden","dark golden"],
+ "german shepherd dog":["black and tan","black and red","sable","solid black","solid white"],
+ "australian shepherd":["black","blue merle","red","red merle"],
+ "border collie":["black and white","red and white","blue merle","red merle","tricolor","sable"],
+ "french bulldog":["brindle","fawn","cream","white","pied","blue","blue fawn","chocolate","lilac"],
+ "poodle":["black","white","apricot","cream","brown","silver","gray","red","blue","parti"],
+ "dachshund":["red","cream","black and tan","chocolate and tan","black and cream","chocolate and cream","dapple","brindle","sable"],
+ "rottweiler":["black and tan"],
+ "doberman pinscher":["black and rust","red and rust","blue and rust","fawn and rust"],
+ "beagle":["tricolor","lemon","red and white"],
+ "husky":["black and white","gray and white","red and white","agouti","white"],
+ "pembroke welsh corgi":["red","sable","fawn","black and tan"],
+ "chihuahua":["black","white","cream","fawn","chocolate","blue","red","brindle","merle"],
+ "siamese":["seal point","blue point","chocolate point","lilac point"],
+ "ragdoll":["seal","blue","chocolate","lilac","flame","cream"],
+ "bengal":["brown tabby","silver tabby","snow","charcoal"],
+ "persian":["white","black","blue","red","cream","chocolate","lilac","silver","golden","smoke","tabby","calico","tortoiseshell"],
+ "maine coon":["brown tabby","silver tabby","red","cream","blue","black","white","tortoiseshell","smoke"],
+ "british shorthair":["blue","black","white","cream","red","chocolate","lilac","silver tabby","golden"],
+ "russian blue":["blue"],
+ "bombay":["black"],
+ "abyssinian":["ruddy","red","blue","fawn"],
+ "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell"],
+ "domestic shorthair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
+ "domestic mediumhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
+ "domestic longhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"]
 };
 function resetPetColors(){
  petColorOptions.replaceChildren();
@@ -1622,7 +1622,8 @@ function updatePetColorField(){
  const catUnknownReady=species!=="cat"||!unknown||document.getElementById("petCatCoatMenu").hidden;
  const ready=(species==="dog"||species==="cat")&&!!breed&&breed!=="unknown"&&dogUnknownReady&&catUnknownReady;
  if(!ready){petColorOptions.hidden=true;return;}
- const variants=unknown?(species==="dog"?dogColorVariants:catColorVariants):(breedColorVariants[breed]||(species==="dog"?dogColorVariants:catColorVariants));
+ const baseVariants=unknown?(species==="dog"?dogColorVariants:catColorVariants):(breedColorVariants[breed]||(species==="dog"?dogColorVariants:catColorVariants));
+  const variants=[...baseVariants,...["mostly white","mostly black"].filter(color=>!baseVariants.includes(color))];
  const previous=petColorOptions.value;
  petColorOptions.multiple=false;
  petColorOptions.replaceChildren();
@@ -1694,9 +1695,9 @@ petBreedChoice.addEventListener("change",()=>{
  }
 });
 const dogBreedOptions=[
- ["airedale terrier","Airedale"],["akita","Akita"],["alaskan malamute","Malamute"],["american bulldog","American Bulldog"],["american pit bull terrier","Pit Bull","APBT","Pitbull"],["american staffordshire terrier","AmStaff"],["australian cattle dog","Heeler","Blue Heeler","ACD"],["australian shepherd","Aussie"],["basset hound","Basset"],["beagle","Beagle"],["belgian malinois","Malinois"],["bernese mountain dog","Bernese","Berner"],["bichon frise","Bichon"],["bloodhound","Bloodhound"],["border collie","Border Collie"],["boston terrier","Boston"],["boxer","Boxer"],["boykin spaniel","Boykin"],["brittany","Brittany Spaniel"],["brussels griffon","Brussels"],["bull terrier","Bull Terrier"],["bulldog","English Bulldog"],["bullmastiff","Bullmastiff"],["cane corso","Corso"],["cavalier king charles spaniel","Cavalier","Cav"],["chihuahua","Chi"],["chinese crested","Chinese Crested"],["chow chow","Chow"],["cocker spaniel","Cocker"],["collie","Collie"],["corgi","Pembroke Welsh Corgi","Cardigan Welsh Corgi"],["dachshund","Doxie","Dachsie","Weiner Dog"],["dalmatian","Dal"],["doberman pinscher","Doberman","Dobie"],["english springer spaniel","Springer"],["french bulldog","Frenchie","Frenchie"],["german shepherd dog","German Shepherd","GSD"],["german shorthaired pointer","GSP"],["golden retriever","Golden","Goldie"],["goldendoodle","Golden Doodle"],["great dane","Dane"],["great pyrenees","Pyr"],["havanese","Havanese"],["husky","Siberian Husky"],["irish setter","Irish Setter"],["jack russell terrier","Jack Russell","JRT"],["labrador retriever","Lab","Labrador"],["labradoodle","Lab Doodle"],["maltese","Maltese"],["mastiff","English Mastiff"],["miniature pinscher","Min Pin"],["miniature schnauzer","Mini Schnauzer"],["newfoundland","Newfie"],["papillon","Pap"],["pekingese","Peke"],["pembroke welsh corgi","Corgi"],["pomeranian","Pom"],["poodle","Standard Poodle","Miniature Poodle","Toy Poodle"],["pug","Pug"],["rhodesian ridgeback","Ridgeback"],["rottweiler","Rottie","Rott"],["saint bernard","St Bernard"],["samoyed","Sammy"],["schnauzer","Schnauzer"],["shetland sheepdog","Sheltie"],["shiba inu","Shiba"],["shih tzu","Shih Tzu"],["staffordshire bull terrier","Staffy","Staffie"],["weimaraner","Weim"],["welsh terrier","Welsh Terrier"],["west highland white terrier","Westie"],["whippet","Whippet"],["yorkshire terrier","Yorkie","York"]];
+ ["airedale terrier","Airedale"],["akita","Akita"],["alaskan malamute","Malamute"],["american bulldog","American Bulldog"],["american pit bull terrier","Pit Bull","APBT","Pitbull"],["american staffordshire terrier","AmStaff"],["australian cattle dog","Heeler","Blue Heeler","ACD"],["australian shepherd","Aussie"],["basset hound","Basset"],["beagle","Beagle"],["belgian malinois","Malinois"],["bernese mountain dog","Bernese","Berner"],["bichon frise","Bichon"],["bloodhound","Bloodhound"],["border collie","Border Collie"],["boston terrier","Boston"],["boxer","Boxer"],["boykin spaniel","Boykin"],["brittany","Brittany Spaniel"],["brussels griffon","Brussels"],["bull terrier","Bull Terrier"],["bulldog","English Bulldog"],["bullmastiff","Bullmastiff"],["cane corso","Corso"],["cavalier king charles spaniel","Cavalier","Cav"],["chihuahua","Chi"],["chinese crested","Chinese Crested"],["chow chow","Chow"],["cocker spaniel","Cocker"],["collie","Collie"],["corgi","Pembroke Welsh Corgi","Cardigan Welsh Corgi"],["dachshund","Doxie","Dachsie","Wiener Dog"],["dalmatian","Dal"],["doberman pinscher","Doberman","Dobie"],["english springer spaniel","Springer"],["french bulldog","Frenchie"],["german shepherd dog","German Shepherd","GSD"],["german shorthaired pointer","GSP"],["golden retriever","Golden","Goldie"],["goldendoodle","Golden Doodle"],["great dane","Dane"],["great pyrenees","Pyr"],["havanese","Havanese"],["husky","Siberian Husky"],["irish setter","Irish Setter"],["jack russell terrier","Jack Russell","JRT"],["labrador retriever","Lab","Labrador"],["labradoodle","Lab Doodle"],["maltese","Maltese"],["mastiff","English Mastiff"],["miniature pinscher","Min Pin"],["miniature schnauzer","Mini Schnauzer"],["newfoundland","Newfie"],["papillon","Pap"],["pekingese","Peke"],["pembroke welsh corgi","Corgi"],["pomeranian","Pom"],["poodle","Standard Poodle","Miniature Poodle","Toy Poodle"],["pug","Pug"],["rhodesian ridgeback","Ridgeback"],["rottweiler","Rottie","Rott"],["saint bernard","St Bernard"],["samoyed","Sammy"],["schnauzer","Schnauzer"],["shetland sheepdog","Sheltie"],["shiba inu","Shiba"],["shih tzu","Shih Tzu"],["staffordshire bull terrier","Staffy","Staffie"],["weimaraner","Weim"],["welsh terrier","Welsh Terrier"],["west highland white terrier","Westie"],["whippet","Whippet"],["yorkshire terrier","Yorkie","York"]];
 const catBreedOptions=[
- ["abyssinian","Aby"],["american bobtail","Bobtail"],["american shorthair","American Shorthair"],["american wirehair","Wirehair"],["balinese","Balinese"],["bengal","Bengal"],["birman","Birman"],["bombay","Bombay"],["british shorthair","British Shorthair"],["burmese","Burmese"],["chartreux","Chartreux"],["cornish rex","Cornish"],["devon rex","Devon"],["domestic longhair","DLH"],["domestic mediumhair","DMH"],["domestic shorthair","DSH"],["egyptian mau","Mau"],["exotic shorthair","Exotic"],["himalayan","Himalayan"],["maine coon","Maine Coon"],["manx","Manx"],["norwegian forest cat","Norwegian Forest"],["oriental shorthair","Oriental"],["persian","Persian"],["ragdoll","Ragdoll"],["russian blue","Russian Blue"],["savannah","Savannah"],["scottish fold","Scottish Fold"],["siamese","Siamese"],["siberian","Siberian"],["singapura","Singapura"],["sphynx","Sphinx","Hairless"],["tonkinese","Tonkinese"],["turkish angora","Turkish Angora"],["turkish van","Turkish Van"]];
+ ["abyssinian","Aby"],["american bobtail","Bobtail"],["american shorthair","American Shorthair"],["american wirehair","Wirehair"],["balinese","Balinese"],["bengal","Bengal"],["birman","Birman"],["bombay","Bombay"],["british shorthair","British Shorthair"],["burmese","Burmese"],["chartreux","Chartreux"],["cornish rex","Cornish"],["devon rex","Devon"],["domestic longhair","DLH"],["domestic mediumhair","DMH"],["domestic shorthair","DSH"],["egyptian mau","Mau"],["exotic shorthair","Exotic"],["himalayan","Himalayan"],["maine coon","Maine Coon"],["manx","Manx"],["norwegian forest cat","Norwegian Forest"],["oriental shorthair","Oriental"],["persian","Persian"],["ragdoll","Ragdoll"],["russian blue","Russian Blue"],["savannah","Savannah"],["scottish fold","Scottish Fold"],["siamese","Siamese"],["siberian","Siberian"],["singapura","Singapura"],["sphynx","Sphynx","Hairless"],["tonkinese","Tonkinese"],["turkish angora","Turkish Angora"],["turkish van","Turkish Van"]];
 function renderPetBreedSuggestions(){
  const source=petTypeSelect.value==="dog"?dogBreedOptions:catBreedOptions;
  const query=petBreedInput.value.trim().toLowerCase();
