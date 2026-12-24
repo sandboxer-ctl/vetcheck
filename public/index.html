@@ -463,7 +463,8 @@ function openCheckInReview() {
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
-  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value : contactType === "email" ? document.getElementById("patientEmail").value : contactType === "in-person" ? "In-person" : "";
+  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value.trim() : contactType === "email" ? document.getElementById("patientEmail").value.trim() : "";
+  if (!contactValue || (contactType === "phone" && !document.getElementById("patientPhone").checkValidity()) || (contactType === "email" && !document.getElementById("patientEmail").checkValidity())) return;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
     ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
@@ -490,7 +491,16 @@ if(completeCheckInSection) {
   summary.addEventListener("click",event=>{
     event.preventDefault();
     if(!checkInReview.hidden){checkInReview.hidden=true;completeCheckInSection.open=false;}
-    else{openCheckInReview();}
+    else{
+      if(!validContactDetails()) {
+        const contactType=document.getElementById("patientIdType").value;
+        if(contactType==="phone") patientPhone.reportValidity();
+        else if(contactType==="email") patientEmail.reportValidity();
+        else patientIdType.focus();
+        return;
+      }
+      openCheckInReview();
+    }
   });
 }
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
