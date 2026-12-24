@@ -477,7 +477,7 @@ if(completeCheckInSection) {
   const summary=completeCheckInSection.querySelector(":scope > summary");
   summary.addEventListener("click",event=>{
     event.preventDefault();
-    if(!checkInReview.hidden){checkInReview.hidden=true;}
+    if(!checkInReview.hidden){checkInReview.hidden=true;completeCheckInSection.open=false;}
     else{openCheckInReview();}
   });
 }
@@ -526,17 +526,15 @@ function validContactDetails() {
   return true;
 }
 function openCommunicationConsent() {
-  if (!validContactDetails() || !consentModal.hidden) return;
   const channels = selectedContactChannels();
-  const contactKey = JSON.stringify({type:patientIdType.value,phone:channels.phone?patientPhone.value.trim():"",email:channels.email?patientEmail.value.trim().toLowerCase():""});
+  if ((!channels.phone && !channels.email) || !consentModal.hidden) return;
+  const contactKey = JSON.stringify({type:patientIdType.value});
   let lastPrompted = "";
   try { lastPrompted = window.sessionStorage.getItem(consentPromptKey) || ""; } catch (_) {}
   if (lastPrompted === contactKey) return;
-  activeConsentDetails = {channels,phone:channels.phone?patientPhone.value.trim():"",email:channels.email?patientEmail.value.trim():"",contactKey};
-  const channelText = channels.phone && channels.email ? "text messages and email" : channels.phone ? "text messages" : "email";
+  activeConsentDetails = {channels,phone:patientPhone.value.trim(),email:patientEmail.value.trim(),contactKey};
+  const channelText = channels.phone ? "text messages" : "email";
   consentQuestion.textContent = "Do you consent to receive " + channelText + " about your pet’s treatment and care updates today? " +
-    (channels.phone ? "Texts may be sent to " + activeConsentDetails.phone + ". " : "") +
-    (channels.email ? "Emails may be sent to " + activeConsentDetails.email + ". " : "") +
     (channels.phone ? "Message and data rates may apply. You can reply STOP to a text at any time to stop texts. " : "You can ask the clinic to stop email updates at any time. ") +
     "Message frequency may vary. Consent is optional and is not a condition of receiving veterinary services.";
   try { window.sessionStorage.setItem(consentPromptKey,contactKey); } catch (_) {}
@@ -552,7 +550,7 @@ function saveCommunicationConsent(consented) {
     purpose:"pet treatment and care updates for today only",
     decision:consented ? "consented" : "declined",
     recordedAt:new Date().toISOString(),
-    method:"in-person check-in consent prompt"
+    method:"contact-field consent prompt"
   };
   let records = [];
   try { records = JSON.parse(window.localStorage.getItem(consentStorageKey) || "[]"); } catch (_) {}
@@ -634,8 +632,8 @@ cprConsentAgree.addEventListener("change",() => {
   saveCprPatientRecord("yes", "CPR consent agreement");
   cprConsentMessage.hidden = true;
 });
-patientPhone.addEventListener("blur",openCommunicationConsent);
-patientEmail.addEventListener("blur",openCommunicationConsent);
+patientPhone.addEventListener("focus",openCommunicationConsent);
+patientEmail.addEventListener("focus",openCommunicationConsent);
 patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();patientPhone.blur();}});
 patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();patientEmail.blur();}});
 consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
