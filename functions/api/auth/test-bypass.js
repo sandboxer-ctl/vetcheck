@@ -23,6 +23,6 @@ export async function onRequestPost({request,env}) {
       admin={id:userId};
     }
     const session=await createSession(env.FETCHVET_DB,admin.id);
-    return json({ok:true,testMode:true},{status:200,headers:{"set-cookie":sessionCookie(session.token)}});
+    return json({ok:true,testMode:true},200,{"set-cookie":sessionCookie(session.token)});
   } catch { return json({error:"Preview test access could not be created."},503); }
 }
