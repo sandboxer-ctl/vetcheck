@@ -1367,8 +1367,10 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
   field.addEventListener("input", revealNext);
   field.addEventListener("change", revealNext);
   field.addEventListener("blur", () => {
-    // Keep the button available through the click that caused this blur.
-    if (next.dataset.nextPress !== "true") next.hidden = true;
+    // Size and haircoat are native pickers: keep Next visible after a choice
+    // closes the picker so the user can explicitly confirm that selection.
+    const keepSelectionNext = (field.id === "petDogSizeMenu" || field.id === "petCatCoatMenu") && Boolean(field.value);
+    if (next.dataset.nextPress !== "true" && !keepSelectionNext) next.hidden = true;
   });
   next.addEventListener("pointerdown", () => { next.dataset.nextPress = "true"; });
   next.addEventListener("click", () => {
