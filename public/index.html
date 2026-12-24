@@ -1607,8 +1607,8 @@ petGenderSummary.addEventListener("click", () => {
   petGenderType.value = petGenderSummary.dataset.gender || "";
   populatePetGenderStatus();
   petGenderStatus.value = petGenderSummary.dataset.status || "";
-  petGenderTypeTrigger.hidden = false;
-  petGenderStatusTrigger.hidden = false;
+  petGenderTypeDropdown.hidden = false;
+  petGenderStatusDropdown.hidden = false;
   syncPetGenderMenu(petGenderType,petGenderTypeTrigger,petGenderTypeMenu,"gender");
   petGenderStatusMenu.replaceChildren(...["yes","no","unknown"].map(value=>{
     const option=document.createElement("button");
