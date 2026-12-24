@@ -253,3 +253,23 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petTypeSelect[hidden]{display:none!important}
 @media(max-width:360px){.pet-type-choice-group{gap:6px}.pet-type-choice{padding-left:8px;padding-right:8px;font-size:12pt}}
 @media(prefers-reduced-motion:reduce){.pet-type-choice{transition:none}}
+
+
+/* Shared check-in whiteboard: compact, thumb-friendly patient rows. */
+.whiteboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.whiteboard-toolbar p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.whiteboard-toolbar .pet-age-confirm{width:auto;min-width:82px;margin:0}
+.whiteboard-list{display:grid;gap:8px}
+.whiteboard-patient{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:62px;padding:13px 14px;border:1px solid var(--field-border);border-radius:10px;background:var(--canvas);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.whiteboard-patient strong{font-size:14px;font-weight:650}
+.whiteboard-patient span{color:var(--muted);font-size:11px;line-height:1.35}
+.whiteboard-patient:focus-visible,.whiteboard-back:focus-visible{outline:2px solid #287EAE;outline-offset:2px}
+.whiteboard-detail{margin-top:8px}
+.whiteboard-detail h2{margin:12px 0;color:var(--ink);font-size:16px;font-weight:650}
+.whiteboard-detail dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 14px;margin:0}
+.whiteboard-detail dt{color:var(--muted);font-size:12px}
+.whiteboard-detail dd{margin:0;overflow-wrap:anywhere;color:var(--ink);font-size:12px;text-align:right}
+.whiteboard-back{min-height:42px;padding:8px 12px;border:1px solid var(--field-border);border-radius:9px;background:var(--canvas);color:var(--ink);font:inherit;font-size:12px}
+.intake-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#checkInSubmissionStatus{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+#checkInReviewConfirm:disabled{opacity:.65;cursor:wait}
