@@ -37,7 +37,7 @@ h1{margin:0;color:var(--ink);font-size:30px;line-height:1.18;letter-spacing:-.8p
 .field-label{display:block;margin:0 0 7px;color:#48566C;font-size:12px;font-weight:650}
 .text-input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background:var(--canvas);color:#43516A;outline:none;transition:border-color .18s,box-shadow .18s}
 .text-input::placeholder{color:#A0AABA;font-size:12pt}
-#patientIdType{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 42px 12px 14px;border:1px solid #DCE5F3;border-radius:10px;background-color:var(--canvas);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M3 5.25L7 9.25L11 5.25%27 stroke=%27%23006db4%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}#patientIdType:has(option:checked:not([value=""])){color:#43516A}#patientIdType option{background:var(--canvas);color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400}
+#patientIdType{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background-color:var(--canvas);background-image:none;color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}#patientIdType:has(option:checked:not([value=""])){color:#43516A}#patientIdType option{background:var(--canvas);color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400}
 #cprStatusSelect{appearance:none;-webkit-appearance:none;width:100%;height:48px;min-height:48px;padding:12px 42px 12px 14px;border:1px solid #DCE5F3;border-radius:10px;background-color:var(--canvas);background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M3 5.25L7 9.25L11 5.25%27 stroke=%27%23006db4%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px;color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal}
 #cprStatusSelect:has(option:checked:not([value=""])){color:#43516A}
 #cprStatusSelect option{background:var(--canvas);color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400}
@@ -127,7 +127,7 @@ details[open]>summary .chevron::before{content:"−"}
 .module,.module-body,.section,.section>summary,.section-body,.role,.role>summary,.role-body,.future-panel,.option,.team-picker,.text-input,.add-btn{background:var(--canvas)!important}
 .module>summary{background:var(--forest)!important}
 .section .chevron{background:var(--canvas)!important}
-#patientIdType{appearance:none!important;-webkit-appearance:none!important;padding-right:42px!important;background-color:var(--canvas)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M3 5.25L7 9.25L11 5.25%27 stroke=%27%23006db4%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:14px 14px!important}
+#patientIdType{appearance:none!important;-webkit-appearance:none!important;padding-right:14px!important;background-color:var(--canvas)!important;background-image:none!important}
 .option:has(input:checked){background:var(--canvas)!important}
 .consent-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(25,38,58,.48)}.consent-overlay[hidden]{display:none!important}.consent-dialog{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--canvas);box-shadow:0 18px 55px rgba(20,38,66,.22)}.consent-dialog h2{margin:0 0 14px;color:var(--ink);font-size:16px;font-weight:700;text-transform:lowercase}.consent-dialog p{margin:0 0 13px;color:var(--ink);font-size:13px;line-height:1.55}.consent-dialog .consent-footnote{color:var(--muted);font-size:11px}.consent-actions{display:flex;gap:10px;margin-top:20px}.consent-btn{flex:1;min-height:46px;padding:10px 14px;border:1px solid #C9D8F4;border-radius:10px;font:inherit;font-size:13px;font-weight:650}.consent-decline{background:var(--canvas);color:var(--ink)}.consent-accept{background:var(--forest);border-color:var(--forest);color:#fff}
 
@@ -160,6 +160,9 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petCalculatedAge:not(:empty),
 #workspace #petConfirmedEstimate:not(:empty),
 #workspace .pet-age-result:not(:empty) { color:#43516A!important; }
+
+/* Remove the native dropdown arrow from the check-in contact selector only. */
+#admitpet #patientIdType{-webkit-appearance:none;appearance:none;background-image:none!important;padding-right:14px}
 </style>
 </head>
 <body>
@@ -247,8 +250,9 @@ details[open]>summary .chevron::before{content:"−"}
                 <option value="email">email</option>
                 <option value="in-person">in-person</option>
               </select>
-              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
+              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
+              <button type="button" id="contactDetailsSummary" class="pet-age-summary" hidden></button>
               <button type="button" id="confirmContactDetails" class="pet-age-confirm" hidden>confirm</button>
             </div>
           </details>
@@ -348,13 +352,13 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="paperCheckInMessage" role="dialog" aria-modal="true" aria-label="Check-in information" hidden>
     <div id="paperCheckInCard">
       <button id="paperCheckInDismiss" type="button" aria-label="Close message">×</button>
-      <span>See reception desk for any paper copies of your pet’s records.</span>
+      <span>ask a member of your pet’s veterinary care team for paper copies of their visit summary or discharge orders before checking out.</span>
     </div>
   </div>
   <div id="cprStatusMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
     <div id="cprStatusCard" class="consent-dialog">
       <button id="cprStatusDismiss" type="button" aria-label="Close message">×</button>
-      <span>if your pet suffers from cardiac arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>CPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.<br><br>all of these actions can cause traumatic injuries that your pet may not recover from. most pets who successfully respond to CPR require additional nursing care for days to weeks and they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.<br><br>you can change your response at anytime by updating one of your pet’s care team members.<br><br></span>
+      <span>if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>CPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.<br><br>all of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.<br><br>you can change your response at anytime by updating one of your pet’s care team members.<br><br></span>
     </div>
   </div>
   <div id="cprUnsureMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR decision support" hidden>
@@ -471,8 +475,8 @@ function openCheckInReview() {
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
-  const contactValue = contactType === "phone" ? document.getElementById("patientPhone").value.trim() : contactType === "email" ? document.getElementById("patientEmail").value.trim() : "";
-  if (!contactValue || (contactType === "phone" && !document.getElementById("patientPhone").checkValidity()) || (contactType === "email" && !document.getElementById("patientEmail").checkValidity())) return;
+  const contactValue = contactType === "phone" ? confirmedContactValue : contactType === "email" ? confirmedContactValue : contactType === "in-person" ? "in-person" : "";
+  if (!contactType || (contactType !== "in-person" && !contactValue)) return;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
     ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
@@ -495,17 +499,40 @@ function openCheckInReview() {
   checkInReview.hidden=false;
 }
 const confirmContactDetails = document.getElementById("confirmContactDetails");
+const contactDetailsSummary = document.getElementById("contactDetailsSummary");
+let confirmedContactValue = "";
 if(completeCheckInSection) {
   completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
 confirmContactDetails.addEventListener("click",()=>{
+  if(patientIdType.value === "in-person") {
+    contactDetailsSummary.textContent = "in-person";
+    contactDetailsSummary.hidden = false;
+    patientIdType.hidden = true;
+    confirmContactDetails.hidden = true;
+    return;
+  }
   if(!validContactDetails()) {
     const contactType=patientIdType.value;
     if(contactType==="phone") patientPhone.reportValidity();
     else if(contactType==="email") patientEmail.reportValidity();
     return;
   }
-  openCheckInReview();
+  confirmedContactValue = patientIdType.value === "phone" ? patientPhone.value.trim() : patientEmail.value.trim();
+  contactDetailsSummary.textContent = patientIdType.value;
+  contactDetailsSummary.hidden = false;
+  patientIdType.hidden = true;
+  patientPhone.hidden = true;
+  patientEmail.hidden = true;
+  confirmContactDetails.hidden = true;
+  openCommunicationConsent();
+});
+contactDetailsSummary.addEventListener("click",()=>{
+  contactDetailsSummary.hidden = true;
+  patientIdType.hidden = false;
+  if(patientIdType.value === "phone") { patientPhone.hidden = false; patientPhone.focus(); }
+  if(patientIdType.value === "email") { patientEmail.hidden = false; patientEmail.focus(); }
+  confirmContactDetails.hidden = false;
 });
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
 checkInReviewConfirm.addEventListener("click",()=>{checkInReview.hidden=true;});
@@ -534,9 +561,12 @@ function selectedContactChannels() {
 let paperCheckInDismissed = false;
 function updatePatientIdField() {
   const channels = selectedContactChannels();
+  confirmedContactValue = "";
+  contactDetailsSummary.hidden = true;
+  patientIdType.hidden = false;
   patientPhone.hidden = !channels.phone;
   patientEmail.hidden = !channels.email;
-  confirmContactDetails.hidden = !channels.phone && !channels.email;
+  confirmContactDetails.hidden = !patientIdType.value;
   paperCheckInMessage.hidden = patientIdType.value !== "in-person" || paperCheckInDismissed;
   patientPhone.required = channels.phone;
   patientEmail.required = channels.email;
@@ -545,6 +575,16 @@ function updatePatientIdField() {
   if (channels.phone) patientPhone.focus();
   if (channels.email) patientEmail.focus();
 }
+function formatPhoneNumber(value) {
+  const digits = value.replace(/\\D/g,"").slice(0,10);
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return digits.slice(0,3) + "-" + digits.slice(3);
+  return digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
+}
+patientPhone.addEventListener("input",()=>{
+  const formatted = formatPhoneNumber(patientPhone.value);
+  patientPhone.value = formatted;
+});
 function validContactDetails() {
   const channels = selectedContactChannels();
   if (!channels.phone && !channels.email) return false;
@@ -588,11 +628,6 @@ function saveCommunicationConsent(consented, declinedToInPerson = false) {
   try { window.localStorage.setItem(consentStorageKey,JSON.stringify(records)); } catch (_) {}
   consentModal.hidden = true;
   activeConsentDetails = null;
-  if (declinedToInPerson) {
-    patientIdType.value = "in-person";
-    paperCheckInDismissed = false;
-    updatePatientIdField();
-  }
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
@@ -660,8 +695,6 @@ cprConsentAgree.addEventListener("click",() => {
   saveCprPatientRecord("yes", "CPR consent agreement");
   cprConsentMessage.hidden = true;
 });
-patientPhone.addEventListener("focus",openCommunicationConsent);
-patientEmail.addEventListener("focus",openCommunicationConsent);
 patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();confirmContactDetails.click();}});
 patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();confirmContactDetails.click();}});
 consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
