@@ -34,7 +34,7 @@ test("cat unsure breed reveals the haircoat follow-up", async ({ page }) => {
   await openPetInformation(page);
   await page.locator('[data-pet-type="cat"]').click();
   await page.locator("#petBreedTrigger").click();
-  await page.locator('[data-breed-choice="unknown"]').click();
+  await page.locator('[data-breed-choice="unsure"]').click();
   await expect(page.locator("#petCatCoatMenu")).toBeVisible();
   await expect(page.locator("#petDogSizeMenu")).toBeHidden();
 });
