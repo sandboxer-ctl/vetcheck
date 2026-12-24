@@ -1647,17 +1647,15 @@ function finishPetBreedSelection(value) {
  petBreedSuggestions.hidden=true;
  petDogSize.hidden=!(petTypeSelect.value==="dog" && value.toLowerCase()==="unknown");
  if(!petDogSize.hidden) petDogSize.value="";
+ petDogSize.size=1;
  petColorsInput.hidden=false;
  updateSectionConfirmations();
  if(petTypeSelect.value==="dog" && value.toLowerCase()==="unknown"){
+   // Render the choices as an expanded list. Native select.showPicker()/click()
+   // is blocked or ignored by iOS Safari when opened programmatically.
    petDogSize.hidden=false;
-   petDogSize.focus();
-   try{
-     if(typeof petDogSize.showPicker==="function") petDogSize.showPicker();
-     else petDogSize.click();
-   }catch(error){
-     petDogSize.click();
-   }
+   petDogSize.size=6;
+   petDogSize.setAttribute("aria-expanded","true");
  }
 }
 petBreedChoice.addEventListener("change",()=>{
@@ -1716,6 +1714,8 @@ petDogSize.addEventListener("change",()=>{
      petBreedChoice.hidden=true;
      petBreedSuggestions.hidden=true;
      petDogSize.hidden=false;
+     petDogSize.size=1;
+     petDogSize.setAttribute("aria-expanded","false");
      petColorsInput.hidden=false;
      updateSectionConfirmations();
      petColorsInput.focus();
