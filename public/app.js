@@ -140,7 +140,11 @@ async function refreshAuthScreen() {
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Account setup is unavailable.");
     setupForm.hidden=!result.setupRequired || !result.setupEnabled;
-    loginForm.hidden=!!result.setupRequired;
+    loginForm.hidden=!!result.setupRequired && !!result.setupEnabled;
+    const setupLocked=!!result.setupRequired && !result.setupEnabled;
+    usernameInput.disabled=setupLocked;
+    passwordInput.disabled=setupLocked;
+    loginForm.querySelector('button[type="submit"]').disabled=setupLocked;
     loginTitle.textContent=result.setupRequired?"Clinic initiation":"Login";
     loginCopy.textContent=result.setupRequired?(result.setupEnabled?"Create the clinic’s first administrator account.":"Clinic initiation is locked until an authorized administrator configures the one-time setup code."):"Sign in with your clinic username and password.";
     authMessage.textContent="";
