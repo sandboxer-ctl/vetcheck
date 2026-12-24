@@ -264,7 +264,8 @@ details[open]>summary .chevron::before{content:"−"}
 #workspace #petBreedChoice:has(option:checked:not([value=""])){color:#43516A}
 #workspace #petBreedChoice option{background:var(--canvas);color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400}
 
-#workspace .pet-color-select{width:100%;min-height:48px}
+#workspace .pet-color-select{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;min-height:48px;padding:12px 14px;border:1px solid #DCE5F3;border-radius:10px;background-color:var(--canvas);background-image:none!important;color:#A0AABA;font-family:inherit;font-size:12pt;font-weight:400;line-height:normal;box-sizing:border-box}
+#workspace .pet-color-select:has(option:checked:not([value=""])){color:#43516A}
 #workspace .pet-color-select[hidden]{display:none!important}
 #workspace .pet-color-select option{background:var(--canvas);color:#43516A;font-family:inherit;font-size:12pt}
 </style>
@@ -1575,36 +1576,36 @@ const petBreedInput=document.getElementById("petBreed");
 const petBreedSuggestions=document.getElementById("petBreedSuggestions");
 const petDogSize=document.getElementById("petDogSize");
 const petColorOptions=document.getElementById("petColorOptions");
-const dogColorVariants=["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle","parti","black and tan","black and white","brown and white","red and white","tricolor"];
-const catColorVariants=["black","blue","brown","chocolate","cream","gray","lilac","orange","red","silver","white","fawn","cinnamon","smoke","tabby","tortoiseshell","calico","torbie","pointed","bi-color","tri-color"];
+const dogColorVariants=["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle","parti","black and tan","black and white","brown and white","red and white","tricolor","mostly white","mostly black"];
+const catColorVariants=["black","blue","brown","chocolate","cream","gray","lilac","orange","red","silver","white","fawn","cinnamon","smoke","tabby","tortoiseshell","calico","torbie","pointed","bi-color","tri-color","mostly white","mostly black"];
 const breedColorVariants={
- "labrador retriever":["black","chocolate","yellow"],
- "golden retriever":["light golden","golden","dark golden"],
- "german shepherd dog":["black and tan","black and red","sable","solid black","solid white"],
- "australian shepherd":["black","blue merle","red","red merle"],
- "border collie":["black and white","red and white","blue merle","red merle","tricolor","sable"],
- "french bulldog":["brindle","fawn","cream","white","pied","blue","blue fawn","chocolate","lilac"],
- "poodle":["black","white","apricot","cream","brown","silver","gray","red","blue","parti"],
- "dachshund":["red","cream","black and tan","chocolate and tan","black and cream","chocolate and cream","dapple","brindle","sable"],
- "rottweiler":["black and tan"],
- "doberman pinscher":["black and rust","red and rust","blue and rust","fawn and rust"],
- "beagle":["tricolor","lemon","red and white"],
- "siberian husky":["black and white","gray and white","red and white","agouti","white"],
- "pembroke welsh corgi":["red","sable","fawn","black and tan"],
- "chihuahua":["black","white","cream","fawn","chocolate","blue","red","brindle","merle"],
- "siamese":["seal point","blue point","chocolate point","lilac point"],
- "ragdoll":["seal","blue","chocolate","lilac","flame","cream"],
- "bengal":["brown tabby","silver tabby","snow","charcoal"],
- "persian":["white","black","blue","red","cream","chocolate","lilac","silver","golden","smoke","tabby","calico","tortoiseshell"],
- "maine coon":["brown tabby","silver tabby","red","cream","blue","black","white","tortoiseshell","smoke"],
- "british shorthair":["blue","black","white","cream","red","chocolate","lilac","silver tabby","golden"],
- "russian blue":["blue"],
- "bombay":["black"],
- "abyssinian":["ruddy","red","blue","fawn"],
- "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell"],
- "domestic shorthair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
- "domestic mediumhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"],
- "domestic longhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color"]
+ "labrador retriever":["black","chocolate","yellow","mostly white","mostly black"],
+ "golden retriever":["light golden","golden","dark golden","mostly white","mostly black"],
+ "german shepherd dog":["black and tan","black and red","sable","solid black","solid white","mostly white","mostly black"],
+ "australian shepherd":["black","blue merle","red","red merle","mostly white","mostly black"],
+ "border collie":["black and white","red and white","blue merle","red merle","tricolor","sable","mostly white","mostly black"],
+ "french bulldog":["brindle","fawn","cream","white","pied","blue","blue fawn","chocolate","lilac","mostly white","mostly black"],
+ "poodle":["black","white","apricot","cream","brown","silver","gray","red","blue","parti","mostly white","mostly black"],
+ "dachshund":["red","cream","black and tan","chocolate and tan","black and cream","chocolate and cream","dapple","brindle","sable","mostly white","mostly black"],
+ "rottweiler":["black and tan","mostly white","mostly black"],
+ "doberman pinscher":["black and rust","red and rust","blue and rust","fawn and rust","mostly white","mostly black"],
+ "beagle":["tricolor","lemon","red and white","mostly white","mostly black"],
+ "siberian husky":["black and white","gray and white","red and white","agouti","white","mostly white","mostly black"],
+ "pembroke welsh corgi":["red","sable","fawn","black and tan","mostly white","mostly black"],
+ "chihuahua":["black","white","cream","fawn","chocolate","blue","red","brindle","merle","mostly white","mostly black"],
+ "siamese":["seal point","blue point","chocolate point","lilac point","mostly white","mostly black"],
+ "ragdoll":["seal","blue","chocolate","lilac","flame","cream","mostly white","mostly black"],
+ "bengal":["brown tabby","silver tabby","snow","charcoal","mostly white","mostly black"],
+ "persian":["white","black","blue","red","cream","chocolate","lilac","silver","golden","smoke","tabby","calico","tortoiseshell","mostly white","mostly black"],
+ "maine coon":["brown tabby","silver tabby","red","cream","blue","black","white","tortoiseshell","smoke","mostly white","mostly black"],
+ "british shorthair":["blue","black","white","cream","red","chocolate","lilac","silver tabby","golden","mostly white","mostly black"],
+ "russian blue":["blue","mostly white","mostly black"],
+ "bombay":["black","mostly white","mostly black"],
+ "abyssinian":["ruddy","red","blue","fawn","mostly white","mostly black"],
+ "sphynx":["black","blue","red","cream","chocolate","lavender","white","tabby","tortoiseshell","mostly white","mostly black"],
+ "domestic shorthair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"],
+ "domestic mediumhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"],
+ "domestic longhair":["black","blue","white","red","orange","cream","brown tabby","gray tabby","silver tabby","orange tabby","black and white","gray and white","calico","tortoiseshell","torbie","smoke","bi-color","mostly white","mostly black"]
 };
 function resetPetColors(){
  petColorOptions.replaceChildren();
