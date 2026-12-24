@@ -119,6 +119,7 @@ function showWorkspace() {
   staffModule.hidden=false;
   whiteboardModuleElement.hidden=false;
   clientModule.hidden=false;
+  clientModule.open=true;
   staffModule.open=true;
   window.scrollTo({top:0,behavior:"smooth"});
   const whiteboard=document.getElementById("whiteboard");
@@ -155,8 +156,8 @@ async function refreshAuthScreen() {
     const result=await response.json();
     if(!response.ok) throw new Error(result.error||"Admin access is unavailable.");
     testModeEnabled=result.testMode===true;
-    setupForm.hidden=!result.setupRequired || (!result.setupEnabled && !testModeEnabled);
-    loginForm.hidden=!!result.setupRequired;
+    setupForm.hidden=!testModeEnabled && (!result.setupRequired || !result.setupEnabled);
+    loginForm.hidden=testModeEnabled || !!result.setupRequired;
     const setupLocked=!!result.setupRequired && !result.setupEnabled && !testModeEnabled;
     usernameInput.disabled=setupLocked;
     passwordInput.disabled=setupLocked;
