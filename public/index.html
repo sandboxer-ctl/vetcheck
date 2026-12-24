@@ -1320,8 +1320,19 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
     const nextField = fields.slice(currentIndex + 1).find(candidate =>
       !candidate.disabled && !candidate.hidden && candidate.getClientRects().length
     );
-    if (!nextField) return;
-    nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
+    if (nextField) {
+      nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
+      if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
+      return;
+    }
+    const currentSection = field.closest("details.section");
+    const nextSection = currentSection?.nextElementSibling;
+    if (nextSection?.matches("details.section")) {
+      nextSection.open = true;
+      nextSection.scrollIntoView({block:"start",behavior:"smooth"});
+      const firstField = Array.from(nextSection.querySelectorAll("input.text-input, select.text-input, textarea.text-input")).find(candidate => !candidate.disabled && !candidate.hidden && candidate.getClientRects().length);
+      if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
+    }
     // Focusing a native select can open its picker on iOS; scroll it into view
     // and let the user tap it instead. Text fields receive focus directly.
     if (nextField.matches("input, textarea")) nextField.focus({preventScroll:true});
@@ -1412,6 +1423,13 @@ confirmPetGender.addEventListener("click", () => {
   petGenderStatus.hidden = true;
   confirmPetGender.hidden = true;
   petGenderSummary.hidden = false;
+  const nextSection = document.getElementById("familyContactSection");
+  if (nextSection) {
+    nextSection.open = true;
+    nextSection.scrollIntoView({block:"start",behavior:"smooth"});
+    const firstField = nextSection.querySelector("input.text-input:not([hidden]), select.text-input:not([hidden]), textarea.text-input:not([hidden])");
+    if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
+  }
 });
 petGenderSummary.addEventListener("click", () => {
   const [gender,status] = petGenderSummary.textContent.split(", ");
