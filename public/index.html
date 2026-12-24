@@ -250,7 +250,7 @@ details[open]>summary .chevron::before{content:"−"}
                 <option value="email">email</option>
                 <option value="in-person">in-person</option>
               </select>
-              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
+              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number" hidden>
               <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
               <button type="button" id="contactDetailsSummary" class="pet-age-summary" hidden></button>
               <button type="button" id="confirmContactDetails" class="pet-age-confirm" hidden>confirm</button>
@@ -568,6 +568,16 @@ function updatePatientIdField() {
   if (channels.phone) patientPhone.focus();
   if (channels.email) patientEmail.focus();
 }
+function formatPhoneNumber(value) {
+  const digits = value.replace(/\\D/g,"").slice(0,10);
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return digits.slice(0,3) + "-" + digits.slice(3);
+  return digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
+}
+patientPhone.addEventListener("input",()=>{
+  const formatted = formatPhoneNumber(patientPhone.value);
+  patientPhone.value = formatted;
+});
 function validContactDetails() {
   const channels = selectedContactChannels();
   if (!channels.phone && !channels.email) return false;
