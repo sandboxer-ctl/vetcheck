@@ -1712,6 +1712,9 @@ familyContactTypeSelect.addEventListener("change", () => {
 
 
 
+const petTypeTrigger=document.getElementById("petTypeTrigger");
+const petTypeMenu=document.getElementById("petTypeMenu");
+const petBreedTrigger=document.getElementById("petBreedTrigger");
 const petBreedChoice=document.getElementById("petBreedChoice");
 const petBreedChoiceMenu=document.getElementById("petBreedChoiceMenu");
 const petBreedEntry=document.getElementById("petBreedEntry");
@@ -2033,8 +2036,8 @@ function petInformationComplete() {
   const typeComplete=f.type.value==="other"
     ? !!f.otherType.value.trim() && f.otherType.hidden
     : !!breed && f.breed.dataset.breedChosen==="true"
-      && (f.type.value!=="dog" || breed!=="unknown" || !!f.dogSize.value)
-      && (f.type.value!=="cat" || breed!=="unknown");
+      && (f.type.value!=="dog" || !["unknown","other"].includes(breed) || !!f.dogSize.value)
+      && (f.type.value!=="cat" || !["unknown","other"].includes(breed) || !!document.getElementById("petCatCoatMenu").hidden);
   const ageComplete=f.ageType.value==="unsure" || (f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false);
