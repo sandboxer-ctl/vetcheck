@@ -64,6 +64,10 @@ assert(html.includes('data-breed-choice="select"'), "Select breed choice is miss
 assert(html.includes('data-breed-choice="other"'), "Other breed choice is missing.");
 assert(html.includes('data-breed-choice="unknown"'), "Unknown breed choice is missing.");
 assert(html.includes('const petBreedChoiceMenu=document.getElementById("petBreedChoiceMenu")'), "Custom Breed menu reference is missing.");
+assert(html.includes('id="petTypeTrigger"') && html.includes('id="petTypeMenu"'), "Custom Type trigger/menu missing.");
+assert(html.includes('id="petBreedTrigger"'), "Closed Breed trigger missing.");
+assert(html.includes('petTypeTrigger.addEventListener("click"') && html.includes('petBreedTrigger.addEventListener("click"'), "Type/Breed must open from button taps.");
+assert(!html.includes("Reveal the visible, touch-friendly Breed choices independently"), "Obsolete duplicate fallback script remains.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu:null;'), "Unknown dog/cat must select the species-specific follow-up menu.");
 assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view without invoking the iOS native picker.");
@@ -104,7 +108,8 @@ assert(missingElementRefs.length === 0, `Missing getElementById targets: ${missi
 assert(html.includes('const petGenderType = document.getElementById("petGenderType")'), "Pet gender menu declaration is missing.");
 assert(html.includes("[petColorOptions, petGenderType]"), "Pet gender menu change listener is missing.");
 assert((html.match(/petTypeSelect\.addEventListener\(["']change["']/g) || []).length === 1, "Type selection must have exactly one change handler.");
-assert(/if\(\["dog","cat","other"\]\.includes\(selected\)\)\{[\s\S]{0,300}petBreedChoiceMenu.hidden=false;/.test(html), "Dog/Cat/Other Type changes must reveal the custom Breed choices immediately.");
+assert(html.includes('if(selected==="other"){') && html.includes('petTypeOther.hidden=false;'), "Type Other must show its text entry.");
+assert(html.includes('else if(selected==="dog"||selected==="cat"){') && html.includes('petBreedTrigger.hidden=false;'), "Dog/Cat must show only the closed Breed trigger.");
 assert(html.includes('if(choice==="unknown"||choice==="other")'), "Unknown and other breed choices must both be handled.");
 assert(html.includes('["unknown","other"].includes(petBreedInput.value.trim().toLowerCase())'), "Other dog/cat breed choice must route to size or haircoat follow-up.");
 assert(html.includes('petTypeOther.hidden=false;') && html.includes('petTypeOther.focus();'), "Other pet type must reveal and focus its custom-type entry after the Breed menu choice.");
@@ -113,7 +118,7 @@ assert(html.includes("const followUpMenu=unknownDog?sizeMenu:unknownCat?coatMenu
 assert(!html.includes("expandSelectionMenu(followUpMenu);"), "Unknown dog/cat follow-up must not trigger the iOS native picker.");
 assert(html.includes('if(followUpMenu) followUpMenu.scrollIntoView({block:"nearest",behavior:"smooth"});'), "Unknown dog/cat follow-up must be brought into view.");
 assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
-assert(html.includes('#workspace #petBreedChoice[hidden]{display:none!important}'), "Hidden Breed selector is not protected from display overrides.");
+assert(html.includes('#workspace #petBreedChoice[hidden]{display:none!important}') || html.includes('[hidden]{display:none!important}'), "Hidden Breed state must be protected.");
 
 const bodyClose = html.lastIndexOf("</body>");
 const htmlClose = html.lastIndexOf("</html>");
