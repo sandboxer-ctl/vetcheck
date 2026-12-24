@@ -1086,7 +1086,11 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
     return field.value.trim();
   }
-  function revealConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = false; }
+  function revealConfirm() {
+    // The type selector only chooses the "other" path; its confirm belongs below the text-entry field.
+    if (field.id === "petTypeSelect" && field.value === "other") { confirm.hidden = true; return; }
+    if (!field.hidden && summary.hidden) confirm.hidden = false;
+  }
   field.addEventListener("click", revealConfirm);
   confirm.addEventListener("click", () => {
     const value = currentValue();
@@ -1109,6 +1113,14 @@ addPatientEntryConfirmation("cprPatientPetName", "pet name");
 addPatientEntryConfirmation("petTypeSelect", "pet type");
 
 addPatientEntryConfirmation("petTypeOther", "pet type");
+
+// When "other" is selected, use the confirmation directly below its text-entry field.
+petTypeSelect.addEventListener("change", () => {
+  const typeConfirm = petTypeSelect.nextElementSibling;
+  if (petTypeSelect.value === "other" && typeConfirm?.matches("button.pet-age-confirm")) {
+    typeConfirm.hidden = true;
+  }
+});
 
 // Gender and reproductive status are confirmed together and can be reopened to edit.
 const petGenderType = document.getElementById("petGenderType");
