@@ -37,3 +37,15 @@ CREATE TABLE IF NOT EXISTS intake_rate_limits (
   window_started_at INTEGER NOT NULL,
   request_count INTEGER NOT NULL
 );
+
+CREATE TRIGGER IF NOT EXISTS prevent_checkin_event_update
+BEFORE UPDATE ON checkin_events
+BEGIN
+  SELECT RAISE(ABORT, 'check-in audit events are append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS prevent_checkin_event_delete
+BEFORE DELETE ON checkin_events
+BEGIN
+  SELECT RAISE(ABORT, 'check-in audit events are append-only');
+END;
