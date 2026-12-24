@@ -459,11 +459,20 @@ function saveCommunicationConsent(consented) {
 }
 patientIdType.addEventListener("change",() => { paperCheckInDismissed = false; updatePatientIdField(); });
 document.getElementById("paperCheckInDismiss").addEventListener("click",() => { paperCheckInDismissed = true; paperCheckInMessage.hidden = true; });
-cprStatusSelect.addEventListener("click",() => {
+function openCprStatusMessage(event) {
+  if(event) event.preventDefault();
+  cprStatusSelect.disabled = true;
   cprStatusMessage.hidden = false;
+}
+cprStatusSelect.addEventListener("pointerdown",openCprStatusMessage);
+cprStatusSelect.addEventListener("keydown",event => {
+  if(event.key === "Enter" || event.key === " " || event.key === "ArrowDown") {
+    openCprStatusMessage(event);
+  }
 });
 document.getElementById("cprStatusDismiss").addEventListener("click",() => {
   cprStatusMessage.hidden = true;
+  cprStatusSelect.disabled = false;
 });
 patientPhone.addEventListener("blur",openCommunicationConsent);
 patientEmail.addEventListener("blur",openCommunicationConsent);
