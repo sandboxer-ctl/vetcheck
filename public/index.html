@@ -476,6 +476,17 @@ details[open]>summary .chevron::before{content:"−"}
     </div>
   </div>
 
+  <div class="consent-overlay" id="patientInfoCompleteModal" role="dialog" aria-modal="true" aria-labelledby="patientInfoCompleteTitle" hidden>
+    <div class="consent-dialog">
+      <h2 id="patientInfoCompleteTitle">confirm patient information</h2>
+      <div id="patientInfoNameCard" style="padding:16px;border:1px solid #DCE5F3;border-radius:10px;background:#F7F9FD;color:#43516A;text-align:center;font-size:18px;font-weight:600;margin:12px 0 18px"></div>
+      <div class="consent-actions">
+        <button class="consent-btn consent-decline" type="button" id="patientInfoCompleteEdit">edit</button>
+        <button class="consent-btn consent-accept" type="button" id="patientInfoCompleteConfirm">confirm</button>
+      </div>
+    </div>
+  </div>
+
   <div class="consent-overlay" id="petAgeUnitReminder" role="dialog" aria-modal="true" aria-label="Age unit reminder" hidden>
     <div class="consent-dialog">
       <button id="petAgeUnitReminderDismiss" type="button" aria-label="Close message">×</button>
@@ -797,6 +808,7 @@ function openCprConsentMessage() {
 }
 const cprUnsureMessage = document.getElementById("cprUnsureMessage");
 cprStatusSelect.addEventListener("change",() => {
+  cprChoiceConfirmed = false;
   if(cprStatusSelect.value === "explain") { openCprStatusMessage(); return; }
   if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, I do not want CPR";
   cprConsentMessage.hidden = true;
@@ -804,6 +816,8 @@ cprStatusSelect.addEventListener("change",() => {
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
   else if(cprStatusSelect.value === "unsure") {
     saveCprPatientRecord("unsure", "CPR status changed");
+    cprChoiceConfirmed = true;
+    maybeShowPatientInfoCompletion();
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
@@ -820,6 +834,8 @@ document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
 cprConsentUnsure.addEventListener("click",() => {
   cprStatusSelect.value = "unsure";
   saveCprPatientRecord("unsure", "CPR consent response");
+  cprChoiceConfirmed = true;
+  maybeShowPatientInfoCompletion();
   cprConsentMessage.hidden = true;
   cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s care team members and make this decision together.";
   cprUnsureMessage.hidden = false;
@@ -827,10 +843,14 @@ cprConsentUnsure.addEventListener("click",() => {
 cprConsentAgree.addEventListener("click",() => {
   if(cprStatusSelect.value === "no") {
     saveCprPatientRecord("DNR", "DNR consent agreement");
+    cprChoiceConfirmed = true;
+    maybeShowPatientInfoCompletion();
     cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet DNR";
   } else {
     cprStatusSelect.value = "yes";
     saveCprPatientRecord("yes", "CPR consent agreement");
+    cprChoiceConfirmed = true;
+    maybeShowPatientInfoCompletion();
   }
   cprConsentMessage.hidden = true;
 });
@@ -1540,6 +1560,21 @@ const confirmPetInformation = document.getElementById("confirmPetInformation");
 const confirmFamilyContact = document.getElementById("confirmFamilyContact");
 const familyContactFields = ["familyContactName","familyContactLastName","familyContactPhone","familyContactAddress"].map(id=>document.getElementById(id));
 const familyContactEmailField = document.getElementById("familyContactEmail");
+const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
+const patientInfoNameCard = document.getElementById("patientInfoNameCard");
+const patientInfoCompleteEdit = document.getElementById("patientInfoCompleteEdit");
+const patientInfoCompleteConfirm = document.getElementById("patientInfoCompleteConfirm");
+let patientInformationConfirmed = false;
+let familyContactConfirmed = false;
+let cprChoiceConfirmed = false;
+let patientInfoCompletionShown = false;
+function maybeShowPatientInfoCompletion() {
+  if(patientInformationConfirmed && familyContactConfirmed && cprChoiceConfirmed && !patientInfoCompletionShown) {
+    patientInfoNameCard.textContent = petInformationFields.name.value.trim();
+    patientInfoCompletionShown = true;
+    patientInfoCompleteModal.hidden = false;
+  }
+}
 
 function petInformationComplete() {
   const f=petInformationFields;
@@ -1559,8 +1594,16 @@ function updateSectionConfirmations() {
   confirmFamilyContact.hidden=!familyContactComplete();
 }
 document.querySelectorAll("#petInformationSection input,#petInformationSection select,#familyContactSection input").forEach(field=>{
-  field.addEventListener("input",updateSectionConfirmations);
-  field.addEventListener("change",updateSectionConfirmations);
+  field.addEventListener("input",()=>{
+    updateSectionConfirmations();
+    if(field.closest("#petInformationSection")) patientInformationConfirmed=false;
+    if(field.closest("#familyContactSection")) familyContactConfirmed=false;
+  });
+  field.addEventListener("change",()=>{
+    updateSectionConfirmations();
+    if(field.closest("#petInformationSection")) patientInformationConfirmed=false;
+    if(field.closest("#familyContactSection")) familyContactConfirmed=false;
+  });
 });
 confirmPetInformation.addEventListener("click",()=>{
   if(!petInformationComplete()){updateSectionConfirmations();return;}
@@ -1575,6 +1618,8 @@ confirmPetInformation.addEventListener("click",()=>{
   if(petInformationFields.ageType.value==="dob") document.getElementById("confirmPetDob").click();
   else document.getElementById("confirmPetEstimate").click();
   confirmPetInformation.hidden=true;
+  patientInformationConfirmed=true;
+  maybeShowPatientInfoCompletion();
 });
 confirmFamilyContact.addEventListener("click",()=>{
   if(!familyContactComplete()){updateSectionConfirmations();return;}
@@ -1585,6 +1630,26 @@ confirmFamilyContact.addEventListener("click",()=>{
   familyContactEmailField.readOnly=true;
   familyContactEmailField.style.color="#43516A";
   confirmFamilyContact.hidden=true;
+  familyContactConfirmed=true;
+  maybeShowPatientInfoCompletion();
+});
+patientInfoCompleteConfirm.addEventListener("click",()=>{
+  patientInfoCompleteModal.hidden=true;
+});
+patientInfoCompleteEdit.addEventListener("click",()=>{
+  patientInfoCompleteModal.hidden=true;
+  patientInformationConfirmed=false;
+  familyContactConfirmed=false;
+  patientInfoCompletionShown=false;
+  familyContactFields.forEach(field=>{field.readOnly=false;field.style.color="";});
+  familyContactEmailField.readOnly=false;
+  familyContactEmailField.style.color="";
+  confirmPetInformation.hidden=!petInformationComplete();
+  confirmFamilyContact.hidden=!familyContactComplete();
+  const patientSection=document.getElementById("petInformationSection");
+  const familySection=document.getElementById("familyContactSection");
+  if(patientSection) patientSection.open=true;
+  if(familySection) familySection.open=true;
 });
 updateSectionConfirmations();
 
