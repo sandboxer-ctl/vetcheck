@@ -206,7 +206,7 @@ details[open]>summary .chevron::before{content:"−"}
           
 
           <details class="section">
-            <summary><span class="section-name">complete checkin</span><span class="chevron" aria-hidden="true"></span></summary>
+            <summary><span class="section-name">complete check-in</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <select class="text-input" id="patientIdType" aria-label="Contact method">
                 <option value="">phone, email, or in-person</option>
@@ -511,7 +511,7 @@ cprStatusSelect.addEventListener("change",() => {
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
-    cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s veterinary care team members and make this decision together.";
+    cprUnsureMessage.querySelector("span").textContent = "you can change your response at anytime. your pet is currently DNR, this means we will not administer CPR.";
     cprUnsureMessage.hidden = false;
   }
 });
