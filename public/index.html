@@ -114,6 +114,7 @@ details[open]>summary .chevron::before{content:"−"}
 .module>summary{background:var(--forest)!important}
 .section .chevron{background:var(--canvas)!important}
 .option:has(input:checked){background:var(--canvas)!important}
+.consent-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(25,38,58,.48)}.consent-overlay[hidden]{display:none!important}.consent-dialog{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--canvas);box-shadow:0 18px 55px rgba(20,38,66,.22)}.consent-dialog h2{margin:0 0 14px;color:var(--ink);font-size:16px;font-weight:700;text-transform:lowercase}.consent-dialog p{margin:0 0 13px;color:var(--ink);font-size:13px;line-height:1.55}.consent-dialog .consent-footnote{color:var(--muted);font-size:11px}.consent-actions{display:flex;gap:10px;margin-top:20px}.consent-btn{flex:1;min-height:46px;padding:10px 14px;border:1px solid #C9D8F4;border-radius:10px;font:inherit;font-size:13px;font-weight:650}.consent-decline{background:var(--canvas);color:var(--ink)}.consent-accept{background:var(--forest);border-color:var(--forest);color:#fff}
 </style>
 </head>
 <body>
@@ -162,12 +163,14 @@ details[open]>summary .chevron::before{content:"−"}
           <details class="section">
             <summary><span class="section-name">id</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <select class="text-input" id="patientIdType" aria-label="Patient ID type">
-                <option value="">choose phone or email</option>
+              <select class="text-input" id="patientIdType" aria-label="Contact method">
+                <option value="">choose phone, email, or both</option>
                 <option value="phone">phone</option>
                 <option value="email">email</option>
+                <option value="both">both</option>
               </select>
-              <input class="text-input" id="patientIdValue" type="text" aria-label="Patient ID" placeholder="" autocomplete="off" hidden>
+              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1313" autocomplete="tel" inputmode="tel" hidden>
+              <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
             </div>
           </details>
 
@@ -318,34 +321,90 @@ loginForm.addEventListener("submit", (event) => {
 });
 
 const patientIdType = document.getElementById("patientIdType");
-const patientIdValue = document.getElementById("patientIdValue");
+const patientPhone = document.getElementById("patientPhone");
+const patientEmail = document.getElementById("patientEmail");
 const adminClinicLocation = document.getElementById("adminClinicLocation");
 const adminAreaCode = document.getElementById("adminAreaCode");
 const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
+const consentStorageKey = "fetchvet.communicationConsent.v1";
+const consentPromptKey = "fetchvet.communicationConsentPrompted.v1";
+const consentModal = document.getElementById("communicationConsentModal");
+const consentQuestion = document.getElementById("communicationConsentQuestion");
+const consentYes = document.getElementById("communicationConsentYes");
+const consentNo = document.getElementById("communicationConsentNo");
+let activeConsentDetails = null;
 function validClinicAreaCode(value) { return /^[0-9]{3}$/.test(value); }
-function updatePatientIdField() {
+function selectedContactChannels() {
   const type = patientIdType.value;
-  patientIdValue.hidden = !type;
-  patientIdValue.value = "";
-  if (type === "email") {
-    patientIdValue.type = "email";
-    patientIdValue.inputMode = "email";
-    patientIdValue.placeholder = "youremail@domain.com";
-    patientIdValue.autocomplete = "email";
-  } else if (type === "phone") {
-    patientIdValue.type = "tel";
-    patientIdValue.inputMode = "tel";
-    patientIdValue.autocomplete = "tel";
-    const areaCode = adminAreaCode.value.trim();
-    patientIdValue.placeholder = "502-555-1313";
-  }
+  return {phone:type === "phone" || type === "both",email:type === "email" || type === "both"};
 }
-function updatePatientPhonePlaceholder() {
-  if (patientIdType.value === "phone") {
-    const areaCode = adminAreaCode.value.trim();
-    patientIdValue.placeholder = "502-555-1313";
-  }
+function updatePatientIdField() {
+  const channels = selectedContactChannels();
+  patientPhone.hidden = !channels.phone;
+  patientEmail.hidden = !channels.email;
+  patientPhone.required = channels.phone;
+  patientEmail.required = channels.email;
+  patientPhone.value = "";
+  patientEmail.value = "";
 }
+function validContactDetails() {
+  const channels = selectedContactChannels();
+  if (!channels.phone && !channels.email) return false;
+  if (channels.phone && !patientPhone.checkValidity()) return false;
+  if (channels.email && !patientEmail.checkValidity()) return false;
+  if (channels.phone && !patientPhone.value.trim()) return false;
+  if (channels.email && !patientEmail.value.trim()) return false;
+  return true;
+}
+function openCommunicationConsent() {
+  if (!validContactDetails() || !consentModal.hidden) return;
+  const channels = selectedContactChannels();
+  const contactKey = JSON.stringify({type:patientIdType.value,phone:channels.phone?patientPhone.value.trim():"",email:channels.email?patientEmail.value.trim().toLowerCase():""});
+  let lastPrompted = "";
+  try { lastPrompted = window.sessionStorage.getItem(consentPromptKey) || ""; } catch (_) {}
+  if (lastPrompted === contactKey) return;
+  activeConsentDetails = {channels,phone:channels.phone?patientPhone.value.trim():"",email:channels.email?patientEmail.value.trim():"",contactKey};
+  const channelText = channels.phone && channels.email ? "text messages and email" : channels.phone ? "text messages" : "email";
+  consentQuestion.textContent = "Do you consent to receive " + channelText + " about your pet’s treatment and care updates today? " +
+    (channels.phone ? "Texts may be sent to " + activeConsentDetails.phone + ". " : "") +
+    (channels.email ? "Emails may be sent to " + activeConsentDetails.email + ". " : "") +
+    (channels.phone ? "Message and data rates may apply. You can reply STOP to a text at any time to stop texts. " : "You can ask the clinic to stop email updates at any time. ") +
+    "Message frequency may vary. Consent is optional and is not a condition of receiving veterinary services.";
+  try { window.sessionStorage.setItem(consentPromptKey,contactKey); } catch (_) {}
+  consentModal.hidden = false;
+  consentYes.focus();
+}
+function saveCommunicationConsent(consented) {
+  if (!activeConsentDetails) return;
+  const record = {
+    channels:activeConsentDetails.channels,
+    phone:activeConsentDetails.phone,
+    email:activeConsentDetails.email,
+    purpose:"pet treatment and care updates for today only",
+    decision:consented ? "consented" : "declined",
+    recordedAt:new Date().toISOString(),
+    method:"in-person check-in consent prompt"
+  };
+  let records = [];
+  try { records = JSON.parse(window.localStorage.getItem(consentStorageKey) || "[]"); } catch (_) {}
+  if (!Array.isArray(records)) records = [];
+  records.push(record);
+  try { window.localStorage.setItem(consentStorageKey,JSON.stringify(records)); } catch (_) {}
+  consentModal.hidden = true;
+  activeConsentDetails = null;
+}
+patientIdType.addEventListener("change",updatePatientIdField);
+patientPhone.addEventListener("blur",openCommunicationConsent);
+patientEmail.addEventListener("blur",openCommunicationConsent);
+patientPhone.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientPhone.hidden){event.preventDefault();patientPhone.blur();}});
+patientEmail.addEventListener("keydown",event=>{if(event.key==="Enter"&&!patientEmail.hidden){event.preventDefault();patientEmail.blur();}});
+consentYes.addEventListener("click",()=>saveCommunicationConsent(true));
+consentNo.addEventListener("click",()=>saveCommunicationConsent(false));
+consentModal.addEventListener("click",event=>{if(event.target===consentModal)saveCommunicationConsent(false);});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!consentModal.hidden)saveCommunicationConsent(false);});
+const adminClinicLocation = document.getElementById("adminClinicLocation");
+const adminAreaCode = document.getElementById("adminAreaCode");
+const adminSettingsKey = "fetchvet.adminClinicProfile.v1";
 try {
   const savedAdminSettings = JSON.parse(window.localStorage.getItem(adminSettingsKey) || "{}");
   if (savedAdminSettings && typeof savedAdminSettings === "object") {
@@ -359,9 +418,7 @@ function saveAdminSettings() {
     areaCode: validClinicAreaCode(adminAreaCode.value.trim()) ? adminAreaCode.value.trim() : ""
   };
   try { window.localStorage.setItem(adminSettingsKey,JSON.stringify(settings)); } catch (_) {}
-  updatePatientPhonePlaceholder();
 }
-patientIdType.addEventListener("change",updatePatientIdField);
 adminClinicLocation.addEventListener("change",saveAdminSettings);
 adminClinicLocation.addEventListener("blur",saveAdminSettings);
 adminAreaCode.addEventListener("input",() => {
@@ -507,5 +564,16 @@ teamMemberInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") { event.preventDefault(); addTeamMember(); }
 });
 </script>
+  <div class="consent-overlay" id="communicationConsentModal" role="dialog" aria-modal="true" aria-labelledby="communicationConsentTitle" hidden>
+    <div class="consent-dialog">
+      <h2 id="communicationConsentTitle">communication preference</h2>
+      <p id="communicationConsentQuestion"></p>
+      <p class="consent-footnote">Your choice applies only to today’s treatment and care updates. You may change your preference by contacting the clinic.</p>
+      <div class="consent-actions">
+        <button class="consent-btn consent-decline" type="button" id="communicationConsentNo">No</button>
+        <button class="consent-btn consent-accept" type="button" id="communicationConsentYes">Yes, I consent</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
