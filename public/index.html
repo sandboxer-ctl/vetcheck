@@ -302,6 +302,9 @@ details[open]>summary .chevron::before{content:"−"}
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="familyContactName" placeholder="your first name" aria-label="Your first name">
               <input class="text-input" type="text" id="familyContactLastName" placeholder="your last name" aria-label="Your last name">
+              <input class="text-input" type="tel" id="familyContactPhone" placeholder="phone (required)" aria-label="Phone (required)" required>
+              <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
+              <input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address">
               <div id="familyContactPetDetails" hidden>
                 <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
                 <div id="familyContactGenderEntry" class="pet-gender-entry">
