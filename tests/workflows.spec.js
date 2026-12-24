@@ -213,11 +213,12 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await page.route("**/api/whiteboard/checkins?limit=75", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:[{id:"123e4567-e89b-42d3-a456-426614174000",pet_name:"Milo",pet_type:"dog",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in"}]})}));
   await page.route("**/api/whiteboard/checkins/123e4567-e89b-42d3-a456-426614174000", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id:"123e4567-e89b-42d3-a456-426614174000",pet_name:"Milo",pet_type:"dog",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in"}})}));
   let caseCreated=false;
+  let savedCasePayload=null;
   let orders=[];
   let observations=[];
   const clinicalCase={id:"223e4567-e89b-42d3-a456-426614174000",checkin_id:"123e4567-e89b-42d3-a456-426614174000",triage_level:"not-assigned",patient_status:"checked-in",location:"",presenting_concern:"",assessment:"",plan:"",assigned_dvm:"",primary_caretaker:"",created_at:"2026-12-24T12:00:00.000Z",updated_at:"2026-12-24T12:00:00.000Z"};
   await page.route("**/api/clinical/cases/123e4567-e89b-42d3-a456-426614174000", async route => {
-    if(route.request().method()==="POST"){caseCreated=true;return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({clinicalCase})});}
+    if(route.request().method()==="POST"){savedCasePayload=route.request().postDataJSON();caseCreated=true;return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({clinicalCase})});}
     return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id:clinicalCase.checkin_id,pet_name:"Milo",pet_type:"dog"},clinicalCase:caseCreated?clinicalCase:null,orders,observations,events:[]})});
   });
   await page.route("**/api/clinical/cases/223e4567-e89b-42d3-a456-426614174000/orders", async route => {
@@ -243,8 +244,16 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await expect(page.locator("#clinicalCaseForm")).toBeVisible();
   await expect(page.locator("#whiteboardDetailTitle")).toContainText("Milo");
   await page.locator("#clinicalPresentingConcern").fill("vomiting and lethargy");
+  await page.locator("#clinicalWeightValue").fill("12.4");
+  await page.locator("#clinicalWeightUnit").selectOption("lb");
+  await page.locator("#clinicalAllergies").fill("none reported");
+  await page.locator("#clinicalCurrentMedications").fill("current medication list reviewed");
+  await page.locator("#clinicalMedicalHistory").fill("history reviewed");
   await page.locator("#clinicalCaseForm button[type=submit]").click();
   await expect(page.locator("#clinicalCaseMessage")).toContainText("chart saved");
+  expect(savedCasePayload.weightValue).toBe("12.4");
+  expect(savedCasePayload.weightUnit).toBe("lb");
+  expect(savedCasePayload.allergies).toBe("none reported");
   await page.locator("#treatmentName").fill("IV catheter placement");
   await page.locator("#treatmentCategory").selectOption("procedure");
   await page.locator("#treatmentOrderForm button[type=submit]").click();
