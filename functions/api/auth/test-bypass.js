@@ -1,4 +1,4 @@
-import {json,clean,hashPassword,createSession,sessionCookie,ITERATIONS,b64,sameOrigin} from "../_auth.js";
+import {json,clean,createSession,sessionCookie,b64,sameOrigin} from "../_auth.js";
 
 export async function onRequestPost({request,env}) {
   const host=new URL(request.url).hostname;
@@ -18,10 +18,10 @@ export async function onRequestPost({request,env}) {
     if(!admin) {
       const userId=crypto.randomUUID(), username="preview-test-"+crypto.randomUUID().slice(0,8);
       const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
-      const randomPassword=b64(crypto.getRandomValues(new Uint8Array(32)));
-      const passwordHash=await hashPassword(randomPassword,salt,ITERATIONS);
+      const passwordHash=b64(crypto.getRandomValues(new Uint8Array(32)));
+      const passwordIterations=1;
       await env.FETCHVET_DB.prepare("INSERT INTO staff_users (id,clinic_id,username,password_salt,password_hash,password_iterations,role,active,created_at) VALUES (?,'primary',?,?,?,?,'admin',1,?)")
-        .bind(userId,username,salt,passwordHash,ITERATIONS,new Date().toISOString()).run();
+        .bind(userId,username,salt,passwordHash,passwordIterations,new Date().toISOString()).run();
       admin={id:userId,username};
     }
     const session=await createSession(env.FETCHVET_DB,admin.id);
