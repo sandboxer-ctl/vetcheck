@@ -1472,9 +1472,7 @@ addPatientEntryConfirmation("adminAreaCode", "clinic area code");
 const petGenderType = document.getElementById("petGenderType");
 const petGenderStatus = document.getElementById("petGenderStatus");
 const confirmPetGender = document.getElementById("confirmPetGender");
-[petColorOptions, petGenderType].forEach(menu => {
-  menu.addEventListener("change", () => autoOpenNextTypeMenu(menu));
-});
+petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 const petGenderSummary = document.getElementById("petGenderSummary");
 const petGenderStatusQuestion = document.getElementById("petGenderStatusQuestion");
 function populatePetGenderStatus() {
@@ -1489,14 +1487,12 @@ function populatePetGenderStatus() {
   confirmPetGender.hidden = true;
 }
 petGenderType.addEventListener("change", () => {
+  // Keep this as a native, single-row select: iOS Safari does not reliably
+  // support the expanded size-based listbox interaction used by other menus.
   populatePetGenderStatus();
   if (petGenderType.value) {
     petGenderStatus.scrollIntoView({block:"nearest",behavior:"smooth"});
-    petGenderStatus.focus();
   }
-});
-petGenderStatus.addEventListener("click", () => {
-  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
 });
 petGenderStatus.addEventListener("change", () => {
   confirmPetGender.hidden = !petGenderStatus.value;
