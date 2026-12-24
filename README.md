@@ -1,28 +1,38 @@
 # fetchvet
 
-An iPhone-first veterinary urgent-care and emergency workflow prototype.
+An iPhone-first veterinary urgent-care and emergency workflow application prototype.
 
-## Current interface
+## Product areas
 
-- **admitpet** — patient information, family contact, CPR status, and check-in.
-- **fetchvet** — hospital location and care-team workflow.
-- **admin** — clinic-level settings.
+- **fetchvet** — client-facing intake completed from the client’s own phone or tablet.
+- **admitpet** — staff-facing clinical workflow for patient location, care team, and future treatment orders.
+- **whiteboard** — staff-facing list of submitted check-ins. Selecting a patient opens their intake details.
 
-The interface is currently a client-side prototype. The login screen is a visual placeholder, not authentication. Form values are not submitted to a clinical database. CPR and communication-consent decisions remain in page memory only; they are not durable clinical records. Do not enter real client or patient information until authentication, authorization, secure persistence, audit logging, backup, and privacy controls are implemented and reviewed.
+## Shared check-in architecture
 
-The interface does not replace clinical judgment or verification by the responsible veterinary professional.
+Client submissions are sent to a Cloudflare Pages Function and stored in Cloudflare D1. The whiteboard reads the same database, so a client device and a staff device can see the same submitted check-in.
 
-## Runtime and deployment
+- `migrations/0001_initial.sql` creates the check-in, append-only event, and short-window rate-limit tables.
+- `functions/api/checkins.js` validates and stores client submissions; its GET route returns only the limited whiteboard fields.
+- `functions/api/checkins/[id].js` returns full intake details to authenticated staff.
+- `functions/_middleware.js` validates Cloudflare Access JWT assertions before any staff GET request.
+- The preview workflow creates or reuses a US-jurisdiction D1 database named `fetchvet-shared-preview`, applies migrations, binds it as `FETCHVET_DB`, configures a rate-limit salt, and deploys the Pages Functions.
 
-- `server.js` provides a local Express static-file server and a `/health` endpoint.
-- `public/index.html` contains the semantic page structure.
-- `public/styles.css` contains presentation rules.
-- `public/app.js` contains client-side interactions.
-- `public/google-maps-config.js` supplies the browser-side Maps configuration.
-- `wrangler.jsonc` is a separate Workers Static Assets configuration.
-- `.github/workflows/fetchvet-preview.yml` deploys `fetchvet-*` branches to the isolated Cloudflare Pages preview project.
+The public intake endpoint accepts new submissions but never returns patient records. It checks same-origin requests, validates bounded fields, uses a honeypot, and applies a per-IP rate limit. Staff list and detail reads fail closed unless Cloudflare Access is configured and a valid Access JWT is supplied. The whiteboard intentionally shows only pet name, type, check-in time, and status until a staff member opens a record.
 
-The preview workflow uses the Pages deployment command. It does not publish the Worker configured in `wrangler.jsonc`.
+## Required Cloudflare setup
+
+The GitHub Actions Cloudflare API token must include:
+- **D1 Write** (to create the preview database).
+- **D1 Read** (to look up the preview database).
+- **Cloudflare Pages Edit** (to deploy the preview and set its secret).
+
+The Pages project must have a Cloudflare Access application protecting the preview API path `/api/checkins*`. Configure its policy to allow only authorized clinic staff. Then add these variables to the **Preview** environment for the `fetchvet-preview` Pages project:
+
+- `CF_ACCESS_TEAM_DOMAIN` — the team domain, such as `your-team.cloudflareaccess.com`.
+- `CF_ACCESS_AUD` — the Access application audience tag.
+
+The preview workflow sets `INTAKE_RATE_LIMIT_SALT` as an encrypted Pages secret. The D1 binding is generated for the preview deployment. Production must use a separate D1 database, a separate Access application/policy, its own binding and secrets, and a reviewed deployment workflow; preview data must not be used as production clinical data.
 
 ## Local development
 
@@ -31,7 +41,7 @@ npm install
 npm start
 ```
 
-The Express server listens on `PORT` (default `3000`).
+The Express server listens on `PORT` (default `3000`). It deliberately returns HTTP 503 for `/api/*` because the local static server has no D1 binding; it must never pretend a check-in was saved.
 
 ## Validation
 
@@ -40,8 +50,10 @@ npm test
 npm run test:e2e
 ```
 
-The source validator checks JavaScript syntax, CSS structure, duplicate IDs, missing DOM references, local assets, accessible field names, and required patient-information flows. Playwright runs browser-level smoke and workflow tests in Chromium and WebKit, including a mobile WebKit profile. WebKit testing is useful Safari-engine coverage, but it is not a substitute for testing on physical iOS Safari.
+The source validator checks JavaScript syntax, CSS structure, duplicate IDs, missing DOM references, local assets, accessible field names, required patient-information flows, and the new shared-intake components. Playwright runs browser-level smoke and workflow tests in Chromium and WebKit, including a mobile WebKit profile. WebKit testing is useful Safari-engine coverage, but it is not a substitute for testing on physical iOS Safari.
 
-## Production-readiness boundary
+## Clinical-use boundary
 
-Before clinical use, the application needs a reviewed backend and data model, real identity and role-based access, secure session handling, server-side validation, encryption in transit and at rest, immutable clinical audit trails, backups and recovery tests, monitoring, and a documented privacy/security assessment. Any Maps browser key must be restricted to approved origins and only the required APIs, with quotas and billing alerts.
+This is not yet approved for real clinical records or production use. Before clinical use, complete and verify staff Access configuration, role-based authorization, production data separation, retention and deletion policy, backup and recovery tests, monitoring, incident response, and a privacy/security review. Confirm clinical consent language and audit requirements with the clinic. Do not treat a successful preview deployment as clinical validation or regulatory compliance.
+
+The interface does not replace clinical judgment or verification by the responsible veterinary professional.
