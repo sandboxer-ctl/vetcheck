@@ -1312,6 +1312,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false) 
     return field.value.trim();
   }
   function revealNext() {
+    if (field.id === "familyContactPronouns" && field.value === "other") { next.hidden = true; return; }
     if (!field.hidden && summary.hidden) next.hidden = false;
   }
   field.addEventListener("click", revealNext);
@@ -1930,6 +1931,7 @@ familyContactPronouns.addEventListener("change",()=>{
   if(familyContactPronouns.value==="other") familyContactPronounsOther.focus();
   else familyContactPronounsOther.value="";
 });
+familyContactPronouns.addEventListener("change",()=>{ const next=familyContactPronouns.nextElementSibling; if(next?.matches("button.pet-age-confirm")) next.hidden=familyContactPronouns.value==="other"; });
 const patientInfoCompleteModal = document.getElementById("patientInfoCompleteModal");
 const patientInfoNameCard = document.getElementById("patientInfoNameCard");
 const patientInfoCompleteEdit = document.getElementById("patientInfoCompleteEdit");
