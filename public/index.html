@@ -342,13 +342,13 @@ function updatePatientIdField() {
     patientIdValue.inputMode = "tel";
     patientIdValue.autocomplete = "tel";
     const areaCode = adminAreaCode.value.trim();
-    patientIdValue.placeholder = validClinicAreaCode(areaCode) ? areaCode + "-555-1313" : "set clinic area code in Admin";
+    patientIdValue.placeholder = "502-555-1313";
   }
 }
 function updatePatientPhonePlaceholder() {
   if (patientIdType.value === "phone") {
     const areaCode = adminAreaCode.value.trim();
-    patientIdValue.placeholder = validClinicAreaCode(areaCode) ? areaCode + "-555-1313" : "set clinic area code in Admin";
+    patientIdValue.placeholder = "502-555-1313";
   }
 }
 try {
