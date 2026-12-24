@@ -521,7 +521,7 @@ cprStatusSelect.addEventListener("change",() => {
 });
 document.getElementById("cprUnsureDismiss").addEventListener("click",() => {
   cprUnsureMessage.hidden = true;
-  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet a DNR";
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, make my pet DNR";
 });
 cprConsentUnsure.addEventListener("change",() => {
   if(!cprConsentUnsure.checked) return;
