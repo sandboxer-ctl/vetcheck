@@ -179,6 +179,8 @@ function openCheckInReview() {
   const estimateValue = document.getElementById("petEstimatedAge").value.trim();
   const confirmedEstimate = document.getElementById("petConfirmedEstimate").textContent.trim();
   const ageValue = ageType === "dob" ? dobValue + (calculatedAgeValue ? " (" + calculatedAgeValue + ")" : "") : ageType === "estimate" ? estimateValue + (confirmedEstimate ? " (" + confirmedEstimate + ")" : "") : ageType === "unsure" ? "unsure" : "";
+  const genderValue = document.getElementById("petGender").value;
+  const fixedStatusValue = document.getElementById("petFixedStatus").value;
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
@@ -196,6 +198,8 @@ function openCheckInReview() {
     ["Haircoat",reviewValue(document.getElementById("petCatCoatMenu").value)],
     ["Color",reviewValue(document.getElementById("petColorOptions").value)],
     [ageType === "dob" ? "Date of birth" : "Age",reviewValue(ageValue)],
+    ["Gender",reviewValue(genderValue)],
+    ["Is your pet fixed?",reviewValue(fixedStatusValue)],
     ["Family first name",reviewValue(document.getElementById("familyContactName").value)],
     ["Family last name",reviewValue(document.getElementById("familyContactLastName").value)],
     ["Pronouns",reviewValue(pronounsValue)],
@@ -611,9 +615,37 @@ confirmPetTypeOther.addEventListener("click",()=>{
  updatePetColorField();
  updateSectionConfirmations();
  petColorOptions.scrollIntoView({block:"nearest",behavior:"smooth"});
- expandSelectionMenu(petColorOptions);
 });
 
+
+const petGender = document.getElementById("petGender");
+const petFixedStatus = document.getElementById("petFixedStatus");
+function updatePetFixedStatusOptions() {
+  const gender = petGender.value;
+  petFixedStatus.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+  placeholder.textContent = "is your pet fixed?";
+  petFixedStatus.append(placeholder);
+  if (gender === "male") {
+    [["yes","yes, he is neutered"],["no","no, he’s intact"],["unsure","unsure"]].forEach(([value,label]) => {
+      const option=document.createElement("option"); option.value=value; option.textContent=label; petFixedStatus.append(option);
+    });
+    petFixedStatus.hidden=false;
+  } else if (gender === "female") {
+    [["yes","yes, she is spayed"],["no","no, she’s intact"],["unsure","unsure"]].forEach(([value,label]) => {
+      const option=document.createElement("option"); option.value=value; option.textContent=label; petFixedStatus.append(option);
+    });
+    petFixedStatus.hidden=false;
+  } else {
+    petFixedStatus.hidden=true;
+  }
+  updateSectionConfirmations();
+}
+petGender.addEventListener("change",updatePetFixedStatusOptions);
+petFixedStatus.addEventListener("change",updateSectionConfirmations);
 
 const petAgeType = document.getElementById("petAgeType");
 const petAgeSummary = document.getElementById("petAgeSummary");
@@ -820,12 +852,8 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     );
     if (nextField) {
       nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
-      if (nextField.matches("select")) {
-        expandSelectionMenu(nextField);
-      } else if (nextField.matches("input, textarea")) {
-        // Focusing a text field brings up the on-screen keyboard on iOS.
-        nextField.focus({preventScroll:true});
-      }
+      // Move focus only. Native menus open only after the client taps the field.
+      nextField.focus({preventScroll:true});
       return;
     }
     const currentSection = field.closest("details.section");
@@ -895,47 +923,6 @@ addPatientEntryConfirmation("petCatCoatMenu", "haircoat length", false, value =>
   updateSectionConfirmations();
 });
 
-// A completed choice in a pop-up selector immediately opens the next
-// applicable selector; this progression does not depend on a Next button.
-function collapseExpandedSelect(menu) {
-  if (!menu || menu.dataset.autoExpanded !== "true") return;
-  menu.size = 1;
-  menu.style.height = "";
-  menu.style.minHeight = "";
-  delete menu.dataset.autoExpanded;
-  const placeholder = menu.querySelector('option[value=""]');
-  if (placeholder) placeholder.hidden = false;
-}
-function expandSelectionMenu(menu) {
-  if (!menu || menu.tagName !== "SELECT" || menu.hidden || menu.disabled) return;
-  if (menu.dataset.autoCollapseReady !== "true") {
-    menu.dataset.autoCollapseReady = "true";
-    menu.addEventListener("change", () => collapseExpandedSelect(menu));
-  }
-  const options = Array.from(menu.options).filter(option => !option.disabled && !option.hidden && option.value !== "");
-  const placeholder = menu.querySelector('option[value=""]');
-  menu.size = Math.max(2, Math.min(5, options.length));
-  menu.dataset.autoExpanded = "true";
-  if (placeholder) placeholder.hidden = true;
-  menu.style.height = "auto";
-  menu.style.minHeight = "0";
-  menu.focus({preventScroll:true});
-}
-function autoOpenNextTypeMenu(menu) {
-  window.setTimeout(() => {
-    let nextMenu = null;
-    if (menu === petTypeSelect && (petTypeSelect.value === "dog" || petTypeSelect.value === "cat")) {
-      nextMenu = petBreedChoice;
-    } else if (menu === petColorOptions) {
-      nextMenu = document.getElementById("petAgeType");
-    }
-    if (nextMenu && !nextMenu.hidden && nextMenu.getClientRects().length) {
-      nextMenu.scrollIntoView({block:"nearest",behavior:"smooth"});
-      expandSelectionMenu(nextMenu);
-    }
-  }, 0);
-}
-
 addPatientEntryConfirmation("petColorOptions", "color");
 addPatientEntryConfirmation("familyContactName", "first name");
 addPatientEntryConfirmation("familyContactLastName", "last name");
@@ -949,7 +936,6 @@ addPatientEntryConfirmation("patientEmail", "email", true);
 addPatientEntryConfirmation("patientLocation", "location");
 addPatientEntryConfirmation("initialExaminer", "initial examiner");
 
-petColorOptions.addEventListener("change", () => autoOpenNextTypeMenu(petColorOptions));
 
 const familyContactAgeType = document.getElementById("familyContactAgeType");
 const familyContactAgeSummary = document.getElementById("familyContactAgeSummary");
@@ -1357,7 +1343,9 @@ const petInformationFields = {
   breed: document.getElementById("petBreed"),
   ageType: document.getElementById("petAgeType"),
   dob: document.getElementById("petApproxAge"),
-  estimate: document.getElementById("petEstimatedAge")
+  estimate: document.getElementById("petEstimatedAge"),
+  gender: document.getElementById("petGender"),
+  fixedStatus: document.getElementById("petFixedStatus")
 };
 const confirmPetInformation = document.getElementById("confirmPetInformation");
 const confirmFamilyContact = document.getElementById("confirmFamilyContact");
@@ -1439,7 +1427,9 @@ function petInformationComplete() {
   const ageComplete=f.ageType.value==="unsure" || (f.ageType.value==="dob"
     ? !!calculatePetAgeFromDob(f.dob.value.trim())
     : f.ageType.value==="estimate" ? !!normalizeEstimatedPetAge(f.estimate.value) : false);
-  return !!(f.name.value.trim() && typeComplete && ageComplete);
+  const genderComplete = ["male","female","unknown"].includes(f.gender.value)
+    && (f.gender.value === "unknown" || ["yes","no","unsure"].includes(f.fixedStatus.value));
+  return !!(f.name.value.trim() && typeComplete && ageComplete && genderComplete);
 }
 function familyContactComplete() {
   const requiredComplete=familyContactFields.every(field=>field.value.trim());
@@ -1539,6 +1529,8 @@ async function submitClientCheckIn() {
     petSize: document.getElementById("petDogSizeMenu").value || document.getElementById("petDogSize").value,
     petHaircoat: document.getElementById("petCatCoatMenu").value,
     petColor: document.getElementById("petColorOptions").value,
+    petGender: document.getElementById("petGender").value,
+    petFixedStatus: document.getElementById("petFixedStatus").value,
     ageText,
     familyFirstName: document.getElementById("familyContactName").value.trim(),
     familyLastName: document.getElementById("familyContactLastName").value.trim(),
@@ -1642,6 +1634,8 @@ async function loadWhiteboardDetail(id) {
       ["Haircoat",record.pet_haircoat],
       ["Color",record.pet_color],
       ["Age",record.age_text],
+      ["Gender",record.pet_gender],
+      ["Is your pet fixed?",record.pet_fixed_status],
       ["Family",record.family_first_name + " " + record.family_last_name],
       ["Pronouns",record.family_pronouns],
       ["Family phone",record.family_phone],
