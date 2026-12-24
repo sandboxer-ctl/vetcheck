@@ -35,6 +35,6 @@ export async function onRequestPost({request,env}) {
       env.FETCHVET_DB.prepare("INSERT INTO staff_users (id,clinic_id,username,password_salt,password_hash,password_iterations,role,active,created_at) VALUES (?,?,?,?,?,?,'admin',1,?)").bind(userId,clinicId,username,salt,passwordHash,ITERATIONS,now)
     ]);
     const session=await createSession(env.FETCHVET_DB,userId);
-    return json({ok:true,user:{username,role:"admin"},clinic:{name:clinicName,email:clinicEmail}},201,{"set-cookie":sessionCookie(session.token)});
+    return json({ok:true,user:{username,role:"admin",clinic_name:clinicName,clinic_email:clinicEmail}},201,{"set-cookie":sessionCookie(session.token)});
   } catch { return json({error:"Initial account could not be created. If setup was already completed, sign in."},409); }
 }
