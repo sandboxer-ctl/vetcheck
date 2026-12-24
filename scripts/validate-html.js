@@ -75,7 +75,7 @@ const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]
 const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert(duplicateIds.length === 0, "Duplicate HTML IDs: " + duplicateIds.join(", "));
 const idSet = new Set(ids);
-const dynamicIds = new Set(["petBreedNext","setupCode","setupClinicName","setupClinicEmail","setupUsername","setupPassword"]);
+const dynamicIds = new Set(["petBreedNext","setupCode","setupCodeField","setupClinicName","setupClinicEmail","setupUsername","setupPassword"]);
 const missingElementRefs = [...new Set(
   [...appJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)]
     .map((match) => match[1])
@@ -103,7 +103,7 @@ assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "whiteboard"
 assert(fs.existsSync(path.join(__dirname, "..", "functions", "_middleware.js")), "Staff API access middleware is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0001_initial.sql")), "Versioned D1 schema migration is missing.");
 assert(fs.existsSync(path.join(__dirname, "..", "migrations", "0002_add_intake_details.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0003_checkin_idempotency.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0004_staff_auth.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0005_pet_gender_and_fixed_status.sql")) && fs.existsSync(path.join(__dirname, "..", "migrations", "0005_pet_gender_and_fixed_status.sql")), "Follow-up D1 migrations are missing.");
-assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "setup.js")) && fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "login.js")) && fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "logout.js")), "Clinic account setup and username/password authentication routes are required.");
+assert(fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "setup.js")) && fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "login.js")) && fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "logout.js")) && fs.existsSync(path.join(__dirname, "..", "functions", "api", "auth", "test-bypass.js")), "Clinic account setup, username/password authentication, and preview test routes are required.");
 assert(appJs.includes('postAuth("/api/auth/login"') && appJs.includes('postAuth("/api/auth/setup"') && appJs.includes('"/api/auth/logout"'), "Clinic setup, sign-in, and sign-out must be wired to server authentication.");
 assert(css.includes('[hidden]{display:none!important}'), "Hidden-state CSS protection is missing.");
 
