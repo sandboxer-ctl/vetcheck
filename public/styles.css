@@ -285,3 +285,25 @@ details[open]>summary .chevron::before{content:"−"}
 .clinic-info-row{display:flex;flex-direction:column;gap:4px;padding:2px 0}
 .clinic-info-row span{font-size:11px;color:var(--muted,#6b7280);text-transform:lowercase}
 .clinic-info-row strong{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+
+
+/* Clinical chart and treatment sheet */
+.clinical-chart{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.clinical-chart h3{margin:20px 0 11px;color:var(--forest);font-size:14px;font-weight:700;letter-spacing:.01em}
+.clinical-chart h3:first-child{margin-top:0}
+.clinical-form{display:grid;gap:11px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#FBFDFB}
+.clinical-form label{display:grid;gap:5px;color:#48566C;font-size:11px;font-weight:650}
+.clinical-form .text-input{min-height:42px;padding:9px 11px;font-size:13px}
+.clinical-form textarea.text-input{min-height:68px;resize:vertical}
+.clinical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.clinical-record-list{display:grid;gap:8px;margin-top:12px}
+.clinical-record{display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.clinical-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.clinical-record-title{color:var(--ink);font-size:13px;font-weight:700}
+.clinical-record-meta{color:var(--muted);font-size:11px}
+.clinical-record-detail{color:#43564A;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.clinical-record select{width:100%;min-height:36px;padding:6px 9px;border:1px solid var(--field-border);border-radius:8px;background:#fff;color:#43564A;font:12px inherit}
+.clinical-event-list{display:grid;gap:8px}
+.clinical-event{padding:9px 11px;border-left:3px solid var(--sage-mid);background:#FBFDFB;color:#59665D;font-size:11px}
+.clinical-chart .pet-age-confirm{min-height:42px;padding:9px 14px}
+@media(max-width:520px){.clinical-grid{grid-template-columns:1fr}.clinical-form{padding:11px}.clinical-record-head{display:grid}}
