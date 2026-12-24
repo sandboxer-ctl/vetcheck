@@ -313,7 +313,7 @@ details[open]>summary .chevron::before{content:"−"}
   <div id="cprUnsureMessage" role="dialog" aria-modal="true" aria-label="CPR decision support" hidden>
     <div id="cprUnsureCard">
       <button id="cprUnsureDismiss" type="button" aria-label="Close message">×</button>
-      <span>no problem! ask one of your pet’s veterinary care team members to discuss this decision together.</span>
+      <span>no problem</span>
     </div>
   </div>
   <div id="cprConsentMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR consent" hidden>
@@ -504,7 +504,7 @@ cprStatusSelect.addEventListener("change",() => {
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
   else if(cprStatusSelect.value === "unsure") {
-    cprUnsureMessage.querySelector("span").textContent = "no problem! ask one of your pet’s veterinary care team members to discuss this decision together.";
+    cprUnsureMessage.querySelector("span").textContent = "no problem";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
     cprUnsureMessage.querySelector("span").textContent = "remember, you can change your response at any time.";
@@ -519,12 +519,14 @@ cprConsentUnsure.addEventListener("change",() => {
   cprConsentAgree.checked = false;
   cprStatusSelect.value = "unsure";
   cprConsentMessage.hidden = true;
-  cprUnsureMessage.querySelector("span").textContent = "no problem! ask one of your pet’s veterinary care team members to discuss this decision together.";
+  cprUnsureMessage.querySelector("span").textContent = "no problem";
   cprUnsureMessage.hidden = false;
 });
 cprConsentAgree.addEventListener("change",() => {
   if(!cprConsentAgree.checked) return;
   cprConsentUnsure.checked = false;
+  cprStatusSelect.value = "yes";
+  cprConsentMessage.hidden = true;
   const channels = selectedContactChannels();
   const phone = channels.phone ? patientPhone.value.trim() : "";
   const email = channels.email ? patientEmail.value.trim() : "";
