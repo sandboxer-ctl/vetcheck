@@ -559,6 +559,8 @@ let contactDetailsConfirmed = false;
 if(completeCheckInSection) {
   completeCheckInSection.addEventListener("toggle",()=>{ if(!completeCheckInSection.open) checkInReview.hidden=true; });
 }
+patientPhone.addEventListener("click",()=>{confirmContactDetails.hidden=!confirmContactDetails.hidden;});
+patientEmail.addEventListener("click",()=>{confirmContactDetails.hidden=!confirmContactDetails.hidden;});
 confirmContactDetails.addEventListener("click",()=>{
   if(patientIdType.value === "in-person") {
     contactDetailsSummary.textContent = "in-person";
@@ -970,6 +972,8 @@ function resetPetAgeSelection() {
   confirmPetEstimate.hidden = false;
 }
 petAgeType.addEventListener("change",showPetAgeEntry);
+petApproxAge.addEventListener("click",()=>{confirmPetDob.hidden=!confirmPetDob.hidden;});
+petEstimatedAge.addEventListener("click",()=>{confirmPetEstimate.hidden=!confirmPetEstimate.hidden;});
 petAgeSummary.addEventListener("click",() => {
   resetPetAgeSelection();
   petAgeType.focus();
@@ -1086,8 +1090,8 @@ function addPatientEntryConfirmation(fieldId, summaryLabel) {
     if (field.tagName === "SELECT") return field.value ? field.options[field.selectedIndex].textContent.trim() : "";
     return field.value.trim();
   }
-  function revealConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = false; }
-  field.addEventListener("click", revealConfirm);
+  function toggleConfirm() { if (!field.hidden && summary.hidden) confirm.hidden = !confirm.hidden; }
+  field.addEventListener("click", toggleConfirm);
   confirm.addEventListener("click", () => {
     const value = currentValue();
     if (!value) { field.focus(); return; }
@@ -1123,6 +1127,7 @@ function resetPetGender() {
   confirmPetGender.hidden = true;
   petGenderSummary.hidden = true;
 }
+petGenderType.addEventListener("click",()=>{confirmPetGender.hidden=true;});
 petGenderType.addEventListener("change", () => {
   petGenderStatus.replaceChildren(new Option("choose one", ""));
   const choices = petGenderType.value === "male"
@@ -1135,7 +1140,7 @@ petGenderType.addEventListener("change", () => {
   confirmPetGender.hidden = true;
 });
 petGenderStatus.addEventListener("click", () => {
-  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = false;
+  if (!petGenderStatus.hidden && petGenderType.value) confirmPetGender.hidden = !confirmPetGender.hidden;
 });
 confirmPetGender.addEventListener("click", () => {
   if (!petGenderType.value || !petGenderStatus.value) {
