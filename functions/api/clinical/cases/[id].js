@@ -33,6 +33,11 @@ export async function onRequestPost({request,params,env}) {
   const fields={
     location:clean(body.location,100),
     presenting_concern:clean(body.presentingConcern,2000),
+    weight_value:clean(body.weightValue,30),
+    weight_unit:["kg","lb"].includes(clean(body.weightUnit,4))?clean(body.weightUnit,4):"kg",
+    allergies:clean(body.allergies,2000),
+    current_medications:clean(body.currentMedications,2000),
+    medical_history:clean(body.medicalHistory,3000),
     assessment:clean(body.assessment,5000),
     plan:clean(body.plan,5000),
     assigned_dvm:clean(body.assignedDvm,120),
@@ -45,14 +50,14 @@ export async function onRequestPost({request,params,env}) {
     let clinicalCase=await env.FETCHVET_DB.prepare("SELECT * FROM clinical_cases WHERE checkin_id=?").bind(checkinId).first();
     if(!clinicalCase) {
       const id=crypto.randomUUID();
-      await env.FETCHVET_DB.prepare("INSERT INTO clinical_cases (id,checkin_id,triage_level,patient_status,location,presenting_concern,assessment,plan,assigned_dvm,primary_caretaker,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(id,checkinId,triage||"not-assigned",status||"checked-in",fields.location,fields.presenting_concern,fields.assessment,fields.plan,fields.assigned_dvm,fields.primary_caretaker,now,now).run();
+      await env.FETCHVET_DB.prepare("INSERT INTO clinical_cases undefined")
+        .bind(id,checkinId,triage||"not-assigned",status||"checked-in",fields.location,fields.presenting_concern,fields.weight_value,fields.weight_unit,fields.allergies,fields.current_medications,fields.medical_history,fields.assessment,fields.plan,fields.assigned_dvm,fields.primary_caretaker,now,now).run();
       clinicalCase=await env.FETCHVET_DB.prepare("SELECT * FROM clinical_cases WHERE id=?").bind(id).first();
       await appendClinicalEvent(env.FETCHVET_DB,id,"clinical_case_created",auth.user.username,{});
     } else {
       const next={...fields,triage_level:triage||clinicalCase.triage_level,patient_status:status||clinicalCase.patient_status};
-      await env.FETCHVET_DB.prepare("UPDATE clinical_cases SET triage_level=?,patient_status=?,location=?,presenting_concern=?,assessment=?,plan=?,assigned_dvm=?,primary_caretaker=?,updated_at=? WHERE id=?")
-        .bind(next.triage_level,next.patient_status,next.location,next.presenting_concern,next.assessment,next.plan,next.assigned_dvm,next.primary_caretaker,now,clinicalCase.id).run();
+      await env.FETCHVET_DB.prepare("undefined")
+        .bind(next.triage_level,next.patient_status,next.location,next.presenting_concern,next.weight_value,next.weight_unit,next.allergies,next.current_medications,next.medical_history,next.assessment,next.plan,next.assigned_dvm,next.primary_caretaker,now,clinicalCase.id).run();
       clinicalCase=await env.FETCHVET_DB.prepare("SELECT * FROM clinical_cases WHERE id=?").bind(clinicalCase.id).first();
       await appendClinicalEvent(env.FETCHVET_DB,clinicalCase.id,"clinical_case_updated",auth.user.username,{triageLevel:next.triage_level,patientStatus:next.patient_status});
     }
