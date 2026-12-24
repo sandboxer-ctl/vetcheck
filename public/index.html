@@ -1093,6 +1093,11 @@ confirmPetDob.addEventListener("click",()=>{
   else{petCalculatedAge.textContent="";confirmPetDob.hidden=false;petApproxAge.setCustomValidity("Please enter a valid date of birth.");petApproxAge.reportValidity();petApproxAge.setCustomValidity("");}
 });
 petApproxAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetDob.click();}});
+petApproxAge.addEventListener("blur",()=>{
+  if(!petApproxAge.value.trim()) return;
+  const age=calculatePetAgeFromDob(petApproxAge.value.trim());
+  if(age){petCalculatedAge.textContent=age;confirmPetDob.hidden=true;finishPetAgeSelection(petApproxAge.value.trim(),age);}
+});
 function normalizeEstimatedPetAge(value) {
   const input=value.trim().toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();
   const unitPattern="years?|yrs?|y|months?|mos?|m|weeks?|wks?|w|days?|d";
@@ -1130,6 +1135,11 @@ confirmPetEstimate.addEventListener("click",()=>{
   else{petConfirmedEstimate.textContent="";confirmPetEstimate.hidden=false;petEstimatedAge.setCustomValidity("Please enter an age in years, months, weeks, or days.");petEstimatedAge.reportValidity();petEstimatedAge.setCustomValidity("");}
 });
 petEstimatedAge.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();confirmPetEstimate.click();}});
+petEstimatedAge.addEventListener("blur",()=>{
+  if(!petEstimatedAge.value.trim()) return;
+  const age=normalizeEstimatedPetAge(petEstimatedAge.value);
+  if(age){petConfirmedEstimate.textContent=age;confirmPetEstimate.hidden=true;finishPetAgeSelection("estimate",age);}
+});
 
 
 
