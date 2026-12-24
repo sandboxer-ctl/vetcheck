@@ -57,3 +57,23 @@ test("does not persist CPR decisions in browser storage", async ({ page }) => {
   const keys = await page.evaluate(() => Object.keys(window.localStorage));
   expect(keys.some(key => key.toLowerCase().includes("consent"))).toBe(false);
 });
+
+test("admin is replaced by a whiteboard that fails closed without staff setup", async ({ page }) => {
+  await page.goto("/");
+  const whiteboard = page.locator("#whiteboard");
+  await expect(whiteboard).toBeVisible();
+  await expect(whiteboard.locator("> summary")).toContainText("whiteboard");
+  await whiteboard.locator("> summary").click();
+  await expect(page.locator("#whiteboardStatus")).toContainText("whiteboard setup is incomplete");
+  await expect(page.locator("#whiteboardList")).toBeEmpty();
+});
+
+test("local check-in submission never reports success without shared storage", async ({ page }) => {
+  await page.goto("/");
+  const response = await page.request.post("/api/checkins", {
+    headers: { "content-type": "application/json", "origin": new URL(page.url()).origin },
+    data: {}
+  });
+  expect(response.status()).toBe(503);
+  await expect(response).not.toBeOK();
+});
