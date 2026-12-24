@@ -219,7 +219,7 @@ details[open]>summary .chevron::before{content:"−"}
             <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
               <input class="text-input" type="text" id="cprPatientPetName" placeholder="pet name" aria-label="Pet Name">
-              <input class="text-input" type="text" id="cprPatientOwnerLastName" placeholder="your last name" aria-label="Family Name">
+              <select class="text-input" id="petTypeSelect" aria-label="Pet type"><option value="" disabled selected>pet type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="petTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
               <button type="button" class="pet-age-summary" id="petAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="petAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="petDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="petApproxAge" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="petCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetDob" class="pet-age-confirm">confirm</button></div><div id="petEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="petEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="petConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmPetEstimate" class="pet-age-confirm">confirm</button></div>
             </div>
           </details>
@@ -479,7 +479,7 @@ function openCheckInReview() {
   if (!contactType || (contactType !== "in-person" && !contactValue)) return;
   const rows = [
     ["Pet name",reviewValue(document.getElementById("cprPatientPetName").value)],
-    ["Last name",reviewValue(document.getElementById("cprPatientOwnerLastName").value)],
+    ["Pet type",reviewValue(document.getElementById("petTypeSelect").value === "other" ? document.getElementById("petTypeOther").value : document.getElementById("petTypeSelect").value)],
     [ageType === "dob" ? "Date of birth" : "Age",reviewValue(ageValue)],
     ["CPR status",cpr.value && cpr.value !== "explain" ? cprOption.textContent.trim() : "Not selected"],
     ["Contact method",reviewValue(contactType)],
@@ -648,9 +648,10 @@ const cprConsentStatement = document.getElementById("cprConsentStatement");
 const cprConsentStorageKey = "fetchvet.cprConsent.v1";
 function saveCprPatientRecord(decision, method) {
   const petName = document.getElementById("cprPatientPetName").value.trim();
-  const ownerLastName = document.getElementById("cprPatientOwnerLastName").value.trim();
+  const petTypeSelect = document.getElementById("petTypeSelect");
+  const petType = petTypeSelect.value === "other" ? document.getElementById("petTypeOther").value.trim() : petTypeSelect.value;
   const record = {
-    patient: {petName, ownerLastName},
+    patient: {petName, petType},
     decision,
     statement: decision === "yes" ? cprConsentStatement.textContent : "",
     recordedAt: new Date().toISOString(),
@@ -869,6 +870,14 @@ function addTeamMember() {
 document.getElementById("addTeamMember").addEventListener("click", addTeamMember);
 teamMemberInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") { event.preventDefault(); addTeamMember(); }
+});
+
+const petTypeSelect = document.getElementById("petTypeSelect");
+const petTypeOther = document.getElementById("petTypeOther");
+petTypeSelect.addEventListener("change", () => {
+  petTypeOther.hidden = petTypeSelect.value !== "other";
+  if (petTypeSelect.value === "other") petTypeOther.focus();
+  else petTypeOther.value = "";
 });
 
 const petAgeType = document.getElementById("petAgeType");
