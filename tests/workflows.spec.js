@@ -502,10 +502,12 @@ test("patient information uses patient label and has no checkmark submit buttons
 
 test("DNR confirmation uses the requested plain-language explanation",async({page})=>{
  await page.goto("/");
- await page.locator("#cprStatusSelect").evaluate(el=>{el.value="no";el.dispatchEvent(new Event("change",{bubbles:true}));});
- const statement=page.locator("#cprConsentStatement");
+ const noChoice=page.locator('#newPatientIntake [data-field="cpr"] [data-cpr="no"]');
+ await noChoice.click();await noChoice.click();
+ const statement=page.locator(".new-cpr-copy");
  await expect(statement).toContainText("you have made your pet DNR, or do not resuscitate.");
- await expect(statement).toContainText("we will not begin CPR.");
+ await expect(statement).toContainText("your veterinarian will inform you right away");
+ await expect(statement).not.toContainText("additionally");
 });
 test("treatment sheet patient identity is presented as distinct readable chips",async({page})=>{
  await page.goto("/");
