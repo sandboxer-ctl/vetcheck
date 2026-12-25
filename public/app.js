@@ -1902,7 +1902,7 @@ whiteboardModule.addEventListener("toggle", () => {
   updateSectionConfirmations();
   return true;
  };
- fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>{open(field);if(field.dataset.field==="age"){age.querySelector(".new-intake-options").hidden=false;dob.hidden=true;estimate.hidden=true;dobAgeOutput.textContent="";}if(field.dataset.field==="kind"){kind.querySelector(".new-intake-options").hidden=false;breedArea.hidden=true;follow.hidden=true;suggestions.hidden=true;breed.value="";}}));
+ fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>{open(field);if(field.dataset.field==="age"){age.querySelector(".new-intake-options").hidden=false;dob.hidden=true;estimate.hidden=true;dob.closest(".new-intake-text-row").hidden=true;estimate.closest(".new-intake-text-row").hidden=true;dobAgeOutput.textContent="";}if(field.dataset.field==="kind"){kind.querySelector(".new-intake-options").hidden=false;breedArea.hidden=true;follow.hidden=true;suggestions.hidden=true;breed.value="";}}));
  const onEnter=(input,field,getValue=()=>input.value)=>{
   if(!input)return;
   const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
@@ -1913,8 +1913,10 @@ whiteboardModule.addEventListener("toggle", () => {
  };
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
  const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput"),dobAgeOutput=document.getElementById("newAgeCalculatedOutput");
+ const dobRow=dob.closest(".new-intake-text-row"),estimateRow=estimate.closest(".new-intake-text-row");
+ dobRow.hidden=true;estimateRow.hidden=true;
  age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
-  values.ageType=b.dataset.ageMode;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
+  values.ageType=b.dataset.ageMode;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dobRow.hidden=values.ageType!=="dob";estimateRow.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
   (values.ageType==="dob"?dob:estimate).focus();
  }));
  dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated||"";});
@@ -1931,36 +1933,8 @@ whiteboardModule.addEventListener("toggle", () => {
   values.kind=b.dataset.kind;kind.querySelector(".new-intake-options").hidden=true;breedArea.hidden=values.kind!=="breed";follow.hidden=values.kind!=="unsure";
   if(values.kind==="breed"){breed.focus();return;}
   if(values.type==="dog"||values.type==="cat"){
-   follow.replaceChildren();const choices=values.type==="dog"?[["toy","toy"],["small","small"],["medium","medium"],["large","large"],["x-large","x-large"]]:[["short hair","short hair"],["medium hair","medium hair"],["long hair","long hair"]];
-   choices.forEach(([v,label])=>{const choice=document.createElement("button");choice.type="button";choice.textContent=label;choice.addEventListener("click",()=>{values.size=values.type==="dog"?v:"";values.coat=values.type==="cat"?v:"";const value=v==="short hair"?"domestic shorthair":v==="medium hair"?"domestic mediumhair":v==="long hair"?"domestic longhair":v;commit(kind,value,value);});follow.append(choice);});
-  }else commit(kind,"unsure","unsure");
- }));
- breed.addEventListener("input",()=>{const q=breed.value.toLowerCase().trim();suggestions.replaceChildren();(breeds[values.type]||[]).filter(v=>v.toLowerCase().includes(q)).slice(0,7).forEach(v=>{const option=document.createElement("button");option.type="button";option.textContent=v;option.addEventListener("click",()=>{breed.value=v;suggestions.hidden=true;finishBreed(v);});suggestions.append(option);});suggestions.hidden=!q||!suggestions.childElementCount;});
- onEnter(breed,kind,()=>breed.value.trim());
- const color=fields[4],colorSelect=document.getElementById("newPetColor");
- color.querySelector(".new-intake-trigger").addEventListener("click",()=>{const options={dog:["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle"],cat:["black","blue","brown","chocolate","cream","gray","orange","red","silver","white","tabby","tortoiseshell","calico"],other:["black","white","brown","tan","cream","gray","red","orange","yellow","gold","blue","silver","mixed"]};colorSelect.replaceChildren(new Option("choose color",""));(options[values.type]||options.other).forEach(v=>colorSelect.add(new Option(v,v)));});
- colorSelect.addEventListener("change",()=>commit(color,colorSelect.value));
- [fields[5],fields[6]].forEach(field=>field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>commit(field,b.dataset.value))));
- const history=document.getElementById("newMedicalHistory"),medications=document.getElementById("newMedications");
- const hints=(input,id,items)=>{const box=document.getElementById(id);input.addEventListener("input",()=>{const q=input.value.toLowerCase();box.replaceChildren();items.filter(v=>v.toLowerCase().includes(q)).slice(0,5).forEach(v=>{const choice=document.createElement("button");choice.type="button";choice.textContent=v;choice.addEventListener("click",()=>{input.value=v;box.hidden=true;input.focus();});box.append(choice);});box.hidden=!q||!box.childElementCount;});};
- hints(history,"newHistorySuggestions",["allergies","arthritis","asthma","cancer","chronic kidney disease","diabetes","heart disease","seizures","recent surgery"]);
- hints(medications,"newMedicationSuggestions",["Apoquel","Carprofen","Gabapentin","Prednisone","Trazodone","Insulin","Phenobarbital","Fluoxetine","Furosemide","Amoxicillin"]);
- onEnter(history,fields[7]);onEnter(medications,fields[8]);
- const cpr=fields[9],modal=document.createElement("div");modal.className="new-cpr-modal";modal.hidden=true;modal.innerHTML='<div class="new-cpr-card" role="dialog" aria-modal="true"><div class="new-cpr-copy"></div><div class="new-cpr-actions"></div></div>';document.body.append(modal);
- const copy=modal.querySelector(".new-cpr-copy"),actions=modal.querySelector(".new-cpr-actions");
- const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\n\nyou can change your response at anytime by updating one of your pet’s care team members.";
- const noCopy="you have made your pet DNR, or do not resuscitate. this means we will not begin CPR.";
- const yesCopy="by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR, then your veterinarian will talk you through the next recommended steps.";
- const unsureCopy="no problem. ask someone from your pet care team to answer any questions or concerns you may have.";
- const close=()=>{modal.hidden=true;};
- const showModal=(text,buttons)=>{copy.textContent=text;actions.replaceChildren();buttons.forEach(([label,fn])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",fn);actions.append(button);});modal.hidden=false;};
- cpr.querySelectorAll("[data-cpr]").forEach(b=>b.addEventListener("click",()=>{
-  const v=b.dataset.cpr;
-  if(v==="explain"){showModal(explain,[["I understand.",close]]);return;}
-  if(v==="yes"){showModal(yesCopy,[["yes, i agree",()=>{commit(cpr,"yes, CPR","yes");saveCprPatientRecord("yes","client_modal_confirmation");close();}],["no, i’m unsure",()=>{commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");close();showModal(unsureCopy,[["I understand.",close]]);}]]);return;}
-  if(v==="unsure"){commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");showModal(unsureCopy,[["I understand.",close]]);return;}
-  commit(cpr,"no, DNR","no");saveCprPatientRecord("DNR","client_modal_selection");showModal(noCopy,[["I understand.",close]]);
- }));
- const old=document.getElementById("cprStatusSection");if(old)old.hidden=true;
-})();
-updateSectionConfirmations();
+   follow.replaceChildren();
+    const choices=values.type==="dog"
+     ? [["x-small","my dog is under 10 pounds"],["small","my dog is between 10 to 30 pounds"],["medium","my dog is between 30 to 60 pounds"],["large","my dog is between 60 to 100 pounds"],["x-large","my dog is over 100 pounds"]]
+     : [["short hair","my cat has short hair"],["medium hair","my cat has medium hair"],["long hair","my cat has long hair"]];
+    choices.forEach(([v,label])=>{const choice=document.createElement("button");choice.type="button";choice.textContent=label;choice.addEventListener("click",()=>{values.size=values.type==="dog"?v:"";values.coat=values.type==="cat"?v:"";const value=values.type==="cat"?(v==="short hair"?"domestic shorthair":v==="medium hair"?"domestic mediumhair":"domestic longhair"):v+" mix";commit(kind,value,value);});follow.append(choice);});
