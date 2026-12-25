@@ -247,12 +247,13 @@ test("staff can create a STAT basic intake with only a pet name", async ({page})
   expect(createdPayload).toEqual({petName:"STAT patient",petType:"",ageText:"",presentingConcern:""});
 });
 
-test("patient information choices commit immediately without Next or Confirm buttons", async ({page})=>{
+test("patient information choices require two taps without Next or Confirm buttons", async ({page})=>{
  await openPetInformation(page);
  const vaccines=page.locator('[data-field="vaccines"]');
  await vaccines.locator(".new-intake-trigger").click();
  await vaccines.locator('[data-value="yes"]').click();
- await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes");
+ await vaccines.locator('[data-value="yes"]').click();
+ await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes, my pet is up to date on vaccines");
  await expect(vaccines.locator(".new-intake-editor")).toBeHidden();
  await expect(page.locator("#newPatientIntake button").filter({hasText:/^(next|confirm)$/i})).toHaveCount(0);
 });
