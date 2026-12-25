@@ -36,8 +36,8 @@ export async function verifyPassword(password, salt, expected, iterations) {
 export async function createSession(db,userId) {
   const token=b64(crypto.getRandomValues(new Uint8Array(32)));
   const now=Date.now(), expires=now+12*60*60*1000;
-  await db.prepare("INSERT INTO staff_sessions (token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?)")
-    .bind(await digest(token),userId,expires,now).run();
+  await db.prepare("INSERT INTO staff_sessions (token_hash,user_id,expires_at,created_at,last_activity_at) VALUES (?,?,?,?,?)")
+    .bind(await digest(token),userId,expires,now,now).run();
   return {token,expires};
 }
 export function sessionCookie(token, maxAge=43200) {
