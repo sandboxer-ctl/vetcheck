@@ -1888,7 +1888,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const commit=(field,display,stored=display)=>{
   const key=field.dataset.field;if(!String(display??"").trim())return false;
   if(key==="name"){values.name=stored;legacy("cprPatientPetName",stored);}
-  if(key==="age"){values.age=stored;legacy("petAgeType",values.ageType);if(values.ageType==="dob")legacy("petApproxAge",stored.split(" (")[0]);else legacy("petEstimatedAge",stored);}
+  if(key==="age"){values.age=stored;legacy("petAgeType",values.ageType);if(values.ageType==="dob"){legacy("petApproxAge",dob.value.trim());const calculated=calculatePetAgeFromDob(dob.value.trim());const ageOutput=document.getElementById("petCalculatedAge");if(ageOutput)ageOutput.textContent=calculated||"";}else legacy("petEstimatedAge",stored);}
   if(key==="type"){values.type=stored;const s=document.getElementById("petTypeSelect");if(![...s.options].some(o=>o.value===stored)){const o=new Option(stored,stored);s.add(o);}legacy("petTypeSelect",stored);}
   if(key==="kind"){values.kind=stored;legacy("petBreed",values.breed||(stored==="unsure"?"unknown":stored));const b=document.getElementById("petBreed");b.dataset.breedChosen="true";legacy("petDogSizeMenu",values.size);legacy("petCatCoatMenu",values.coat);}
   if(key==="color"){values.color=stored;const s=document.getElementById("petColorOptions");if(s&&!Array.from(s.options).some(o=>o.value===stored))s.add(new Option(stored,stored));legacy("petColorOptions",stored);}
@@ -1908,13 +1908,13 @@ whiteboardModule.addEventListener("toggle", () => {
   const value=getValue();if(value&&commit(field,value))input.blur();
  });
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
- const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput");
+ const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput"),dobAgeOutput=document.getElementById("newAgeCalculatedOutput");
  age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
-  values.ageType=b.dataset.ageMode;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";
+  values.ageType=b.dataset.ageMode;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
   (values.ageType==="dob"?dob:estimate).focus();
  }));
- dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);});
- onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return raw+" ("+calculated+")";});
+ dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated?"calculated age: "+calculated:"";});
+ onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return calculated+" · DOB "+raw;});
  onEnter(estimate,age,()=>{const raw=estimate.value.trim(),normalized=normalizeEstimatedPetAge(raw);if(!normalized){estimate.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");estimate.reportValidity();estimate.setCustomValidity("");return "";}return raw;});
  const type=fields[2],other=document.getElementById("newOtherAnimal");
  type.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.value==="other"){other.hidden=false;other.value="";other.focus();}else commit(type,b.dataset.value);}));
