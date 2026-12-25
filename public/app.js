@@ -484,7 +484,7 @@ const cprUnsureMessage = document.getElementById("cprUnsureMessage");
 cprStatusSelect.addEventListener("change",() => {
   cprChoiceConfirmed = false;
   if(cprStatusSelect.value === "explain") { openCprStatusMessage(); return; }
-  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, I do not want CPR";
+  if(cprStatusSelect.value === "no") cprStatusSelect.querySelector('option[value="no"]').textContent = "no, i do not want CPR";
   cprConsentMessage.hidden = true;
   cprUnsureMessage.hidden = true;
   if(cprStatusSelect.value === "yes") openCprConsentMessage();
@@ -495,7 +495,7 @@ cprStatusSelect.addEventListener("change",() => {
     cprUnsureMessage.querySelector("span").textContent = "no problem. speak with one of your pet’s care team members and make this decision together.";
     cprUnsureMessage.hidden = false;
   } else if(cprStatusSelect.value === "no") {
-    document.getElementById("cprConsentStatement").textContent = "by choosing yes, you confirm that you do not want CPR started if your pet experiences cardiac or respiratory arrest. you understand that your pet’s care team will not begin CPR, and that you may discuss or change this decision with a member of your pet’s care team.";
+    document.getElementById("cprConsentStatement").textContent = "you have made your pet DNR, or do not resuscitate. this means we will not begin CPR. your veterinarian will inform you right away if your pet is showing any signs of life-threatening illness, then they will review your pet’s recommended next steps with you.";
     openCprConsentMessage();
   } else {
     document.getElementById("cprConsentStatement").textContent = "by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR, then your veterinarian will talk you through the next recommended steps.";
@@ -1931,7 +1931,10 @@ document.getElementById("beginTreatmentButton")?.addEventListener("click",async(
  const r=await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId));
  const c=r.clinicalCase||{};const p=r.checkin||activeWhiteboardRecord||{};
  const name=p.pet_name||"patient";
- document.getElementById("treatmentPatientCard").textContent=[name,p.age_text,p.pet_fixed_status,p.pet_gender,p.breed,(p.pet_color?"("+p.pet_color+")":""),c.weight_value?(c.weight_value+" "+c.weight_unit):"",p.cpr_status==="DNR"?"DNR":p.cpr_status].filter(Boolean).join(" · ");
+ const patientCard=document.getElementById("treatmentPatientCard");patientCard.replaceChildren();
+ const identity=document.createElement("strong");identity.className="treatment-patient-name";identity.textContent=name;patientCard.append(identity);
+ const details=[p.age_text,p.pet_gender,p.pet_fixed_status,p.breed,p.pet_color?(p.pet_color+" coat"):"",c.weight_value?(c.weight_value+" "+c.weight_unit):"",p.cpr_status==="DNR"?"DNR":p.cpr_status].filter(Boolean);
+ details.forEach(value=>{const chip=document.createElement("span");chip.className="treatment-patient-chip"+(value==="DNR"?" is-dnr":"");chip.textContent=value;patientCard.append(chip);});
  renderTreatmentSheet(r.orders||[]);
 });
 document.getElementById("treatmentSheetBack")?.addEventListener("click",()=>{document.getElementById("treatmentSheetPage").hidden=true;document.querySelector("#whiteboardDetail .clinical-chart").hidden=false;});
