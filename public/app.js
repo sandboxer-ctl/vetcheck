@@ -1639,6 +1639,45 @@ const whiteboardDetail = document.getElementById("whiteboardDetail");
 const whiteboardDetailTitle = document.getElementById("whiteboardDetailTitle");
 const whiteboardDetailRows = document.getElementById("whiteboardDetailRows");
 let whiteboardRefreshTimer = null;
+const whiteboardAddPatientForm=document.getElementById("whiteboardAddPatientForm");
+const whiteboardAddPatientOpen=document.getElementById("whiteboardAddPatientOpen");
+const whiteboardAddPatientMessage=document.getElementById("whiteboardAddPatientMessage");
+whiteboardAddPatientOpen.addEventListener("click",()=>{
+  whiteboardAddPatientForm.hidden=false;
+  whiteboardAddPatientOpen.hidden=true;
+  document.getElementById("whiteboardNewPatientName").focus();
+});
+document.getElementById("whiteboardAddPatientCancel").addEventListener("click",()=>{
+  whiteboardAddPatientForm.reset();
+  whiteboardAddPatientForm.hidden=true;
+  whiteboardAddPatientOpen.hidden=false;
+  whiteboardAddPatientMessage.textContent="";
+});
+whiteboardAddPatientForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const submit=document.getElementById("whiteboardAddPatientSubmit");
+  const petName=document.getElementById("whiteboardNewPatientName").value.trim();
+  if(!petName){document.getElementById("whiteboardNewPatientName").focus();return;}
+  submit.disabled=true;
+  whiteboardAddPatientMessage.textContent="creating basic intake…";
+  try{
+    const response=await fetch("/api/whiteboard/checkins",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({
+      petName,
+      petType:document.getElementById("whiteboardNewPatientType").value,
+      ageText:document.getElementById("whiteboardNewPatientAge").value.trim(),
+      presentingConcern:document.getElementById("whiteboardNewPatientConcern").value.trim()
+    })});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error||"basic intake could not be created.");
+    whiteboardAddPatientForm.reset();
+    whiteboardAddPatientForm.hidden=true;
+    whiteboardAddPatientOpen.hidden=false;
+    whiteboardAddPatientMessage.textContent="";
+    await loadWhiteboard();
+    await loadWhiteboardDetail(result.id);
+  }catch(error){whiteboardAddPatientMessage.textContent=error.message||"basic intake could not be created.";}
+  finally{submit.disabled=false;}
+});
 function formatWhiteboardTime(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "time unavailable" : date.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
@@ -1668,7 +1707,7 @@ async function loadWhiteboard() {
       const name = document.createElement("strong");
       name.textContent = record.pet_name || "unnamed pet";
       const meta = document.createElement("span");
-      meta.textContent = [record.pet_type,record.triage_level && record.triage_level!=="not-assigned" ? record.triage_level+" triage" : "",record.location,record.assigned_dvm,record.pending_orders ? record.pending_orders+" pending orders" : "",formatWhiteboardTime(record.submitted_at),record.patient_status||record.status].filter(Boolean).join(" · ");
+      meta.textContent = [record.pet_type && record.pet_type!=="unknown" ? record.pet_type : "",record.intake_source==="staff" ? "staff quick entry" : "client intake",record.triage_level && record.triage_level!=="not-assigned" ? record.triage_level+" triage" : "",record.location,record.assigned_dvm,record.pending_orders ? record.pending_orders+" pending orders" : "",formatWhiteboardTime(record.submitted_at),record.patient_status||record.status].filter(Boolean).join(" · ");
       button.append(name, meta);
       button.addEventListener("click", () => loadWhiteboardDetail(record.id));
       whiteboardList.append(button);
@@ -1686,9 +1725,10 @@ async function loadWhiteboardDetail(id) {
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || "patient details could not be loaded.");
     const record = result.checkin;
-    whiteboardDetailTitle.textContent = record.pet_name + " · " + record.pet_type;
+    whiteboardDetailTitle.textContent = record.pet_name + (record.pet_type && record.pet_type!=="unknown" ? " · " + record.pet_type : "");
     whiteboardDetailRows.replaceChildren();
     const rows = [
+      ["Intake",record.intake_source==="staff" ? "staff quick entry" : "client intake"],
       ["Submitted",formatWhiteboardTime(record.submitted_at)],
       ["Breed",record.breed],
       ["Size",record.pet_size],
