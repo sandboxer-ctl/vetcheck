@@ -1911,14 +1911,14 @@ whiteboardModule.addEventListener("toggle", () => {
    if(key==="type")value=values.type;
    if(key==="kind")value=values.kind==="unsure"?(values.type==="dog"?values.size:values.type==="cat"?values.coat:"unsure"):values.breed;
    if(key==="color")value=document.getElementById("newPetColor").value;
-   if(key==="history")value=document.getElementById("newMedicalHistory").value.trim();
+   if(key==="vaccines")value=values.vaccines;\n   if(key==="preventives")value=values.preventives;\n   if(key==="history")value=document.getElementById("newMedicalHistory").value.trim();
    if(key==="medications")value=document.getElementById("newMedications").value.trim();
    if(!value){return;}
    if(key==="name")setLegacy("cprPatientPetName",value);
    if(key==="age"){setLegacy("petAgeType",values.ageType);if(values.ageType==="dob"){setLegacy("petApproxAge",values.age);setLegacy("petCalculatedAge", "");}else setLegacy("petEstimatedAge",values.age);}
-   if(key==="type"){const select=document.getElementById("petTypeSelect");if(![...select.options].some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;select.append(o);}setLegacy("petTypeSelect",value);}
+   if(key==="type" && values.type==="other" && !document.getElementById("newOtherAnimal").value.trim())return;\n   if(key==="type"){const select=document.getElementById("petTypeSelect");if(![...select.options].some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;select.append(o);}setLegacy("petTypeSelect",value);}
    if(key==="kind"){setLegacy("petBreed",values.breed||values.kind);const b=document.getElementById("petBreed");b.dataset.breedChosen="true";setLegacy("petDogSizeMenu",values.size);setLegacy("petCatCoatMenu",values.coat);}
-   if(key==="color")setLegacy("petColorOptions",value);
+   if(key==="color")setLegacy("petColorOptions",value);\n   if(key==="vaccines")setLegacy("petVaccines",value);\n   if(key==="preventives")setLegacy("petPreventives",value);
    if(key==="history")setLegacy("clinicalMedicalHistory",value);
    if(key==="medications")setLegacy("clinicalCurrentMedications",value);
    if(key==="cpr"){setLegacy("cprStatusSelect",values.cpr);cprChoiceConfirmed=true;}
@@ -1932,7 +1932,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const ageField=fields[1],ageInput=document.getElementById("newAgeInput"),ageConfirm=ageField.querySelector(".pet-age-confirm");
  ageField.querySelectorAll("[data-age-mode]").forEach(button=>button.addEventListener("click",()=>{values.ageType=button.dataset.ageMode;ageInput.hidden=false;ageInput.value="";ageInput.placeholder=values.ageType==="dob"?"mm/dd/yy":"e.g. 8.5yrs, 8 years 6 months, 8yr";ageConfirm.hidden=false;ageInput.focus();}));
  ageInput.addEventListener("input",()=>{if(values.ageType==="dob"){const d=ageInput.value.replace(/\D/g,"").slice(0,6);ageInput.value=d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d;}});
- ageConfirm.addEventListener("click",()=>{const raw=ageInput.value.trim();if(values.ageType==="dob"){const age=calculatePetAgeFromDob(raw);if(!age)return;values.age=raw+" ("+age+")";}else{const age=normalizeEstimatedPetAge(raw);if(!age)return;values.age=raw;}});
+ ageConfirm.addEventListener("click",()=>{const raw=ageInput.value.trim();if(values.ageType==="dob"){const age=calculatePetAgeFromDob(raw);if(!age)return;values.age=raw+" ("+age+")";}else{const age=normalizeEstimatedPetAge(raw);if(!age)return;values.age=raw;}showValue(ageField,values.age);ageField.querySelector(".new-intake-editor").hidden=true;});
  // Type selection, including the full requested species list.
  const typeField=fields[2];
  typeField.querySelectorAll("[data-value]").forEach(button=>button.addEventListener("click",()=>{values.type=button.dataset.value;const other=document.getElementById("newOtherAnimal");if(values.type==="other"){other.hidden=false;typeField.querySelector(".pet-age-confirm").hidden=false;}else{values.type=button.dataset.value;typeField.querySelector(".pet-age-confirm").hidden=false;}}));
@@ -1948,7 +1948,7 @@ whiteboardModule.addEventListener("toggle", () => {
  colorField.querySelector(".new-intake-trigger").addEventListener("click",()=>{const lists={dog:["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle","parti","black and tan","black and white","tricolor"],cat:["black","blue","brown","chocolate","cream","gray","lilac","orange","red","silver","white","fawn","cinnamon","smoke","tabby","tortoiseshell","calico","torbie","pointed","bi-color","tri-color"],other:["black","white","brown","tan","cream","gray","red","orange","yellow","gold","blue","silver","mixed"]};colorSelect.replaceChildren(new Option("choose color",""));(lists[values.type]||lists.other).forEach(c=>colorSelect.add(new Option(c,c)));});
  colorSelect.addEventListener("change",()=>{colorField.querySelector(".pet-age-confirm").hidden=!colorSelect.value;});
  // Yes/no/unsure fields.
- [fields[5],fields[6]].forEach((field,i)=>field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{values[i?"preventives":"vaccines"]=b.dataset.value;showValue(field,b.dataset.value);field.querySelector(".new-intake-editor").hidden=true;})));
+ [fields[5],fields[6]].forEach((field,i)=>{field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{values[i?"preventives":"vaccines"]=b.dataset.value;field.querySelector(".pet-age-confirm").hidden=false;}));});
  // Free-text medical history and medication suggestions remain optional free text.
  const historyHints=["allergies","arthritis","asthma","cancer","chronic kidney disease","diabetes","heart disease","seizures","recent surgery"];
  const medHints=["Apoquel","Carprofen","Gabapentin","Prednisone","Trazodone","Insulin","Phenobarbital","Fluoxetine","Furosemide","Amoxicillin"];
@@ -1962,7 +1962,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const unsureCopy="you have made your pet a DNR, or do not resuscitate. this means we will not immediately begin CPR.";
  const openModal=(text,buttons)=>{copy.textContent=text;actions.replaceChildren();buttons.forEach(([label,fn])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",fn);actions.append(b);});modal.hidden=false;};
  const closeModal=()=>{modal.hidden=true;};
- cprField.querySelectorAll("[data-cpr]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.cpr;if(v==="explain"){openModal(explain,[["I understand.",()=>closeModal()]]);return;}if(v==="yes"){openModal(yesCopy,[["yes, i agree",()=>{values.cpr="yes";setLegacy("cprStatusSelect","yes");showValue(cprField,"yes, CPR");closeModal();} ],["no, i’m unsure",()=>{values.cpr="unsure";setLegacy("cprStatusSelect","unsure");showValue(cprField,"i’m not sure");closeModal();openModal(unsureCopy,[["I understand.",()=>closeModal()]]);}]]);return;}if(v==="unsure"){values.cpr="unsure";setLegacy("cprStatusSelect","unsure");showValue(cprField,"i’m not sure");openModal(unsureCopy,[["I understand.",()=>closeModal()]]);return;}values.cpr="no";setLegacy("cprStatusSelect","no");showValue(cprField,"no, DNR");cprChoiceConfirmed=true;}));
+ cprField.querySelectorAll("[data-cpr]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.cpr;if(v==="explain"){openModal(explain,[["I understand.",()=>closeModal()]]);return;}if(v==="yes"){openModal(yesCopy,[["yes, i agree",()=>{values.cpr="yes";setLegacy("cprStatusSelect","yes");showValue(cprField,"yes, CPR");closeModal();} ],["no, i’m unsure",()=>{values.cpr="unsure";setLegacy("cprStatusSelect","unsure");showValue(cprField,"i’m not sure");closeModal();openModal(unsureCopy,[["I understand.",()=>closeModal()]]);}]]);return;}if(v==="unsure"){values.cpr="unsure";setLegacy("cprStatusSelect","unsure");showValue(cprField,"i’m not sure");openModal(unsureCopy,[["I understand.",()=>closeModal()]]);return;}values.cpr="no";setLegacy("cprStatusSelect","no");cprField.querySelector(".new-intake-editor").hidden=true;const confirm=document.createElement("button");confirm.type="button";confirm.className="pet-age-confirm";confirm.textContent="confirm";confirm.addEventListener("click",()=>{showValue(cprField,"no, DNR");cprChoiceConfirmed=true;confirm.remove();});cprField.querySelector(".new-intake-editor").append(confirm);}));
  // Final values must also be reflected in the existing check-in payload fields.
  const oldCpr=document.getElementById("cprStatusSection");if(oldCpr)oldCpr.hidden=true;
 })();
