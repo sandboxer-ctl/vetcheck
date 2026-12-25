@@ -141,8 +141,8 @@ test("admin opens the password-protected staff workspace and whiteboard", async 
   await signIn(page);
   const whiteboard = page.locator("#whiteboard");
   await expect(whiteboard).toBeVisible();
-  await expect(whiteboard.locator("summary")).toContainText("whiteboard");
-  await whiteboard.locator("> summary").click();
+  await expect(page.locator("#whiteboard > summary")).toContainText("whiteboard");
+  await page.locator("#whiteboard > summary").click();
   await expect(page.locator("#whiteboardStatus")).toContainText("whiteboard setup is incomplete");
   await expect(page.locator("#whiteboardList")).toBeEmpty();
 });
@@ -193,7 +193,7 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
     await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({observation})});
   });
   await signIn(page);
-  await page.locator("#whiteboard").locator("> summary").click();
+  await page.locator("#whiteboard > summary").click();
   await page.locator(".whiteboard-patient").click();
   await expect(page.locator("#clinicalCaseForm")).toBeVisible();
   await expect(page.locator("#whiteboardDetailTitle")).toContainText("Milo");
