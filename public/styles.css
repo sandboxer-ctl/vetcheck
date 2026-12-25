@@ -321,3 +321,14 @@ details[open]>summary .chevron::before{content:"−"}
 .new-intake-field .pet-age-confirm{width:100%}
 .new-intake-field [hidden]{display:none!important}
 .new-cpr-modal{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:22px;background:rgba(20,32,50,.55)}.new-cpr-modal[hidden]{display:none}.new-cpr-card{width:min(100%,560px);max-height:85dvh;overflow:auto;padding:20px;border-radius:14px;background:#4f735f;color:#fff;box-shadow:0 18px 55px #0004}.new-cpr-copy{white-space:pre-wrap;font-size:13px;line-height:1.55}.new-cpr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.new-cpr-actions button{min-height:40px;padding:8px 14px;border:1px solid #ffffff88;border-radius:9px;background:#fff;color:#43564a;font:inherit;font-size:13px}
+
+/* Staff-created STAT intake: compact, accessible whiteboard controls. */
+.whiteboard-add-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--field-border);border-radius:10px;background:var(--canvas);color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.whiteboard-add-button span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--canvas);font-size:20px;line-height:1}
+.whiteboard-add-form{display:grid;gap:12px;margin:0 0 14px;padding:14px;border:1px solid var(--field-border);border-radius:12px;background:var(--canvas)}
+.whiteboard-add-form h3{margin:0;color:var(--ink);font-size:14px;font-weight:650}
+.whiteboard-add-form label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.whiteboard-add-form .text-input{width:100%;min-height:46px}
+.whiteboard-add-actions{display:flex;gap:10px;justify-content:flex-end}
+.whiteboard-add-actions button{width:auto;min-width:92px;margin:0}
+#whiteboardAddPatientMessage{min-height:16px;margin:0;color:var(--muted);font-size:12px}
