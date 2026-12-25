@@ -60,6 +60,7 @@ test("client workspace uses the updated labels and keeps whiteboard staff-only",
 
 test("whiteboard controls match Patient Information section styling", async ({ page }) => {
   await signIn(page);
+  await page.locator("#whiteboard > summary").click();
   const patientTab=page.locator("#petInformationSection > summary");
   const addButton=page.locator("#whiteboardAddPatientOpen");
   const refreshButton=page.locator("#whiteboardRefresh");
