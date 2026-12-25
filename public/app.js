@@ -1776,6 +1776,7 @@ function addClinicalRecord(container,title,meta,detail) {
 }
 function renderClinicalOrders(orders) {
   const list=document.getElementById("treatmentOrderList");list.replaceChildren();
+  const soapPlan=document.getElementById("soapPlanOrders");if(soapPlan){soapPlan.replaceChildren();if(!orders.length)soapPlan.textContent="no saved orders yet.";}
   if(!orders.length){list.textContent="no treatment orders yet.";return;}
   orders.forEach(order=>{
     const details=[order.dose,order.route,order.frequency,order.due_at?("due "+formatWhiteboardTime(order.due_at)):"",order.instructions].filter(Boolean).join(" · ");
@@ -1784,6 +1785,7 @@ function renderClinicalOrders(orders) {
     [["ordered","ordered"],["due","due"],["in-progress","in progress"],["completed","completed"],["held","held"],["cancelled","cancelled"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});
     status.value=order.status;status.addEventListener("change",async()=>{status.disabled=true;try{await clinicalRequest("/api/clinical/orders/"+encodeURIComponent(order.id),"PATCH",{status:status.value});await loadClinicalChart(activeClinicalCheckinId);}catch(error){document.getElementById("treatmentOrderMessage").textContent=error.message;status.value=order.status;status.disabled=false;}});
     card.append(status);
+    if(soapPlan){const item=document.createElement("div");item.className="soap-plan-order";item.textContent=order.name+" · "+order.category+" · "+order.status;soapPlan.append(item);}
   });
 }
 function renderClinicalObservations(observations) {
@@ -1826,6 +1828,11 @@ async function loadClinicalChart(checkinId) {
     document.getElementById("clinicalPlan").value=c.plan||"";
     document.getElementById("clinicalAssignedDvm").value=c.assigned_dvm||"";
     document.getElementById("clinicalPrimaryCaretaker").value=c.primary_caretaker||"";
+    document.getElementById("soapHistory").value=c.presenting_concern||"";
+    document.getElementById("soapMedicalHistory").value=c.medical_history||"";
+    document.getElementById("soapMedications").value=c.current_medications||"";
+    document.getElementById("soapDiagnosis").value=c.assessment||"";
+    document.getElementById("soapWeight").value=c.weight_value||"";
     renderClinicalOrders(result.orders||[]);
     renderClinicalObservations(result.observations||[]);
     renderClinicalEvents(result.events||[]);
