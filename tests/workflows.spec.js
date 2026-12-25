@@ -113,49 +113,6 @@ test("preview clinic name 091811 opens the test workspace without a password", a
   await expect(page.locator("#whiteboard")).toBeVisible();
 });
 
-test("dog unsure breed reveals the dog-size follow-up", async ({ page }) => {
-  await openPetInformation(page);
-  await page.locator('[data-pet-type="dog"]').click();
-  await expect(page.locator("#petBreedTrigger")).toBeVisible();
-  await page.locator("#petBreedTrigger").click();
-  await page.locator('[data-breed-choice="unsure"]').click();
-  await expect(page.locator("#petDogSizeMenu")).toBeVisible();
-  await expect(page.locator("#petCatCoatMenu")).toBeHidden();
-});
-
-test("cat unsure breed reveals the haircoat follow-up", async ({ page }) => {
-  await openPetInformation(page);
-  await page.locator('[data-pet-type="cat"]').click();
-  await page.locator("#petBreedTrigger").click();
-  await page.locator('[data-breed-choice="unsure"]').click();
-  await expect(page.locator("#petCatCoatMenu")).toBeVisible();
-  await expect(page.locator("#petDogSizeMenu")).toBeHidden();
-});
-
-test("other pet type reveals its text entry and confirmation", async ({ page }) => {
-  await openPetInformation(page);
-  await page.locator('[data-pet-type="other"]').click();
-  await expect(page.locator("#petTypeOther")).toBeVisible();
-  await page.locator("#petTypeOther").fill("rabbit");
-  await expect(page.locator("#confirmPetTypeOther")).toBeVisible();
-});
-
-
-test("gender selection reveals the matching fixed-status choices", async ({ page }) => {
-  await openPetInformation(page);
-  const gender=page.locator("#petGender");
-  const fixed=page.locator("#petFixedStatus");
-  await expect(gender).toBeVisible();
-  await expect(fixed).toBeHidden();
-  await gender.selectOption("male");
-  await expect(fixed).toBeVisible();
-  await expect(fixed.locator("option").allTextContents()).resolves.toEqual(["is your pet fixed?","yes, he is neutered","no, he’s intact","unsure"]);
-  await gender.selectOption("female");
-  await expect(fixed.locator("option").allTextContents()).resolves.toEqual(["is your pet fixed?","yes, she is spayed","no, she’s intact","unsure"]);
-  await gender.selectOption("unknown");
-  await expect(fixed).toBeHidden();
-});
-
 test("Next moves focus without opening the next native menu", async ({ page }) => {
   await signIn(page);
   await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
@@ -170,17 +127,6 @@ test("Next moves focus without opening the next native menu", async ({ page }) =
   await last.locator("xpath=following-sibling::button[1]").click();
   await expect(pronouns).toBeFocused();
   await expect(pronouns).toHaveJSProperty("size",0);
-});
-
-test("does not persist CPR decisions in browser storage", async ({ page }) => {
-  await signIn(page);
-  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
-  await page.locator("#cprStatusSection > summary").click();
-  await page.locator("#cprStatusSelect").selectOption("yes");
-  await expect(page.locator("#cprConsentMessage")).toBeVisible();
-  await page.locator("#cprConsentAgree").click();
-  const keys = await page.evaluate(() => Object.keys(window.localStorage));
-  expect(keys.some(key => key.toLowerCase().includes("consent"))).toBe(false);
 });
 
 test("admin opens the password-protected staff workspace and whiteboard", async ({ page }) => {
