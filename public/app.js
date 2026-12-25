@@ -1603,8 +1603,8 @@ async function submitClientCheckIn() {
     petColor: document.getElementById("petColorOptions").value,
     petGender: document.getElementById("petGender").value,
     petFixedStatus: document.getElementById("petFixedStatus").value,
-    vaccinesStatus: values.vaccines,
-    monthlyPreventives: values.preventives,
+    vaccinesStatus: window.fetchvetPatientInfoV2?.vaccines || "",
+    monthlyPreventives: window.fetchvetPatientInfoV2?.preventives || "",
     medicalConditions: document.getElementById("newMedicalHistory").value.trim(),
     currentMedications: document.getElementById("newMedications").value.trim(),
     ageText,
@@ -1901,6 +1901,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const legacyRoot=document.getElementById("legacyPatientInformation");
  const fields=[...root.querySelectorAll(".new-intake-field")];
  const values={name:"",age:"",ageType:"",type:"",kind:"",breed:"",size:"",coat:"",color:"",vaccines:"",preventives:"",history:"",medications:"",cpr:""};
+ window.fetchvetPatientInfoV2=values;
  const setLegacy=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
  const showValue=(field,value)=>{const trigger=field.querySelector(".new-intake-trigger");trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";const next=fields[fields.indexOf(field)+1]?.querySelector(".new-intake-trigger");if(next)next.disabled=false;};
  const openEditor=field=>{fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});field.querySelector(".new-intake-editor").hidden=false;};
@@ -1925,7 +1926,7 @@ whiteboardModule.addEventListener("toggle", () => {
    if(key==="type" && values.type==="other" && !document.getElementById("newOtherAnimal").value.trim())return;
    if(key==="type"){const select=document.getElementById("petTypeSelect");if(![...select.options].some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;select.append(o);}setLegacy("petTypeSelect",value);}
    if(key==="kind"){setLegacy("petBreed",values.breed||values.kind);const b=document.getElementById("petBreed");b.dataset.breedChosen="true";setLegacy("petDogSizeMenu",values.size);setLegacy("petCatCoatMenu",values.coat);}
-   if(key==="color")setLegacy("petColorOptions",value);
+   if(key==="color"){const oldColor=document.getElementById("petColorOptions");if(oldColor&&!Array.from(oldColor.options).some(o=>o.value===value))oldColor.add(new Option(value,value));setLegacy("petColorOptions",value);}
    if(key==="vaccines")setLegacy("petVaccines",value);
    if(key==="preventives")setLegacy("petPreventives",value);
    if(key==="history")setLegacy("clinicalMedicalHistory",value);
