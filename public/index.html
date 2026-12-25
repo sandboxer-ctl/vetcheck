@@ -53,7 +53,7 @@
       <details class="module" id="admitpet">
         <summary>
           <span>
-            <span class="module-title"><span class="strong">fetch</span><span class="light">vet</span></span>
+            <span class="module-title"><span class="strong">check-in</span></span>
           </span>
         </summary>
         <div class="module-body">
@@ -161,7 +161,7 @@
       <details class="module" id="fetchvet">
         <summary>
           <span>
-            <span class="module-title"><span class="strong">admin</span></span>
+            <span class="module-title"><span class="strong">waiting time</span></span>
           </span>
         </summary>
         <div class="module-body">
@@ -221,18 +221,18 @@
         </div>
       </details>
 
-      <details class="module" id="whiteboard">
+      <details class="module" id="whiteboard" hidden>
         <summary>
           <span>
             <span class="module-title"><span class="strong">whiteboard</span></span>
           </span>
         </summary>
         <div class="module-body">
+          <button type="button" id="whiteboardRefresh" class="whiteboard-section-button" aria-label="Refresh whiteboard"><span class="section-name">refresh</span><span class="whiteboard-refresh-icon" aria-hidden="true">↻</span></button>
           <div class="whiteboard-toolbar">
             <p id="whiteboardStatus" role="status" aria-live="polite">staff check-ins will appear here.</p>
-            <button type="button" id="whiteboardRefresh" class="pet-age-confirm">refresh</button>
           </div>
-          <button type="button" id="whiteboardAddPatientOpen" class="whiteboard-add-button"><span aria-hidden="true">+</span> add new patient</button>
+          <button type="button" id="whiteboardAddPatientOpen" class="whiteboard-section-button"><span class="section-name">add new patient</span><span class="chevron" aria-hidden="true"></span></button>
           <form id="whiteboardAddPatientForm" class="whiteboard-add-form" hidden>
             <h3>basic intake</h3>
             <label>pet name (required)<input class="text-input" id="whiteboardNewPatientName" aria-label="Pet name" name="petName" maxlength="100" autocomplete="off" placeholder="pet’s name" required></label>
