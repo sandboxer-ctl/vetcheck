@@ -1761,6 +1761,8 @@ async function loadWhiteboardDetail(id) {
     });
     whiteboardDetail.hidden = false;
     whiteboardList.hidden = true;
+    whiteboardAddPatientOpen.hidden = true;
+    whiteboardAddPatientForm.hidden = true;
     await loadClinicalChart(id);
     whiteboardStatus.textContent = "patient details";
   } catch (error) {
@@ -1906,6 +1908,7 @@ document.getElementById("clinicalObservationForm").addEventListener("submit",asy
 document.getElementById("whiteboardDetailBack").addEventListener("click", () => {
   whiteboardDetail.hidden = true;
   whiteboardList.hidden = false;
+  whiteboardAddPatientOpen.hidden = false;
   loadWhiteboard();
 });
 document.getElementById("whiteboardRefresh").addEventListener("click", loadWhiteboard);
