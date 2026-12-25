@@ -374,3 +374,58 @@ test("age shows only one submit checkmark for the selected DOB or estimate entry
  await expect(age.locator(".new-intake-editor")).toBeHidden();
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
 });
+
+
+test("patient information menus can be reopened to change a saved answer and closed without clearing it",async({page})=>{
+ await openPetInformation(page);
+ const type=page.locator('[data-field="type"]');
+ await type.locator(".new-intake-trigger").click();
+ await type.locator('[data-value="cat"]').click();
+ await expect(type.locator(".new-intake-trigger")).toHaveText("cat");
+ await type.locator(".new-intake-trigger").click();
+ await expect(type.locator(".new-intake-editor")).toBeVisible();
+ await expect(type.locator(".new-intake-trigger")).toHaveText("cat");
+ await type.locator('[data-value="dog"]').click();
+ await expect(type.locator(".new-intake-trigger")).toHaveText("dog");
+ await type.locator(".new-intake-trigger").click();
+ await expect(type.locator(".new-intake-editor")).toBeVisible();
+ await type.locator(".new-intake-trigger").click();
+ await expect(type.locator(".new-intake-editor")).toBeHidden();
+ await expect(type.locator(".new-intake-trigger")).toHaveText("dog");
+});
+
+test("color select mirrors the preceding patient-care entry and has no native arrow",async({page})=>{
+ await openPetInformation(page);
+ const color=page.locator("#newPetColor"),trigger=page.locator('[data-field="color"] .new-intake-trigger');
+ await page.locator('[data-field="color"] .new-intake-trigger').click();
+ const styles=await page.evaluate(()=>{const a=getComputedStyle(document.querySelector('[data-field="color"] .new-intake-trigger'));const b=getComputedStyle(document.querySelector("#newPetColor"));return ["minHeight","padding","borderRadius","backgroundColor","color","fontFamily","fontSize"].map(k=>[k,a[k],b[k]]);});
+ for(const [,a,b] of styles) expect(b).toBe(a);
+ expect(await color.evaluate(el=>getComputedStyle(el).appearance)).toBe("none");
+});
+
+test("whiteboard STAT creates an emergency chart with required name and species and immediate triage",async({page})=>{
+ const id="723e4567-e89b-42d3-a456-426614174000",caseId="823e4567-e89b-42d3-a456-426614174000";
+ let payload=null;
+ const list=[{id,pet_name:"STAT Luna",pet_type:"dog",intake_source:"stat",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in",patient_status:"checked-in",triage_level:"immediate"}];
+ await page.route("**/api/whiteboard/checkins?limit=75",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:list})}));
+ await page.route("**/api/whiteboard/checkins",async route=>{
+  if(route.request().method()==="POST"){payload=route.request().postDataJSON();await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({id,caseId,status:"checked-in",intakeSource:"stat"})});}
+  else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:list})});
+ });
+ await page.route("**/api/whiteboard/checkins/"+id,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id,pet_name:"STAT Luna",pet_type:"dog",intake_source:"stat",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in"}})}));
+ await page.route("**/api/clinical/cases/"+id,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id,pet_name:"STAT Luna",pet_type:"dog"},clinicalCase:{id:caseId,checkin_id:id,triage_level:"immediate",patient_status:"checked-in",presenting_concern:"",created_at:"2026-12-24T12:00:00.000Z",updated_at:"2026-12-24T12:00:00.000Z"},orders:[],observations:[],events:[]})}));
+ await signIn(page);
+ await page.locator("#whiteboard").locator("> summary").click();
+ await expect(page.locator("#whiteboardStatOpen")).toBeVisible();
+ await expect(page.locator("#whiteboardStatOpen")).toHaveCount(1);
+ await page.locator("#whiteboardStatOpen").click();
+ await expect(page.locator("#whiteboardStatForm")).toBeVisible();
+ await expect(page.locator("#whiteboardStatName")).toHaveAttribute("required","");
+ await expect(page.locator("#whiteboardStatSpecies")).toHaveAttribute("required","");
+ await page.locator("#whiteboardStatName").fill("STAT Luna");
+ await page.locator("#whiteboardStatSpecies").selectOption("dog");
+ await page.locator("#whiteboardStatSubmit").click();
+ await expect(page.locator("#whiteboardDetailTitle")).toHaveText("STAT Luna");
+ await expect(page.locator("#clinicalCaseForm")).toBeVisible();
+ expect(payload).toEqual({petName:"STAT Luna",petType:"dog",stat:true});
+});
