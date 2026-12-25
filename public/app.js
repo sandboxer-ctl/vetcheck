@@ -82,7 +82,7 @@ setupForm.innerHTML = '<p class="eyebrow">ADMIN SETUP</p><h1>Clinic information<
 loginForm.before(setupForm);
 const settingsToggle=document.getElementById("settingsToggle"),gearMenu=document.getElementById("gearMenu"),gearSignIn=document.getElementById("gearSignIn"),gearAdminLinks=document.getElementById("gearAdminLinks"),logoutButton=document.getElementById("gearSignOut");
 function closeGearMenu(){gearMenu.hidden=true;settingsToggle.setAttribute("aria-expanded","false");}
-settingsToggle.addEventListener("click",()=>{gearMenu.hidden=!gearMenu.hidden;settingsToggle.setAttribute("aria-expanded",String(!gearMenu.hidden));});
+settingsToggle.addEventListener("click",()=>{if(!staffAuthenticated){void openAdminAccess();return;}gearMenu.hidden=!gearMenu.hidden;settingsToggle.setAttribute("aria-expanded",String(!gearMenu.hidden));});
 gearSignIn.addEventListener("click",async()=>{closeGearMenu();await openAdminAccess();});
 logoutButton.addEventListener("click",()=>{void signOutStaff("signed out");});
 gearMenu.addEventListener("click",event=>{const b=event.target.closest("[data-gear-target],[data-gear-section]");if(!b)return;closeGearMenu();const id=b.dataset.gearTarget,sectionId=b.dataset.gearSection;if(id){const el=document.getElementById(id);if(el){el.hidden=false;el.open=true;el.scrollIntoView({block:"start",behavior:"smooth"});}}if(sectionId){const el=document.getElementById(sectionId);if(el){const parent=el.closest("details.module"),detail=el.closest("details.section");if(parent){parent.hidden=false;parent.open=true;}if(detail)detail.open=true;el.scrollIntoView({block:"center",behavior:"smooth"});}}});
