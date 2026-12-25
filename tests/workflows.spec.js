@@ -346,9 +346,7 @@ test("unsure cat haircoat answers populate the matching domestic coat breed", as
  const type=page.locator('[data-field="type"]');
  await type.locator(".new-intake-trigger").click();
  await type.locator('[data-value="cat"]').click();
-  await type.locator('[data-value="cat"]').click();
  await type.locator('[data-value="cat"]').click();
-  await type.locator('[data-value="cat"]').click();
  const kind=page.locator('[data-field="kind"]');
  for(const [label,expected] of [["my cat has short hair","domestic shorthair"],["my cat has medium hair","domestic mediumhair"],["my cat has long hair","domestic longhair"]]){
   await kind.locator(".new-intake-trigger").click();
