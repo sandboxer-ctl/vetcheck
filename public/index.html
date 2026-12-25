@@ -117,11 +117,11 @@
               
               </div>
               <div id="familyContactPetDetails" hidden>
-<select id="familyContactTypeSelect"><option value=""></option></select><input id="familyContactTypeOther">
-<select id="familyContactGenderType"><option value=""></option></select><select id="familyContactGenderStatus"><option value=""></option></select><button type="button" id="confirmFamilyContactGender">save</button><button type="button" id="familyContactGenderSummary"></button>
-<button type="button" id="familyContactAgeSummary"></button><select id="familyContactAgeType"><option value=""></option><option value="dob">date of birth</option><option value="estimate">estimate</option></select>
-<div id="familyContactDobEntry" hidden><input id="familyContactDob"><span id="familyContactCalculatedAge"></span><button type="button" id="confirmFamilyContactDob">save</button></div>
-<div id="familyContactEstimateEntry" hidden><input id="familyContactEstimatedAge"><span id="familyContactConfirmedEstimate"></span><button type="button" id="confirmFamilyContactEstimate">save</button></div>
+<select id="familyContactTypeSelect" aria-label="Family contact pet type"><option value=""></option></select><input id="familyContactTypeOther" aria-label="Other family contact pet type">
+<select id="familyContactGenderType" aria-label="Family contact pet gender"><option value=""></option></select><select id="familyContactGenderStatus" aria-label="Family contact pet fixed status"><option value=""></option></select><button type="button" id="confirmFamilyContactGender">save</button><button type="button" id="familyContactGenderSummary"></button>
+<button type="button" id="familyContactAgeSummary"></button><select id="familyContactAgeType" aria-label="Family contact pet age type"><option value=""></option><option value="dob">date of birth</option><option value="estimate">estimate</option></select>
+<div id="familyContactDobEntry" hidden><input id="familyContactDob" aria-label="Family contact pet date of birth"><span id="familyContactCalculatedAge"></span><button type="button" id="confirmFamilyContactDob">save</button></div>
+<div id="familyContactEstimateEntry" hidden><input id="familyContactEstimatedAge" aria-label="Family contact pet estimated age"><span id="familyContactConfirmedEstimate"></span><button type="button" id="confirmFamilyContactEstimate">save</button></div>
 </div><span id="confirmFamilyContact" class="section-final-confirm" hidden></span>
               
             </div>
@@ -145,7 +145,7 @@
           <details class="section">
             <summary><span class="section-name">fetchvet</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <button type="button" id="fetchvetSubmitCheckin" class="fetchvet-logo-button"><span class="fetchvet-wordmark">fetchvet</span></button><div hidden><select class="text-input" id="patientIdType"><option value="in-person">in-person</option><option value="phone">phone</option><option value="email">email</option></select><input id="patientPhone" type="tel"><input id="patientEmail" type="email"><button type="button" id="contactDetailsSummary"></button><span id="confirmContactDetails"></span></div>
+              <button type="button" id="fetchvetSubmitCheckin" class="fetchvet-logo-button"><span class="fetchvet-wordmark">fetchvet</span></button><div hidden><select class="text-input" id="patientIdType" aria-label="Contact method"><option value="in-person">in-person</option><option value="phone">phone</option><option value="email">email</option></select><input id="patientPhone" type="tel"><input id="patientEmail" type="email"><button type="button" id="contactDetailsSummary"></button><span id="confirmContactDetails"></span></div>
               <p id="clientSubmissionSuccess" class="client-submission-success" role="status" aria-live="polite" hidden></p>
             </div>
           </details>
