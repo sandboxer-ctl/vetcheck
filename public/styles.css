@@ -316,6 +316,7 @@ details[open]>summary .chevron::before{content:"−"}
 .new-intake-trigger:disabled{opacity:.48}
 .new-intake-trigger.is-complete{color:#43564A;font-weight:650}
 .new-intake-editor{display:grid;gap:8px;padding:2px 0 5px}
+.new-intake-text-row{display:flex;align-items:stretch;gap:7px;width:100%;min-width:0}.new-intake-text-row>.text-input{flex:1;min-width:0}.new-intake-submit{flex:0 0 44px;min-width:44px;min-height:44px;border:1px solid #B8CCBE;border-radius:9px;background:#EAF1EA;color:#43564A;font:inherit;font-size:21px;font-weight:650;line-height:1;cursor:pointer}.new-intake-submit:disabled{opacity:.35;cursor:default}.new-intake-text-row .text-input{margin:0}
 .new-intake-options{display:grid;gap:6px}
 .new-intake-options button,.new-intake-suggestions button{width:100%;min-height:40px;padding:9px 12px;text-align:left;border:1px solid var(--field-border);border-radius:9px;background:#fff;color:var(--forest);font:inherit;font-size:13px}
 .new-intake-suggestions{display:grid;gap:5px;max-height:180px;overflow:auto}
