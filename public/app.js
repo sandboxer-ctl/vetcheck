@@ -1827,9 +1827,9 @@ async function loadClinicalChart(checkinId) {
     document.getElementById("clinicalPlan").value=c.plan||"";
     document.getElementById("clinicalAssignedDvm").value=c.assigned_dvm||"";
     document.getElementById("clinicalPrimaryCaretaker").value=c.primary_caretaker||"";
-    document.getElementById("soapHistory").value=c.presenting_concern||record.medical_conditions||"";
-    document.getElementById("soapMedicalHistory").value=c.medical_history||record.medical_conditions||"";
-    document.getElementById("soapMedications").value=c.current_medications||record.current_medications||"";
+    document.getElementById("soapHistory").value=c.presenting_concern||activeWhiteboardRecord?.medical_conditions||"";
+    document.getElementById("soapMedicalHistory").value=c.medical_history||activeWhiteboardRecord?.medical_conditions||"";
+    document.getElementById("soapMedications").value=c.current_medications||activeWhiteboardRecord?.current_medications||"";
     document.getElementById("soapDiagnosis").value=c.assessment||"";
     document.getElementById("soapWeight").value=c.weight_value||"";
     document.getElementById("soapObjectiveRecords").replaceChildren();
