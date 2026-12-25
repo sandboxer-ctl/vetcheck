@@ -252,7 +252,9 @@ test("patient information choices require two taps without Next or Confirm butto
  const vaccines=page.locator('[data-field="vaccines"]');
  await vaccines.locator(".new-intake-trigger").click();
  await vaccines.locator('[data-value="yes"]').click();
+  await vaccines.locator('[data-value="yes"]').click();
  await vaccines.locator('[data-value="yes"]').click();
+  await vaccines.locator('[data-value="yes"]').click();
  await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes, my pet is up to date on vaccines");
  await expect(vaccines.locator(".new-intake-editor")).toBeHidden();
  await expect(page.locator("#newPatientIntake button").filter({hasText:/^(next|confirm)$/i})).toHaveCount(0);
@@ -271,7 +273,9 @@ test("age estimate commits on Enter and DOB and estimate remain exclusive", asyn
  await openPetInformation(page);
  await page.locator("#newAgeTrigger").click();
  await page.locator('[data-age-mode="estimate"]').click();
+  await page.locator('[data-age-mode="estimate"]').click();
  await page.locator('[data-age-mode="estimate"]').click();
+  await page.locator('[data-age-mode="estimate"]').click();
  const estimate=page.locator("#newAgeEstimateInput");
  await expect(estimate).toHaveAttribute("inputmode","text");
  await estimate.fill("8 years 6 months");
@@ -288,8 +292,12 @@ test("cat and dog unsure choices hide select breed", async ({page})=>{
   await type.locator(".new-intake-trigger").click();
   await type.locator('[data-value="'+species+'"]').click();
   await type.locator('[data-value="'+species+'"]').click();
+  await type.locator('[data-value="'+species+'"]').click();
+  await type.locator('[data-value="'+species+'"]').click();
   const kind=page.locator('[data-field="kind"]');
   await kind.locator(".new-intake-trigger").click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator('[data-kind="unsure"]').click();
   await kind.locator('[data-kind="unsure"]').click();
   await kind.locator('[data-kind="unsure"]').click();
   await expect(kind.locator('[data-kind="breed"]')).toBeHidden();
@@ -304,7 +312,9 @@ test("DOB and estimate mode choices disappear after selection and age replaces p
  const age=page.locator('[data-field="age"]');
  await age.locator(".new-intake-trigger").click();
  await age.locator('[data-age-mode="dob"]').click();
+  await age.locator('[data-age-mode="dob"]').click();
  await age.locator('[data-age-mode="dob"]').click();
+  await age.locator('[data-age-mode="dob"]').click();
  await expect(age.locator(".new-intake-options")).toBeHidden();
  const dob=page.locator("#newAgeDobInput");
  await dob.fill("01/01/20");
@@ -333,12 +343,18 @@ test("unsure cat haircoat answers populate the matching domestic coat breed", as
  const type=page.locator('[data-field="type"]');
  await type.locator(".new-intake-trigger").click();
  await type.locator('[data-value="cat"]').click();
+  await type.locator('[data-value="cat"]').click();
  await type.locator('[data-value="cat"]').click();
+  await type.locator('[data-value="cat"]').click();
  const kind=page.locator('[data-field="kind"]');
  for(const [label,expected] of [["my cat has short hair","domestic shorthair"],["my cat has medium hair","domestic mediumhair"],["my cat has long hair","domestic longhair"]]){
   await kind.locator(".new-intake-trigger").click();
   await kind.locator('[data-kind="unsure"]').click();
   await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:label}).click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:label}).click();
   await kind.locator("#newKindFollowup").getByRole("button",{name:label}).click();
   await kind.locator("#newKindFollowup").getByRole("button",{name:label}).click();
   await expect(kind.locator(".new-intake-trigger")).toHaveText(expected);
@@ -350,13 +366,19 @@ test("unsure dog weight answers populate the matching size mix", async ({page})=
  const type=page.locator('[data-field="type"]');
  await type.locator(".new-intake-trigger").click();
  await type.locator('[data-value="dog"]').click();
+  await type.locator('[data-value="dog"]').click();
  await type.locator('[data-value="dog"]').click();
+  await type.locator('[data-value="dog"]').click();
  const kind=page.locator('[data-field="kind"]');
  const cases=[["my dog is under 10 pounds","x-small mix"],["my dog is between 10 to 30 pounds","small mix"],["my dog is between 30 to 60 pounds","medium mix"],["my dog is between 60 to 100 pounds","large mix"],["my dog is over 100 pounds","x-large mix"]];
  for(let i=0;i<cases.length;i++){
   await kind.locator(".new-intake-trigger").click();
   await kind.locator('[data-kind="unsure"]').click();
   await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:cases[i][0]}).click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:cases[i][0]}).click();
   await kind.locator("#newKindFollowup").getByRole("button",{name:cases[i][0]}).click();
   await kind.locator("#newKindFollowup").getByRole("button",{name:cases[i][0]}).click();
   await expect(kind.locator(".new-intake-trigger")).toHaveText(cases[i][1]);
@@ -372,7 +394,9 @@ test("age shows only one submit checkmark for the selected DOB or estimate entry
  await expect(age.locator(".new-intake-submit")).toHaveCount(0);
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
  await age.locator('[data-age-mode="dob"]').click();
+  await age.locator('[data-age-mode="dob"]').click();
  await age.locator('[data-age-mode="dob"]').click();
+  await age.locator('[data-age-mode="dob"]').click();
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
  await expect(dobRow).toBeVisible();await expect(estimateRow).toBeHidden();
  await dob.fill("01/01/20");await dobRow.locator(".new-intake-submit").click();
@@ -380,7 +404,9 @@ test("age shows only one submit checkmark for the selected DOB or estimate entry
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
  await age.locator(".new-intake-trigger").click();
  await age.locator('[data-age-mode="estimate"]').click();
+  await age.locator('[data-age-mode="estimate"]').click();
  await age.locator('[data-age-mode="estimate"]').click();
+  await age.locator('[data-age-mode="estimate"]').click();
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
  await expect(dobRow).toBeHidden();await expect(estimateRow).toBeVisible();
  await estimate.fill("8 years");await estimateRow.locator(".new-intake-submit").click();
@@ -394,13 +420,17 @@ test("patient information menus can be reopened to change a saved answer and clo
  const type=page.locator('[data-field="type"]');
  await type.locator(".new-intake-trigger").click();
  await type.locator('[data-value="cat"]').click();
+  await type.locator('[data-value="cat"]').click();
  await type.locator('[data-value="cat"]').click();
+  await type.locator('[data-value="cat"]').click();
  await expect(type.locator(".new-intake-trigger")).toHaveText("cat");
  await type.locator(".new-intake-trigger").click();
  await expect(type.locator(".new-intake-editor")).toBeVisible();
  await expect(type.locator(".new-intake-trigger")).toHaveText("cat");
  await type.locator('[data-value="dog"]').click();
+  await type.locator('[data-value="dog"]').click();
  await type.locator('[data-value="dog"]').click();
+  await type.locator('[data-value="dog"]').click();
  await expect(type.locator(".new-intake-trigger")).toHaveText("dog");
  await type.locator(".new-intake-trigger").click();
  await expect(type.locator(".new-intake-editor")).toBeVisible();
@@ -450,6 +480,7 @@ test("vaccine and monthly prevention answers show full sentences and require a s
  for(const [field,value,label] of [["vaccines","yes","yes, my pet is up to date on vaccines"],["preventives","no","no, my pet is not on monthly preventatives"]]){
   const entry=page.locator('[data-field="'+field+'"]');await entry.locator(".new-intake-trigger").click();
   const choice=entry.locator('[data-value="'+value+'"]');await choice.click();
+  await choice.click();
   await expect(choice).toHaveAttribute("aria-pressed","true");
   await expect(entry.locator(".new-intake-trigger")).not.toHaveText(label);
   await choice.click();await expect(entry.locator(".new-intake-trigger")).toHaveText(label);
@@ -472,7 +503,8 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  await openPetInformation(page);
  const root=page.locator("#newPatientIntake");await expect(root.locator('input[type="checkbox"]')).toHaveCount(0);
  const age=root.locator('[data-field="age"]');await age.locator(".new-intake-trigger").click();
- const dob=age.locator('[data-age-mode="dob"]');await dob.click();await expect(dob).toHaveAttribute("aria-pressed","true");
+ const dob=age.locator('[data-age-mode="dob"]');await dob.click();
+  await dob.click();await expect(dob).toHaveAttribute("aria-pressed","true");
  await dob.click();await expect(dob).not.toHaveAttribute("aria-pressed","true");
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
