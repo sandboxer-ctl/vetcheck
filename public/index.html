@@ -72,7 +72,7 @@
   </div>
   <div class="new-intake-field" data-field="age">
     <button type="button" class="new-intake-trigger" id="newAgeTrigger" disabled>how old are they?</button>
-    <div class="new-intake-editor" hidden><div class="new-intake-options"><button type="button" data-age-mode="dob">date of birth</button><button type="button" data-age-mode="estimate">estimate</button></div><input class="text-input" id="newAgeInput" aria-label="Date of birth or estimated age" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" hidden><button type="button" class="pet-age-confirm" hidden>confirm</button></div>
+    <div class="new-intake-editor" hidden><div class="new-intake-options"><button type="button" data-age-mode="dob">date of birth</button><button type="button" data-age-mode="estimate">estimate</button></div><input class="text-input" type="text" id="newAgeDobInput" aria-label="Date of birth" placeholder="mm/dd/yy" inputmode="numeric" autocomplete="off" hidden><input class="text-input" type="text" id="newAgeEstimateInput" aria-label="Estimated age" placeholder="e.g. 8.5 years, 8 years 6 months, 8yr 6m" inputmode="text" autocomplete="off" hidden><button type="button" class="pet-age-confirm" hidden>confirm</button></div>
   </div>
   <div class="new-intake-field" data-field="type">
     <button type="button" class="new-intake-trigger" disabled>what type of animal are they?</button>
