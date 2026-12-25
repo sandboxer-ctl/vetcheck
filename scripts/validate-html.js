@@ -64,7 +64,7 @@ assert(appJs.includes('["yes","yes, he is neutered"]') && appJs.includes('["no",
 assert(appJs.includes('["yes","yes, she is spayed"]') && appJs.includes('["no","no, she’s intact"]'), "Female reproductive status options are required.");
 assert(!/\<button\b[^>]*>\s*(?:next|confirm)\s*<\/button>/i.test(html), "Next and Confirm buttons must not exist in the client interface.");
 assert(!appJs.includes('next.textContent = "next"') && !appJs.includes('confirm.textContent="confirm"'), "Application code must not create Next or Confirm buttons.");
-assert(appJs.includes('event.key==="Enter"') && appJs.includes('selections commit immediately; free text commits on Enter'), "Patient information must commit on Enter or immediately after a selection.");
+assert(appJs.includes('event.key==="Enter"') && appJs.includes('selections require a second tap to confirm; free text commits on Enter'), "Patient information must commit on Enter or immediately after a selection.");
 assert(!appJs.includes("autoOpenNextTypeMenu"), "Selection menus must not auto-open after another choice.");
 assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must be staged before the final server submission.");
 assert(!appJs.includes("fetchvet.communicationConsent.v1") && !appJs.includes("fetchvet.cprConsent.v1"), "Client and patient consent records must not be persisted to localStorage.");
