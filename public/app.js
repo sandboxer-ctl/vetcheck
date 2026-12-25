@@ -1935,7 +1935,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const values={name:"",age:"",ageType:"",type:"",kind:"",breed:"",size:"",coat:"",color:"",vaccines:"",preventives:"",history:"",medications:"",cpr:""};
  window.fetchvetPatientInfoV2=values;
  const setLegacy=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
- const showValue=(field,value)=>{const trigger=field.querySelector(".new-intake-trigger");field.querySelector(".new-intake-editor").hidden=true;trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";const next=fields[fields.indexOf(field)+1]?.querySelector(".new-intake-trigger");if(next)next.disabled=false;};
+ const showValue=(field,value)=>{const trigger=field.querySelector(".new-intake-trigger");field.querySelector(".new-intake-editor").hidden=true;trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";};
  const openEditor=field=>{fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});field.querySelector(".new-intake-editor").hidden=false;};
  fields.forEach((field,index)=>{
   const trigger=field.querySelector(".new-intake-trigger"),editor=field.querySelector(".new-intake-editor");
