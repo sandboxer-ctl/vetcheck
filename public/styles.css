@@ -374,3 +374,5 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 .brand .light{background:linear-gradient(115deg,#355D49 0%,#6F9A7F 48%,#A9CBB0 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
 
 .whiteboard-section-button{background:linear-gradient(115deg,#E5EFE7 0%,#D5E5D9 100%)}
+
+#newPetColor{background:rgba(255,255,255,.94);color:#91A99A;font-family:inherit;font-size:13px;border-radius:10px;padding:11px 13px;min-height:44px}
