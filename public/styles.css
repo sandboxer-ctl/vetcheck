@@ -335,7 +335,7 @@ details[open]>summary .chevron::before{content:"−"}
 
 
 /* Whiteboard controls mirror the Patient Information section tab. */
-.whiteboard-section-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;margin:0 0 9px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--sage);color:#43564A;font:inherit;text-align:left;cursor:pointer}
+.whiteboard-section-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;margin:0 0 9px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--sage);color:#43564A;font:inherit;text-align:left;cursor:pointer}
 .whiteboard-section-button .section-name{font-size:12pt;line-height:1.1;font-weight:350;letter-spacing:-.35px;color:#43564A}
 .whiteboard-section-button .chevron{width:26px;height:26px;flex:0 0 26px;font-size:17px;font-weight:400;line-height:1;background:var(--sage)}
 .whiteboard-section-button:focus-visible{outline:3px solid rgba(79,138,255,.24);outline-offset:-3px}
