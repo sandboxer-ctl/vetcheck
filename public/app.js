@@ -2009,9 +2009,6 @@ whiteboardModule.addEventListener("toggle", () => {
  onEnter(estimate,age,()=>{const raw=estimate.value.trim(),normalized=normalizeEstimatedPetAge(raw);if(!normalized){estimate.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");estimate.reportValidity();estimate.setCustomValidity("");return "";}return raw;});
  dobRow=dob.closest(".new-intake-text-row");estimateRow=estimate.closest(".new-intake-text-row");
  dobRow.querySelector(".new-intake-submit")?.remove();estimateRow.querySelector(".new-intake-submit")?.remove();
- ageSubmit=document.createElement("button");ageSubmit.type="button";ageSubmit.className="new-intake-submit";ageSubmit.textContent="✓";ageSubmit.setAttribute("aria-label","Submit age");ageSubmit.hidden=true;ageSubmit.disabled=true;
- ageSubmit.addEventListener("click",()=>{if(!activeAgeInput)return;activeAgeInput.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}));});
- const refreshAgeSubmit=()=>{ageSubmit.disabled=!activeAgeInput?.value.trim();};dob.addEventListener("input",refreshAgeSubmit);estimate.addEventListener("input",refreshAgeSubmit);
  dobRow.hidden=true;estimateRow.hidden=true;
  age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
   values.ageType=b.dataset.ageMode;activeAgeInput=values.ageType==="dob"?dob:estimate;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dobRow.hidden=values.ageType!=="dob";estimateRow.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
@@ -2046,14 +2043,12 @@ whiteboardModule.addEventListener("toggle", () => {
  const attachDetail=(input,field,key,placeholderValue)=>{
   const detail=field.querySelector(".new-intake-detail"),count=field.querySelector("[data-count-for]");
   const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
-  const submit=document.createElement("button");submit.type="button";submit.className="new-intake-submit";submit.textContent="✓";submit.setAttribute("aria-label","Save "+(key==="history"?"medical history":"medications"));submit.disabled=true;row.append(submit);
-  input.addEventListener("input",()=>{submit.disabled=!input.value.trim();if(count)count.textContent=input.value.length+" / "+input.maxLength;});
+  input.addEventListener("input",()=>{if(count)count.textContent=input.value.length+" / "+input.maxLength;});
   const save=()=>{const detailText=input.value.trim();if(!detailText)return;const answer=key==="history"?"yes, my pet has important medical history":"yes, my pet is on current medications";commit(field,answer,detailText);};
-  submit.addEventListener("click",save);
   input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();save();}});
   field.querySelectorAll("[data-"+(key==="history"?"history":"medications")+"]").forEach(button=>button.addEventListener("click",()=>{
    const choice=button.dataset[key];
-   if(choice==="yes"){detail.hidden=false;submit.disabled=!input.value.trim();input.focus();return;}
+   if(choice==="yes"){detail.hidden=false;input.focus();return;}
    detail.hidden=true;input.value="";if(count)count.textContent="0 / "+input.maxLength;
    const answer=button.textContent.trim();commit(field,answer,answer);
   }));
