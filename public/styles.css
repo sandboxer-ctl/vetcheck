@@ -344,3 +344,5 @@ details[open]>summary .chevron::before{content:"−"}
 
 @media(min-width:421px) and (max-width:679px){.whiteboard-section-button{min-height:58px}}
 @media(min-width:680px){.whiteboard-section-button{min-height:60px}}
+
+@media(max-width:420px){.whiteboard-section-button{padding:13px}}
