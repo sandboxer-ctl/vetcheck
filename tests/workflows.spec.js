@@ -429,3 +429,40 @@ test("whiteboard STAT creates an emergency chart with required name and species 
  await expect(page.locator("#clinicalCaseForm")).toBeVisible();
  expect(payload).toEqual({petName:"STAT Luna",petType:"dog",stat:true});
 });
+
+test("vaccine and monthly prevention answers show full sentences and require a second tap to confirm",async({page})=>{
+ await openPetInformation(page);
+ for(const [field,value,label] of [["vaccines","yes","yes, my pet is up to date on vaccines"],["preventives","no","no, my pet is not on monthly preventatives"]]){
+  const entry=page.locator('[data-field="'+field+'"]');await entry.locator(".new-intake-trigger").click();
+  const choice=entry.locator('[data-value="'+value+'"]');await choice.click();
+  await expect(choice).toHaveAttribute("aria-pressed","true");
+  await expect(entry.locator(".new-intake-trigger")).not.toHaveText(label);
+  await choice.click();await expect(entry.locator(".new-intake-trigger")).toHaveText(label);
+ }
+});
+test("medical history and medication answers support collapsible bounded detail",async({page})=>{
+ await openPetInformation(page);
+ const history=page.locator('[data-field="history"]');await history.locator(".new-intake-trigger").click();
+ const yes=history.locator('[data-history="yes"]');await yes.click();await yes.click();
+ await expect(history.locator(".new-intake-detail")).toBeVisible();
+ const input=page.locator("#newMedicalHistory");await expect(input).toHaveAttribute("maxlength","1000");
+ await input.fill("allergies and prior surgery");await history.locator(".new-intake-submit").click();
+ await expect(history.locator(".new-intake-trigger")).toHaveText("yes, my pet has important medical history");
+ expect(await input.inputValue()).toBe("allergies and prior surgery");
+ const meds=page.locator('[data-field="medications"]');await meds.locator(".new-intake-trigger").click();
+ const unsure=meds.locator('[data-medications="unsure"]');await unsure.click();await unsure.click();
+ await expect(meds.locator(".new-intake-trigger")).toHaveText("i’m not sure if my pet is on medications");
+});
+test("patient information choice buttons have no checkbox inputs and use two-tap confirmation",async({page})=>{
+ await openPetInformation(page);
+ const root=page.locator("#newPatientIntake");await expect(root.locator('input[type="checkbox"]')).toHaveCount(0);
+ const age=root.locator('[data-field="age"]');await age.locator(".new-intake-trigger").click();
+ const dob=age.locator('[data-age-mode="dob"]');await dob.click();await expect(dob).toHaveAttribute("aria-pressed","true");
+ await dob.click();await expect(dob).not.toHaveAttribute("aria-pressed","true");
+ await expect(age.locator("#newAgeDobInput")).toBeVisible();
+});
+test("sea-glass palette applies gradients to module and primary buttons and logo",async({page})=>{
+ await expect(page.locator(".brand")).toHaveCSS("background-clip","text");
+ const gradient=await page.locator(".primary-btn").evaluate(el=>getComputedStyle(el).backgroundImage);
+ expect(gradient).toContain("gradient");
+});
