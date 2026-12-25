@@ -1578,7 +1578,7 @@ async function submitClientCheckIn() {
   } catch (error) {
     status.textContent = error.message || "Check-in could not be submitted. Please ask the front desk for help.";
     checkInReviewConfirm.disabled = false;
-    checkInReviewConfirm.textContent = "Yes, confirm";
+    checkInReviewConfirm.textContent = "Submit check-in";
   }
 }
 
@@ -1934,7 +1934,7 @@ whiteboardModule.addEventListener("toggle", () => {
  breed.addEventListener("input",()=>{const q=breed.value.toLowerCase().trim();suggestions.replaceChildren();(breeds[values.type]||[]).filter(v=>v.toLowerCase().includes(q)).slice(0,7).forEach(v=>{const option=document.createElement("button");option.type="button";option.textContent=v;option.addEventListener("click",()=>{breed.value=v;suggestions.hidden=true;finishBreed(v);});suggestions.append(option);});suggestions.hidden=!q||!suggestions.childElementCount;});
  onEnter(breed,kind,()=>breed.value.trim());
  const color=fields[4],colorSelect=document.getElementById("newPetColor");
- color.querySelector(".new-intake-trigger").addEventListener("click",()=>{const options={dog:["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle"],cat:["black","blue","brown","chocolate","cream","gray","orange","red","silver","white","tabby","tortoiseshell","calico"],other:["black","white","brown","tan","cream","gray","red","orange","yellow","gold","blue","silver","mixed"]};colorSelect.replaceChildren(new Option("choose color",""));(options[values.type]||options.other).forEach(v=>colorSelect.add(new Option(v,v));});
+ color.querySelector(".new-intake-trigger").addEventListener("click",()=>{const options={dog:["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle"],cat:["black","blue","brown","chocolate","cream","gray","orange","red","silver","white","tabby","tortoiseshell","calico"],other:["black","white","brown","tan","cream","gray","red","orange","yellow","gold","blue","silver","mixed"]};colorSelect.replaceChildren(new Option("choose color",""));(options[values.type]||options.other).forEach(v=>colorSelect.add(new Option(v,v)));});
  colorSelect.addEventListener("change",()=>commit(color,colorSelect.value));
  [fields[5],fields[6]].forEach(field=>field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>commit(field,b.dataset.value))));
  const history=document.getElementById("newMedicalHistory"),medications=document.getElementById("newMedications");
