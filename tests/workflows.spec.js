@@ -329,14 +329,13 @@ test("DOB and estimate mode choices disappear after selection and age replaces p
  await expect(age.locator(".new-intake-trigger")).not.toContainText(/dob|date of birth|estimate/i);
  await expect(age.locator(".new-intake-options")).toBeHidden();
 });
-test("free-text fields have a checkmark submit control", async ({page})=>{
+test("free-text fields commit with Enter and have no checkmark control",async({page})=>{
  await openPetInformation(page);
  await page.locator("#newPetNameTrigger").click();
  const name=page.locator("#newPetName");
  await name.fill("Milo");
- const submit=page.locator('[data-field="name"] .new-intake-submit');
- await expect(submit).toBeEnabled();
- await submit.click();
+ await expect(page.locator('[data-field="name"] .new-intake-submit')).toHaveCount(0);
+ await name.press("Enter");
  await expect(page.locator("#newPetNameTrigger")).toHaveText("Milo");
  await expect(name).toBeHidden();
 });
