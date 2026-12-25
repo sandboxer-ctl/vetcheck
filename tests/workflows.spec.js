@@ -212,3 +212,31 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await page.locator("#clinicalObservationForm button[type=submit]").click();
   await expect(page.locator("#clinicalObservationList")).toContainText("heart rate");
 });
+
+
+test("staff can create a STAT basic intake with only a pet name", async ({page})=>{
+  const id="523e4567-e89b-42d3-a456-426614174000";
+  const caseId="623e4567-e89b-42d3-a456-426614174000";
+  let createdPayload=null;
+  const list=[{id,pet_name:"STAT patient",pet_type:"unknown",intake_source:"staff",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in",patient_status:"checked-in",triage_level:"not-assigned"}];
+  await page.route("**/api/whiteboard/checkins?limit=75",async route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:list})}));
+  await page.route("**/api/whiteboard/checkins",async route=>{
+    if(route.request().method()==="POST"){
+      createdPayload=route.request().postDataJSON();
+      await route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({id,caseId,status:"checked-in",intakeSource:"staff"})});
+    }else await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkins:list})});
+  });
+  await page.route("**/api/whiteboard/checkins/"+id,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id,pet_name:"STAT patient",pet_type:"unknown",intake_source:"staff",submitted_at:"2026-12-24T12:00:00.000Z",status:"checked-in",age_text:""}})}));
+  await page.route("**/api/clinical/cases/"+id,route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({checkin:{id,pet_name:"STAT patient",pet_type:"unknown"},clinicalCase:{id:caseId,checkin_id:id,triage_level:"not-assigned",patient_status:"checked-in",presenting_concern:"",created_at:"2026-12-24T12:00:00.000Z",updated_at:"2026-12-24T12:00:00.000Z"},orders:[],observations:[],events:[]})}));
+  await signIn(page);
+  await page.locator("#whiteboard").locator("> summary").click();
+  await page.locator("#whiteboardAddPatientOpen").click();
+  await expect(page.locator("#whiteboardAddPatientForm")).toBeVisible();
+  await expect(page.locator("#whiteboardNewPatientName")).toHaveAttribute("required","");
+  await expect(page.locator("#whiteboardNewPatientType")).not.toHaveAttribute("required","");
+  await page.locator("#whiteboardNewPatientName").fill("STAT patient");
+  await page.locator("#whiteboardAddPatientSubmit").click();
+  await expect(page.locator("#whiteboardDetailTitle")).toHaveText("STAT patient");
+  await expect(page.locator("#clinicalCaseForm")).toBeVisible();
+  expect(createdPayload).toEqual({petName:"STAT patient",petType:"",ageText:"",presentingConcern:""});
+});
