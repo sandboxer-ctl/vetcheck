@@ -242,7 +242,7 @@ const checkInReview = document.getElementById("checkInReview");
 const checkInReviewRows = document.getElementById("checkInReviewRows");
 const checkInReviewEdit = document.getElementById("checkInReviewEdit");
 const checkInReviewConfirm = document.getElementById("checkInReviewConfirm");
-const completeCheckInSection = Array.from(document.querySelectorAll("#admitpet .section")).find(section => section.querySelector("summary .section-name")?.textContent.trim() === "complete check-in");
+const completeCheckInSection = Array.from(document.querySelectorAll("#admitpet .section")).find(section => section.querySelector("summary .section-name")?.textContent.trim() === "fetchvet");
 const reviewValue = value => value && value.trim() ? value.trim() : "Not entered";
 function openCheckInReview() {
   const ageType = document.getElementById("petAgeType").value;
@@ -256,8 +256,7 @@ function openCheckInReview() {
   const cpr = document.getElementById("cprStatusSelect");
   const cprOption = cpr.options[cpr.selectedIndex];
   const contactType = document.getElementById("patientIdType").value;
-  const contactValue = contactType === "phone" ? confirmedContactValue : contactType === "email" ? confirmedContactValue : contactType === "in-person" ? "in-person" : "";
-  if (!contactType || (contactType !== "in-person" && !contactValue)) return;
+  const contactValue = contactType === "phone" ? (document.getElementById("familyContactPhone")?.value.trim() || confirmedContactValue) : contactType === "email" ? (document.getElementById("familyContactEmail")?.value.trim() || confirmedContactValue) : "in-person";
   const petTypeValue = document.getElementById("petTypeSelect").value === "other" ? document.getElementById("petTypeOther").value : document.getElementById("petTypeSelect").value;
   const pronounsValue = document.getElementById("familyContactPronouns").value === "other"
     ? document.getElementById("familyContactPronounsOther").value
@@ -342,6 +341,8 @@ contactDetailsSummary.addEventListener("click",()=>{
   confirmContactDetails.hidden = false;
 });
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
+document.getElementById("fetchvetSubmitCheckin")?.addEventListener("click",()=>{const phone=document.getElementById("familyContactPhone").value.trim();const email=document.getElementById("familyContactEmail").value.trim();patientIdType.value=phone?"phone":email?"email":"in-person";confirmedContactValue=phone||email||"in-person";contactDetailsConfirmed=true;openCheckInReview();});
+document.getElementById("fetchvetWaitingDismiss")?.addEventListener("click",()=>{document.getElementById("fetchvetWaitingMessage").hidden=true;});
 checkInReviewConfirm.addEventListener("click",submitClientCheckIn);
 const patientIdType = document.getElementById("patientIdType");
 const patientPhone = document.getElementById("patientPhone");
@@ -1514,8 +1515,10 @@ async function submitClientCheckIn() {
     status.textContent = "Please complete pet information, family contact, and CPR status before submitting.";
     return;
   }
-  const contactMethod = patientIdType.value;
-  const contactValue = contactMethod === "phone" ? patientPhone.value.trim() : contactMethod === "email" ? patientEmail.value.trim() : "";
+  const familyPhoneValue=document.getElementById("familyContactPhone").value.trim();
+  const familyEmailValue=document.getElementById("familyContactEmail").value.trim();
+  const contactMethod = familyPhoneValue ? "phone" : familyEmailValue ? "email" : "in-person";
+  const contactValue = familyPhoneValue || familyEmailValue || "in-person";
   const ageType = document.getElementById("petAgeType").value;
   const ageText = ageType === "dob"
     ? document.getElementById("petApproxAge").value.trim()
@@ -1573,8 +1576,13 @@ async function submitClientCheckIn() {
     const successMessage = document.getElementById("clientSubmissionSuccess");
     successMessage.textContent = "check-in submitted. your care team has received it.";
     successMessage.hidden = false;
-    checkInReviewConfirm.textContent = "submitted";
+    checkInReviewConfirm.textContent = "checked in";
     checkInReview.hidden = true;
+    const petName=payload.petName;
+    const clinicName=document.getElementById("adminClinicName")?.textContent?.trim();
+    const clinic=clinicName && clinicName!=="not available" ? clinicName : "our team";
+    document.getElementById("fetchvetWaitingCopy").textContent=`${petName} is currently waiting to be seen. please let one of our team members know if you or your pet need any assistance while you wait. someone from ${petName}’s care team will come out to assess your pet soon. if ${petName}’s symptoms suddenly change or worsen while you’re waiting, please alert a team member right away.`;
+    document.getElementById("fetchvetWaitingMessage").hidden=false;
   } catch (error) {
     status.textContent = error.message || "Check-in could not be submitted. Please ask the front desk for help.";
     checkInReviewConfirm.disabled = false;
@@ -2003,7 +2011,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const cpr=fields[9],modal=document.createElement("div");modal.className="new-cpr-modal";modal.hidden=true;modal.innerHTML='<div class="new-cpr-card" role="dialog" aria-modal="true"><div class="new-cpr-copy"></div><div class="new-cpr-actions"></div></div>';document.body.append(modal);
  const copy=modal.querySelector(".new-cpr-copy"),actions=modal.querySelector(".new-cpr-actions");
  const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. it requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\n\nyou can change your response at anytime by updating one of your pet’s care team members.";
- const noCopy="you have made your pet DNR, or do not resuscitate. this means we will not begin CPR.";
+ const noCopy="you have made your pet DNR, or do not resuscitate. this means we will not begin CPR. your veterinarian will inform you right away if your pet is showing any signs of life-threatening illness, then they will review your pet’s recommended next steps with you.";
  const yesCopy="by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR, then your veterinarian will talk you through the next recommended steps.";
  const unsureCopy="no problem. ask someone from your pet care team to answer any questions or concerns you may have.";
  const close=()=>{modal.hidden=true;};
