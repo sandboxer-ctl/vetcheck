@@ -352,3 +352,21 @@ details[open]>summary .chevron::before{content:"−"}
 /* Color choice mirrors the entry directly above it. */
 #newPetColor{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--field-border);border-radius:10px;background:#fff;color:#9AA69C;font:inherit;font-size:13px;text-align:left;appearance:none;-webkit-appearance:none;background-image:none;box-shadow:none;}
 #newPetColor:focus{outline:3px solid rgba(79,138,255,.18);outline-offset:1px}
+
+/* Sea-glass / eucalyptus visual system, inspired by the supplied reference. */
+:root{--forest:#426F5A;--forest-dark:#315A48;--sage:#E5EFE7;--sage-mid:#C9DCCF;--white:#FFFFFF;--ink:#263B31;--muted:#71877A;--soft-gray:#A7B8AD;--line:#DCE8DF;--canvas:#FBFDFB;--page-background:#EAF2EB;--shadow:0 12px 34px rgba(43,86,66,.10);--field-border:#CBDCCF;--field-placeholder:#91A99A;--field-value:#355C49}
+html,body{background:linear-gradient(145deg,#F1F6F0 0%,#E4EFE6 46%,#D5E5D9 100%);background-attachment:fixed}
+.brand,.brand>span:first-child{background:linear-gradient(115deg,#355D49 0%,#6F9A7F 48%,#A9CBB0 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+.module>summary,.primary-btn,.top-action,.pet-age-confirm,.whiteboard-stat-button,.new-cpr-actions button:not(:first-child){background:linear-gradient(118deg,#355D49 0%,#5F8A70 48%,#A2C6A9 100%);color:#fff;border-color:transparent}
+.module>summary .strong,.module>summary .light{color:#fff}
+.module,.section,.login-card,.new-intake-editor,.whiteboard-add-form{background:rgba(251,253,251,.94)}
+.section>summary{background:linear-gradient(115deg,#E5EFE7 0%,#D5E5D9 100%)}
+.text-input,.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button{background:rgba(255,255,255,.94);border-color:#CBDCCF;color:#426F5A}
+.new-intake-trigger.is-complete{color:#315A48}
+.new-intake-options button[aria-pressed="true"],.new-intake-options button.is-pending-choice{border-color:#5F8A70;background:linear-gradient(115deg,#E0EEE3 0%,#C9DFCF 100%);color:#284B39;box-shadow:inset 0 0 0 1px #8FB49A}
+.option:has(input:checked){border-color:#83A98E;background:#E4EFE6;color:#315A48}
+.new-intake-submit{border-color:#A8C6AE;background:linear-gradient(120deg,#DDECE0,#BBD6C2);color:#315A48}
+.new-cpr-card{background:linear-gradient(135deg,#355D49 0%,#5F8A70 55%,#8EB59A 100%)}
+.new-intake-detail{display:grid;gap:5px}.new-intake-character-count{text-align:right;color:#82998A;font-size:11px}
+button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible{outline:3px solid rgba(77,132,94,.32);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
