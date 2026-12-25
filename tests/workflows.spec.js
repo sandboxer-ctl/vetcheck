@@ -50,6 +50,27 @@ test("home shows fetchvet and admin without a full-page login", async ({ page })
   expect(intakeResponse.status).not.toBe(403);
 });
 
+test("client workspace uses the updated labels and keeps whiteboard staff-only", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#admitpet > summary")).toContainText("check-in");
+  await expect(page.locator("#fetchvet > summary")).toContainText("waiting time");
+  await expect(page.locator("#whiteboard")).toBeHidden();
+  await expect(page.locator("#whiteboardRefresh")).toBeHidden();
+});
+
+test("whiteboard controls match Patient Information section styling", async ({ page }) => {
+  await signIn(page);
+  const patientTab=page.locator("#petInformationSection > summary");
+  const addButton=page.locator("#whiteboardAddPatientOpen");
+  const refreshButton=page.locator("#whiteboardRefresh");
+  await expect(addButton).toContainText("add new patient");
+  await expect(addButton.locator(".chevron")).toBeVisible();
+  await expect(refreshButton.locator(".whiteboard-refresh-icon")).toHaveText("↻");
+  expect(await addButton.evaluate(el=>getComputedStyle(el).minHeight)).toBe(await patientTab.evaluate(el=>getComputedStyle(el).minHeight));
+  expect(await addButton.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(await patientTab.evaluate(el=>getComputedStyle(el).backgroundColor));
+  expect(await refreshButton.evaluate(el=>el.compareDocumentPosition(document.querySelector("#whiteboardStatus")) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+});
+
 test("serves the authenticated workspace and its extracted assets", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
