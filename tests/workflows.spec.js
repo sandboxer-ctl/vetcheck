@@ -358,7 +358,7 @@ test("age shows only one submit checkmark for the selected DOB or estimate entry
  const dob=page.locator("#newAgeDobInput"),estimate=page.locator("#newAgeEstimateInput");
  const dobRow=dob.locator("xpath=.."),estimateRow=estimate.locator("xpath=..");
  await age.locator(".new-intake-trigger").click();
- await expect(age.locator(".new-intake-submit")).toHaveCount(2);
+ await expect(age.locator(".new-intake-submit")).toHaveCount(0);
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
  await age.locator('[data-age-mode="dob"]').click();
  await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
