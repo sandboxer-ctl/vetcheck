@@ -1708,6 +1708,7 @@ async function loadWhiteboardDetail(id) {
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || "patient details could not be loaded.");
     const record = result.checkin;
+    activeWhiteboardRecord=record;
     whiteboardDetailTitle.textContent = record.pet_name + (record.pet_type && record.pet_type!=="unknown" ? " · " + record.pet_type : "");
     whiteboardDetailRows.replaceChildren();
     const rows = [
@@ -1755,6 +1756,7 @@ async function loadWhiteboardDetail(id) {
 
 let activeClinicalCheckinId="";
 let activeClinicalCaseId="";
+let activeWhiteboardRecord=null;
 async function clinicalRequest(path,method="GET",payload=null) {
   const options={method,credentials:"same-origin",cache:"no-store",headers:{}};
   if(payload!==null){options.headers["content-type"]="application/json";options.body=JSON.stringify(payload);}
@@ -1888,6 +1890,48 @@ document.getElementById("clinicalObservationForm").addEventListener("submit",asy
   finally{button.disabled=false;}
 });
 
+
+/* SOAP and treatment-sheet workflow */
+function saveClinicalField(payload,messageId){
+ const message=document.getElementById(messageId);return clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId),"POST",payload).then(()=>{if(message)message.textContent="saved.";return loadClinicalChart(activeClinicalCheckinId);});
+}
+document.getElementById("soapAddPe")?.addEventListener("click",()=>{document.getElementById("soapPeEditor").hidden=!document.getElementById("soapPeEditor").hidden;});
+document.getElementById("soapSavePe")?.addEventListener("click",async()=>{
+ const value=document.getElementById("soapPeNotes").value.trim();if(!value)return;
+ try{await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{kind:"exam",label:"physical examination",value,notes:"SOAP · S"});document.getElementById("soapPeNotes").value="";document.getElementById("soapPeEditor").hidden=true;await loadClinicalChart(activeClinicalCheckinId);}catch(e){document.getElementById("clinicalObservationMessage").textContent=e.message;}
+});
+document.getElementById("soapSaveVitals")?.addEventListener("click",async()=>{
+ const entries=[["weight", "soapWeight","", "vital"],["temperature","soapTemperature","°C","vital"],["pulse","soapPulse","bpm","vital"],["respiratory rate","soapRespiration","/min","vital"],["CRT","soapCrt","sec","vital"],["MM color","soapMmColor","","vital"]];
+ const message=document.getElementById("soapVitalsMessage");message.textContent="saving…";
+ try{for(const [label,id,unit,kind] of entries){const value=document.getElementById(id).value.trim();if(value)await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{kind,label,value,unit});}message.textContent="objective findings saved.";await loadClinicalChart(activeClinicalCheckinId);}catch(e){message.textContent=e.message;}
+});
+document.getElementById("soapSaveDiagnosis")?.addEventListener("click",async()=>{
+ const value=document.getElementById("soapDiagnosis").value.trim();try{await saveClinicalField({assessment:value},"clinicalCaseMessage");}catch(e){document.getElementById("clinicalCaseMessage").textContent=e.message;}
+});
+function renderTreatmentSheet(orders){
+ const grid=document.getElementById("treatmentSheetGrid");if(!grid)return;
+ const columns=["order / task","now","+1 hr","+2 hr","+4 hr","+6 hr","overnight",...(window.fetchvetTreatmentColumns||[])];
+ grid.replaceChildren();grid.style.setProperty("--treatment-columns",String(columns.length));
+ columns.forEach((column,index)=>{const cell=document.createElement("div");cell.className=index===0?"treatment-grid-head treatment-grid-sticky":"treatment-grid-head";cell.textContent=column;grid.append(cell);});
+ orders.forEach(order=>{const label=document.createElement("div");label.className="treatment-order-label treatment-grid-sticky";label.textContent=order.name+" · "+order.category;grid.append(label);for(let c=1;c<columns.length;c++){const cell=document.createElement("div");cell.className="treatment-grid-cell";if(order.due_at&&c===1)cell.textContent=formatWhiteboardTime(order.due_at);else if(!order.due_at&&c===1&&order.status!=="completed")cell.textContent=order.status;grid.append(cell);}});
+}
+document.getElementById("beginTreatmentButton")?.addEventListener("click",async()=>{
+ const chart=document.querySelector("#whiteboardDetail .clinical-chart");const page=document.getElementById("treatmentSheetPage");
+ chart.hidden=true;page.hidden=false;
+ const r=await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId));
+ const c=r.clinicalCase||{};const p=r.checkin||activeWhiteboardRecord||{};
+ const name=p.pet_name||"patient";
+ document.getElementById("treatmentPatientCard").textContent=[name,p.age_text,p.pet_gender,p.breed,(p.pet_color?"("+p.pet_color+")":""),c.weight_value?(c.weight_value+" "+c.weight_unit):"",p.cpr_status==="DNR"?"DNR":p.cpr_status].filter(Boolean).join(" · ");
+ renderTreatmentSheet(r.orders||[]);
+});
+document.getElementById("treatmentSheetBack")?.addEventListener("click",()=>{document.getElementById("treatmentSheetPage").hidden=true;document.querySelector("#whiteboardDetail .clinical-chart").hidden=false;});
+document.getElementById("treatmentAddColumn")?.addEventListener("click",()=>{const input=document.getElementById("treatmentCustomColumn");const value=input.value.trim();if(!value)return;window.fetchvetTreatmentColumns=window.fetchvetTreatmentColumns||[];if(!window.fetchvetTreatmentColumns.includes(value))window.fetchvetTreatmentColumns.push(value);input.value="";clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId)).then(r=>renderTreatmentSheet(r.orders||[]));});
+document.getElementById("whiteboardDeletePatient")?.addEventListener("click",async()=>{
+ if(!activeClinicalCheckinId||!window.confirm("Delete this patient and all associated clinical records? This cannot be undone."))return;
+ const button=document.getElementById("whiteboardDeletePatient");button.disabled=true;
+ try{await clinicalRequest("/api/whiteboard/checkins/"+encodeURIComponent(activeClinicalCheckinId),"DELETE");activeClinicalCheckinId="";activeClinicalCaseId="";activeWhiteboardRecord=null;document.getElementById("treatmentSheetPage").hidden=true;document.querySelector("#whiteboardDetail .clinical-chart").hidden=false;whiteboardDetail.hidden=true;whiteboardList.hidden=false;await loadWhiteboard();}catch(e){whiteboardStatus.textContent=e.message;button.disabled=false;}
+});
+
 document.getElementById("whiteboardDetailBack").addEventListener("click", () => {
   whiteboardDetail.hidden = true;
   whiteboardList.hidden = false;
@@ -2010,7 +2054,7 @@ whiteboardModule.addEventListener("toggle", () => {
  attachDetail(medications,medicationField,"medications","");
  const cpr=fields[9],modal=document.createElement("div");modal.className="new-cpr-modal";modal.hidden=true;modal.innerHTML='<div class="new-cpr-card" role="dialog" aria-modal="true"><div class="new-cpr-copy"></div><div class="new-cpr-actions"></div></div>';document.body.append(modal);
  const copy=modal.querySelector(".new-cpr-copy"),actions=modal.querySelector(".new-cpr-actions");
- const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. it requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\n\nyou can change your response at anytime by updating one of your pet’s care team members.";
+ const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. it requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\nyou can change your response at any time by updating one of your pet’s care team members.";
  const noCopy="you have made your pet DNR, or do not resuscitate. this means we will not begin CPR. your veterinarian will inform you right away if your pet is showing any signs of life-threatening illness, then they will review your pet’s recommended next steps with you.";
  const yesCopy="by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR, then your veterinarian will talk you through the next recommended steps.";
  const unsureCopy="no problem. ask someone from your pet care team to answer any questions or concerns you may have.";
