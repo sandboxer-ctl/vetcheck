@@ -370,3 +370,5 @@ html,body{background:linear-gradient(145deg,#F1F6F0 0%,#E4EFE6 46%,#D5E5D9 100%)
 .new-intake-detail{display:grid;gap:5px}.new-intake-character-count{text-align:right;color:#82998A;font-size:11px}
 button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible{outline:3px solid rgba(77,132,94,.32);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.brand .light{background:linear-gradient(115deg,#355D49 0%,#6F9A7F 48%,#A9CBB0 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
