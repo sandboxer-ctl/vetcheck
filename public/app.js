@@ -1592,6 +1592,31 @@ let whiteboardRefreshTimer = null;
 const whiteboardAddPatientForm=document.getElementById("whiteboardAddPatientForm");
 const whiteboardAddPatientOpen=document.getElementById("whiteboardAddPatientOpen");
 const whiteboardAddPatientMessage=document.getElementById("whiteboardAddPatientMessage");
+const whiteboardStatOpen=document.getElementById("whiteboardStatOpen");
+const whiteboardStatForm=document.getElementById("whiteboardStatForm");
+const whiteboardStatMessage=document.getElementById("whiteboardStatMessage");
+whiteboardStatOpen.addEventListener("click",()=>{
+  whiteboardStatForm.hidden=!whiteboardStatForm.hidden;
+  if(!whiteboardStatForm.hidden){whiteboardAddPatientForm.hidden=true;whiteboardAddPatientOpen.hidden=false;document.getElementById("whiteboardStatName").focus();}
+});
+document.getElementById("whiteboardStatCancel").addEventListener("click",()=>{
+  whiteboardStatForm.reset();whiteboardStatForm.hidden=true;whiteboardStatMessage.textContent="";
+});
+whiteboardStatForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const petName=document.getElementById("whiteboardStatName").value.trim();
+  const petType=document.getElementById("whiteboardStatSpecies").value;
+  if(!petName||!["dog","cat","other"].includes(petType)){return;}
+  const submit=document.getElementById("whiteboardStatSubmit");submit.disabled=true;whiteboardStatMessage.textContent="opening emergency sheet…";
+  try{
+    const response=await fetch("/api/whiteboard/checkins",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({petName,petType,stat:true})});
+    const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"STAT emergency could not be created.");
+    whiteboardStatForm.reset();whiteboardStatForm.hidden=true;whiteboardStatMessage.textContent="";
+    await loadWhiteboard();await loadWhiteboardDetail(result.id);
+  }catch(error){whiteboardStatMessage.textContent=error.message||"STAT emergency could not be created.";}
+  finally{submit.disabled=false;}
+});
+
 whiteboardAddPatientOpen.addEventListener("click",()=>{
   whiteboardAddPatientForm.hidden=false;
   whiteboardAddPatientOpen.hidden=true;
@@ -1657,7 +1682,7 @@ async function loadWhiteboard() {
       const name = document.createElement("strong");
       name.textContent = record.pet_name || "unnamed pet";
       const meta = document.createElement("span");
-      meta.textContent = [record.pet_type && record.pet_type!=="unknown" ? record.pet_type : "",record.intake_source==="staff" ? "staff quick entry" : "client intake",record.triage_level && record.triage_level!=="not-assigned" ? record.triage_level+" triage" : "",record.location,record.assigned_dvm,record.pending_orders ? record.pending_orders+" pending orders" : "",formatWhiteboardTime(record.submitted_at),record.patient_status||record.status].filter(Boolean).join(" · ");
+      meta.textContent = [record.pet_type && record.pet_type!=="unknown" ? record.pet_type : "",record.intake_source==="stat" ? "STAT emergency" : record.intake_source==="staff" ? "staff quick entry" : "client intake",record.triage_level && record.triage_level!=="not-assigned" ? record.triage_level+" triage" : "",record.location,record.assigned_dvm,record.pending_orders ? record.pending_orders+" pending orders" : "",formatWhiteboardTime(record.submitted_at),record.patient_status||record.status].filter(Boolean).join(" · ");
       button.append(name, meta);
       button.addEventListener("click", () => loadWhiteboardDetail(record.id));
       whiteboardList.append(button);
@@ -1884,7 +1909,7 @@ whiteboardModule.addEventListener("toggle", () => {
  window.fetchvetPatientInfoV2=values;
  const legacy=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
  const show=(field,value)=>{field.querySelector(".new-intake-editor").hidden=true;const trigger=field.querySelector(".new-intake-trigger");trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";};
- const open=field=>{fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});field.querySelector(".new-intake-editor").hidden=false;};
+ const open=field=>{const editor=field.querySelector(".new-intake-editor");if(!editor.hidden){editor.hidden=true;return false;}fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});editor.hidden=false;return true;};
  const commit=(field,display,stored=display)=>{
   const key=field.dataset.field;if(!String(display??"").trim())return false;
   if(key==="name"){values.name=stored;legacy("cprPatientPetName",stored);}
@@ -1902,7 +1927,7 @@ whiteboardModule.addEventListener("toggle", () => {
   updateSectionConfirmations();
   return true;
  };
- fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>{open(field);if(field.dataset.field==="age"){age.querySelector(".new-intake-options").hidden=false;dob.hidden=true;estimate.hidden=true;dob.closest(".new-intake-text-row").hidden=true;estimate.closest(".new-intake-text-row").hidden=true;dobAgeOutput.textContent="";}if(field.dataset.field==="kind"){kind.querySelector(".new-intake-options").hidden=false;breedArea.hidden=true;follow.hidden=true;suggestions.hidden=true;breed.value="";}}));
+ fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>{const opened=open(field);if(!opened)return;if(field.dataset.field==="age"){age.querySelector(".new-intake-options").hidden=false;dob.hidden=true;estimate.hidden=true;dob.closest(".new-intake-text-row").hidden=true;estimate.closest(".new-intake-text-row").hidden=true;dobAgeOutput.textContent="";}if(field.dataset.field==="kind"){kind.querySelector(".new-intake-options").hidden=false;breedArea.hidden=true;follow.hidden=true;suggestions.hidden=true;}}));
  const onEnter=(input,field,getValue=()=>input.value)=>{
   if(!input)return;
   const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
