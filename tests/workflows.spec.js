@@ -452,7 +452,7 @@ test("medical history and medication answers support collapsible bounded detail"
  const yes=history.locator('[data-history="yes"]');await yes.click();await yes.click();
  await expect(history.locator(".new-intake-detail")).toBeVisible();
  const input=page.locator("#newMedicalHistory");await expect(input).toHaveAttribute("maxlength","1000");
- await input.fill("allergies and prior surgery");await history.locator(".new-intake-submit").click();
+ await input.fill("allergies and prior surgery");await input.press("Enter");
  await expect(history.locator(".new-intake-trigger")).toHaveText("yes, my pet has important medical history");
  expect(await input.inputValue()).toBe("allergies and prior surgery");
  const meds=page.locator('[data-field="medications"]');await meds.locator(".new-intake-trigger").click();
