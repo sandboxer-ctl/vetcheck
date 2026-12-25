@@ -25,7 +25,9 @@ export async function onRequestPost({request,env}) {
   const petType=["dog","cat","other"].includes(requestedType)?requestedType:"unknown";
   const ageText=clean(body.ageText,100);
   const presentingConcern=clean(body.presentingConcern,2000);
+  const isStat=body.stat===true;
   if(!petName) return json({error:"Pet name is required to create a basic intake."},400);
+  if(isStat&&!["dog","cat","other"].includes(requestedType)) return json({error:"Species is required to create a STAT emergency."},400);
   const id=crypto.randomUUID();
   const caseId=crypto.randomUUID();
   const now=new Date().toISOString();
@@ -40,13 +42,13 @@ export async function onRequestPost({request,env}) {
   try{
     const statements=[
       env.FETCHVET_DB.prepare("INSERT INTO checkins (id,pet_name,pet_type,age_text,family_first_name,family_last_name,contact_method,contact_value,cpr_status,cpr_record_json,communication_consent_json,submitted_at,submission_key,intake_source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(id,petName,petType,ageText,"","","in-person","","unsure",cprRecord,"null",now,crypto.randomUUID(),"staff"),
+        .bind(id,petName,petType,ageText,"","","in-person","","unsure",cprRecord,"null",now,crypto.randomUUID(),isStat?"stat":"staff"),
       env.FETCHVET_DB.prepare("INSERT INTO clinical_cases (id,checkin_id,triage_level,patient_status,presenting_concern,created_at,updated_at) VALUES (?,?,?,?,?,?,?)")
-        .bind(caseId,id,"not-assigned","checked-in",presentingConcern,now,now),
-      env.FETCHVET_DB.prepare("INSERT INTO checkin_events (id,checkin_id,event_type,event_at,actor_type,payload_json) VALUES (?,?, 'staff_quick_intake_created',?,'staff',?)")
-        .bind(crypto.randomUUID(),id,now,JSON.stringify({createdBy:auth.user.username,providedFields:["pet_name",...(petType!=="unknown"?["pet_type"]:[]),...(ageText?["age_text"]:[]),...(presentingConcern?["presenting_concern"]:[])]})),
+        .bind(caseId,id,isStat?"immediate":"not-assigned","checked-in",presentingConcern,now,now),
+      env.FETCHVET_DB.prepare("INSERT INTO checkin_events (id,checkin_id,event_type,event_at,actor_type,payload_json) VALUES (?,?, isStat?'stat_emergency_created':'staff_quick_intake_created',?,'staff',?)")
+        .bind(crypto.randomUUID(),id,now,JSON.stringify({createdBy:auth.user.username,stat:isStat,providedFields:["pet_name",...(petType!=="unknown"?["pet_type"]:[]),...(ageText?["age_text"]:[]),...(presentingConcern?["presenting_concern"]:[])]})),
       env.FETCHVET_DB.prepare("INSERT INTO clinical_events (id,case_id,event_type,event_at,actor,payload_json) VALUES (?,?, 'clinical_case_created',?,?,?)")
-        .bind(crypto.randomUUID(),caseId,now,auth.user.username,JSON.stringify({source:"staff_quick_intake",changedFields:["pet_name","pet_type","age_text","presenting_concern"]}))
+        .bind(crypto.randomUUID(),caseId,now,auth.user.username,JSON.stringify({source:isStat?"stat_emergency":"staff_quick_intake",changedFields:["pet_name","pet_type","age_text","presenting_concern"],triageLevel:isStat?"immediate":"not-assigned"}))
     ];
     await env.FETCHVET_DB.batch(statements);
     return json({id,caseId,submittedAt:now,status:"checked-in",intakeSource:"staff"},201);
