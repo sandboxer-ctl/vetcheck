@@ -485,3 +485,10 @@ test("sea-glass palette applies gradient to fetchvet wordmark and primary button
  expect(styles.logo).toContain("gradient");
  expect(styles.button).toContain("gradient");
 });
+
+
+test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await expect(page.getByRole("button",{name:"fetchvet"})).toBeVisible();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
+
+test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({page})=>{await page.goto("/");await expect(page.locator(".soap-section")).toHaveCount(4);await expect(page.locator("#soapAddPe")).toHaveText("+ add PE");await expect(page.locator("#soapWeight")).toBeAttached();await expect(page.locator("#soapTemperature")).toBeAttached();await expect(page.locator("#soapPulse")).toBeAttached();await expect(page.locator("#soapRespiration")).toBeAttached();await expect(page.locator("#soapCrt")).toBeAttached();await expect(page.locator("#soapMmColor")).toBeAttached();await expect(page.locator("#beginTreatmentButton")).toHaveText("begin treatment");await expect(page.locator("#treatmentSheetGrid")).toBeAttached();await expect(page.locator("#whiteboardDeletePatient")).toBeAttached();});
+
+test("patient information uses patient label and has no checkmark submit buttons",async({page})=>{await page.goto("/");await expect(page.locator("#petInformationSection .section-name")).toHaveText("patient information");await expect(page.locator("#newPatientIntake .new-intake-submit")).toHaveCount(0);});
