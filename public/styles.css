@@ -477,3 +477,5 @@ select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:li
 .primary-btn{background:linear-gradient(115deg,#DDECE0 0%,#C4DCCB 52%,#A7C8AF 100%);color:#315A48;border-color:#B5CFBC}
 
 #newPetColor{color:#71877A!important;background:#fff!important;font-size:13px!important;font-family:inherit!important}
+
+.gear-menu-item:focus-visible,.top-action.settings-toggle:focus-visible{outline:3px solid rgba(66,111,85,.38);outline-offset:3px}
