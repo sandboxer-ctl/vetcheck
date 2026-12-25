@@ -348,3 +348,7 @@ details[open]>summary .chevron::before{content:"−"}
 @media(min-width:680px){.whiteboard-section-button{min-height:60px}}
 
 @media(max-width:420px){.whiteboard-section-button{padding:13px}}
+
+/* Color choice mirrors the entry directly above it. */
+#newPetColor{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--field-border);border-radius:10px;background:#fff;color:#9AA69C;font:inherit;font-size:13px;text-align:left;appearance:none;-webkit-appearance:none;background-image:none;box-shadow:none;}
+#newPetColor:focus{outline:3px solid rgba(79,138,255,.18);outline-offset:1px}
