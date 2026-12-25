@@ -114,6 +114,22 @@
               <input class="text-input" type="tel" id="familyContactPhone" placeholder="phone" aria-label="Phone">
               <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
               <div class="address-autocomplete" id="familyContactAddressControl"><input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address" autocomplete="street-address"></div>
+              <div id="familyContactPetDetails" hidden>
+                <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
+                <div id="familyContactGenderEntry" class="pet-gender-entry">
+                  <select class="text-input" id="familyContactGenderType" aria-label="Gender">
+                    <option value="" selected>gender</option>
+                    <option value="male">male</option>
+                    <option value="female">female</option>
+                  </select>
+                  <select class="text-input" id="familyContactGenderStatus" aria-label="Reproductive status" hidden>
+                    <option value="" selected>choose one</option>
+                  </select>
+                  <button type="button" id="confirmFamilyContactGender" class="pet-age-confirm" hidden>confirm</button>
+                  <button type="button" id="familyContactGenderSummary" class="pet-age-summary" hidden aria-label="Change gender"></button>
+                </div>
+                <button type="button" class="pet-age-summary" id="familyContactAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="familyContactAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="familyContactDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="familyContactDob" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="familyContactCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactDob" class="pet-age-confirm">confirm</button></div><div id="familyContactEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="familyContactEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="familyContactConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><button type="button" id="confirmFamilyContactEstimate" class="pet-age-confirm">confirm</button></div>
+              </div>
               <span id="confirmFamilyContact" class="section-final-confirm" hidden></span>
               <div id="familyContactPetDetails" hidden>
                 <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
