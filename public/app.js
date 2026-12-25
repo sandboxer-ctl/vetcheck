@@ -1828,11 +1828,13 @@ async function loadClinicalChart(checkinId) {
     document.getElementById("clinicalPlan").value=c.plan||"";
     document.getElementById("clinicalAssignedDvm").value=c.assigned_dvm||"";
     document.getElementById("clinicalPrimaryCaretaker").value=c.primary_caretaker||"";
-    document.getElementById("soapHistory").value=c.presenting_concern||"";
-    document.getElementById("soapMedicalHistory").value=c.medical_history||"";
-    document.getElementById("soapMedications").value=c.current_medications||"";
+    document.getElementById("soapHistory").value=c.presenting_concern||record.medical_conditions||"";
+    document.getElementById("soapMedicalHistory").value=c.medical_history||record.medical_conditions||"";
+    document.getElementById("soapMedications").value=c.current_medications||record.current_medications||"";
     document.getElementById("soapDiagnosis").value=c.assessment||"";
     document.getElementById("soapWeight").value=c.weight_value||"";
+    document.getElementById("soapObjectiveRecords").replaceChildren();
+    (result.observations||[]).filter(item=>item.kind==="vital"||item.kind==="exam").forEach(item=>{const row=document.createElement("div");row.className="soap-objective-row";row.textContent=item.label+": "+item.value+(item.unit?" "+item.unit:"");document.getElementById("soapObjectiveRecords").append(row);});
     renderClinicalOrders(result.orders||[]);
     renderClinicalObservations(result.observations||[]);
     renderClinicalEvents(result.events||[]);
@@ -1903,6 +1905,7 @@ function saveClinicalField(payload,messageId){
  const message=document.getElementById(messageId);return clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId),"POST",payload).then(()=>{if(message)message.textContent="saved.";return loadClinicalChart(activeClinicalCheckinId);});
 }
 document.getElementById("soapAddPe")?.addEventListener("click",()=>{document.getElementById("soapPeEditor").hidden=!document.getElementById("soapPeEditor").hidden;});
+document.getElementById("soapSaveHistory")?.addEventListener("click",async()=>{try{await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId),"POST",{presentingConcern:document.getElementById("soapHistory").value,medicalHistory:document.getElementById("soapMedicalHistory").value,currentMedications:document.getElementById("soapMedications").value});await loadClinicalChart(activeClinicalCheckinId);}catch(e){document.getElementById("clinicalCaseMessage").textContent=e.message;}});
 document.getElementById("soapSavePe")?.addEventListener("click",async()=>{
  const value=document.getElementById("soapPeNotes").value.trim();if(!value)return;
  try{await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{kind:"exam",label:"physical examination",value,notes:"SOAP · S"});document.getElementById("soapPeNotes").value="";document.getElementById("soapPeEditor").hidden=true;await loadClinicalChart(activeClinicalCheckinId);}catch(e){document.getElementById("clinicalObservationMessage").textContent=e.message;}
@@ -1910,7 +1913,7 @@ document.getElementById("soapSavePe")?.addEventListener("click",async()=>{
 document.getElementById("soapSaveVitals")?.addEventListener("click",async()=>{
  const entries=[["weight", "soapWeight","", "vital"],["temperature","soapTemperature","°C","vital"],["pulse","soapPulse","bpm","vital"],["respiratory rate","soapRespiration","/min","vital"],["CRT","soapCrt","sec","vital"],["MM color","soapMmColor","","vital"]];
  const message=document.getElementById("soapVitalsMessage");message.textContent="saving…";
- try{for(const [label,id,unit,kind] of entries){const value=document.getElementById(id).value.trim();if(value)await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{kind,label,value,unit});}message.textContent="objective findings saved.";await loadClinicalChart(activeClinicalCheckinId);}catch(e){message.textContent=e.message;}
+ try{const weight=document.getElementById("soapWeight").value.trim();if(weight)await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId),"POST",{weightValue:weight,weightUnit:document.getElementById("clinicalWeightUnit").value});for(const [label,id,unit,kind] of entries){const value=document.getElementById(id).value.trim();if(value)await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCaseId)+"/observations","POST",{kind,label,value,unit});}message.textContent="objective findings saved.";await loadClinicalChart(activeClinicalCheckinId);}catch(e){message.textContent=e.message;}
 });
 document.getElementById("soapSaveDiagnosis")?.addEventListener("click",async()=>{
  const value=document.getElementById("soapDiagnosis").value.trim();try{await saveClinicalField({assessment:value},"clinicalCaseMessage");}catch(e){document.getElementById("clinicalCaseMessage").textContent=e.message;}
@@ -1928,7 +1931,7 @@ document.getElementById("beginTreatmentButton")?.addEventListener("click",async(
  const r=await clinicalRequest("/api/clinical/cases/"+encodeURIComponent(activeClinicalCheckinId));
  const c=r.clinicalCase||{};const p=r.checkin||activeWhiteboardRecord||{};
  const name=p.pet_name||"patient";
- document.getElementById("treatmentPatientCard").textContent=[name,p.age_text,p.pet_gender,p.breed,(p.pet_color?"("+p.pet_color+")":""),c.weight_value?(c.weight_value+" "+c.weight_unit):"",p.cpr_status==="DNR"?"DNR":p.cpr_status].filter(Boolean).join(" · ");
+ document.getElementById("treatmentPatientCard").textContent=[name,p.age_text,p.pet_fixed_status,p.pet_gender,p.breed,(p.pet_color?"("+p.pet_color+")":""),c.weight_value?(c.weight_value+" "+c.weight_unit):"",p.cpr_status==="DNR"?"DNR":p.cpr_status].filter(Boolean).join(" · ");
  renderTreatmentSheet(r.orders||[]);
 });
 document.getElementById("treatmentSheetBack")?.addEventListener("click",()=>{document.getElementById("treatmentSheetPage").hidden=true;document.querySelector("#whiteboardDetail .clinical-chart").hidden=false;});
