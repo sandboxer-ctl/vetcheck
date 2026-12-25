@@ -1963,7 +1963,7 @@ whiteboardModule.addEventListener("toggle", () => {
 });
 
 
-/* Patient information: selections commit immediately; free text commits on Enter. */
+/* Patient information: selections require a second tap to confirm; free text commits on Enter. */
 (()=>{
  const root=document.getElementById("newPatientIntake");if(!root)return;
  const fields=[...root.querySelectorAll(".new-intake-field")];
