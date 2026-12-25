@@ -1494,8 +1494,10 @@ function familyContactComplete() {
   return requiredComplete && emailValid;
 }
 function updateSectionConfirmations() {
-  confirmPetInformation.hidden=patientInformationConfirmed || !petInformationComplete();
-  confirmFamilyContact.hidden=familyContactConfirmed || !familyContactComplete();
+  if(confirmPetInformation) confirmPetInformation.hidden=true;
+  familyContactConfirmed=familyContactComplete();
+  if(confirmFamilyContact) confirmFamilyContact.hidden=true;
+  if(typeof maybeShowPatientInfoCompletion==="function") maybeShowPatientInfoCompletion();
 }
 document.querySelectorAll("#petInformationSection input,#petInformationSection select,#familyContactSection input").forEach(field=>{
   const invalidateConfirmation=()=>{
@@ -1506,7 +1508,7 @@ document.querySelectorAll("#petInformationSection input,#petInformationSection s
   field.addEventListener("input",invalidateConfirmation);
   field.addEventListener("change",invalidateConfirmation);
 });
-confirmPetInformation.addEventListener("click",()=>{
+confirmPetInformation?.addEventListener("click",()=>{
   if(!petInformationComplete()){updateSectionConfirmations();return;}
   if(petInformationFields.ageType.value==="dob" && petAgeSummary.hidden) document.getElementById("confirmPetDob").click();
   else if(petInformationFields.ageType.value==="estimate" && petAgeSummary.hidden) document.getElementById("confirmPetEstimate").click();
@@ -1514,7 +1516,7 @@ confirmPetInformation.addEventListener("click",()=>{
   patientInformationConfirmed=true;
   maybeShowPatientInfoCompletion();
 });
-confirmFamilyContact.addEventListener("click",()=>{
+confirmFamilyContact?.addEventListener("click",()=>{
   if(!familyContactComplete()){updateSectionConfirmations();return;}
   familyContactFields.forEach(field=>{
     field.readOnly=true;
@@ -1531,7 +1533,7 @@ confirmFamilyContact.addEventListener("click",()=>{
   familyContactConfirmed=true;
   maybeShowPatientInfoCompletion();
 });
-patientInfoCompleteConfirm.addEventListener("click",()=>{
+patientInfoCompleteConfirm?.addEventListener("click",()=>{
   patientInfoCompleteModal.hidden=true;
 });
 patientInfoCompleteEdit.addEventListener("click",()=>{
