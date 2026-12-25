@@ -469,3 +469,6 @@ select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:li
 @media(max-width:520px){.gear-menu{top:calc(58px + env(safe-area-inset-top,0px));right:12px}.top-action.settings-toggle{width:42px;height:42px;flex-basis:42px}}
 
 .login-foot{display:inline-block;background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+
+/* Match the color picker to the same patient-information entry geometry and typography. */
+#newPetColor{box-sizing:border-box;min-height:44px;padding:11px 13px;border:1px solid var(--field-border);border-radius:10px;background:#fff!important;color:#71877A!important;font-family:inherit;font-size:13px;font-weight:400;line-height:1.25;letter-spacing:normal}
