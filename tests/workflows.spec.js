@@ -477,6 +477,7 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
 test("sea-glass palette applies gradients to module and primary buttons",async({page})=>{
+ await openPetInformation(page);
  await expect(page.locator(".module > summary")).toBeVisible();
  const moduleGradient=await page.locator(".module > summary").evaluate(el=>getComputedStyle(el).backgroundImage);
  expect(moduleGradient).toContain("gradient");
