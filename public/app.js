@@ -919,8 +919,7 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     if (!field.hidden) next.hidden = false;
   }
   function advanceToNextField() {
-    // Confirm this field only. Leave navigation to the client; do not focus,
-    // scroll to, or open the next field or section automatically.
+    // Confirm this field only. The client chooses when to move on.
     field.blur();
   }
 
