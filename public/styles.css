@@ -393,8 +393,6 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 #workspaceTitle{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
 
 /* fetchvet mobile SOAP and treatment sheet */
-.fetchvet-logo-button{width:100%;min-height:54px;border:1px solid #b5cfbc;border-radius:14px;background:linear-gradient(115deg,#dcebe0 0%,#c4dccb 52%,#a7c8af 100%);display:grid;place-items:center;box-shadow:0 5px 16px rgba(49,90,72,.12)}
-.fetchvet-wordmark{font-size:19px;font-weight:750;letter-spacing:-.045em;background:linear-gradient(110deg,#315a48 0%,#648c70 55%,#9abda1 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 .soap-workspace{display:grid;gap:10px;margin:12px 0 18px}
 .soap-section{border:1px solid var(--field-border);border-radius:12px;background:rgba(255,255,255,.82);overflow:hidden}
 .soap-section>summary{min-height:48px;display:flex;align-items:center;padding:12px 14px;font-size:14px;font-weight:650;color:var(--forest-dark);cursor:pointer;list-style:none}
@@ -425,7 +423,7 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 @media(max-width:520px){.soap-vitals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.treatment-grid-sticky{min-width:145px;max-width:145px}.treatment-sheet-grid{grid-template-columns:145px repeat(var(--treatment-columns,7),minmax(94px,1fr))}.treatment-sheet-grid-wrap{max-height:62vh}}
 
 .soap-objective-records{display:grid;gap:6px}.soap-objective-row,.soap-plan-order{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#f7faf7;color:var(--ink);font-size:13px}.soap-plan-orders{display:grid;gap:6px}
-.fetchvet-logo-button,.begin-treatment-button,.soap-action{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.35;letter-spacing:0}
+.begin-treatment-button,.soap-action{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.35;letter-spacing:0}
 .new-intake-trigger,.new-intake-options button,.new-intake-text-row input,.clinical-form .text-input,.soap-section-body .text-input,.treatment-sheet-add .text-input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.4;letter-spacing:0}
 .new-intake-options button{min-height:44px;padding:12px 14px;color:var(--field-value);background:#fff;border:1px solid var(--field-border);border-radius:10px}
 .new-intake-options button.is-pending-choice{background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);border-color:#8eae96;color:#315a48}
