@@ -469,6 +469,7 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
 test("sea-glass palette applies gradient to fetchvet wordmark and primary buttons",async({page})=>{
+ await page.goto("/");
  const styles=await page.evaluate(()=>{
   const logo=document.createElement("p");logo.className="login-foot";document.body.append(logo);
   const button=document.createElement("button");button.className="primary-btn";document.body.append(button);
