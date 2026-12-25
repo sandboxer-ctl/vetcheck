@@ -198,6 +198,7 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   await page.locator("#clinicalPresentingConcern").fill("vomiting and lethargy");
   await page.locator("#clinicalWeightValue").fill("12.4");
   await page.locator("#clinicalWeightUnit").selectOption("lb");
+ await page.locator("#clinicalWeightUnit").selectOption("lb");
   await page.locator("#clinicalAllergies").fill("none reported");
   await page.locator("#clinicalCurrentMedications").fill("current medication list reviewed");
   await page.locator("#clinicalMedicalHistory").fill("history reviewed");
@@ -208,9 +209,11 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
   expect(savedCasePayload.allergies).toBe("none reported");
   await page.locator("#treatmentName").fill("IV catheter placement");
   await page.locator("#treatmentCategory").selectOption("procedure");
+ await page.locator("#treatmentCategory").selectOption("procedure");
   await page.locator("#treatmentOrderForm button[type=submit]").click();
   await expect(page.locator("#treatmentOrderList")).toContainText("IV catheter placement");
   await page.locator("#treatmentOrderList select").selectOption("completed");
+ await page.locator("#treatmentOrderList select").selectOption("completed");
   await expect(page.locator("#treatmentOrderList select")).toHaveValue("completed");
   await page.locator("#clinicalObservationLabel").fill("heart rate");
   await page.locator("#clinicalObservationValue").fill("120");
@@ -468,6 +471,7 @@ test("whiteboard STAT creates an emergency chart with required name and species 
  await expect(page.locator("#whiteboardStatName")).toHaveAttribute("required","");
  await expect(page.locator("#whiteboardStatSpecies")).toHaveAttribute("required","");
  await page.locator("#whiteboardStatName").fill("STAT Luna");
+ await page.locator("#whiteboardStatSpecies").selectOption("dog");
  await page.locator("#whiteboardStatSpecies").selectOption("dog");
  await page.locator("#whiteboardStatSubmit").click();
  await expect(page.locator("#whiteboardDetailTitle")).toContainText("STAT Luna");
