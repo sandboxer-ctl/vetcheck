@@ -235,14 +235,14 @@
           <button type="button" id="whiteboardAddPatientOpen" class="whiteboard-add-button"><span aria-hidden="true">+</span> add new patient</button>
           <form id="whiteboardAddPatientForm" class="whiteboard-add-form" hidden>
             <h3>basic intake</h3>
-            <label>pet name (required)<input class="text-input" id="whiteboardNewPatientName" name="petName" maxlength="100" autocomplete="off" placeholder="pet’s name" required></label>
+            <label>pet name (required)<input class="text-input" id="whiteboardNewPatientName" aria-label="Pet name" name="petName" maxlength="100" autocomplete="off" placeholder="pet’s name" required></label>
             <label>pet type (optional)
-              <select class="text-input" id="whiteboardNewPatientType" name="petType">
+              <select class="text-input" id="whiteboardNewPatientType" aria-label="Pet type" name="petType">
                 <option value="">not entered</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option>
               </select>
             </label>
-            <label>age (optional)<input class="text-input" id="whiteboardNewPatientAge" name="ageText" maxlength="100" placeholder="age"></label>
-            <label>presenting concern (optional)<textarea class="text-input" id="whiteboardNewPatientConcern" name="presentingConcern" rows="2" maxlength="2000" placeholder="reason for visit / presenting complaint"></textarea></label>
+            <label>age (optional)<input class="text-input" id="whiteboardNewPatientAge" aria-label="Age" name="ageText" maxlength="100" placeholder="age"></label>
+            <label>presenting concern (optional)<textarea class="text-input" id="whiteboardNewPatientConcern" aria-label="Presenting concern" name="presentingConcern" rows="2" maxlength="2000" placeholder="reason for visit / presenting complaint"></textarea></label>
             <div class="whiteboard-add-actions">
               <button type="button" id="whiteboardAddPatientCancel" class="whiteboard-back">cancel</button>
               <button type="submit" id="whiteboardAddPatientSubmit" class="pet-age-confirm">create intake</button>
