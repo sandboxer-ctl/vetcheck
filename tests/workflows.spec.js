@@ -214,6 +214,19 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
 });
 
 
+test("client can start pet information with any question before entering the pet name", async ({page})=>{
+  await openPetInformation(page);
+  const vaccines=page.locator('[data-field="vaccines"]');
+  await expect(vaccines.locator(".new-intake-trigger")).toBeEnabled();
+  await vaccines.locator(".new-intake-trigger").click();
+  await vaccines.locator('[data-value="yes"]').click();
+  await vaccines.locator(".pet-age-confirm").click();
+  await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes");
+  await expect(page.locator("#newPetNameTrigger")).toBeEnabled();
+  await expect(page.locator("#newPetNameTrigger")).toContainText("what is your pet");
+  await page.locator("#newPetNameTrigger").click();
+  await expect(page.locator("#newPetName")).toBeVisible();
+});
 test("age estimate uses text keyboard and keeps DOB and estimate inputs mutually exclusive", async ({page})=>{
   await openPetInformation(page);
   await page.locator("#newPetNameTrigger").click();
