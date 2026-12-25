@@ -434,3 +434,26 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);color:#315a48}
 .text-input,.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button,.soap-section-body label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
 .text-input::placeholder,.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button{font-size:14px}
+
+/* Unified clinical entry controls and mobile treatment-sheet navigation. */
+.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button,.soap-action,.clinical-chart .text-input,.clinical-form .text-input,.treatment-sheet-add .text-input{
+ box-sizing:border-box;min-height:44px;padding:11px 13px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:400;line-height:1.25;letter-spacing:normal;
+}
+.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button{color:#71877A;border:1px solid var(--field-border);background:#fff;text-align:left}
+.new-intake-trigger.is-complete{color:#426F5A;font-weight:500}
+.new-intake-options button[aria-pressed="true"]{background:linear-gradient(115deg,#EAF3EB 0%,#D8E9DC 52%,#C5DCCB 100%);border-color:#AFCBB5;color:#315A48}
+.new-intake-options button[aria-pressed="true"]::before{content:none}
+.soap-section summary{font-size:13px;font-weight:500;line-height:1.25}
+.soap-section-body label,.clinical-form label{font-size:13px;font-weight:400;line-height:1.25;color:#71877A}
+.soap-action{font-weight:500;color:#426F5A;background:linear-gradient(115deg,#EAF3EB 0%,#D8E9DC 52%,#C5DCCB 100%)}
+.whiteboard-delete-patient{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;border-top:1px solid var(--line);margin:20px 0 0;padding:12px;color:#9B5555;background:transparent;font-size:13px}
+.treatment-patient-card{display:flex;flex-wrap:wrap;align-items:center;gap:7px;position:sticky;top:46px;z-index:7}
+.treatment-patient-name{font-size:16px;flex-basis:100%;line-height:1.2}
+.treatment-patient-chip{display:inline-flex;align-items:center;min-height:28px;padding:5px 9px;border:1px solid #B5CFBC;border-radius:999px;background:rgba(255,255,255,.72);font-size:12px;font-weight:500}
+.treatment-patient-chip.is-dnr{background:#F8E8E8;border-color:#DDB9B9;color:#8A3838;font-weight:750}
+.treatment-sheet-grid-wrap{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;max-height:min(65dvh,680px)}
+.treatment-sheet-grid{isolation:isolate}
+.treatment-grid-head{position:sticky;top:0;z-index:5}
+.treatment-grid-sticky{position:sticky;left:0;z-index:4}
+.treatment-grid-head.treatment-grid-sticky{z-index:6}
+@media(max-width:520px){.treatment-sheet-top{top:env(safe-area-inset-top,0px)}.treatment-patient-card{top:44px}.treatment-sheet-grid-wrap{max-height:62dvh}.treatment-grid-head,.treatment-order-label,.treatment-grid-cell{min-height:48px;padding:8px;font-size:12px}.treatment-grid{grid-template-columns:156px repeat(var(--treatment-columns,7),minmax(96px,1fr))}}
