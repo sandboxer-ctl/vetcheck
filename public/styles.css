@@ -472,3 +472,6 @@ select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:li
 
 /* Match the color picker to the same patient-information entry geometry and typography. */
 #newPetColor{box-sizing:border-box;min-height:44px;padding:11px 13px;border:1px solid var(--field-border);border-radius:10px;background:#fff!important;color:#71877A!important;font-family:inherit;font-size:13px;font-weight:400;line-height:1.25;letter-spacing:normal}
+
+/* Consistent sea-glass gradient for primary actions and brand controls. */
+.primary-btn{background:linear-gradient(115deg,#DDECE0 0%,#C4DCCB 52%,#A7C8AF 100%);color:#315A48;border-color:#B5CFBC}
