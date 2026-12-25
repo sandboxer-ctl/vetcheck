@@ -389,3 +389,5 @@ html,body{background:linear-gradient(145deg,#F1F6F0 0%,#E4EFE6 48%,#D5E5D9 100%)
 button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible{outline:3px solid rgba(77,132,94,.32);outline-offset:2px}
 
 .login-foot{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important;font-weight:650}
+
+#workspaceTitle{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
