@@ -24,3 +24,22 @@ export async function onRequestGet({ params, env }) {
     return Response.json({ error: "Unable to load this check-in." }, { status: 500, headers: HEADERS });
   }
 }
+
+export async function onRequestDelete({request,params,env}) {
+  const {requireStaff,validId,json}=await import("../clinical/_clinical.js");
+  const auth=await requireStaff(request,env); if(auth.error) return auth.error;
+  const id=params.id||"";
+  if(!validId(id)) return json({error:"Patient record not found."},404);
+  try {
+    const clinicalCase=await env.FETCHVET_DB.prepare("SELECT id FROM clinical_cases WHERE checkin_id=?").bind(id).first();
+    if(clinicalCase){
+      await env.FETCHVET_DB.prepare("DELETE FROM treatment_orders WHERE case_id=?").bind(clinicalCase.id).run();
+      await env.FETCHVET_DB.prepare("DELETE FROM clinical_observations WHERE case_id=?").bind(clinicalCase.id).run();
+      await env.FETCHVET_DB.prepare("DELETE FROM clinical_events WHERE case_id=?").bind(clinicalCase.id).run();
+      await env.FETCHVET_DB.prepare("DELETE FROM clinical_cases WHERE id=?").bind(clinicalCase.id).run();
+    }
+    const result=await env.FETCHVET_DB.prepare("DELETE FROM checkins WHERE id=?").bind(id).run();
+    if(!result.meta?.changes) return json({error:"Patient record not found."},404);
+    return json({ok:true});
+  } catch { return json({error:"Patient record could not be deleted."},500); }
+}
