@@ -135,22 +135,6 @@ test("preview clinic name 091811 opens the test workspace without a password", a
   await expect(page.locator("#whiteboard")).toBeVisible();
 });
 
-test("Next confirms the current field without automatically moving to the next", async ({ page }) => {
-  await signIn(page);
-  await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
-  await page.locator("#familyContactSection > summary").click();
-  const first=page.locator("#familyContactName");
-  const last=page.locator("#familyContactLastName");
-  const pronouns=page.locator("#familyContactPronouns");
-  await first.fill("Alex");
-  await first.locator("xpath=following-sibling::button[1]").click();
-  await expect(last).not.toBeFocused();
-  await last.fill("Taylor");
-  await last.locator("xpath=following-sibling::button[1]").click();
-  await expect(pronouns).not.toBeFocused();
-  await expect(pronouns).toHaveJSProperty("size",0);
-});
-
 test("admin opens the password-protected staff workspace and whiteboard", async ({ page }) => {
   await signIn(page);
   const whiteboard = page.locator("#whiteboard");
@@ -236,34 +220,6 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
 });
 
 
-test("client can start pet information with any question before entering the pet name", async ({page})=>{
-  await openPetInformation(page);
-  const vaccines=page.locator('[data-field="vaccines"]');
-  await expect(vaccines.locator(".new-intake-trigger")).toBeEnabled();
-  await vaccines.locator(".new-intake-trigger").click();
-  await vaccines.locator('[data-value="yes"]').click();
-  await vaccines.locator(".pet-age-confirm").click();
-  await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes");
-  await expect(page.locator("#newPetNameTrigger")).toBeEnabled();
-  await expect(page.locator("#newPetNameTrigger")).toContainText("what is your pet");
-  await page.locator("#newPetNameTrigger").click();
-  await expect(page.locator("#newPetName")).toBeVisible();
-});
-test("age estimate uses text keyboard and keeps DOB and estimate inputs mutually exclusive", async ({page})=>{
-  await openPetInformation(page);
-  await page.locator("#newPetNameTrigger").click();
-  await page.locator("#newPetName").fill("Milo");
-  await page.locator("#newPetName").locator("xpath=ancestor::div[contains(@class,'new-intake-editor')]").locator(".pet-age-confirm").click();
-  await page.locator("#newAgeTrigger").click();
-  await page.locator('[data-age-mode="estimate"]').click();
-  await expect(page.locator("#newAgeEstimateInput")).toBeVisible();
-  await expect(page.locator("#newAgeDobInput")).toBeHidden();
-  await expect(page.locator("#newAgeEstimateInput")).toHaveAttribute("inputmode","text");
-  await page.locator('[data-age-mode="dob"]').click();
-  await expect(page.locator("#newAgeDobInput")).toBeVisible();
-  await expect(page.locator("#newAgeEstimateInput")).toBeHidden();
-  await expect(page.locator("#newAgeDobInput")).toHaveAttribute("inputmode","numeric");
-});
 test("staff can create a STAT basic intake with only a pet name", async ({page})=>{
   const id="523e4567-e89b-42d3-a456-426614174000";
   const caseId="623e4567-e89b-42d3-a456-426614174000";
@@ -289,4 +245,36 @@ test("staff can create a STAT basic intake with only a pet name", async ({page})
   await expect(page.locator("#whiteboardDetailTitle")).toHaveText("STAT patient");
   await expect(page.locator("#clinicalCaseForm")).toBeVisible();
   expect(createdPayload).toEqual({petName:"STAT patient",petType:"",ageText:"",presentingConcern:""});
+});
+
+test("patient information choices commit immediately without Next or Confirm buttons", async ({page})=>{
+ await openPetInformation(page);
+ const vaccines=page.locator('[data-field="vaccines"]');
+ await vaccines.locator(".new-intake-trigger").click();
+ await vaccines.locator('[data-value="yes"]').click();
+ await expect(vaccines.locator(".new-intake-trigger")).toHaveText("yes");
+ await expect(vaccines.locator(".new-intake-editor")).toBeHidden();
+ await expect(page.locator("#newPatientIntake button").filter({hasText:/^(next|confirm)$/i})).toHaveCount(0);
+});
+test("patient information free-text commits on Enter and returns to the section", async ({page})=>{
+ await openPetInformation(page);
+ await page.locator("#newPetNameTrigger").click();
+ const name=page.locator("#newPetName");
+ await name.fill("Milo");
+ await name.press("Enter");
+ await expect(page.locator("#newPetNameTrigger")).toHaveText("Milo");
+ await expect(name).toBeHidden();
+ await expect(page.locator("#newPetNameTrigger")).toBeVisible();
+});
+test("age estimate commits on Enter and DOB and estimate remain exclusive", async ({page})=>{
+ await openPetInformation(page);
+ await page.locator("#newAgeTrigger").click();
+ await page.locator('[data-age-mode="estimate"]').click();
+ const estimate=page.locator("#newAgeEstimateInput");
+ await expect(estimate).toHaveAttribute("inputmode","text");
+ await estimate.fill("8 years 6 months");
+ await estimate.press("Enter");
+ await expect(page.locator("#newAgeTrigger")).toContainText("8 years 6 months");
+ await expect(page.locator("#newAgeDobInput")).toBeHidden();
+ await expect(page.locator("#newPatientIntake button").filter({hasText:/^(next|confirm)$/i})).toHaveCount(0);
 });
