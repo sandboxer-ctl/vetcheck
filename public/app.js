@@ -2078,3 +2078,19 @@ whiteboardModule.addEventListener("toggle", () => {
  const old=document.getElementById("cprStatusSection");if(old)old.hidden=true;
 })();
 updateSectionConfirmations();
+/* All native choice menus use the same two-tap select-then-confirm behavior. */
+document.querySelectorAll("select.text-input").forEach(select=>{select.dataset.confirmedValue=select.value;});
+document.addEventListener("change",event=>{
+ const select=event.target;
+ if(!(select instanceof HTMLSelectElement)||!select.matches("select.text-input")||select.closest("[hidden]"))return;
+ const chosen=select.value;
+ const pending=select.dataset.pendingValue;
+ if(pending===chosen){
+  select.dataset.confirmedValue=chosen;delete select.dataset.pendingValue;select.removeAttribute("data-choice-pending");return;
+ }
+ select.dataset.pendingValue=chosen;
+ select.value=select.dataset.confirmedValue??"";
+ select.setAttribute("data-choice-pending","true");
+ event.stopImmediatePropagation();
+},true);
+
