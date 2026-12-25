@@ -881,8 +881,8 @@ petEstimatedAge.addEventListener("blur",()=>{
 
 
 
-// Show a Next control while a data-entry field is active. Next advances to the
-// next visible field without hiding the value just entered or opening native menus.
+// Show a Next control while a data-entry field is active. Next confirms this
+// field only; the client chooses which field to open next.
 function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, onConfirm = null) {
   const field = document.getElementById(fieldId);
   if (!field || field.dataset.confirmationReady === "true") return;
@@ -919,27 +919,9 @@ function addPatientEntryConfirmation(fieldId, summaryLabel, allowEmpty = false, 
     if (!field.hidden) next.hidden = false;
   }
   function advanceToNextField() {
-    const scope = field.closest(".section-body") || field.parentElement;
-    const fields = Array.from(scope.querySelectorAll("input.text-input, select.text-input, textarea.text-input"));
-    const currentIndex = fields.indexOf(field);
+    // Confirm this field only. Leave navigation to the client; do not focus,
+    // scroll to, or open the next field or section automatically.
     field.blur();
-    const nextField = fields.slice(currentIndex + 1).find(candidate =>
-      !candidate.disabled && !candidate.hidden && candidate.getClientRects().length
-    );
-    if (nextField) {
-      nextField.scrollIntoView({block:"nearest",behavior:"smooth"});
-      // Move focus only. Native menus open only after the client taps the field.
-      nextField.focus({preventScroll:true});
-      return;
-    }
-    const currentSection = field.closest("details.section");
-    const nextSection = currentSection?.nextElementSibling;
-    if (nextSection?.matches("details.section")) {
-      nextSection.open = true;
-      nextSection.scrollIntoView({block:"start",behavior:"smooth"});
-      const firstField = Array.from(nextSection.querySelectorAll("input.text-input, select.text-input, textarea.text-input")).find(candidate => !candidate.disabled && !candidate.hidden && candidate.getClientRects().length);
-      if (firstField?.matches("input, textarea")) firstField.focus({preventScroll:true});
-    }
   }
 
   field.addEventListener("focus", revealNext);
