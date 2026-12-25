@@ -232,6 +232,14 @@
           <div class="whiteboard-toolbar">
             <p id="whiteboardStatus" role="status" aria-live="polite">staff check-ins will appear here.</p>
           </div>
+          <button type="button" id="whiteboardStatOpen" class="whiteboard-section-button whiteboard-stat-button"><span class="section-name">STAT</span><span class="whiteboard-stat-mark" aria-hidden="true">!</span></button>
+          <form id="whiteboardStatForm" class="whiteboard-add-form" hidden>
+            <h3>STAT emergency</h3>
+            <label>pet name (required)<input class="text-input" id="whiteboardStatName" aria-label="STAT pet name" maxlength="100" autocomplete="off" placeholder="pet’s name" required></label>
+            <label>species (required)<select class="text-input" id="whiteboardStatSpecies" aria-label="STAT species" required><option value="">select species</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select></label>
+            <div class="whiteboard-add-actions"><button type="button" id="whiteboardStatCancel" class="whiteboard-back">cancel</button><button type="submit" id="whiteboardStatSubmit" class="pet-age-confirm">open emergency sheet</button></div>
+            <p id="whiteboardStatMessage" role="status" aria-live="polite"></p>
+          </form>
           <button type="button" id="whiteboardAddPatientOpen" class="whiteboard-section-button"><span class="section-name">add new patient</span><span class="chevron" aria-hidden="true"></span></button>
           <form id="whiteboardAddPatientForm" class="whiteboard-add-form" hidden>
             <h3>basic intake</h3>
