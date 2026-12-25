@@ -62,7 +62,9 @@ assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu
 assert(html.includes('id="petGender"') && html.includes('id="petFixedStatus"'), "Gender and fixed-status fields must be present.");
 assert(appJs.includes('["yes","yes, he is neutered"]') && appJs.includes('["no","no, he’s intact"]'), "Male reproductive status options are required.");
 assert(appJs.includes('["yes","yes, she is spayed"]') && appJs.includes('["no","no, she’s intact"]'), "Female reproductive status options are required.");
-assert(appJs.includes('function advanceToNextField() {') && appJs.includes('field.blur();') && !appJs.includes('nextField.focus({preventScroll:true});'), "Next must confirm the current field without moving focus to the next field.");
+assert(!/\<button\b[^>]*>\s*(?:next|confirm)\s*<\/button>/i.test(html), "Next and Confirm buttons must not exist in the client interface.");
+assert(!appJs.includes('next.textContent = "next"') && !appJs.includes('confirm.textContent="confirm"'), "Application code must not create Next or Confirm buttons.");
+assert(appJs.includes('event.key==="Enter"') && appJs.includes('selections commit immediately; free text commits on Enter'), "Patient information must commit on Enter or immediately after a selection.");
 assert(!appJs.includes("autoOpenNextTypeMenu"), "Selection menus must not auto-open after another choice.");
 assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must be staged before the final server submission.");
 assert(!appJs.includes("fetchvet.communicationConsent.v1") && !appJs.includes("fetchvet.cprConsent.v1"), "Client and patient consent records must not be persisted to localStorage.");
@@ -94,7 +96,7 @@ assert(appJs.includes('else if(selected==="dog"||selected==="cat"){') && appJs.i
 assert(appJs.includes('petTypeChoiceGroup.querySelectorAll("[data-pet-type]")') && appJs.includes('aria-checked') && appJs.includes('petTypeChoiceGroup.addEventListener("keydown"'), "Pet-type selection and keyboard navigation must remain accessible.");
 assert(appJs.includes('["unsure"].includes(petBreedInput.value.trim().toLowerCase())'), "Unsure dog/cat breed choice must route to Size or Haircoat follow-up.");
 assert(appJs.includes('petTypeOther.focus({preventScroll:true});'), "Type=Other must focus its custom-type entry directly.");
-assert(html.includes('id="confirmPetInformation"'), "Patient Information confirmation control is missing.");
+assert(html.includes('id="confirmPetInformation"') && html.includes('id="confirmPetInformation" class="section-final-confirm" hidden'), "Legacy Patient Information confirmation placeholder must remain hidden.");
 assert(html.includes('id="whiteboard"') && html.includes('id="whiteboardList"') && appJs.includes('className = "whiteboard-patient"'), "The staff whiteboard must replace the admin panel.");
 assert(html.includes('id="whiteboardAddPatientOpen"') && html.includes('id="whiteboardAddPatientForm"') && html.includes('id="whiteboardNewPatientName"') && appJs.includes('fetch("/api/whiteboard/checkins"'), "Staff quick intake must be available from the whiteboard.");
 assert(appJs.includes('fetch("/api/whiteboard/checkins?limit=75"') && appJs.includes('fetch("/api/checkins",'), "Client submission and staff whiteboard API calls are required.");
