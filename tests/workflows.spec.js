@@ -528,3 +528,15 @@ test("client check-in CTA and post-submit waiting confirmation are present",asyn
 test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({page})=>{await page.goto("/");await expect(page.locator(".soap-section")).toHaveCount(4);await expect(page.locator("#soapAddPe")).toHaveText("+ add PE");await expect(page.locator("#soapWeight")).toBeAttached();await expect(page.locator("#soapTemperature")).toBeAttached();await expect(page.locator("#soapPulse")).toBeAttached();await expect(page.locator("#soapRespiration")).toBeAttached();await expect(page.locator("#soapCrt")).toBeAttached();await expect(page.locator("#soapMmColor")).toBeAttached();await expect(page.locator("#beginTreatmentButton")).toHaveText("begin treatment");await expect(page.locator("#treatmentSheetGrid")).toBeAttached();await expect(page.locator("#whiteboardDeletePatient")).toBeAttached();});
 
 test("patient information uses patient label and has no checkmark submit buttons",async({page})=>{await page.goto("/");await expect(page.locator("#petInformationSection .section-name")).toHaveText("patient information");await expect(page.locator("#newPatientIntake .new-intake-submit")).toHaveCount(0);});
+
+test("DNR confirmation uses the requested plain-language explanation",async({page})=>{
+ await page.goto("/");
+ const app=await page.locator("body").innerText();
+ expect(app).toContain("you have made your pet DNR, or do not resuscitate.");
+ expect(app).toContain("we will not begin CPR.");
+});
+test("treatment sheet patient identity is presented as distinct readable chips",async({page})=>{
+ await page.goto("/");
+ const styles=await page.evaluate(()=>{const card=document.createElement("div");card.className="treatment-patient-card";const chip=document.createElement("span");chip.className="treatment-patient-chip is-dnr";card.append(chip);document.body.append(card);return {card:getComputedStyle(card).position,chip:getComputedStyle(chip).borderRadius};});
+ expect(styles.card).toBe("sticky");expect(styles.chip).toBe("999px");
+});
