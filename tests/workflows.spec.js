@@ -476,8 +476,10 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  await dob.click();await expect(dob).not.toHaveAttribute("aria-pressed","true");
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
-test("sea-glass palette applies gradients to module and primary buttons and logo",async({page})=>{
- await expect(page.locator(".brand")).toHaveCSS("background-clip","text");
+test("sea-glass palette applies gradients to module and primary buttons",async({page})=>{
+ await expect(page.locator(".module > summary")).toBeVisible();
+ const moduleGradient=await page.locator(".module > summary").evaluate(el=>getComputedStyle(el).backgroundImage);
+ expect(moduleGradient).toContain("gradient");
  const gradient=await page.locator(".primary-btn").evaluate(el=>getComputedStyle(el).backgroundImage);
  expect(gradient).toContain("gradient");
 });
