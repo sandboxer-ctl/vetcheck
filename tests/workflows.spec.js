@@ -468,15 +468,14 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  await dob.click();await expect(dob).not.toHaveAttribute("aria-pressed","true");
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
-test("sea-glass palette applies gradient to fetchvet wordmark and primary buttons",async({page})=>{
+test("sea-glass palette keeps gradient on primary buttons without fetchvet logo buttons",async({page})=>{
  await page.goto("/");
  const styles=await page.evaluate(()=>{
-  const logo=document.createElement("p");logo.className="fetchvet-wordmark";document.body.append(logo);
   const button=document.createElement("button");button.className="primary-btn";document.body.append(button);
-  return {logo:getComputedStyle(logo).backgroundImage,button:getComputedStyle(button).backgroundImage};
+  return {button:getComputedStyle(button).backgroundImage,logoButtons:document.querySelectorAll(".fetchvet-logo-button,.fetchvet-wordmark").length};
  });
- expect(styles.logo).toContain("gradient");
  expect(styles.button).toContain("gradient");
+ expect(styles.logoButtons).toBe(0);
 });
 
 
