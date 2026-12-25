@@ -471,7 +471,7 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
 test("sea-glass palette applies gradient to fetchvet wordmark and primary buttons",async({page})=>{
  await page.goto("/");
  const styles=await page.evaluate(()=>{
-  const logo=document.createElement("p");logo.className="login-foot";document.body.append(logo);
+  const logo=document.createElement("p");logo.className="fetchvet-wordmark";document.body.append(logo);
   const button=document.createElement("button");button.className="primary-btn";document.body.append(button);
   return {logo:getComputedStyle(logo).backgroundImage,button:getComputedStyle(button).backgroundImage};
  });
@@ -480,7 +480,7 @@ test("sea-glass palette applies gradient to fetchvet wordmark and primary button
 });
 
 
-test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await page.locator("#admitpet > summary").click();await page.locator("#fetchvet > summary").click();await expect(page.getByRole("button",{name:"fetchvet"})).toBeVisible();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
+test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await page.locator("#admitpet > summary").click();await page.locator("#petInformationSection > summary").click();await page.locator("#admitpet .section").filter({has:page.locator("#fetchvetSubmitCheckin")}).locator("> summary").click();await expect(page.getByRole("button",{name:"fetchvet"})).toBeVisible();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
 
 test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({page})=>{await page.goto("/");await expect(page.locator(".soap-section")).toHaveCount(4);await expect(page.locator("#soapAddPe")).toHaveText("+ add PE");await expect(page.locator("#soapWeight")).toBeAttached();await expect(page.locator("#soapTemperature")).toBeAttached();await expect(page.locator("#soapPulse")).toBeAttached();await expect(page.locator("#soapRespiration")).toBeAttached();await expect(page.locator("#soapCrt")).toBeAttached();await expect(page.locator("#soapMmColor")).toBeAttached();await expect(page.locator("#beginTreatmentButton")).toHaveText("begin treatment");await expect(page.locator("#treatmentSheetGrid")).toBeAttached();await expect(page.locator("#whiteboardDeletePatient")).toBeAttached();});
 
@@ -488,7 +488,8 @@ test("patient information uses patient label and has no checkmark submit buttons
 
 test("DNR confirmation uses the requested plain-language explanation",async({page})=>{
  await openPetInformation(page);
- const noChoice=page.locator('#newPatientIntake [data-field="cpr"] [data-cpr="no"]');
+ const cprField=page.locator('#newPatientIntake [data-field="cpr"]');await cprField.locator(".new-intake-trigger").click();
+ const noChoice=cprField.locator('[data-cpr="no"]');
  await noChoice.click();await noChoice.click();
  const statement=page.locator(".new-cpr-copy");
  await expect(statement).toContainText("you have made your pet DNR, or do not resuscitate.");
