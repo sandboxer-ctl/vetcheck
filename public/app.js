@@ -1905,7 +1905,15 @@ whiteboardModule.addEventListener("toggle", () => {
 (()=>{
  const root=document.getElementById("newPatientIntake");if(!root)return;
  const fields=[...root.querySelectorAll(".new-intake-field")];
- const values={name:"",age:"",ageType:"",type:"",kind:"",breed:"",size:"",coat:"",color:"",vaccines:"",preventives:"",history:"",medications:"",cpr:""};
+ root.addEventListener("click",event=>{
+  const button=event.target.closest(".new-intake-options button");if(!button||!root.contains(button))return;
+  if(button.getAttribute("aria-pressed")==="true"){button.removeAttribute("aria-pressed");button.classList.remove("is-pending-choice");return;}
+  event.stopImmediatePropagation();event.preventDefault();
+  button.closest(".new-intake-options").querySelectorAll("button").forEach(option=>{option.setAttribute("aria-pressed","false");option.classList.remove("is-pending-choice");});
+  button.setAttribute("aria-pressed","true");button.classList.add("is-pending-choice");
+ },true);
+
+ const values={name:"",age:"",ageType:"",type:"",kind:"",breed:"",size:"",coat:"",color:"",vaccines:"",preventives:"",history:"",historyDetail:"",medications:"",medicationsDetail:"",cpr:""};
  window.fetchvetPatientInfoV2=values;
  const legacy=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
  const show=(field,value)=>{field.querySelector(".new-intake-editor").hidden=true;const trigger=field.querySelector(".new-intake-trigger");trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";};
@@ -1919,8 +1927,8 @@ whiteboardModule.addEventListener("toggle", () => {
   if(key==="color"){values.color=stored;const s=document.getElementById("petColorOptions");if(s&&!Array.from(s.options).some(o=>o.value===stored))s.add(new Option(stored,stored));legacy("petColorOptions",stored);}
   if(key==="vaccines"){values.vaccines=stored;legacy("petVaccines",stored);}
   if(key==="preventives"){values.preventives=stored;legacy("petPreventives",stored);}
-  if(key==="history"){values.history=stored;legacy("clinicalMedicalHistory",stored);}
-  if(key==="medications"){values.medications=stored;legacy("clinicalCurrentMedications",stored);}
+  if(key==="history"){values.history=display;values.historyDetail=stored;legacy("clinicalMedicalHistory",stored);}
+  if(key==="medications"){values.medications=display;values.medicationsDetail=stored;legacy("clinicalCurrentMedications",stored);}
   if(key==="cpr"){values.cpr=stored;legacy("cprStatusSelect",stored);cprChoiceConfirmed=true;patientInformationConfirmed=true;}
   show(field,display);
   if(key!=="cpr"&&typeof petInformationComplete==="function")patientInformationConfirmed=petInformationComplete();
@@ -1975,15 +1983,29 @@ whiteboardModule.addEventListener("toggle", () => {
  const color=fields[4],colorSelect=document.getElementById("newPetColor");
  color.querySelector(".new-intake-trigger").addEventListener("click",()=>{const options={dog:["black","blue","brown","chocolate","cream","fawn","gold","gray","liver","red","rust","sable","silver","tan","white","brindle","merle"],cat:["black","blue","brown","chocolate","cream","gray","orange","red","silver","white","tabby","tortoiseshell","calico"],other:["black","white","brown","tan","cream","gray","red","orange","yellow","gold","blue","silver","mixed"]};colorSelect.replaceChildren(new Option("choose color",""));(options[values.type]||options.other).forEach(v=>colorSelect.add(new Option(v,v)));});
  colorSelect.addEventListener("change",()=>commit(color,colorSelect.value));
- [fields[5],fields[6]].forEach(field=>field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>commit(field,b.dataset.value))));
+ [fields[5],fields[6]].forEach(field=>field.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>commit(field,b.textContent.trim(),b.dataset.value))));
  const history=document.getElementById("newMedicalHistory"),medications=document.getElementById("newMedications");
- const hints=(input,id,items)=>{const box=document.getElementById(id);input.addEventListener("input",()=>{const q=input.value.toLowerCase();box.replaceChildren();items.filter(v=>v.toLowerCase().includes(q)).slice(0,5).forEach(v=>{const choice=document.createElement("button");choice.type="button";choice.textContent=v;choice.addEventListener("click",()=>{input.value=v;box.hidden=true;input.focus();});box.append(choice);});box.hidden=!q||!box.childElementCount;});};
- hints(history,"newHistorySuggestions",["allergies","arthritis","asthma","cancer","chronic kidney disease","diabetes","heart disease","seizures","recent surgery"]);
- hints(medications,"newMedicationSuggestions",["Apoquel","Carprofen","Gabapentin","Prednisone","Trazodone","Insulin","Phenobarbital","Fluoxetine","Furosemide","Amoxicillin"]);
- onEnter(history,fields[7]);onEnter(medications,fields[8]);
+ const historyField=fields[7],medicationField=fields[8];
+ const attachDetail=(input,field,key,placeholderValue)=>{
+  const detail=field.querySelector(".new-intake-detail"),count=field.querySelector("[data-count-for]");
+  const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
+  const submit=document.createElement("button");submit.type="button";submit.className="new-intake-submit";submit.textContent="✓";submit.setAttribute("aria-label","Save "+(key==="history"?"medical history":"medications"));submit.disabled=true;row.append(submit);
+  input.addEventListener("input",()=>{submit.disabled=!input.value.trim();if(count)count.textContent=input.value.length+" / "+input.maxLength;});
+  const save=()=>{const detailText=input.value.trim();if(!detailText)return;const answer=key==="history"?"yes, my pet has important medical history":"yes, my pet is on current medications";commit(field,answer,detailText);};
+  submit.addEventListener("click",save);
+  input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();save();}});
+  field.querySelectorAll("[data-"+(key==="history"?"history":"medications")+"]").forEach(button=>button.addEventListener("click",()=>{
+   const choice=button.dataset[key];
+   if(choice==="yes"){detail.hidden=false;input.value="";submit.disabled=true;input.focus();return;}
+   detail.hidden=true;input.value="";if(count)count.textContent="0 / "+input.maxLength;
+   const answer=button.textContent.trim();commit(field,answer,answer);
+  }));
+ };
+ attachDetail(history,historyField,"history","");
+ attachDetail(medications,medicationField,"medications","");
  const cpr=fields[9],modal=document.createElement("div");modal.className="new-cpr-modal";modal.hidden=true;modal.innerHTML='<div class="new-cpr-card" role="dialog" aria-modal="true"><div class="new-cpr-copy"></div><div class="new-cpr-actions"></div></div>';document.body.append(modal);
  const copy=modal.querySelector(".new-cpr-copy"),actions=modal.querySelector(".new-cpr-actions");
- const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\n\nyou can change your response at anytime by updating one of your pet’s care team members.";
+ const explain="if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?\n\nCPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. it requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.\n\nall of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.\n\nyou can change your response at anytime by updating one of your pet’s care team members.";
  const noCopy="you have made your pet DNR, or do not resuscitate. this means we will not begin CPR.";
  const yesCopy="by choosing yes, you agree that you understand the risks of CPR. you also agree that the veterinarian in charge of your pet’s care has the right to deny or end life-saving interventions as they see fit. your pet’s care team will begin CPR, then your veterinarian will talk you through the next recommended steps.";
  const unsureCopy="no problem. ask someone from your pet care team to answer any questions or concerns you may have.";
@@ -1991,10 +2013,10 @@ whiteboardModule.addEventListener("toggle", () => {
  const showModal=(text,buttons)=>{copy.textContent=text;actions.replaceChildren();buttons.forEach(([label,fn])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",fn);actions.append(button);});modal.hidden=false;};
  cpr.querySelectorAll("[data-cpr]").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.cpr;
-  if(v==="explain"){showModal(explain,[["I understand.",close]]);return;}
-  if(v==="yes"){showModal(yesCopy,[["yes, i agree",()=>{commit(cpr,"yes, CPR","yes");saveCprPatientRecord("yes","client_modal_confirmation");close();}],["no, i’m unsure",()=>{commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");close();showModal(unsureCopy,[["I understand.",close]]);}]]);return;}
-  if(v==="unsure"){commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");showModal(unsureCopy,[["I understand.",close]]);return;}
-  commit(cpr,"no, DNR","no");saveCprPatientRecord("DNR","client_modal_selection");showModal(noCopy,[["I understand.",close]]);
+  if(v==="explain"){showModal(explain,[["i understand.",close]]);return;}
+  if(v==="yes"){showModal(yesCopy,[["yes, i agree",()=>{commit(cpr,"yes, CPR","yes");saveCprPatientRecord("yes","client_modal_confirmation");close();}],["no, i’m unsure",()=>{commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");close();showModal(unsureCopy,[["i understand.",close]]);}]]);return;}
+  if(v==="unsure"){commit(cpr,"i’m not sure","unsure");saveCprPatientRecord("unsure","client_unsure_selection");showModal(unsureCopy,[["i understand.",close]]);return;}
+  commit(cpr,"no, DNR","no");saveCprPatientRecord("DNR","client_modal_selection");showModal(noCopy,[["i understand.",close]]);
  }));
  const old=document.getElementById("cprStatusSection");if(old)old.hidden=true;
 })();
