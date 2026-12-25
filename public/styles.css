@@ -391,3 +391,35 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 .login-foot{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important;font-weight:650}
 
 #workspaceTitle{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+
+/* fetchvet mobile SOAP and treatment sheet */
+.fetchvet-logo-button{width:100%;min-height:54px;border:1px solid #b5cfbc;border-radius:14px;background:linear-gradient(115deg,#dcebe0 0%,#c4dccb 52%,#a7c8af 100%);display:grid;place-items:center;box-shadow:0 5px 16px rgba(49,90,72,.12)}
+.fetchvet-wordmark{font-size:19px;font-weight:750;letter-spacing:-.045em;background:linear-gradient(110deg,#315a48 0%,#648c70 55%,#9abda1 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.soap-workspace{display:grid;gap:10px;margin:12px 0 18px}
+.soap-section{border:1px solid var(--field-border);border-radius:12px;background:rgba(255,255,255,.82);overflow:hidden}
+.soap-section>summary{min-height:48px;display:flex;align-items:center;padding:12px 14px;font-size:14px;font-weight:650;color:var(--forest-dark);cursor:pointer;list-style:none}
+.soap-section>summary::-webkit-details-marker{display:none}
+.soap-section-body{display:grid;gap:12px;padding:12px;border-top:1px solid var(--line)}
+.soap-section-body label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.soap-summary{margin:0;color:var(--muted);font-size:13px}
+.soap-vitals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soap-action,.begin-treatment-button{min-height:44px;border:1px solid #b5cfbc;border-radius:10px;padding:10px 14px;background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);color:#315a48;font:inherit;font-size:14px;font-weight:650}
+.begin-treatment-button{width:100%;margin:14px 0 8px;background:linear-gradient(115deg,#dcebe0 0%,#c4dccb 52%,#a7c8af 100%);min-height:50px}
+.whiteboard-delete-patient{display:block;margin:20px auto 4px;border:0;background:transparent;color:#9b4e4e;font:inherit;font-size:13px;padding:12px}
+.treatment-sheet-page{display:grid;gap:12px;padding:12px 0}
+.treatment-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:8;background:var(--canvas);padding:8px 0}
+.treatment-sheet-top h3{margin:0}
+.treatment-patient-card{padding:14px;border:1px solid #b5cfbc;border-radius:12px;background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);color:#315a48;font-weight:700;font-size:14px}
+.treatment-sheet-grid-wrap{max-width:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:65vh}
+.treatment-sheet-grid{display:grid;grid-template-columns:190px repeat(var(--treatment-columns,7),minmax(104px,1fr));min-width:max-content}
+.treatment-grid-head,.treatment-order-label,.treatment-grid-cell{min-height:54px;padding:10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:13px}
+.treatment-grid-head{position:sticky;top:0;z-index:2;background:#e4efe6;color:#315a48;font-weight:700}
+.treatment-grid-sticky{position:sticky;left:0;z-index:3;background:#f5f9f5;min-width:190px;max-width:190px;font-weight:650}
+.treatment-grid-head.treatment-grid-sticky{z-index:4;background:#d8e9dc}
+.treatment-grid-cell{color:var(--muted)}
+.treatment-sheet-add{display:flex;gap:8px;align-items:center}
+.treatment-sheet-add input{min-width:0;flex:1}
+.new-intake-options button,.new-intake-text-row button,.soap-action,.clinical-form button{font-size:14px;font-family:inherit;letter-spacing:normal}
+.new-intake-options button{min-height:44px;border-radius:10px}
+.new-intake-options button[aria-pressed="true"]{background:#dcebe0;border-color:#7fa68a;color:#315a48}
+@media(max-width:520px){.soap-vitals-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.treatment-grid-sticky{min-width:145px;max-width:145px}.treatment-sheet-grid{grid-template-columns:145px repeat(var(--treatment-columns,7),minmax(94px,1fr))}.treatment-sheet-grid-wrap{max-height:62vh}}
