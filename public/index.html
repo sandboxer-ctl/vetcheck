@@ -63,7 +63,7 @@
           
 
           <details class="section" id="petInformationSection">
-            <summary><span class="section-name">pet information</span><span class="chevron" aria-hidden="true"></span></summary>
+            <summary><span class="section-name">patient information</span><span class="chevron" aria-hidden="true"></span></summary>
             
 <div class="section-body input-stack new-patient-intake" id="newPatientIntake">
   <div class="new-intake-field" data-field="name">
@@ -115,10 +115,7 @@
               <input class="text-input" type="email" id="familyContactEmail" placeholder="email (optional)" aria-label="Email (optional)">
               <div class="address-autocomplete" id="familyContactAddressControl"><input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address" autocomplete="street-address"></div>
               <span id="confirmFamilyContact" class="section-final-confirm" hidden></span>
-              <div id="familyContactPetDetails" hidden>
-                <select class="text-input" id="familyContactTypeSelect" aria-label="Type"><option value="" disabled selected>type</option><option value="dog">dog</option><option value="cat">cat</option><option value="other">other</option></select><input class="text-input" type="text" id="familyContactTypeOther" placeholder="enter pet type" aria-label="Other pet type" hidden>
-                <button type="button" class="pet-age-summary" id="familyContactAgeSummary" hidden aria-label="Change age information"></button><select class="text-input" id="familyContactAgeType" aria-label="Age"><option value="" disabled selected>age</option><option value="dob">date of birth</option><option value="estimate">estimate</option></select><div id="familyContactDobEntry" class="pet-age-entry" hidden><div class="pet-dob-combined"><input class="text-input" type="text" id="familyContactDob" placeholder="mm/dd/yy" aria-label="Date of birth (mm/dd/yy)" autocomplete="off" inputmode="numeric" maxlength="8"><span id="familyContactCalculatedAge" class="pet-age-calculated" aria-live="polite"></span></div><span id="confirmFamilyContactDob" class="pet-age-confirm" hidden></span></div><div id="familyContactEstimateEntry" class="pet-age-entry" hidden><div class="pet-estimate-combined"><input class="text-input" type="text" id="familyContactEstimatedAge" placeholder="8.5 years, 8yrs 6mos, 8yr 6m" aria-label="Estimated age" autocomplete="off"><span id="familyContactConfirmedEstimate" class="pet-age-calculated" aria-live="polite"></span></div><span id="confirmFamilyContactEstimate" class="pet-age-confirm" hidden></span></div>
-              </div>
+              
             </div>
           </details>
 
@@ -138,18 +135,9 @@
           </details>
 
           <details class="section">
-            <summary><span class="section-name">complete check-in</span><span class="chevron" aria-hidden="true"></span></summary>
+            <summary><span class="section-name">fetchvet</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <select class="text-input" id="patientIdType" aria-label="Contact method">
-                <option value="" selected>phone, email, or in-person</option>
-                <option value="phone">phone</option>
-                <option value="email">email</option>
-                <option value="in-person">in-person</option>
-              </select>
-              <input class="text-input" id="patientPhone" type="tel" aria-label="Phone number" placeholder="502-555-1234" autocomplete="tel" inputmode="tel" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Enter a 10-digit phone number" hidden>
-              <input class="text-input" id="patientEmail" type="email" aria-label="Email address" placeholder="youremail@domain.com" autocomplete="email" inputmode="email" hidden>
-              <button type="button" id="contactDetailsSummary" class="pet-age-summary" hidden></button>
-              <span id="confirmContactDetails" class="pet-age-confirm" hidden></span>
+              <button type="button" id="fetchvetSubmitCheckin" class="fetchvet-logo-button"><span class="fetchvet-wordmark">fetchvet</span></button>
               <p id="clientSubmissionSuccess" class="client-submission-success" role="status" aria-live="polite" hidden></p>
             </div>
           </details>
@@ -333,16 +321,18 @@
 </main>
   <div id="checkInReview" role="dialog" aria-modal="true" aria-labelledby="checkInReviewTitle" hidden>
     <div id="checkInReviewCard">
-      <h2 id="checkInReviewTitle">Does this look correct?</h2>
+      <h2 id="checkInReviewTitle">is this correct?</h2>
       <dl id="checkInReviewRows"></dl>
       <p id="checkInSubmissionStatus" role="status" aria-live="polite"></p>
       <div class="intake-honeypot" aria-hidden="true"><label for="intakeWebsite">Website</label><input id="intakeWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div id="checkInReviewActions">
-        <button type="button" id="checkInReviewEdit">Go back and edit</button>
-        <button type="button" id="checkInReviewConfirm">Submit check-in</button>
+        <button type="button" id="checkInReviewEdit">go back and edit</button>
+        <button type="button" id="checkInReviewConfirm">yes, this is correct</button>
       </div>
     </div>
   </div>
+
+  <div id="fetchvetWaitingMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-labelledby="fetchvetWaitingTitle" hidden><div class="consent-dialog"><h2 id="fetchvetWaitingTitle">you’re checked in</h2><p id="fetchvetWaitingCopy"></p><button type="button" id="fetchvetWaitingDismiss" class="consent-btn consent-accept">okay</button></div></div>
   <div id="paperCheckInMessage" role="dialog" aria-modal="true" aria-label="Check-in information" hidden>
     <div id="paperCheckInCard">
       <button id="paperCheckInDismiss" type="button" aria-label="Close message">×</button>
@@ -352,7 +342,7 @@
   <div id="cprStatusMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR information" hidden>
     <div id="cprStatusCard" class="consent-dialog">
       <button id="cprStatusDismiss" type="button" aria-label="Close message">×</button>
-      <span>if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>CPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.<br><br>all of these actions can cause traumatic injuries that your pet may not recover from. additionally, most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.<br><br>you can change your response at anytime by updating one of your pet’s care team members.<br><br></span>
+      <span>if your pet suffers from cardiac or respiratory arrest, meaning their heart stops or they are no longer breathing on their own, do you want us to begin life-saving measures by administering CPR?<br><br>CPR, or cardiopulmonary resuscitation, is performed when your pet has died. it is an attempt to re-start their heart and breathing. It requires forceful compressions on your pet’s chest, along with quick access to their airway and blood vessels.<br><br>all of these actions can cause traumatic injuries that your pet may not recover from. most pets who successfully respond to CPR require additional nursing care for days to weeks. they may not have or regain the ability to see, stand, eat, drink, or walk, and they may develop organ damage.<br><br>you can change your response at anytime by updating one of your pet’s care team members.<br><br></span>
     </div>
   </div>
   <div id="cprUnsureMessage" class="consent-overlay" role="dialog" aria-modal="true" aria-label="CPR decision support" hidden>
