@@ -129,8 +129,8 @@ function showWorkspace(user) {
 }
 let testModeEnabled=false;
 let testBypassRequested=false;
-document.getElementById("fourthButton").setAttribute("aria-label","Open admin");
-document.getElementById("fourthButton").title="Open admin";
+document.getElementById("fourthButton").setAttribute("aria-label","Open waiting time");
+document.getElementById("fourthButton").title="Open waiting time";
 async function openAdminAccess() {
   if(staffAuthenticated) { staffModule.open=true; return; }
   await refreshAuthScreen();
