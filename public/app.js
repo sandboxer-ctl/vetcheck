@@ -1913,15 +1913,20 @@ whiteboardModule.addEventListener("toggle", () => {
  };
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
  const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput"),dobAgeOutput=document.getElementById("newAgeCalculatedOutput");
- let dobRow,estimateRow;
- age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
-  values.ageType=b.dataset.ageMode;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dobRow.hidden=values.ageType!=="dob";estimateRow.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
-  (values.ageType==="dob"?dob:estimate).focus();
- }));
+ let dobRow,estimateRow,ageSubmit,activeAgeInput;
  dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated||"";});
  onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return calculated;});
  onEnter(estimate,age,()=>{const raw=estimate.value.trim(),normalized=normalizeEstimatedPetAge(raw);if(!normalized){estimate.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");estimate.reportValidity();estimate.setCustomValidity("");return "";}return raw;});
- dobRow=dob.closest(".new-intake-text-row");estimateRow=estimate.closest(".new-intake-text-row");dobRow.hidden=true;estimateRow.hidden=true;
+ dobRow=dob.closest(".new-intake-text-row");estimateRow=estimate.closest(".new-intake-text-row");
+ dobRow.querySelector(".new-intake-submit")?.remove();estimateRow.querySelector(".new-intake-submit")?.remove();
+ ageSubmit=document.createElement("button");ageSubmit.type="button";ageSubmit.className="new-intake-submit";ageSubmit.textContent="✓";ageSubmit.setAttribute("aria-label","Submit age");ageSubmit.hidden=true;ageSubmit.disabled=true;
+ ageSubmit.addEventListener("click",()=>{if(!activeAgeInput)return;activeAgeInput.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true,cancelable:true}));});
+ const refreshAgeSubmit=()=>{ageSubmit.disabled=!activeAgeInput?.value.trim();};dob.addEventListener("input",refreshAgeSubmit);estimate.addEventListener("input",refreshAgeSubmit);
+ dobRow.hidden=true;estimateRow.hidden=true;
+ age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
+  values.ageType=b.dataset.ageMode;activeAgeInput=values.ageType==="dob"?dob:estimate;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dobRow.hidden=values.ageType!=="dob";estimateRow.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
+  (values.ageType==="dob"?dobRow:estimateRow).append(ageSubmit);ageSubmit.hidden=false;refreshAgeSubmit();activeAgeInput.focus();
+ }));
  const type=fields[2],other=document.getElementById("newOtherAnimal");
  type.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.value==="other"){other.hidden=false;other.value="";other.focus();}else commit(type,b.dataset.value);}));
  onEnter(other,type,()=>other.value.trim().toLowerCase());
