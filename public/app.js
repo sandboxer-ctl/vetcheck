@@ -1908,7 +1908,7 @@ whiteboardModule.addEventListener("toggle", () => {
   const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
   const submit=document.createElement("button");submit.type="button";submit.className="new-intake-submit";submit.textContent="✓";submit.setAttribute("aria-label","Submit "+(input.getAttribute("aria-label")||"answer"));submit.disabled=true;row.append(submit);
   const refresh=()=>{submit.disabled=!input.value.trim();};input.addEventListener("input",refresh);refresh();
-  const send=()=>{const value=getValue();if(value&&commit(field,value)){if(field.dataset.field==="kind")suggestions.hidden=true;input.blur();}};
+  const send=()=>{const value=getValue();if(!value)return;if(field.dataset.field==="kind"&&values.kind==="breed"){suggestions.hidden=true;finishBreed(value);input.blur();return;}if(commit(field,value)){if(field.dataset.field==="kind")suggestions.hidden=true;input.blur();}};
   input.addEventListener("keydown",event=>{if(event.key!=="Enter")return;event.preventDefault();send();});submit.addEventListener("click",send);
  };
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
