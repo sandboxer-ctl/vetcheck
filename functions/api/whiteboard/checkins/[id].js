@@ -26,7 +26,7 @@ export async function onRequestGet({ params, env }) {
 }
 
 export async function onRequestDelete({request,params,env}) {
-  const {requireStaff,validId,json}=await import("../clinical/_clinical.js");
+  const {requireStaff,validId,json}=await import("../../clinical/_clinical.js");
   const auth=await requireStaff(request,env); if(auth.error) return auth.error;
   const id=params.id||"";
   if(!validId(id)) return json({error:"Patient record not found."},404);
