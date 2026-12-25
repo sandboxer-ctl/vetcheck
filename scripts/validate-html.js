@@ -62,7 +62,7 @@ assert(html.includes('id="petDogSizeMenu"') && html.includes('id="petCatCoatMenu
 assert(html.includes('id="petGender"') && html.includes('id="petFixedStatus"'), "Gender and fixed-status fields must be present.");
 assert(appJs.includes('["yes","yes, he is neutered"]') && appJs.includes('["no","no, he’s intact"]'), "Male reproductive status options are required.");
 assert(appJs.includes('["yes","yes, she is spayed"]') && appJs.includes('["no","no, she’s intact"]'), "Female reproductive status options are required.");
-assert(appJs.includes('nextField.focus({preventScroll:true});') && !appJs.includes('expandSelectionMenu(nextField)'), "Next must focus the next field without opening its menu.");
+assert(appJs.includes('function advanceToNextField() {') && appJs.includes('field.blur();') && !appJs.includes('nextField.focus({preventScroll:true});'), "Next must confirm the current field without moving focus to the next field.");
 assert(!appJs.includes("autoOpenNextTypeMenu"), "Selection menus must not auto-open after another choice.");
 assert(appJs.includes("const communicationConsentRecords = [];") && appJs.includes("const cprConsentRecords = [];"), "Consent and CPR decisions must be staged before the final server submission.");
 assert(!appJs.includes("fetchvet.communicationConsent.v1") && !appJs.includes("fetchvet.cprConsent.v1"), "Client and patient consent records must not be persisted to localStorage.");
