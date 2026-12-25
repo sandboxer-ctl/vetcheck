@@ -104,7 +104,6 @@ test("first-run clinic initiation creates the administrator account", async ({ p
   await page.goto("/");
   await expect(page.locator("#admitpet")).toBeVisible();
   await page.locator("#settingsToggle").click();
-  await page.locator("#gearSignIn").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
   await expect(page.locator("#loginTitle")).toHaveText("Clinic information");
   await expect(page.locator("#setupCode")).toBeVisible();
@@ -367,31 +366,17 @@ test("unsure dog weight answers populate the matching size mix", async ({page})=
  }
 });
 
-test("age shows only one submit checkmark for the selected DOB or estimate entry", async ({page})=>{
- await openPetInformation(page);
- const age=page.locator('[data-field="age"]');
- const dob=page.locator("#newAgeDobInput"),estimate=page.locator("#newAgeEstimateInput");
- const dobRow=dob.locator("xpath=.."),estimateRow=estimate.locator("xpath=..");
+test("age entry has no checkmarks and commits from the selected input",async({page})=>{
+ await openPetInformation(page);const age=page.locator('[data-field="age"]');
  await age.locator(".new-intake-trigger").click();
- await expect(age.locator(".new-intake-submit")).toHaveCount(0);
- await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
- await age.locator('[data-age-mode="dob"]').click();
- await age.locator('[data-age-mode="dob"]').click();
- await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
- await expect(dobRow).toBeVisible();await expect(estimateRow).toBeHidden();
- await dob.fill("01/01/20");await dobRow.locator(".new-intake-submit").click();
- await expect(age.locator(".new-intake-editor")).toBeHidden();
- await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
+ await age.locator('[data-age-mode="dob"]').click();await age.locator('[data-age-mode="dob"]').click();
+ const dob=page.locator("#newAgeDobInput");await dob.fill("01/01/20");await dob.press("Enter");
+ await expect(age.locator(".new-intake-submit")).toHaveCount(0);await expect(age.locator(".new-intake-editor")).toBeHidden();
  await age.locator(".new-intake-trigger").click();
- await age.locator('[data-age-mode="estimate"]').click();
- await age.locator('[data-age-mode="estimate"]').click();
- await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
- await expect(dobRow).toBeHidden();await expect(estimateRow).toBeVisible();
- await estimate.fill("8 years");await estimateRow.locator(".new-intake-submit").click();
- await expect(age.locator(".new-intake-editor")).toBeHidden();
- await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
+ await age.locator('[data-age-mode="estimate"]').click();await age.locator('[data-age-mode="estimate"]').click();
+ const estimate=page.locator("#newAgeEstimateInput");await estimate.fill("8 years");await estimate.press("Enter");
+ await expect(age.locator(".new-intake-submit")).toHaveCount(0);await expect(age.locator(".new-intake-editor")).toBeHidden();
 });
-
 
 test("patient information menus can be reopened to change a saved answer and closed without clearing it",async({page})=>{
  await openPetInformation(page);
@@ -455,10 +440,10 @@ test("vaccine and monthly prevention answers show full sentences and require a s
  for(const [field,value,label] of [["vaccines","yes","yes, my pet is up to date on vaccines"],["preventives","no","no, my pet is not on monthly preventatives"]]){
   const entry=page.locator('[data-field="'+field+'"]');await entry.locator(".new-intake-trigger").click();
   const choice=entry.locator('[data-value="'+value+'"]');await choice.click();
-  await choice.click();
   await expect(choice).toHaveAttribute("aria-pressed","true");
-  await expect(entry.locator(".new-intake-trigger")).not.toHaveText(label);
-  await choice.click();await expect(entry.locator(".new-intake-trigger")).toHaveText(label);
+  await choice.click();
+  await expect(choice).not.toHaveAttribute("aria-pressed","true");
+  await expect(entry.locator(".new-intake-trigger")).toHaveText(label);
  }
 });
 test("medical history and medication answers support collapsible bounded detail",async({page})=>{
@@ -494,7 +479,7 @@ test("sea-glass palette applies gradient to fetchvet wordmark and primary button
 });
 
 
-test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await expect(page.getByRole("button",{name:"fetchvet"})).toBeVisible();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
+test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await page.locator("#admitpet > summary").click();await page.locator("#fetchvet > summary").click();await expect(page.getByRole("button",{name:"fetchvet"})).toBeVisible();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
 
 test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({page})=>{await page.goto("/");await expect(page.locator(".soap-section")).toHaveCount(4);await expect(page.locator("#soapAddPe")).toHaveText("+ add PE");await expect(page.locator("#soapWeight")).toBeAttached();await expect(page.locator("#soapTemperature")).toBeAttached();await expect(page.locator("#soapPulse")).toBeAttached();await expect(page.locator("#soapRespiration")).toBeAttached();await expect(page.locator("#soapCrt")).toBeAttached();await expect(page.locator("#soapMmColor")).toBeAttached();await expect(page.locator("#beginTreatmentButton")).toHaveText("begin treatment");await expect(page.locator("#treatmentSheetGrid")).toBeAttached();await expect(page.locator("#whiteboardDeletePatient")).toBeAttached();});
 
