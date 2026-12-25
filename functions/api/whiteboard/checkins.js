@@ -1,3 +1,5 @@
+import {json} from "../_auth.js";
+
 export async function onRequestGet({ request, env }) {
   if (!env.FETCHVET_DB) return json({ error: "Database binding is not configured." }, 503);
   const url = new URL(request.url);
