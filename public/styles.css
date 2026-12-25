@@ -387,3 +387,5 @@ html,body{background:linear-gradient(145deg,#F1F6F0 0%,#E4EFE6 48%,#D5E5D9 100%)
 .new-cpr-card{background:linear-gradient(130deg,#426F5A 0%,#6F987B 52%,#A6C9AD 100%)}
 #newPetColor{color:#426F5A!important;background-color:rgba(255,255,255,.94)}
 button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible{outline:3px solid rgba(77,132,94,.32);outline-offset:2px}
+
+.login-foot{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important;font-weight:650}
