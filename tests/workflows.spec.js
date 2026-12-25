@@ -532,9 +532,10 @@ test("patient information uses patient label and has no checkmark submit buttons
 
 test("DNR confirmation uses the requested plain-language explanation",async({page})=>{
  await page.goto("/");
- const app=await page.locator("body").innerText();
- expect(app).toContain("you have made your pet DNR, or do not resuscitate.");
- expect(app).toContain("we will not begin CPR.");
+ await page.locator("#cprStatusSelect").evaluate(el=>{el.value="no";el.dispatchEvent(new Event("change",{bubbles:true}));});
+ const statement=page.locator("#cprConsentStatement");
+ await expect(statement).toContainText("you have made your pet DNR, or do not resuscitate.");
+ await expect(statement).toContainText("we will not begin CPR.");
 });
 test("treatment sheet patient identity is presented as distinct readable chips",async({page})=>{
  await page.goto("/");
