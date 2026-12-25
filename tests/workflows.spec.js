@@ -278,3 +278,46 @@ test("age estimate commits on Enter and DOB and estimate remain exclusive", asyn
  await expect(page.locator("#newAgeDobInput")).toBeHidden();
  await expect(page.locator("#newPatientIntake button").filter({hasText:/^(next|confirm)$/i})).toHaveCount(0);
 });
+
+test("cat and dog unsure choices hide select breed", async ({page})=>{
+ await openPetInformation(page);
+ for(const species of ["dog","cat"]){
+  const type=page.locator('[data-field="type"]');
+  await type.locator(".new-intake-trigger").click();
+  await type.locator('[data-value="'+species+'"]').click();
+  const kind=page.locator('[data-field="kind"]');
+  await kind.locator(".new-intake-trigger").click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await expect(kind.locator('[data-kind="breed"]')).toBeHidden();
+  await expect(page.locator("#newKindFollowup")).toBeVisible();
+  await expect(kind.locator(".new-intake-editor")).toBeVisible();
+  // Reopen the kind field before testing the other species.
+  await kind.locator(".new-intake-trigger").click();
+ }
+});
+test("DOB and estimate mode choices disappear after selection and age replaces placeholder", async ({page})=>{
+ await openPetInformation(page);
+ const age=page.locator('[data-field="age"]');
+ await age.locator(".new-intake-trigger").click();
+ await age.locator('[data-age-mode="dob"]').click();
+ await expect(age.locator(".new-intake-options")).toBeHidden();
+ const dob=page.locator("#newAgeDobInput");
+ await dob.fill("01/01/20");
+ const calculated=(await page.locator("#newAgeCalculatedOutput").textContent()).trim();
+ expect(calculated).not.toBe("");
+ await dob.press("Enter");
+ await expect(age.locator(".new-intake-trigger")).toHaveText(calculated);
+ await expect(age.locator(".new-intake-trigger")).not.toContainText(/dob|date of birth|estimate/i);
+ await expect(age.locator(".new-intake-options")).toBeHidden();
+});
+test("free-text fields have a checkmark submit control", async ({page})=>{
+ await openPetInformation(page);
+ await page.locator("#newPetNameTrigger").click();
+ const name=page.locator("#newPetName");
+ await name.fill("Milo");
+ const submit=page.locator('[data-field="name"] .new-intake-submit');
+ await expect(submit).toBeEnabled();
+ await submit.click();
+ await expect(page.locator("#newPetNameTrigger")).toHaveText("Milo");
+ await expect(name).toBeHidden();
+});
