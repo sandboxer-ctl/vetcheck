@@ -137,7 +137,7 @@
           <details class="section">
             <summary><span class="section-name">fetchvet</span><span class="chevron" aria-hidden="true"></span></summary>
             <div class="section-body input-stack">
-              <button type="button" id="fetchvetSubmitCheckin" class="fetchvet-logo-button"><span class="fetchvet-wordmark">fetchvet</span></button>
+              <button type="button" id="fetchvetSubmitCheckin" class="fetchvet-logo-button"><span class="fetchvet-wordmark">fetchvet</span></button><div hidden><select class="text-input" id="patientIdType"><option value="in-person">in-person</option><option value="phone">phone</option><option value="email">email</option></select><input id="patientPhone" type="tel"><input id="patientEmail" type="email"><button type="button" id="contactDetailsSummary"></button><span id="confirmContactDetails"></span></div>
               <p id="clientSubmissionSuccess" class="client-submission-success" role="status" aria-live="polite" hidden></p>
             </div>
           </details>
@@ -247,11 +247,17 @@
           </form>
           <div id="whiteboardList" class="whiteboard-list" role="list" aria-label="Checked-in patients"></div>
           <section id="whiteboardDetail" class="whiteboard-detail" aria-live="polite" hidden>
-            <button type="button" id="whiteboardDetailBack" class="whiteboard-back">back to whiteboard</button>
+            <button type="button" id="whiteboardDetailBack" class="whiteboard-back">back to whiteboard</button><button type="button" id="whiteboardDeletePatient" class="whiteboard-delete-patient" aria-label="Delete patient">🗑 delete patient</button>
             <h2 id="whiteboardDetailTitle"></h2>
             <dl id="whiteboardDetailRows"></dl>
             <section class="clinical-chart" aria-labelledby="clinicalChartHeading">
-              <h3 id="clinicalChartHeading">clinical chart</h3>
+              <h3 id="clinicalChartHeading">SOAP</h3>
+<div class="soap-workspace">
+<details class="soap-section" open><summary>S · subjective / history</summary><div class="soap-section-body"><p class="soap-summary">history, presenting concern, current medications, allergies, and relevant medical history.</p><label>history / presenting concern<textarea class="text-input" id="soapHistory" rows="3" maxlength="3000" placeholder="history and presenting concern"></textarea></label><label>medical history<textarea class="text-input" id="soapMedicalHistory" rows="2" maxlength="3000" placeholder="relevant medical history"></textarea></label><label>current medications<textarea class="text-input" id="soapMedications" rows="2" maxlength="2000" placeholder="current medications"></textarea></label><button type="button" id="soapAddPe" class="soap-action">+ add PE</button><div id="soapPeEditor" hidden><textarea class="text-input" id="soapPeNotes" rows="3" maxlength="3000" placeholder="physical examination findings"></textarea><button type="button" id="soapSavePe" class="soap-action">save PE</button></div></div></details>
+<details class="soap-section"><summary>O · objective</summary><div class="soap-section-body"><div class="soap-vitals-grid"><label>weight<input class="text-input" id="soapWeight" inputmode="decimal" placeholder="weight"></label><label>temperature<input class="text-input" id="soapTemperature" inputmode="decimal" placeholder="temperature"></label><label>pulse<input class="text-input" id="soapPulse" inputmode="numeric" placeholder="pulse"></label><label>respiratory rate<input class="text-input" id="soapRespiration" inputmode="numeric" placeholder="respiratory rate"></label><label>CRT<input class="text-input" id="soapCrt" placeholder="CRT"></label><label>MM color<input class="text-input" id="soapMmColor" placeholder="mucous membrane color"></label></div><button type="button" id="soapSaveVitals" class="soap-action">save objective findings</button><p id="soapVitalsMessage" class="helper" role="status"></p></div></details>
+<details class="soap-section"><summary>A · assessment</summary><div class="soap-section-body"><label>assigned diagnosis<textarea class="text-input" id="soapDiagnosis" rows="3" maxlength="5000" placeholder="diagnosis / problem list"></textarea></label><button type="button" id="soapSaveDiagnosis" class="soap-action">save assessment</button></div></details>
+<details class="soap-section"><summary>P · plan</summary><div class="soap-section-body"><p>saved orders and planned treatment appear here.</p><div id="soapPlanOrders" class="soap-plan-orders"></div></div></details>
+</div>
               <form id="clinicalCaseForm" class="clinical-form">
                 <div class="clinical-grid">
                   <label>triage
@@ -296,7 +302,7 @@
                 <p class="helper">Orders are entered by the clinical team. Verify dose, concentration, route, and patient weight before administration.</p>
                 <p id="treatmentOrderMessage" class="helper" role="status" aria-live="polite"></p>
               </form>
-              <div id="treatmentOrderList" class="clinical-record-list" aria-live="polite"></div>
+              <div id="treatmentOrderList" class="clinical-record-list" aria-live="polite"></div><button type="button" id="beginTreatmentButton" class="begin-treatment-button">begin treatment</button>
               <h3>vitals & clinical notes</h3>
               <form id="clinicalObservationForm" class="clinical-form">
                 <label>record type<select class="text-input" id="clinicalObservationKind" aria-label="Clinical observation type"><option value="vital">vital</option><option value="exam">exam finding</option><option value="note">clinical note</option><option value="diagnostic-result">diagnostic result</option><option value="handoff">handoff</option></select></label>
@@ -312,6 +318,12 @@
               <div id="clinicalObservationList" class="clinical-record-list"></div>
               <h3>activity & handoff</h3>
               <div id="clinicalEventList" class="clinical-event-list"></div>
+            </section>
+            <section id="treatmentSheetPage" class="treatment-sheet-page" hidden aria-label="Treatment sheet">
+              <div class="treatment-sheet-top"><button type="button" id="treatmentSheetBack" class="whiteboard-back">back to SOAP</button><h3>treatment sheet</h3></div>
+              <div class="treatment-patient-card" id="treatmentPatientCard"></div>
+              <div class="treatment-sheet-grid-wrap" tabindex="0" aria-label="Scrollable treatment schedule"><div id="treatmentSheetGrid" class="treatment-sheet-grid"></div></div>
+              <div class="treatment-sheet-add"><input id="treatmentCustomColumn" class="text-input" maxlength="40" placeholder="add time / column"><button type="button" id="treatmentAddColumn" class="soap-action">+ add column</button></div>
             </section>
           </section>
         </div>
