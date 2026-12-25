@@ -214,6 +214,23 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
 });
 
 
+test("age estimate uses text keyboard and keeps DOB and estimate inputs mutually exclusive", async ({page})=>{
+  await signIn(page);
+  await page.locator("#admitpet").locator("> summary").click();
+  await page.locator("#petInformationSection").locator("> summary").click();
+  await page.locator("#newPetNameTrigger").click();
+  await page.locator("#newPetName").fill("Milo");
+  await page.locator("#newPetName").locator("xpath=following-sibling::button").click();
+  await page.locator("#newAgeTrigger").click();
+  await page.locator('[data-age-mode="estimate"]').click();
+  await expect(page.locator("#newAgeEstimateInput")).toBeVisible();
+  await expect(page.locator("#newAgeDobInput")).toBeHidden();
+  await expect(page.locator("#newAgeEstimateInput")).toHaveAttribute("inputmode","text");
+  await page.locator('[data-age-mode="dob"]').click();
+  await expect(page.locator("#newAgeDobInput")).toBeVisible();
+  await expect(page.locator("#newAgeEstimateInput")).toBeHidden();
+  await expect(page.locator("#newAgeDobInput")).toHaveAttribute("inputmode","numeric");
+});
 test("staff can create a STAT basic intake with only a pet name", async ({page})=>{
   const id="523e4567-e89b-42d3-a456-426614174000";
   const caseId="623e4567-e89b-42d3-a456-426614174000";
