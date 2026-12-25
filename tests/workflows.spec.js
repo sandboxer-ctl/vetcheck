@@ -480,7 +480,7 @@ test("sea-glass palette applies gradient to fetchvet wordmark and primary button
 });
 
 
-test("client check-in CTA and post-submit waiting confirmation are present",async({page})=>{await page.goto("/");await page.locator("#admitpet > summary").click();await page.locator("#fetchvetSubmitCheckin").evaluate(el=>{el.closest("details").open=true;});await expect(page.locator("#fetchvetSubmitCheckin")).toBeVisible();await page.locator("#fetchvetSubmitCheckin").click();await expect(page.locator("#checkInReviewConfirm")).toHaveText("yes, this is correct");await expect(page.locator("#fetchvetWaitingCopy")).toBeAttached();});
+test("no fetchvet-branded action buttons are displayed",async({page})=>{await page.goto("/");await expect(page.locator("button.fetchvet-logo-button,button:has-text(\"fetchvet\")")).toHaveCount(0);await expect(page.locator("#fetchvetSubmitCheckin")).toHaveCount(0);});
 
 test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({page})=>{await page.goto("/");await expect(page.locator(".soap-section")).toHaveCount(4);await expect(page.locator("#soapAddPe")).toHaveText("+ add PE");await expect(page.locator("#soapWeight")).toBeAttached();await expect(page.locator("#soapTemperature")).toBeAttached();await expect(page.locator("#soapPulse")).toBeAttached();await expect(page.locator("#soapRespiration")).toBeAttached();await expect(page.locator("#soapCrt")).toBeAttached();await expect(page.locator("#soapMmColor")).toBeAttached();await expect(page.locator("#beginTreatmentButton")).toHaveText("begin treatment");await expect(page.locator("#treatmentSheetGrid")).toBeAttached();await expect(page.locator("#whiteboardDeletePatient")).toBeAttached();});
 
