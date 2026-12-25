@@ -340,7 +340,6 @@ contactDetailsSummary.addEventListener("click",()=>{
   confirmContactDetails.hidden = false;
 });
 checkInReviewEdit.addEventListener("click",()=>{checkInReview.hidden=true;if(completeCheckInSection) completeCheckInSection.open=true;});
-document.getElementById("fetchvetSubmitCheckin")?.addEventListener("click",()=>{const phone=document.getElementById("familyContactPhone").value.trim();const email=document.getElementById("familyContactEmail").value.trim();patientIdType.value=phone?"phone":email?"email":"in-person";confirmedContactValue=phone||email||"in-person";contactDetailsConfirmed=true;openCheckInReview();});
 document.getElementById("fetchvetWaitingDismiss")?.addEventListener("click",()=>{document.getElementById("fetchvetWaitingMessage").hidden=true;});
 checkInReviewConfirm.addEventListener("click",submitClientCheckIn);
 const patientIdType = document.getElementById("patientIdType");
