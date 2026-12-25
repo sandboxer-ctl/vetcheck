@@ -1921,7 +1921,7 @@ document.getElementById("soapSaveDiagnosis")?.addEventListener("click",async()=>
 function renderTreatmentSheet(orders){
  const grid=document.getElementById("treatmentSheetGrid");if(!grid)return;
  const columns=["order / task","now","+1 hr","+2 hr","+4 hr","+6 hr","overnight",...(window.fetchvetTreatmentColumns||[])];
- grid.replaceChildren();grid.style.setProperty("--treatment-columns",String(columns.length));
+ grid.replaceChildren();grid.style.setProperty("--treatment-columns",String(columns.length-1));
  columns.forEach((column,index)=>{const cell=document.createElement("div");cell.className=index===0?"treatment-grid-head treatment-grid-sticky":"treatment-grid-head";cell.textContent=column;grid.append(cell);});
  orders.forEach(order=>{const label=document.createElement("div");label.className="treatment-order-label treatment-grid-sticky";label.textContent=order.name+" · "+order.category;grid.append(label);for(let c=1;c<columns.length;c++){const cell=document.createElement("div");cell.className="treatment-grid-cell";if(order.due_at&&c===1)cell.textContent=formatWhiteboardTime(order.due_at);else if(!order.due_at&&c===1&&order.status!=="completed")cell.textContent=order.status;grid.append(cell);}});
 }
