@@ -45,13 +45,13 @@ export async function onRequestPost({request,env}) {
         .bind(id,petName,petType,ageText,"","","in-person","","unsure",cprRecord,"null",now,crypto.randomUUID(),isStat?"stat":"staff"),
       env.FETCHVET_DB.prepare("INSERT INTO clinical_cases (id,checkin_id,triage_level,patient_status,presenting_concern,created_at,updated_at) VALUES (?,?,?,?,?,?,?)")
         .bind(caseId,id,isStat?"immediate":"not-assigned","checked-in",presentingConcern,now,now),
-      env.FETCHVET_DB.prepare("INSERT INTO checkin_events (id,checkin_id,event_type,event_at,actor_type,payload_json) VALUES (?,?, isStat?'stat_emergency_created':'staff_quick_intake_created',?,'staff',?)")
-        .bind(crypto.randomUUID(),id,now,JSON.stringify({createdBy:auth.user.username,stat:isStat,providedFields:["pet_name",...(petType!=="unknown"?["pet_type"]:[]),...(ageText?["age_text"]:[]),...(presentingConcern?["presenting_concern"]:[])]})),
+      env.FETCHVET_DB.prepare("INSERT INTO checkin_events (id,checkin_id,event_type,event_at,actor_type,payload_json) VALUES (?,?,?,?, 'staff',?)")
+        .bind(crypto.randomUUID(),id,isStat?"stat_emergency_created":"staff_quick_intake_created",now,JSON.stringify({createdBy:auth.user.username,stat:isStat,providedFields:["pet_name",...(petType!=="unknown"?["pet_type"]:[]),...(ageText?["age_text"]:[]),...(presentingConcern?["presenting_concern"]:[])]})),
       env.FETCHVET_DB.prepare("INSERT INTO clinical_events (id,case_id,event_type,event_at,actor,payload_json) VALUES (?,?, 'clinical_case_created',?,?,?)")
         .bind(crypto.randomUUID(),caseId,now,auth.user.username,JSON.stringify({source:isStat?"stat_emergency":"staff_quick_intake",changedFields:["pet_name","pet_type","age_text","presenting_concern"],triageLevel:isStat?"immediate":"not-assigned"}))
     ];
     await env.FETCHVET_DB.batch(statements);
-    return json({id,caseId,submittedAt:now,status:"checked-in",intakeSource:"staff"},201);
+    return json({id,caseId,submittedAt:now,status:"checked-in",intakeSource:isStat?"stat":"staff"},201);
   }catch{
     return json({error:"Basic intake could not be saved. Please retry or use the standard check-in."},500);
   }
