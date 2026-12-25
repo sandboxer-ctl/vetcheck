@@ -215,11 +215,10 @@ test("whiteboard patient opens a clinical chart and records a treatment order an
 
 
 test("age estimate uses text keyboard and keeps DOB and estimate inputs mutually exclusive", async ({page})=>{
-  await signIn(page);
-  await page.locator("#petInformationSection").locator("> summary").click();
+  await openPetInformation(page);
   await page.locator("#newPetNameTrigger").click();
   await page.locator("#newPetName").fill("Milo");
-  await page.locator("#newPetName").locator("xpath=following-sibling::button").click();
+  await page.locator("#newPetName").locator("xpath=ancestor::div[contains(@class,'new-intake-editor')]").locator(".pet-age-confirm").click();
   await page.locator("#newAgeTrigger").click();
   await page.locator('[data-age-mode="estimate"]').click();
   await expect(page.locator("#newAgeEstimateInput")).toBeVisible();
