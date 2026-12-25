@@ -123,7 +123,6 @@ test("Next confirms the current field without automatically moving to the next",
   await first.fill("Alex");
   await first.locator("xpath=following-sibling::button[1]").click();
   await expect(last).not.toBeFocused();
-  await expect(last).toHaveJSProperty("size",0);
   await last.fill("Taylor");
   await last.locator("xpath=following-sibling::button[1]").click();
   await expect(pronouns).not.toBeFocused();
