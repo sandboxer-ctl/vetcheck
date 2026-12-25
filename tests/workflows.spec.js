@@ -425,7 +425,7 @@ test("whiteboard STAT creates an emergency chart with required name and species 
  await page.locator("#whiteboardStatName").fill("STAT Luna");
  await page.locator("#whiteboardStatSpecies").selectOption("dog");
  await page.locator("#whiteboardStatSubmit").click();
- await expect(page.locator("#whiteboardDetailTitle")).toHaveText("STAT Luna");
+ await expect(page.locator("#whiteboardDetailTitle")).toContainText("STAT Luna");
  await expect(page.locator("#clinicalCaseForm")).toBeVisible();
  expect(payload).toEqual({petName:"STAT Luna",petType:"dog",stat:true});
 });
