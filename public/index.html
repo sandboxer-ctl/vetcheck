@@ -116,7 +116,14 @@
               <div class="address-autocomplete" id="familyContactAddressControl"><input class="text-input" type="text" id="familyContactAddress" placeholder="mailing address" aria-label="Mailing address" autocomplete="street-address"></div>
               
               </div>
-<span id="confirmFamilyContact" class="section-final-confirm" hidden></span>
+<div id="familyContactPetDetails" hidden aria-hidden="true">
+<select id="familyContactTypeSelect" tabindex="-1"><option value=""></option></select><input id="familyContactTypeOther" tabindex="-1">
+<select id="familyContactGenderType" tabindex="-1"><option value=""></option></select><select id="familyContactGenderStatus" tabindex="-1"><option value=""></option></select>
+<button type="button" id="confirmFamilyContactGender" tabindex="-1">save</button><button type="button" id="familyContactGenderSummary" tabindex="-1"></button>
+<button type="button" id="familyContactAgeSummary" tabindex="-1"></button><select id="familyContactAgeType" tabindex="-1"><option value=""></option><option value="dob">date of birth</option><option value="estimate">estimate</option></select>
+<div id="familyContactDobEntry" hidden><input id="familyContactDob" tabindex="-1"><span id="familyContactCalculatedAge"></span><button type="button" id="confirmFamilyContactDob" tabindex="-1">save</button></div>
+<div id="familyContactEstimateEntry" hidden><input id="familyContactEstimatedAge" tabindex="-1"><span id="familyContactConfirmedEstimate"></span><button type="button" id="confirmFamilyContactEstimate" tabindex="-1">save</button></div>
+</div><span id="confirmFamilyContact" class="section-final-confirm" hidden></span>
               
             </div>
           </details>
