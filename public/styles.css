@@ -430,3 +430,7 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 .new-intake-options button{min-height:44px;padding:12px 14px;color:var(--field-value);background:#fff;border:1px solid var(--field-border);border-radius:10px}
 .new-intake-options button.is-pending-choice{background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);border-color:#8eae96;color:#315a48}
 .new-intake-submit{display:none!important}
+
+select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:linear-gradient(115deg,#eaf3eb 0%,#d8e9dc 52%,#c5dccb 100%);color:#315a48}
+.text-input,.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button,.soap-section-body label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+.text-input::placeholder,.new-intake-trigger,.new-intake-options button,.new-intake-suggestions button{font-size:14px}
