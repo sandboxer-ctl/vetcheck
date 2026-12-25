@@ -113,7 +113,7 @@ test("preview clinic name 091811 opens the test workspace without a password", a
   await expect(page.locator("#whiteboard")).toBeVisible();
 });
 
-test("Next moves focus without opening the next native menu", async ({ page }) => {
+test("Next confirms the current field without automatically moving to the next", async ({ page }) => {
   await signIn(page);
   await expect(page.locator("#admitpet")).toHaveAttribute("open", "");
   await page.locator("#familyContactSection > summary").click();
@@ -122,10 +122,11 @@ test("Next moves focus without opening the next native menu", async ({ page }) =
   const pronouns=page.locator("#familyContactPronouns");
   await first.fill("Alex");
   await first.locator("xpath=following-sibling::button[1]").click();
-  await expect(last).toBeFocused();
+  await expect(last).not.toBeFocused();
+  await expect(last).toHaveJSProperty("size",0);
   await last.fill("Taylor");
   await last.locator("xpath=following-sibling::button[1]").click();
-  await expect(pronouns).toBeFocused();
+  await expect(pronouns).not.toBeFocused();
   await expect(pronouns).toHaveJSProperty("size",0);
 });
 
