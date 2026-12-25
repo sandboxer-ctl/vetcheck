@@ -376,3 +376,14 @@ button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible
 .whiteboard-section-button{background:linear-gradient(115deg,#E5EFE7 0%,#D5E5D9 100%)}
 
 #newPetColor{background:rgba(255,255,255,.94);color:#426F5A;font-family:inherit;font-size:13px;border-radius:10px;padding:11px 13px;min-height:44px}
+
+/* Refined sea-glass palette: soft mineral mint gradients with eucalyptus text. */
+:root{--forest:#426F5A;--forest-dark:#315A48;--sage:#E5EFE7;--sage-mid:#C9DCCF;--white:#FFFFFF;--ink:#263B31;--muted:#71877A;--soft-gray:#A7B8AD;--line:#DCE8DF;--canvas:#FBFDFB;--page-background:#EAF2EB;--shadow:0 12px 34px rgba(43,86,66,.10);--field-border:#CBDCCF;--field-placeholder:#91A99A;--field-value:#355C49}
+html,body{background:linear-gradient(145deg,#F1F6F0 0%,#E4EFE6 48%,#D5E5D9 100%);background-attachment:fixed}
+.brand,.brand>span:first-child,.brand .light{background:linear-gradient(110deg,#426F5A 0%,#80A88C 48%,#BCD8C1 100%);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+.module>summary,.primary-btn,.top-action,.pet-age-confirm,.whiteboard-stat-button,.new-cpr-actions button:not(:first-child){background:linear-gradient(115deg,#DDECE0 0%,#C4DCCB 52%,#A7C8AF 100%);color:#315A48;border-color:#B5CFBC}
+.module>summary .strong,.module>summary .light{color:#315A48}
+.section>summary,.whiteboard-section-button{background:linear-gradient(115deg,#EAF3EB 0%,#D8E9DC 52%,#C5DCCB 100%)}
+.new-cpr-card{background:linear-gradient(130deg,#426F5A 0%,#6F987B 52%,#A6C9AD 100%)}
+#newPetColor{color:#426F5A!important;background-color:rgba(255,255,255,.94)}
+button:focus-visible,.new-intake-trigger:focus-visible,.text-input:focus-visible{outline:3px solid rgba(77,132,94,.32);outline-offset:2px}
