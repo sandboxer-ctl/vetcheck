@@ -1914,7 +1914,7 @@ whiteboardModule.addEventListener("toggle", () => {
  window.fetchvetPatientInfoV2=values;
  const legacy=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
  const show=(field,value)=>{field.querySelector(".new-intake-editor").hidden=true;const trigger=field.querySelector(".new-intake-trigger");trigger.textContent=value;trigger.classList.add("is-complete");field.dataset.confirmed="true";};
- const open=field=>{const editor=field.querySelector(".new-intake-editor");if(!editor.hidden){editor.hidden=true;return false;}fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});editor.hidden=false;return true;};
+ const open=field=>{const editor=field.querySelector(".new-intake-editor");if(!editor.hidden){editor.hidden=true;return false;}fields.forEach(other=>{if(other!==field)other.querySelector(".new-intake-editor").hidden=true;});editor.hidden=false;if(field.dataset.field==="history"||field.dataset.field==="medications"){const detail=field.querySelector(".new-intake-detail");if(detail)detail.hidden=true;}return true;};
  const commit=(field,display,stored=display)=>{
   const key=field.dataset.field;if(!String(display??"").trim())return false;
   if(key==="name"){values.name=stored;legacy("cprPatientPetName",stored);}
@@ -1993,7 +1993,7 @@ whiteboardModule.addEventListener("toggle", () => {
   input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();save();}});
   field.querySelectorAll("[data-"+(key==="history"?"history":"medications")+"]").forEach(button=>button.addEventListener("click",()=>{
    const choice=button.dataset[key];
-   if(choice==="yes"){detail.hidden=false;input.value="";submit.disabled=true;input.focus();return;}
+   if(choice==="yes"){detail.hidden=false;submit.disabled=!input.value.trim();input.focus();return;}
    detail.hidden=true;input.value="";if(count)count.textContent="0 / "+input.maxLength;
    const answer=button.textContent.trim();commit(field,answer,answer);
   }));
