@@ -1971,10 +1971,30 @@ whiteboardModule.addEventListener("toggle", () => {
  const name=document.getElementById("newPetName");
  name.addEventListener("input",()=>{const b=fields[0].querySelector(".pet-age-confirm");b.hidden=!name.value.trim();});
  fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>{name.focus();});
- const ageField=fields[1],ageInput=document.getElementById("newAgeInput"),ageConfirm=ageField.querySelector(".pet-age-confirm");
- ageField.querySelectorAll("[data-age-mode]").forEach(button=>button.addEventListener("click",()=>{values.ageType=button.dataset.ageMode;ageInput.hidden=false;ageInput.value="";ageInput.placeholder=values.ageType==="dob"?"mm/dd/yy":"e.g. 8.5yrs, 8 years 6 months, 8yr";ageConfirm.hidden=false;ageInput.focus();}));
- ageInput.addEventListener("input",()=>{if(values.ageType==="dob"){const d=ageInput.value.replace(/\D/g,"").slice(0,6);ageInput.value=d.length>4?d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4):d.length>2?d.slice(0,2)+"/"+d.slice(2):d;}});
- ageConfirm.addEventListener("click",()=>{const raw=ageInput.value.trim();if(values.ageType==="dob"){const age=calculatePetAgeFromDob(raw);if(!age)return;values.age=raw+" ("+age+")";setLegacy("petAgeType","dob");setLegacy("petApproxAge",raw);}else{const age=normalizeEstimatedPetAge(raw);if(!age)return;values.age=raw;setLegacy("petAgeType","estimate");setLegacy("petEstimatedAge",raw);}showValue(ageField,values.age);ageField.querySelector(".new-intake-editor").hidden=true;});
+ const ageField=fields[1],ageDobInput=document.getElementById("newAgeDobInput"),ageEstimateInput=document.getElementById("newAgeEstimateInput"),ageConfirm=ageField.querySelector(".pet-age-confirm");
+ ageField.querySelectorAll("[data-age-mode]").forEach(button=>button.addEventListener("click",()=>{
+  values.ageType=button.dataset.ageMode;
+  ageDobInput.hidden=values.ageType!=="dob";
+  ageEstimateInput.hidden=values.ageType!=="estimate";
+  ageDobInput.value="";
+  ageEstimateInput.value="";
+  ageConfirm.hidden=false;
+  (values.ageType==="dob"?ageDobInput:ageEstimateInput).focus();
+ }));
+ ageDobInput.addEventListener("input",()=>{ageDobInput.value=formatPetBirthDate(ageDobInput.value);});
+ ageConfirm.addEventListener("click",()=>{
+  if(values.ageType==="dob"){
+   const raw=ageDobInput.value.trim(),age=calculatePetAgeFromDob(raw);
+   if(!age){ageDobInput.setCustomValidity("Please enter a valid date of birth.");ageDobInput.reportValidity();ageDobInput.setCustomValidity("");return;}
+   values.age=raw+" ("+age+")";setLegacy("petAgeType","dob");setLegacy("petApproxAge",raw);
+  }else if(values.ageType==="estimate"){
+   const raw=ageEstimateInput.value.trim(),age=normalizeEstimatedPetAge(raw);
+   if(!age){ageEstimateInput.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");ageEstimateInput.reportValidity();ageEstimateInput.setCustomValidity("");return;}
+   values.age=raw;setLegacy("petAgeType","estimate");setLegacy("petEstimatedAge",raw);
+  }else return;
+  showValue(ageField,values.age);
+  ageField.querySelector(".new-intake-editor").hidden=true;
+ });
  // Type selection, including the full requested species list.
  const typeField=fields[2];
  typeField.querySelectorAll("[data-value]").forEach(button=>button.addEventListener("click",()=>{values.type=button.dataset.value;const other=document.getElementById("newOtherAnimal");if(values.type==="other"){other.hidden=false;typeField.querySelector(".pet-age-confirm").hidden=false;}else{values.type=button.dataset.value;typeField.querySelector(".pet-age-confirm").hidden=false;}}));
