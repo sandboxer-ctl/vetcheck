@@ -321,3 +321,56 @@ test("free-text fields have a checkmark submit control", async ({page})=>{
  await expect(page.locator("#newPetNameTrigger")).toHaveText("Milo");
  await expect(name).toBeHidden();
 });
+
+
+test("unsure cat haircoat answers populate the matching domestic coat breed", async ({page})=>{
+ await openPetInformation(page);
+ const type=page.locator('[data-field="type"]');
+ await type.locator(".new-intake-trigger").click();
+ await type.locator('[data-value="cat"]').click();
+ const kind=page.locator('[data-field="kind"]');
+ for(const [label,expected] of [["my cat has short hair","domestic shorthair"],["my cat has medium hair","domestic mediumhair"],["my cat has long hair","domestic longhair"]]){
+  await kind.locator(".new-intake-trigger").click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:label}).click();
+  await expect(kind.locator(".new-intake-trigger")).toHaveText(expected);
+ }
+});
+
+test("unsure dog weight answers populate the matching size mix", async ({page})=>{
+ await openPetInformation(page);
+ const type=page.locator('[data-field="type"]');
+ await type.locator(".new-intake-trigger").click();
+ await type.locator('[data-value="dog"]').click();
+ const kind=page.locator('[data-field="kind"]');
+ const cases=[["my dog is under 10 pounds","x-small mix"],["my dog is between 10 to 30 pounds","small mix"],["my dog is between 30 to 60 pounds","medium mix"],["my dog is between 60 to 100 pounds","large mix"],["my dog is over 100 pounds","x-large mix"]];
+ for(let i=0;i<cases.length;i++){
+  await kind.locator(".new-intake-trigger").click();
+  await kind.locator('[data-kind="unsure"]').click();
+  await kind.locator("#newKindFollowup").getByRole("button",{name:cases[i][0]}).click();
+  await expect(kind.locator(".new-intake-trigger")).toHaveText(cases[i][1]);
+ }
+});
+
+test("age shows only one submit checkmark for the selected DOB or estimate entry", async ({page})=>{
+ await openPetInformation(page);
+ const age=page.locator('[data-field="age"]');
+ const dob=page.locator("#newAgeDobInput"),estimate=page.locator("#newAgeEstimateInput");
+ const dobRow=dob.locator("xpath=.."),estimateRow=estimate.locator("xpath=..");
+ await age.locator(".new-intake-trigger").click();
+ await expect(age.locator(".new-intake-submit")).toHaveCount(2);
+ await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
+ await age.locator('[data-age-mode="dob"]').click();
+ await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
+ await expect(dobRow).toBeVisible();await expect(estimateRow).toBeHidden();
+ await dob.fill("01/01/20");await dobRow.locator(".new-intake-submit").click();
+ await expect(age.locator(".new-intake-editor")).toBeHidden();
+ await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
+ await age.locator(".new-intake-trigger").click();
+ await age.locator('[data-age-mode="estimate"]').click();
+ await expect(age.locator(".new-intake-submit:visible")).toHaveCount(1);
+ await expect(dobRow).toBeHidden();await expect(estimateRow).toBeVisible();
+ await estimate.fill("8 years");await estimateRow.locator(".new-intake-submit").click();
+ await expect(age.locator(".new-intake-editor")).toBeHidden();
+ await expect(age.locator(".new-intake-submit:visible")).toHaveCount(0);
+});
