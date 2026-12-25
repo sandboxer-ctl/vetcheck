@@ -456,4 +456,4 @@ select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:li
 .treatment-grid-head{position:sticky;top:0;z-index:5}
 .treatment-grid-sticky{position:sticky;left:0;z-index:4}
 .treatment-grid-head.treatment-grid-sticky{z-index:6}
-@media(max-width:520px){.treatment-sheet-top{top:env(safe-area-inset-top,0px)}.treatment-patient-card{top:44px}.treatment-sheet-grid-wrap{max-height:62dvh}.treatment-grid-head,.treatment-order-label,.treatment-grid-cell{min-height:48px;padding:8px;font-size:12px}.treatment-grid{grid-template-columns:156px repeat(var(--treatment-columns,7),minmax(96px,1fr))}}
+@media(max-width:520px){.treatment-sheet-top{top:env(safe-area-inset-top,0px)}.treatment-patient-card{top:44px}.treatment-sheet-grid-wrap{max-height:62dvh}.treatment-grid-head,.treatment-order-label,.treatment-grid-cell{min-height:48px;padding:8px;font-size:12px}.treatment-sheet-grid{grid-template-columns:156px repeat(var(--treatment-columns,7),minmax(96px,1fr))}}
