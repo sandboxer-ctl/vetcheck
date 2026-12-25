@@ -1902,19 +1902,23 @@ whiteboardModule.addEventListener("toggle", () => {
   updateSectionConfirmations();
   return true;
  };
- fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>open(field)));
- const onEnter=(input,field,getValue=()=>input.value)=>input.addEventListener("keydown",event=>{
-  if(event.key!=="Enter")return;event.preventDefault();
-  const value=getValue();if(value&&commit(field,value))input.blur();
- });
+ fields.forEach(field=>field.querySelector(".new-intake-trigger").addEventListener("click",()=>{open(field);if(field.dataset.field==="age"){age.querySelector(".new-intake-options").hidden=false;dob.hidden=true;estimate.hidden=true;dobAgeOutput.textContent="";}if(field.dataset.field==="kind"){kind.querySelector(".new-intake-options").hidden=false;breedArea.hidden=true;follow.hidden=true;suggestions.hidden=true;breed.value="";}}));
+ const onEnter=(input,field,getValue=()=>input.value)=>{
+  if(!input)return;
+  const row=document.createElement("div");row.className="new-intake-text-row";input.parentNode.insertBefore(row,input);row.append(input);
+  const submit=document.createElement("button");submit.type="button";submit.className="new-intake-submit";submit.textContent="✓";submit.setAttribute("aria-label","Submit "+(input.getAttribute("aria-label")||"answer"));submit.disabled=true;row.append(submit);
+  const refresh=()=>{submit.disabled=!input.value.trim();};input.addEventListener("input",refresh);refresh();
+  const send=()=>{const value=getValue();if(value&&commit(field,value)){if(field.dataset.field==="kind")suggestions.hidden=true;input.blur();}};
+  input.addEventListener("keydown",event=>{if(event.key!=="Enter")return;event.preventDefault();send();});submit.addEventListener("click",send);
+ };
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
  const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput"),dobAgeOutput=document.getElementById("newAgeCalculatedOutput");
  age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
-  values.ageType=b.dataset.ageMode;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
+  values.ageType=b.dataset.ageMode;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
   (values.ageType==="dob"?dob:estimate).focus();
  }));
- dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated?"calculated age: "+calculated:"";});
- onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return calculated+" · DOB "+raw;});
+ dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated||"";});
+ onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return calculated;});
  onEnter(estimate,age,()=>{const raw=estimate.value.trim(),normalized=normalizeEstimatedPetAge(raw);if(!normalized){estimate.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");estimate.reportValidity();estimate.setCustomValidity("");return "";}return raw;});
  const type=fields[2],other=document.getElementById("newOtherAnimal");
  type.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.value==="other"){other.hidden=false;other.value="";other.focus();}else commit(type,b.dataset.value);}));
@@ -1924,7 +1928,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const finishBreed=value=>{values.breed=value;commit(kindField,value,value);};
  const kindField=kind;
  kind.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{
-  values.kind=b.dataset.kind;breedArea.hidden=values.kind!=="breed";follow.hidden=values.kind!=="unsure";
+  values.kind=b.dataset.kind;kind.querySelector(".new-intake-options").hidden=true;breedArea.hidden=values.kind!=="breed";follow.hidden=values.kind!=="unsure";
   if(values.kind==="breed"){breed.focus();return;}
   if(values.type==="dog"||values.type==="cat"){
    follow.replaceChildren();const choices=values.type==="dog"?[["toy","toy"],["small","small"],["medium","medium"],["large","large"],["x-large","x-large"]]:[["short hair","short hair"],["medium hair","medium hair"],["long hair","long hair"]];
