@@ -3,6 +3,7 @@ const { test, expect } = require("@playwright/test");
 async function signIn(page) {
   await page.route("**/api/auth/me", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
   await page.route("**/api/auth/status", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:false})}));
+  await page.route("**/api/auth/activity", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:true})}));
   await page.route("**/api/auth/login", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"test-admin",role:"admin",clinic_name:"Example Emergency Animal Hospital",clinic_email:"clinic@example.com"}})}));
   await page.goto("/");
   await expect(page.locator("#workspace")).toBeVisible();
@@ -317,7 +318,6 @@ test("DOB and estimate mode choices disappear after selection and age replaces p
  await age.locator(".new-intake-trigger").click();
  await age.locator('[data-age-mode="dob"]').click();
   await age.locator('[data-age-mode="dob"]').click();
- await age.locator('[data-age-mode="dob"]').click();
   await age.locator('[data-age-mode="dob"]').click();
  await expect(age.locator(".new-intake-options")).toBeHidden();
  const dob=page.locator("#newAgeDobInput");
