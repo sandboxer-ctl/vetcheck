@@ -1907,10 +1907,7 @@ whiteboardModule.addEventListener("toggle", () => {
  const fields=[...root.querySelectorAll(".new-intake-field")];
  root.addEventListener("click",event=>{
   const button=event.target.closest(".new-intake-options button");if(!button||!root.contains(button))return;
-  if(button.getAttribute("aria-pressed")==="true"){button.removeAttribute("aria-pressed");button.classList.remove("is-pending-choice");return;}
-  event.stopImmediatePropagation();event.preventDefault();
-  button.closest(".new-intake-options").querySelectorAll("button").forEach(option=>{option.setAttribute("aria-pressed","false");option.classList.remove("is-pending-choice");});
-  button.setAttribute("aria-pressed","true");button.classList.add("is-pending-choice");
+  if(button.getAttribute("aria-pressed")==="true"){button.removeAttribute("aria-pressed");button.classList.remove("is-pending-choice");}else{event.stopImmediatePropagation();event.preventDefault();button.closest(".new-intake-options").querySelectorAll("button").forEach(option=>{option.setAttribute("aria-pressed","false");option.classList.remove("is-pending-choice");});button.setAttribute("aria-pressed","true");button.classList.add("is-pending-choice");return;}
  },true);
 
  const values={name:"",age:"",ageType:"",type:"",kind:"",breed:"",size:"",coat:"",color:"",vaccines:"",preventives:"",history:"",historyDetail:"",medications:"",medicationsDetail:"",cpr:""};
