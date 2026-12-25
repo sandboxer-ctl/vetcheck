@@ -54,9 +54,6 @@ document.addEventListener("keydown", (event) => {
     field.blur();
   }
 });
-document.getElementById("backButton").addEventListener("click", () => {
-  if (window.history.length > 1) window.history.back();
-});
 const loginForm = document.getElementById("loginForm");
 const loginScreen = document.getElementById("loginScreen");
 const workspace = document.getElementById("workspace");
@@ -83,27 +80,23 @@ setupForm.className = "login-card login-form";
 setupForm.hidden = true;
 setupForm.innerHTML = '<p class="eyebrow">ADMIN SETUP</p><h1>Clinic information</h1><p class="login-copy">Set up the clinic and its first administrator account.</p><div class="login-field" id="setupCodeField"><label class="field-label" for="setupCode">One-time clinic setup code</label><input class="text-input" id="setupCode" name="setupCode" type="password" minlength="24" maxlength="256" autocomplete="off" required></div><div class="login-field"><label class="field-label" for="setupClinicName">Clinic name</label><input class="text-input" id="setupClinicName" name="clinicName" maxlength="120" autocomplete="organization" required></div><div class="login-field"><label class="field-label" for="setupClinicEmail">Clinic email</label><input class="text-input" id="setupClinicEmail" name="clinicEmail" type="email" maxlength="254" autocomplete="email" required></div><div class="login-field"><label class="field-label" for="setupUsername">Create administrator username</label><input class="text-input" id="setupUsername" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]+" autocomplete="username" required></div><div class="login-field"><label class="field-label" for="setupPassword">Create password</label><input class="text-input" id="setupPassword" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required><p class="login-copy">Use at least 12 characters. This password is stored as a salted, one-way hash.</p></div><button class="primary-btn" type="submit">Create clinic account</button>';
 loginForm.before(setupForm);
-const logoutButton=document.createElement("button");
-logoutButton.type="button";
-logoutButton.className="top-action";
-logoutButton.textContent="sign out";
-logoutButton.setAttribute("aria-label","Sign out");
-logoutButton.hidden=true;
-document.querySelector(".top-actions").append(logoutButton);
-logoutButton.addEventListener("click",async()=>{
-  logoutButton.disabled=true;
-  try { await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"}); }
-  finally { logoutButton.disabled=false; logoutButton.hidden=true; staffAuthenticated=false; showClientWorkspace(); }
-});
+const settingsToggle=document.getElementById("settingsToggle"),gearMenu=document.getElementById("gearMenu"),gearSignIn=document.getElementById("gearSignIn"),gearAdminLinks=document.getElementById("gearAdminLinks"),logoutButton=document.getElementById("gearSignOut");
+function closeGearMenu(){gearMenu.hidden=true;settingsToggle.setAttribute("aria-expanded","false");}
+settingsToggle.addEventListener("click",()=>{gearMenu.hidden=!gearMenu.hidden;settingsToggle.setAttribute("aria-expanded",String(!gearMenu.hidden));});
+gearSignIn.addEventListener("click",async()=>{closeGearMenu();await openAdminAccess();});
+logoutButton.addEventListener("click",()=>{void signOutStaff("signed out");});
+gearMenu.addEventListener("click",event=>{const b=event.target.closest("[data-gear-target],[data-gear-section]");if(!b)return;closeGearMenu();const id=b.dataset.gearTarget,sectionId=b.dataset.gearSection;if(id){const el=document.getElementById(id);if(el){el.hidden=false;el.open=true;el.scrollIntoView({block:"start",behavior:"smooth"});}}if(sectionId){const el=document.getElementById(sectionId);if(el){const parent=el.closest("details.module"),detail=el.closest("details.section");if(parent){parent.hidden=false;parent.open=true;}if(detail)detail.open=true;el.scrollIntoView({block:"center",behavior:"smooth"});}}});
+document.addEventListener("click",e=>{if(!gearMenu.hidden&&!gearMenu.contains(e.target)&&!settingsToggle.contains(e.target))closeGearMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!gearMenu.hidden){closeGearMenu();settingsToggle.focus();}});
 const clientModule=document.getElementById("admitpet");
 const staffModule=document.getElementById("fetchvet");
 const whiteboardModuleElement=document.getElementById("whiteboard");
 let staffAuthenticated=false;
 function showClientWorkspace() {
-  staffAuthenticated=false;
+  staffAuthenticated=false;if(staffIdleTimer)clearTimeout(staffIdleTimer);
   loginScreen.hidden=true;
   workspace.hidden=false;
-  logoutButton.hidden=true;
+  gearSignIn.hidden=false;gearAdminLinks.hidden=true;logoutButton.hidden=true;closeGearMenu();
   staffModule.hidden=false;
   staffModule.open=false;
   whiteboardModuleElement.hidden=true;
@@ -112,10 +105,10 @@ function showClientWorkspace() {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function showWorkspace(user) {
-  staffAuthenticated=true;
+  staffAuthenticated=true;staffLastActivity=Date.now();scheduleStaffIdleCheck();
   loginScreen.hidden=true;
   workspace.hidden=false;
-  logoutButton.hidden=false;
+  gearSignIn.hidden=true;gearAdminLinks.hidden=false;logoutButton.hidden=false;
   staffModule.hidden=false;
   whiteboardModuleElement.hidden=false;
   clientModule.hidden=false;
@@ -129,8 +122,14 @@ function showWorkspace(user) {
 }
 let testModeEnabled=false;
 let testBypassRequested=false;
-document.getElementById("fourthButton").setAttribute("aria-label","Open waiting time");
-document.getElementById("fourthButton").title="Open waiting time";
+
+const STAFF_IDLE_MS=300000;let staffLastActivity=Date.now(),staffIdleTimer=null,lastActivityPing=0;
+async function signOutStaff(reason="session expired"){if(staffIdleTimer)clearTimeout(staffIdleTimer);try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"});}catch{}staffAuthenticated=false;showClientWorkspace();if(reason==="idle timeout"){authMessage.textContent="you were signed out after 5 minutes of inactivity. please sign in again.";loginScreen.hidden=false;}}
+function scheduleStaffIdleCheck(){if(staffIdleTimer)clearTimeout(staffIdleTimer);if(!staffAuthenticated)return;staffIdleTimer=setTimeout(async()=>{if(Date.now()-staffLastActivity<STAFF_IDLE_MS){scheduleStaffIdleCheck();return;}try{const r=await fetch("/api/auth/me",{credentials:"same-origin",cache:"no-store"}),d=await r.json();if(d.authenticated){staffLastActivity=Date.now();scheduleStaffIdleCheck();return;}}catch{}await signOutStaff("idle timeout");},Math.max(0,STAFF_IDLE_MS-(Date.now()-staffLastActivity)));}
+async function recordStaffActivity(){if(!staffAuthenticated)return;staffLastActivity=Date.now();scheduleStaffIdleCheck();if(Date.now()-lastActivityPing<45000)return;lastActivityPing=Date.now();try{const r=await fetch("/api/auth/activity",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"});if(r.status===401)await signOutStaff("idle timeout");}catch{}}
+["pointerdown","keydown","touchstart","scroll"].forEach(type=>document.addEventListener(type,recordStaffActivity,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&staffAuthenticated)void recordStaffActivity();});
+
 async function openAdminAccess() {
   if(staffAuthenticated) { staffModule.open=true; return; }
   await refreshAuthScreen();
@@ -146,7 +145,7 @@ staffModule.addEventListener("toggle",()=>{
     void openAdminAccess();
   }
 });
-document.getElementById("fourthButton").addEventListener("click",openAdminAccess);
+
 document.getElementById("adminAccessClose").addEventListener("click",()=>{loginScreen.hidden=true;});
 loginScreen.addEventListener("click",event=>{if(event.target===loginScreen) loginScreen.hidden=true;});
 async function refreshAuthScreen() {
