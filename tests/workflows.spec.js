@@ -7,7 +7,8 @@ async function signIn(page) {
   await page.goto("/");
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#admitpet")).toBeVisible();
-  await page.locator("#fourthButton").click();
+  await page.locator("#settingsToggle").click();
+  await page.locator("#gearSignIn").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
   await expect(page.locator("#loginForm")).toBeVisible();
   await page.locator("#email").fill("test-admin");
@@ -102,7 +103,8 @@ test("first-run clinic initiation creates the administrator account", async ({ p
   await page.route("**/api/auth/setup", route => route.fulfill({status:201,contentType:"application/json",body:JSON.stringify({ok:true,user:{username:"clinic-admin",role:"admin",clinic_name:"Example Emergency Veterinary Clinic",clinic_email:"clinic@example.com"}})}));
   await page.goto("/");
   await expect(page.locator("#admitpet")).toBeVisible();
-  await page.locator("#fourthButton").click();
+  await page.locator("#settingsToggle").click();
+  await page.locator("#gearSignIn").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
   await expect(page.locator("#loginTitle")).toHaveText("Clinic information");
   await expect(page.locator("#setupCode")).toBeVisible();
