@@ -475,3 +475,5 @@ select.text-input[data-choice-pending="true"]{border-color:#8eae96;background:li
 
 /* Consistent sea-glass gradient for primary actions and brand controls. */
 .primary-btn{background:linear-gradient(115deg,#DDECE0 0%,#C4DCCB 52%,#A7C8AF 100%);color:#315A48;border-color:#B5CFBC}
+
+#newPetColor{color:#71877A!important;background:#fff!important;font-size:13px!important;font-family:inherit!important}
