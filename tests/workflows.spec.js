@@ -8,7 +8,6 @@ async function signIn(page) {
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#admitpet")).toBeVisible();
   await page.locator("#settingsToggle").click();
-  await page.locator("#gearSignIn").click();
   await expect(page.locator("#loginScreen")).toBeVisible();
   await expect(page.locator("#loginForm")).toBeVisible();
   await page.locator("#email").fill("test-admin");
@@ -541,4 +540,19 @@ test("treatment sheet patient identity is presented as distinct readable chips",
  await page.goto("/");
  const styles=await page.evaluate(()=>{const card=document.createElement("div");card.className="treatment-patient-card";const chip=document.createElement("span");chip.className="treatment-patient-chip is-dnr";card.append(chip);document.body.append(card);return {card:getComputedStyle(card).position,chip:getComputedStyle(chip).borderRadius};});
  expect(styles.card).toBe("sticky");expect(styles.chip).toBe("999px");
+});
+
+test("cog opens sign-in popup directly and close returns to intake",async({page})=>{
+ await page.route("**/api/auth/me",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({authenticated:false})}));
+ await page.route("**/api/auth/status",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({setupRequired:false})}));
+ await page.goto("/");await page.locator("#settingsToggle").click();
+ await expect(page.locator("#loginScreen")).toBeVisible();
+ await expect(page.locator("#adminAccessClose")).toBeVisible();
+ await page.locator("#adminAccessClose").click();await expect(page.locator("#loginScreen")).toBeHidden();
+});
+test("signed-in cog opens admin and clinic settings menu",async({page})=>{
+ await signIn(page);await page.locator("#settingsToggle").click();
+ await expect(page.locator("#gearAdminLinks")).toBeVisible();
+ await expect(page.locator("#gearSignOut")).toBeVisible();
+ await expect(page.locator("[data-gear-section='clinicInformationSettings']")).toHaveText("clinic setup");
 });
