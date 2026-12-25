@@ -1602,7 +1602,11 @@ async function submitClientCheckIn() {
     petHaircoat: document.getElementById("petCatCoatMenu").value,
     petColor: document.getElementById("petColorOptions").value,
     petGender: document.getElementById("petGender").value,
-    petFixedStatus: document.getElementById("petFixedStatus").value,\n    vaccinesStatus: values.vaccines,\n    monthlyPreventives: values.preventives,\n    medicalConditions: document.getElementById("newMedicalHistory").value.trim(),\n    currentMedications: document.getElementById("newMedications").value.trim(),
+    petFixedStatus: document.getElementById("petFixedStatus").value,
+    vaccinesStatus: values.vaccines,
+    monthlyPreventives: values.preventives,
+    medicalConditions: document.getElementById("newMedicalHistory").value.trim(),
+    currentMedications: document.getElementById("newMedications").value.trim(),
     ageText,
     familyFirstName: document.getElementById("familyContactName").value.trim(),
     familyLastName: document.getElementById("familyContactLastName").value.trim(),
@@ -1911,14 +1915,19 @@ whiteboardModule.addEventListener("toggle", () => {
    if(key==="type")value=values.type;
    if(key==="kind")value=values.kind==="unsure"?(values.type==="dog"?values.size:values.type==="cat"?values.coat:"unsure"):values.breed;
    if(key==="color")value=document.getElementById("newPetColor").value;
-   if(key==="vaccines")value=values.vaccines;\n   if(key==="preventives")value=values.preventives;\n   if(key==="history")value=document.getElementById("newMedicalHistory").value.trim();
+   if(key==="vaccines")value=values.vaccines;
+   if(key==="preventives")value=values.preventives;
+   if(key==="history")value=document.getElementById("newMedicalHistory").value.trim();
    if(key==="medications")value=document.getElementById("newMedications").value.trim();
    if(!value){return;}
    if(key==="name")setLegacy("cprPatientPetName",value);
    if(key==="age"){setLegacy("petAgeType",values.ageType);if(values.ageType==="dob"){setLegacy("petApproxAge",values.age);setLegacy("petCalculatedAge", "");}else setLegacy("petEstimatedAge",values.age);}
-   if(key==="type" && values.type==="other" && !document.getElementById("newOtherAnimal").value.trim())return;\n   if(key==="type"){const select=document.getElementById("petTypeSelect");if(![...select.options].some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;select.append(o);}setLegacy("petTypeSelect",value);}
+   if(key==="type" && values.type==="other" && !document.getElementById("newOtherAnimal").value.trim())return;
+   if(key==="type"){const select=document.getElementById("petTypeSelect");if(![...select.options].some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;select.append(o);}setLegacy("petTypeSelect",value);}
    if(key==="kind"){setLegacy("petBreed",values.breed||values.kind);const b=document.getElementById("petBreed");b.dataset.breedChosen="true";setLegacy("petDogSizeMenu",values.size);setLegacy("petCatCoatMenu",values.coat);}
-   if(key==="color")setLegacy("petColorOptions",value);\n   if(key==="vaccines")setLegacy("petVaccines",value);\n   if(key==="preventives")setLegacy("petPreventives",value);
+   if(key==="color")setLegacy("petColorOptions",value);
+   if(key==="vaccines")setLegacy("petVaccines",value);
+   if(key==="preventives")setLegacy("petPreventives",value);
    if(key==="history")setLegacy("clinicalMedicalHistory",value);
    if(key==="medications")setLegacy("clinicalCurrentMedications",value);
    if(key==="cpr"){setLegacy("cprStatusSelect",values.cpr);cprChoiceConfirmed=true;}
