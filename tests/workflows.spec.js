@@ -464,7 +464,7 @@ test("patient information choice buttons have no checkbox inputs and use two-tap
  const root=page.locator("#newPatientIntake");await expect(root.locator('input[type="checkbox"]')).toHaveCount(0);
  const age=root.locator('[data-field="age"]');await age.locator(".new-intake-trigger").click();
  const dob=age.locator('[data-age-mode="dob"]');await dob.click();
-  await dob.click();await expect(dob).toHaveAttribute("aria-pressed","true");
+ await expect(dob).toHaveAttribute("aria-pressed","true");
  await dob.click();await expect(dob).not.toHaveAttribute("aria-pressed","true");
  await expect(age.locator("#newAgeDobInput")).toBeVisible();
 });
@@ -486,7 +486,7 @@ test("whiteboard includes collapsible SOAP and mobile treatment sheet",async({pa
 test("patient information uses patient label and has no checkmark submit buttons",async({page})=>{await page.goto("/");await expect(page.locator("#petInformationSection .section-name")).toHaveText("patient information");await expect(page.locator("#newPatientIntake .new-intake-submit")).toHaveCount(0);});
 
 test("DNR confirmation uses the requested plain-language explanation",async({page})=>{
- await page.goto("/");
+ await openPetInformation(page);
  const noChoice=page.locator('#newPatientIntake [data-field="cpr"] [data-cpr="no"]');
  await noChoice.click();await noChoice.click();
  const statement=page.locator(".new-cpr-copy");
