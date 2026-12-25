@@ -1913,8 +1913,7 @@ whiteboardModule.addEventListener("toggle", () => {
  };
  const name=document.getElementById("newPetName");onEnter(name,fields[0]);fields[0].querySelector(".new-intake-trigger").addEventListener("click",()=>name.focus());
  const age=fields[1],dob=document.getElementById("newAgeDobInput"),estimate=document.getElementById("newAgeEstimateInput"),dobAgeOutput=document.getElementById("newAgeCalculatedOutput");
- const dobRow=dob.closest(".new-intake-text-row"),estimateRow=estimate.closest(".new-intake-text-row");
- dobRow.hidden=true;estimateRow.hidden=true;
+ let dobRow,estimateRow;
  age.querySelectorAll("[data-age-mode]").forEach(b=>b.addEventListener("click",()=>{
   values.ageType=b.dataset.ageMode;age.querySelector(".new-intake-options").hidden=true;dob.hidden=values.ageType!=="dob";estimate.hidden=values.ageType!=="estimate";dobRow.hidden=values.ageType!=="dob";estimateRow.hidden=values.ageType!=="estimate";dob.value="";estimate.value="";dobAgeOutput.textContent="";
   (values.ageType==="dob"?dob:estimate).focus();
@@ -1922,6 +1921,7 @@ whiteboardModule.addEventListener("toggle", () => {
  dob.addEventListener("input",()=>{dob.value=formatPetBirthDate(dob.value);const calculated=calculatePetAgeFromDob(dob.value.trim());dobAgeOutput.textContent=calculated||"";});
  onEnter(dob,age,()=>{const raw=dob.value.trim(),calculated=calculatePetAgeFromDob(raw);if(!calculated){dob.setCustomValidity("Please enter a valid date of birth.");dob.reportValidity();dob.setCustomValidity("");return "";}return calculated;});
  onEnter(estimate,age,()=>{const raw=estimate.value.trim(),normalized=normalizeEstimatedPetAge(raw);if(!normalized){estimate.setCustomValidity("Please enter an estimated age, such as 8 years 6 months.");estimate.reportValidity();estimate.setCustomValidity("");return "";}return raw;});
+ dobRow=dob.closest(".new-intake-text-row");estimateRow=estimate.closest(".new-intake-text-row");dobRow.hidden=true;estimateRow.hidden=true;
  const type=fields[2],other=document.getElementById("newOtherAnimal");
  type.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.value==="other"){other.hidden=false;other.value="";other.focus();}else commit(type,b.dataset.value);}));
  onEnter(other,type,()=>other.value.trim().toLowerCase());
