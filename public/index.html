@@ -13,7 +13,7 @@
 <body>
 <header class="topbar">
   <nav class="top-actions" aria-label="Application settings"><button class="top-action settings-toggle" type="button" id="settingsToggle" aria-label="Settings and sign in" aria-haspopup="true" aria-expanded="false" aria-controls="gearMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-2.2l-.3-1.5a7.8 7.8 0 0 1-1.7 0l-.8 1.3-1.9-1.1.5-1.4a7.8 7.8 0 0 1-.9-1.5l-1.5-.2v-2.2l1.5-.3a7.8 7.8 0 0 1 0-1.7l-1.3-.8 1.1-1.9 1.4.5a7.8 7.8 0 0 1 1.5-.9l.2-1.5h2.2l.3 1.5a7.8 7.8 0 0 1 1.7 0l.8-1.3 1.9 1.1-.5 1.4a7.8 7.8 0 0 1 .9 1.5l1.5.2v2.2l-1.5.3a7.8 7.8 0 0 1 0 1.7Z"/></svg></button></nav>
-  <section class="gear-menu" id="gearMenu" aria-label="Settings menu" hidden><button type="button" class="gear-menu-item" id="gearSignIn">sign in</button><div id="gearAdminLinks" hidden><p class="gear-menu-label">clinic workspace</p><button type="button" class="gear-menu-item" data-gear-target="fetchvet">admin</button><button type="button" class="gear-menu-item" data-gear-section="clinicInformationSettings">clinic setup</button><p class="gear-menu-label">settings</p><button type="button" class="gear-menu-item" data-gear-section="locationSettings">location</button><button type="button" class="gear-menu-item" data-gear-section="careTeamSettings">care team</button><button type="button" class="gear-menu-item" data-gear-target="whiteboard">whiteboard</button><div class="gear-menu-divider"></div><p class="gear-menu-note">automatically signs out after 5 minutes of inactivity</p><button type="button" class="gear-menu-item gear-signout" id="gearSignOut">sign out</button></div></section>
+  <section class="gear-menu" id="gearMenu" aria-label="Settings menu" hidden><button type="button" class="gear-menu-item" id="gearSignIn">sign in</button><div id="gearAdminLinks" hidden><p class="gear-menu-label">clinic workspace</p><button type="button" class="gear-menu-item" data-gear-section="clinicInformationSettings">clinic setup</button><p class="gear-menu-label">settings</p><button type="button" class="gear-menu-item" data-gear-section="locationSettings">location</button><button type="button" class="gear-menu-item" data-gear-section="careTeamSettings">care team</button><button type="button" class="gear-menu-item" data-gear-target="whiteboard">whiteboard</button><div class="gear-menu-divider"></div><p class="gear-menu-note">automatically signs out after 5 minutes of inactivity</p><button type="button" class="gear-menu-item gear-signout" id="gearSignOut">sign out</button></div></section>
 </header>
 <main>
   <section class="login-wrap" id="loginScreen" aria-labelledby="loginTitle" hidden>
@@ -124,13 +124,7 @@
             </div>
           </details>
 
-          <details class="section">
-            <summary><span class="section-name">fetchvet</span><span class="chevron" aria-hidden="true"></span></summary>
-            <div class="section-body input-stack">
-              <div hidden><select class="text-input" id="patientIdType" aria-label="Contact method"><option value="in-person">in-person</option><option value="phone">phone</option><option value="email">email</option></select><input id="patientPhone" type="tel" aria-label="Client phone number"><input id="patientEmail" type="email" aria-label="Client email address"><button type="button" id="contactDetailsSummary"></button><span id="confirmContactDetails"></span></div>
-              <p id="clientSubmissionSuccess" class="client-submission-success" role="status" aria-live="polite" hidden></p>
-            </div>
-          </details>
+          <div hidden><select class="text-input" id="patientIdType" aria-label="Contact method"><option value="in-person">in-person</option><option value="phone">phone</option><option value="email">email</option></select><input id="patientPhone" type="tel" aria-label="Client phone number"><input id="patientEmail" type="email" aria-label="Client email address"><button type="button" id="contactDetailsSummary"></button><span id="confirmContactDetails"></span><p id="clientSubmissionSuccess" class="client-submission-success" role="status" aria-live="polite" hidden></p></div>
 
           
         </div>
@@ -139,7 +133,7 @@
       <details class="module" id="fetchvet">
         <summary>
           <span>
-            <span class="module-title"><span class="strong">fetchvet</span></span>
+            <span class="module-title"><span class="strong">settings</span></span>
           </span>
         </summary>
         <div class="module-body">
