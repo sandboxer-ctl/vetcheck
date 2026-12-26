@@ -54,7 +54,7 @@ test("home shows fetchvet and admin without a full-page login", async ({ page })
 test("client workspace uses the updated labels and keeps whiteboard staff-only", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#admitpet > summary")).toContainText("check-in");
-  await expect(page.locator("#fetchvet > summary")).toContainText("fetchvet");
+  await expect(page.locator("#fetchvet > summary")).toContainText("settings");
   await expect(page.locator("#whiteboard")).toBeHidden();
   await expect(page.locator("#whiteboardRefresh")).toBeHidden();
 });
